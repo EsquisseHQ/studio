@@ -10,7 +10,7 @@ For pull requests targeting `main` and pushes to that branch, the [GitHub Action
 
 | Decision | Evidence to collect | When to proceed |
 | --- | --- | --- |
-| Merge a change | GitHub Actions builds and checks the candidate. Gradually add ESLint, formatting checks, Vitest coverage for quote rules and Playwright coverage for critical workflows. For UI changes, compare desktop and mobile behavior against expectations and check keyboard controls, focus and error states. | Merge when the relevant checks pass and the change meets its acceptance criterion. For a regression fix, include a test that reproduces the defect when automation is appropriate. |
+| Merge a change | GitHub Actions builds and checks the candidate. Gradually add ESLint, formatting checks, Vitest coverage for quote rules and Playwright coverage for critical workflows. For UI changes, verify the browser workflow against its acceptance criteria and check keyboard controls, focus and error states. | Merge when the relevant checks pass and the change meets its acceptance criterion. For a regression fix, include a test that reproduces the defect when automation is appropriate. |
 | Open the Image alpha | In isolated staging, a tester completes their own brief using a compatible key and an agreed budget. They explain the price before clicking, use their reference, recover the image after closing the studio, download the file and receipt, and reuse their element. They say whether they would keep the render and how many attempts it took. | Open the alpha once the workflow works end to end and proves useful on a real brief. Repeat the paid trial when a change to the provider, rate or handling of references warrants it. |
 | Publish a release | Identify the commit verified in staging. Check migration compatibility with the web service, worker and in-flight jobs. Promote that commit. On the public domain, verify the deployed version, open Image and complete a free synthetic generation through download. | Record the release, the public check result and the compatible rollback version. If the check fails, pause the rollout and restore service before resuming. |
 
@@ -19,7 +19,7 @@ For pull requests targeting `main` and pushes to that branch, the [GitHub Action
 - **Price or spending.** The job uses a different quote from the one accepted, the receipt is misleading, or the system submits a new paid request while the previous outcome is unknown. Count both provider calls and receipts in tests.
 - **Media ownership.** A second account can read the first account's reference, render or receipt. Test that the server denies access.
 - **Lost work.** Restarting the worker loses an accepted job, or the exported image or format differs from what was promised. Verify recovery under the same job ID and open the downloaded file.
-- **Unusable workflow.** A creator cannot complete an essential action with a keyboard or on mobile. Check reference selection, quote acceptance and download in particular. Supplement axe checks with a keyboard walkthrough.
+- **Unusable workflow.** A creator cannot complete an essential action in the browser using a keyboard. Check reference selection, quote acceptance and download in particular. Supplement axe checks with a keyboard walkthrough.
 
 ## Responding to a faulty release
 

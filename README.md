@@ -20,7 +20,7 @@ The simulator can render one to four variations with adjustable detail, resoluti
 
 In a local installation, choose **Sign in → Create an account** before generating. **My renders** retrieves your images and receipts when you sign back in from another browser. Email and password work out of the box. Google sign-in requires a configured OAuth client. [Account setup](CONTRIBUTING.md#accounts-and-saved-images)
 
-The [public product roadmaps](https://github.com/EsquisseHQ/studio/issues?q=is%3Aissue+is%3Aopen+roadmap+in%3Atitle+sort%3Acreated-asc) track the web app and website, the future local studio and the future phone app. Open a roadmap to find its tasks.
+The [public product roadmaps](https://github.com/EsquisseHQ/studio/issues?q=is%3Aissue+is%3Aopen+roadmap+in%3Atitle+sort%3Acreated-asc) track the web app and website and the future local studio. Open a roadmap to find its tasks.
 
 ## V0.1 design decisions
 
