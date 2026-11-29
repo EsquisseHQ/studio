@@ -22,4 +22,4 @@ A tester brings compatible provider keys and tries one image, one audio clip and
 
 The order of the work stays flexible as we learn from the prototype. To follow or pick up a task, see the [open issues](https://github.com/EsquisseHQ/studio/issues). To suggest a use case for a model or provider, [share it in Discussions](https://github.com/EsquisseHQ/studio/discussions).
 
-[Developer setup and provider trial](CONTRIBUTING.md#developer-setup) · [Engineering stack](STACK.md) · [Earlier image prototype notes](https://github.com/EsquisseHQ/studio/blob/037fa83569ccfc4b27fefeb5eb3fdb9f8df231f4/ROADMAP.md#first-playable-demo)
+[Developer setup and provider trial](CONTRIBUTING.md#developer-setup) · [Engineering stack](STACK.md) · [Earlier image prototype notes](https://github.com/EsquisseHQ/studio/blob/cc7119e7cb32b6893311e2eb869e4ed8cca36bc2/ROADMAP.md#first-playable-demo)

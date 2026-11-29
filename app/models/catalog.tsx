@@ -27,7 +27,7 @@ export function Catalog({view, initialMedia}: {view:string; initialMedia:string}
     (item.name+' '+item.provider+' '+mediaNames[item.medium]).toLocaleLowerCase('en').includes(query.trim().toLocaleLowerCase('en')))
   const current = ['providers','compare'].includes(view) ? view : ''
   return <><nav className="section-tabs" aria-label="Browse the model catalog">
-    {[['','All models'],['providers','Providers'],['compare','Compare']].map(([id,label]) => <a key={id} aria-current={current === id ? 'page' : undefined} href={id ? '/models?view='+id : '/models'}>{label}</a>)}</nav>
+    {[['','All models'],['providers','Providers'],['compare','Compare']].map(([id,label]) => <a key={id} aria-current={current === id ? 'page' : undefined} href={id ? '/models?view='+id : '/models?media=all'}>{label}</a>)}</nav>
     {current === 'compare' ? <Comparison/> : current === 'providers' ?
       <div className="provider-list">{Array.from(new Set(models.map(m=>m.provider))).map(p => <section key={p}><h2>{p}</h2>
         {models.filter(m=>m.provider===p).map(m=><a key={m.id} href={m.href}>{m.name}<small>{m.mode}</small></a>)}</section>)}</div> :

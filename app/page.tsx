@@ -31,7 +31,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{model
 
     <section className="studio-shelf" aria-labelledby="studios-title">
       <div className="home-section-head"><h2 id="studios-title">Explore the studios</h2>
-        <a className="quiet-link" href="/models">Compare models</a></div>
+        <a className="quiet-link" href="/models?view=compare">Compare models</a></div>
       <div className="home-studios">{studios.map(s =>
         <article key={s.href}>
           <a className="studio-cover" href={s.href}>

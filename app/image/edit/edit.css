@@ -1,0 +1,10 @@
+.edit-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,300px); gap:18px; align-items:start }
+.edit-stage { display:grid; place-items:center; min-height:45vh; padding:18px; border:1px solid var(--edge); border-radius:16px; background:var(--bg) }
+.edit-stage canvas { display:block; max-width:100%; max-height:65vh; width:auto; height:auto; touch-action:none }
+.edit-controls { display:grid; gap:16px; padding:20px; border:1px solid var(--edge); border-radius:16px; background:var(--panel); min-width:0 }
+.edit-controls label { display:grid; gap:6px; font-size:13px; font-weight:600 }
+.edit-controls input, .edit-controls select { max-width:100%; min-width:0; accent-color:var(--brand-violet) }
+.edit-controls select, .edit-controls button, .edit-controls input::file-selector-button { border:1px solid #433a48; border-radius:7px; padding:8px; background:var(--control); color:var(--text) }
+.edit-controls p { margin:0; color:var(--muted); font-size:13px }
+.edit-controls .export-edit { background:var(--brand-violet); color:var(--brand-ink); font-weight:650 }
+@media(max-width:700px) { .edit-layout { grid-template-columns:1fr } .edit-stage { min-height:0 } .edit-stage canvas { max-height:45vh } }

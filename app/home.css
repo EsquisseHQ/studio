@@ -1,7 +1,7 @@
 .home {
-  max-width: 1720px;
+  max-width: 1920px;
   margin: auto;
-  padding: 10px var(--gutter) clamp(44px,6vw,96px);
+  padding: 0 clamp(10px,1.2vw,24px) clamp(44px,6vw,96px);
 }
 .home-hero {
   position: relative;
@@ -12,10 +12,10 @@
   justify-items: center;
   align-items: start;
   border-radius: clamp(18px,2vw,34px);
-  border: 1px solid #302a35;
   background:
-    radial-gradient(ellipse at 93% -14%,#33283d 0%,transparent 46%),
-    radial-gradient(ellipse at 0% 100%,#24192d 0%,transparent 42%),#09090b;
+    linear-gradient(to bottom,var(--bg),transparent 48px),
+    radial-gradient(ellipse at 93% -14%,#321843 0%,transparent 46%),
+    radial-gradient(ellipse at 0% 100%,#20102d 0%,transparent 42%),#09090b;
 }
 .hero-copy {
   position: relative;
@@ -31,10 +31,10 @@
 .hero-copy p { margin: 22px auto; font-size: clamp(14px,1.2vw,18px); color: #c1bbc6; text-wrap: balance }
 .hero-open {
   display: inline-flex; align-items: center; gap: 16px; padding: 12px 21px;
-  border-radius: 30px; background: #f3edf7; color: #17101b; font-size: 14px; font-weight: 650;
+  border-radius: 30px; background: var(--brand-violet); color: var(--brand-ink); font-size: 14px; font-weight: 650;
   box-shadow: 0 0 0 1px #ffffff42,0 6px 22px #0006;
 }
-.hero-open:hover { background: #e3c6f5; text-decoration: none }
+.hero-open:hover { background: var(--brand-hover); text-decoration: none }
 .glass-form {
   position: absolute; pointer-events: none; top: 68%; left: 50%; transform: translateX(-50%);
   width: clamp(700px,90%,1560px); aspect-ratio: 1600/570;
@@ -72,7 +72,6 @@
 .quote-total dt { color: #f4edf9 }
 .quote-foot a { color: #d9bcea; font-size: 12px }
 @media(max-width:720px) {
-  .home { padding-top: 6px }
   .home-hero { height: clamp(440px,75svh,640px) }
   .hero-copy h1 { font-size: clamp(43px,10vw,70px) }
   .hero-copy p { max-width: 29ch }
