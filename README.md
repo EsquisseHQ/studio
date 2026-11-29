@@ -6,6 +6,8 @@ We’re building Esquisse with the creators and developers who use it. You can t
 
 Esquisse is an open-source web studio for generative media, starting with images. Before you generate, you should be able to see what the model provider charges, what Esquisse keeps, and how much you’ll pay.
 
+Read our commitments on pricing, billing, cancellation and fair compensation in the [business principles](BUSINESS_PRINCIPLES.md).
+
 ![Image Studio with the simulated quote showing the provider cost, studio fee, tax and total](.github/image-studio-demo.png)
 
 **[Try the demo](https://esquisse.top/image)** · [Get involved](#get-involved)
