@@ -1,10 +1,12 @@
 import { z } from 'zod'
-import { formats } from '../../../../lib/types'
+import { elementKinds, fileFormats, formats, maxReferences } from '../../../../lib/types'
 import { generate, imageFor, quoteFor, receiptFor, statusFor, StudioError } from '../../../../lib/server'
 
 export const runtime = 'nodejs'
 type Context = { params: Promise<{ action: string }> }
 const error = (message: string, status: number) => Response.json({ error: message }, { status })
+const references = z.array(z.object({ id: z.uuid(), name: z.string().trim().min(1).max(100),
+  kind: z.enum(['Image', ...elementKinds]), digest: z.string().regex(/^[a-f0-9]{64}$/) })).max(maxReferences)
 export async function POST(request: Request, context: Context) {
   const { action } = await context.params
   const origin = request.headers.get('origin')
@@ -21,14 +23,16 @@ export async function POST(request: Request, context: Context) {
     const data = await request.json()
     if (action === 'quote') {
       const model = z.enum(['demo', 'flux']).default('demo').parse(data?.model)
-      return Response.json({ ...quoteFor(z.enum(formats).parse(data?.format), model),
+      const fileFormat = z.enum(fileFormats).default('png').parse(data?.fileFormat)
+      return Response.json({ ...quoteFor(z.enum(formats).parse(data?.format), model, fileFormat, references.optional().parse(data?.references)),
         ...(publicOrigin ? { publicDemo: true } : {}),
         ...(model === 'flux' && (publicOrigin || !process.env.BFL_API_KEY) ? { missingKey: true } : {}) })
     }
     if (action === 'status') return Response.json(await statusFor(z.uuid().parse(data?.quoteId)))
     if (action !== 'generate') return error('Unknown action.', 404)
     const input = z.object({ quoteId: z.uuid(), prompt: z.string().trim().min(1).max(2000) }).parse(data)
-    return Response.json(await generate(input.quoteId, input.prompt))
+    const images = z.array(z.string().min(4).max(2_000_000)).max(maxReferences).default([]).parse(data?.images)
+    return Response.json(await generate(input.quoteId, input.prompt, images))
   } catch (err) {
     if (err instanceof StudioError) return error(err.message, err.status)
     if (err instanceof z.ZodError || err instanceof SyntaxError) return error('Check the format and prompt.', 400)
@@ -44,8 +48,9 @@ export async function GET(request: Request, context: Context) {
   if (action === 'image') {
     const image = imageFor(id)
     if (!image) return error('Image not found.', 404)
-    headers.set('Content-Type', 'image/png')
-    if (query.has('download')) headers.set('Content-Disposition', `attachment; filename="esquisse-${id}.png"`)
+    const fileFormat = receiptFor(id)?.quote.fileFormat ?? 'png'
+    headers.set('Content-Type', 'image/' + fileFormat)
+    if (query.has('download')) headers.set('Content-Disposition', `attachment; filename="esquisse-${id}.${fileFormat}"`)
     return new Response(new Uint8Array(image), { headers })
   }
   if (action !== 'receipt') return error('Unknown action.', 404)

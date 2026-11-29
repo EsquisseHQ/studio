@@ -28,7 +28,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the loopback address printed by Next.js. Edit the sample prompt, choose a format and review the quote beside the generation button. Generate a variation and download the PNG and receipt. Reload the page to recover the last attempt in this browser. The receipt references the accepted quote and lists the amount actually charged in cents.
+Open the loopback address printed by Next.js. Open Image, describe your image or pick an example prompt, then choose an aspect ratio and file format. Review the quote beside Generate. Download your image and receipt from My renders. Reload the page to recover the last attempt in this browser. The receipt references the accepted quote and lists the amount actually charged in cents.
 
 The studio uses SQLite in `.esquisse/` and binds to loopback for single-user access. Set `ESQUISSE_DATA_DIR` to choose a separate data directory. The simulator needs no account, provider key or Docker daemon. See [quote and attempt storage](lib/server.ts) and [BFL submission and polling](lib/bfl.ts).
 

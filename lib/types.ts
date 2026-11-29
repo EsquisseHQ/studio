@@ -1,9 +1,15 @@
 export const formats = ['1:1', '4:5', '16:9'] as const
 export type Format = typeof formats[number]
+export const fileFormats = ['png', 'jpeg', 'webp'] as const
+export type FileFormat = typeof fileFormats[number]
+export const elementKinds = ['Character', 'Location', 'Prop'] as const
+export type ElementKind = typeof elementKinds[number]
+export const maxReferences = 4
+export type ReferenceInfo = { id: string; name: string; kind: ElementKind | 'Image'; digest: string }
 export const examplePrompt = 'An amber perfume bottle on travertine. Late afternoon light shines through the glass.'
 export type Quote = {
   id: string; format: Format; rate: string; currency: 'EUR' | 'USD'; providerCents: number;
-  studioCents: number; taxCents: number; totalCents: number; expiresAt: string
+  studioCents: number; taxCents: number; totalCents: number; expiresAt: string; fileFormat?: FileFormat; references?: ReferenceInfo[]
 }
 export type Receipt = {
   id: string; quote: Quote; prompt: string; model: string; simulated: boolean;

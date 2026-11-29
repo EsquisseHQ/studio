@@ -24,12 +24,13 @@ export function renderItem(receipt: Receipt): GalleryItem {
 }
 
 export function GalleryCard({ item, open }: { item: GalleryItem; open: () => void }) {
+  const downloadLabel = 'Download ' + (item.receipt?.quote.fileFormat ?? 'png').toUpperCase()
   return <article className="tile">
     <button className="tile-open" onClick={open} aria-label={'Open ' + item.title}>
       <img src={item.image} alt={item.title} loading="lazy" />
       <span className="tile-caption"><small>{item.receipt?.model || 'Visual study'}</small><strong>{item.title}</strong></span>
     </button>
-    {item.receipt && <a className="tile-download" aria-label="Download PNG" title="Download PNG" href={asset('image', item.id, true)} download>↓</a>}
+    {item.receipt && <a className="tile-download" aria-label={downloadLabel} title={downloadLabel} href={asset('image', item.id, true)} download>↓</a>}
   </article>
 }
 
@@ -54,7 +55,7 @@ export function ImageDetails({ item, close, reuse, running }: {
           <div><dt>{r.simulated ? 'Simulated quote' : 'Estimate before tax'}</dt><dd>{money(r.quote.totalCents, r.quote.currency)}</dd></div>
           <div><dt>Collected by Esquisse</dt><dd>{money(r.chargedCents, r.quote.currency)}</dd></div></dl>}
         <button className="primary-light" onClick={reuse} disabled={running}>{r ? 'Reuse settings' : 'Use this prompt'}</button>
-        {r && <div className="file-links"><a href={asset('image', r.id, true)} download>Download PNG ↓</a><a href={asset('receipt', r.id, true)} download>JSON receipt ↓</a></div>}
+        {r && <div className="file-links"><a href={asset('image', r.id, true)} download>Download {(r.quote.fileFormat ?? 'png').toUpperCase()} ↓</a><a href={asset('receipt', r.id, true)} download>JSON receipt ↓</a></div>}
       </div>
     </div>
   </dialog>

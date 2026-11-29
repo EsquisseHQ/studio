@@ -4,6 +4,8 @@ Start with [open tasks](https://github.com/EsquisseHQ/studio/issues?q=is%3Aissue
 
 ## Run and verify
 
+Before pushing, review the README and update it in the same change when the user workflow, setup, project status or documentation links change.
+
 Use Node.js 24 LTS and the pnpm version pinned in `package.json`. Run from the repository root.
 
 ```sh
@@ -19,7 +21,7 @@ For interactive changes, `pnpm dev` starts the local studio. The simulator runs 
 
 | Change | Start here |
 | --- | --- |
-| Prompt, format picker, result actions | `app/image/page.tsx` and `app/studio.css` |
+| Prompt, format picker, result actions | `app/image/creator.tsx` and `app/image/creation.css` |
 | Quote calculation, storage, replay | `lib/server.ts` |
 | Request validation and downloads | `app/api/studio/[action]/route.ts` |
 | Shared quote and receipt fields | `lib/types.ts` |

@@ -31,7 +31,7 @@ export function Navigation() {
   const path = usePathname()
   const [menu, setMenu] = useState('')
   const nav = useRef<HTMLElement>(null)
-  const trigger = useRef<HTMLButtonElement | null>(null)
+  const trigger = useRef<HTMLElement | null>(null)
   const hoverOpened = useRef(false)
   const searchButton = useRef<HTMLButtonElement>(null)
   const searching = menu === 'search'
@@ -83,7 +83,7 @@ export function Navigation() {
           return <div className={'nav-item' + (active ? ' selected' : '')} key={href} inert={searching}
             onPointerEnter={e => {
               if (e.pointerType === 'mouse' && !expanded) {
-                hoverOpened.current = true; trigger.current = e.currentTarget.querySelector('button'); setMenu(href)
+                hoverOpened.current = true; trigger.current = e.currentTarget.firstElementChild as HTMLElement; setMenu(href)
               }
             }}
             onPointerLeave={e => {
@@ -91,10 +91,21 @@ export function Navigation() {
             }}
             onBlur={e => { if (expanded && !e.currentTarget.contains(e.relatedTarget)) setMenu(current => current === href ? '' : current) }}>
 
-            <button type="button" aria-current={active ? 'page' : undefined}
+            {href === '/image' ? <a href="/image" aria-current={active ? 'page' : undefined}
+              aria-expanded={expanded} aria-controls={panelId}
+              onKeyDown={e => {
+                if (e.key !== 'ArrowDown') return
+                e.preventDefault(); trigger.current = e.currentTarget; hoverOpened.current = false; setMenu(href)
+                requestAnimationFrame(() => document.querySelector<HTMLElement>('#image-nav-menu a')?.focus())
+              }}
+              onClick={e => {
+                if (path !== '/image' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                e.preventDefault(); trigger.current = e.currentTarget
+                setMenu(expanded && !hoverOpened.current ? '' : href); hoverOpened.current = false
+              }}>{label}</a> : <button type="button" aria-current={active ? 'page' : undefined}
               aria-expanded={expanded} aria-controls={panelId}
               onClick={e => {trigger.current = e.currentTarget; setMenu(expanded && !hoverOpened.current ? '' : href); hoverOpened.current = false}}>
-              {label}</button>
+              {label}</button>}
             <section hidden={!expanded} inert={!expanded} id={panelId}
               onClick={e => { if ((e.target as Element).closest('a')) setMenu('') }}
               className="image-menu" aria-label={label + ' menu'}>

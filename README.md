@@ -8,13 +8,23 @@ Esquisse is an open-source web studio for generative media, starting with images
 
 Read our commitments on pricing, billing, cancellation and fair compensation in the [business principles](BUSINESS_PRINCIPLES.md).
 
-![Image Studio with the simulated quote showing the provider cost, studio fee, tax and total](.github/image-studio-demo.png)
-
 **[Try the demo](https://esquisse.top/image)** · [Get involved](#get-involved)
+
+![Image Studio with its prompt composer, reference and element pickers, model settings and upfront quote](.github/image-studio-demo.png)
 
 ## Project status
 
-The free demo simulates an image generation. You can change the lighting or crop, review the quote, then download the image and its receipt. [View the roadmap](ROADMAP.md)
+The hosted demo simulates image generation for free. In the repository version, open **Image** to start a prompt. Use **+** to import a reference or **@** to reuse a character, location or prop. Choose an aspect ratio and file format, review the quote, then download the result and its receipt from **My renders**. A local installation also supports FLUX with your own provider key. See the [developer setup](CONTRIBUTING.md#developer-setup).
+
+The [public product roadmaps](https://github.com/EsquisseHQ/studio/issues?q=is%3Aissue+is%3Aopen+roadmap+in%3Atitle+sort%3Acreated-asc) track the web app and website, the future local studio and the future phone app. Open a roadmap to find its tasks.
+
+## V0.1 design decisions
+
+The approved plans for the shared alpha are available in French. The current prototype runs on SQLite. The alpha design calls for a separate generation worker, PostgreSQL and private object storage.
+
+- [Product](docs/v0.1/product.md) and [architecture](docs/v0.1/architecture.md)
+- [Engineering stack](docs/v0.1/stack.md) and [infrastructure](docs/v0.1/infrastructure.md)
+- [Quality and delivery](docs/v0.1/quality-and-delivery.md) and [security and operations](docs/v0.1/security-and-operations.md)
 
 ## Get involved
 

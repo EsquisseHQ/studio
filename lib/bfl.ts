@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { Format } from './types'
 
 function providerUrl(raw: string) {
   const url = new URL(raw)
@@ -15,9 +16,12 @@ function bflFetch(url: URL, key?: string, body?: object) {
     headers, redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(20_000) })
 }
 
-export async function submitFlux(prompt: string, key: string) {
+const fluxDimensions = { '1:1': [1024, 1024], '4:5': [1024, 1280], '16:9': [1024, 576] } as const
+
+export async function submitFlux(prompt: string, key: string, format: Format, reference?: Buffer) {
+  const [width, height] = fluxDimensions[format]
   const res = await bflFetch(new URL('https://api.bfl.ai/v1/flux-pro-1.1'), key,
-    { prompt, width: 1024, height: 1024, output_format: 'png' })
+    { prompt, width, height, output_format: 'png', ...(reference && {image_prompt: reference.toString('base64')}) })
   if ([400, 401, 402, 403, 422, 429].includes(res.status)) return { rejected: res.status } as const
   if (!res.ok) throw new Error('BFL did not acknowledge the request.')
   const ack = z.object({ id: z.string().min(1), polling_url: z.string() }).parse(await res.json())

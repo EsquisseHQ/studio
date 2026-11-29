@@ -70,8 +70,7 @@
 }
 .home-item { flex:none }
 .nav-item.selected>a,.nav-item.selected>button { color:var(--text); font-weight:650 }
-.mast .home-item>a { color:var(--brand-hover) }
-.mast .home-item.selected>a { background:color-mix(in srgb,var(--brand-violet) 12%,transparent) }
+.mast .home-item.selected>a { color:var(--brand-hover); background:color-mix(in srgb,var(--brand-violet) 12%,transparent) }
 .nav-item>button,.nav-item>a,.studio-links>.community { transition:background-color 160ms ease,color 160ms ease }
 .nav-item>a:hover,.studio-links>.community:hover { background:var(--control) }
 .nav-item>button[aria-expanded=true] { background:#321641; color:var(--text) }
