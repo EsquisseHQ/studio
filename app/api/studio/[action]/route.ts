@@ -1,6 +1,8 @@
 import { z } from 'zod'
+import { backgrounds, defaults, qualities, resolutions } from '../../../../lib/image-settings'
 import { elementKinds, fileFormats, formats, maxReferences } from '../../../../lib/types'
-import { generate, imageFor, quoteFor, receiptFor, statusFor, StudioError } from '../../../../lib/server'
+import { accountGallery, canAccessRender, generate, imageFor, quoteFor, receiptFor, statusFor, StudioError } from '../../../../lib/server'
+import { accountId } from '../../../../lib/auth'
 
 export const runtime = 'nodejs'
 type Context = { params: Promise<{ action: string }> }
@@ -21,15 +23,21 @@ export async function POST(request: Request, context: Context) {
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') return error('JSON required.', 415)
   try {
     const data = await request.json()
+    const userId = await accountId(request)
     if (action === 'quote') {
+      if (data.userId !== undefined && data.userId !== userId) return error('Your session changed. Refresh before generating.',409)
       const model = z.enum(['demo', 'flux']).default('demo').parse(data?.model)
       const fileFormat = z.enum(fileFormats).default('png').parse(data?.fileFormat)
-      return Response.json({ ...quoteFor(z.enum(formats).parse(data?.format), model, fileFormat, references.optional().parse(data?.references)),
+      const settings = z.object({quality:z.enum(qualities), resolution:z.enum(resolutions), background:z.enum(backgrounds),
+        count:z.number().int().min(1).max(4)}).default(defaults).parse(data?.settings)
+      return Response.json({ ...quoteFor(z.enum(formats).parse(data?.format), model, fileFormat, references.optional().parse(data?.references), settings, userId),
         ...(publicOrigin ? { publicDemo: true } : {}),
         ...(model === 'flux' && (publicOrigin || !process.env.BFL_API_KEY) ? { missingKey: true } : {}) })
     }
-    if (action === 'status') return Response.json(await statusFor(z.uuid().parse(data?.quoteId)))
-    if (action !== 'generate') return error('Unknown action.', 404)
+    if (action !== 'generate' && action !== 'status') return error('Unknown action.', 404)
+    const id = z.uuid().parse(data?.quoteId)
+    if (!canAccessRender(id,userId)) return error('Render not found.',404)
+    if (action === 'status') return Response.json(await statusFor(id))
     const input = z.object({ quoteId: z.uuid(), prompt: z.string().trim().min(1).max(2000) }).parse(data)
     const images = z.array(z.string().min(4).max(2_000_000)).max(maxReferences).default([]).parse(data?.images)
     return Response.json(await generate(input.quoteId, input.prompt, images))
@@ -42,8 +50,11 @@ export async function POST(request: Request, context: Context) {
 export async function GET(request: Request, context: Context) {
   const { action } = await context.params
   const query = new URL(request.url).searchParams
+  const userId = await accountId(request)
+  if (action === 'gallery') return userId ? Response.json(accountGallery(userId), {headers:{'Cache-Control':'private, no-store'}}) : error('Sign in to view your gallery.',401)
   const id = query.get('id')
   if (!id || !z.uuid().safeParse(id).success) return error('Invalid ID.', 400)
+  if (!canAccessRender(id,userId)) return error('Render not found.',404)
   const headers = new Headers({ 'Cache-Control': 'no-store' })
   if (action === 'image') {
     const image = imageFor(id)

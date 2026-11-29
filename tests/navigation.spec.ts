@@ -26,7 +26,7 @@ test('the navigation blends back into the header on a second click or Escape', a
   await expect(page.locator('.image-rail, .image-menu-toggle')).toHaveCount(0)
 })
 
-test('header actions open plan previews, saved renders and a persistent browser profile', async ({page}) => {
+test('header actions open plan previews, saved renders and a persistent account profile', async ({page}) => {
   await page.setViewportSize({width: 320, height: 800})
   await page.goto('/')
   await page.getByRole('link', {name: 'Upgrade'}).click()
@@ -41,22 +41,34 @@ test('header actions open plan previews, saved renders and a persistent browser 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('link', {name: 'My renders'}).click()
   await expect(page.locator('.active-filter')).toContainText('My renders')
+  await page.getByRole('button', {name:'Sign in',exact:true}).click()
+  const signup = page.getByRole('dialog')
+  await signup.getByRole('button', {name:'Create an account'}).click()
+  await signup.getByLabel('Display name').fill('Starter')
+  await signup.getByLabel('Email address').fill('nav-' + Date.now() + '@example.test')
+  await signup.getByLabel('Password').fill('test-only-password')
+  await signup.getByRole('button', {name:'Create account',exact:true}).click()
+  await expect(page.getByRole('button', {name:'Account',exact:true})).toHaveText('S')
   await page.getByRole('button', {name: 'Account'}).click()
   await page.getByRole('button', {name: 'Manage Account'}).click()
   await page.getByLabel('Display name').fill('Lou')
   await page.getByRole('button', {name: 'Save profile'}).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.reload()
   await expect(page.getByRole('button', {name: 'Account'})).toHaveText('L')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
-test('account currency, local session and appearance persist across pages', async ({page}) => {
+test('guest currency and appearance persist across pages', async ({page}) => {
   await page.goto('/')
   const account = page.getByRole('button', {name:'Account', exact:true})
   await account.click()
   const currency = page.getByLabel('Currency', {exact:true})
-  for (const code of ['EUR','USD','CNY','USDT','BTC','ETH']) await currency.selectOption(code)
-  await expect(page.getByLabel('Balance')).toHaveText('0 ETH')
+  await expect(currency.locator('option')).toHaveText(['USD · US dollar','BTC · Bitcoin','USDT · Tether','EUR · Euro'])
+  for (const [code,balance] of [['EUR','€0.00'],['USD','$0.00'],['USDT','0 USDT'],['BTC','0 BTC']]) {
+    await currency.selectOption(code)
+    await expect(page.getByLabel('Balance')).toHaveText(balance)
+  }
   await page.getByRole('button', {name:'Customize interface'}).click()
   await page.getByRole('button', {name:'Mint'}).click()
   await page.getByRole('button', {name:'Slate'}).click()
@@ -66,18 +78,17 @@ test('account currency, local session and appearance persist across pages', asyn
   await expect(page.locator('html')).toHaveAttribute('data-accent','mint')
   await expect(page.locator('main')).toHaveCSS('max-width','1040px')
   await account.click()
-  await expect(currency).toHaveValue('ETH')
+  await expect(currency).toHaveValue('BTC')
   await page.getByLabel('Account menu language').selectOption('fr')
   await page.getByRole('button', {name:'Modifier l’interface'}).click()
   await page.getByRole('button', {name:'Rétablir le style d’origine'}).click()
   await expect(page.locator('html')).toHaveAttribute('data-surface','graphite')
   await page.keyboard.press('Escape')
-  await account.click()
-  await page.getByRole('button', {name:'Se déconnecter'}).click()
   await page.reload()
+  await expect(page.getByRole('button', {name:'Se connecter'})).toBeVisible()
   await account.click()
-  await page.getByRole('button', {name:'Rouvrir le profil local'}).click()
-  await expect(page.getByLabel('Devise', {exact:true})).toHaveValue('ETH')
+  await expect(page.getByRole('button', {name:'Se déconnecter'})).toHaveCount(0)
+  await expect(page.getByLabel('Devise', {exact:true})).toHaveValue('BTC')
 })
 
 test('the home page explains the quote and opens the image studio', async ({page}) => {
@@ -91,7 +102,7 @@ test('the home page explains the quote and opens the image studio', async ({page
   await page.getByRole('link', {name: 'Open Studio', exact: true}).click()
   await expect(page.getByRole('main', {name: 'Image Studio'})).toBeVisible()
   await page.goto('/?model=flux')
-  await expect(page.getByLabel('Model', {exact:true})).toHaveValue('flux')
+  await expect(page.getByRole('button', {name: /^Model: /})).toHaveText(/FLUX/)
 })
 
 test('MCP precedes Pricing and exposes clients, guides and plugins on desktop and mobile', async ({page}) => {
@@ -245,8 +256,8 @@ test('catalog discovery, comparison and pricing lead to the selected image model
   await page.getByRole('button',{name:'Pricing',exact:true}).click()
   await page.getByRole('link',{name:'Price Breakdown',exact:true}).click()
   await expect(page.getByText('You pay before tax')).toBeVisible()
-  await page.getByRole('link',{name:/Open the quote/}).click()
-  await expect(page.getByLabel('Model',{exact:true})).toHaveValue('flux')
+  await page.getByRole('link',{name:'Open FLUX in Image Studio'}).click()
+  await expect(page.getByRole('button', {name: /^Model: /})).toHaveText(/FLUX/)
 })
 
 test('Pricing opens category rates, comparison and lowest live rates', async ({page}) => {

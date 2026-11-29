@@ -10,11 +10,13 @@ async function countSubmissions(prompt: string) {
 test('a FLUX attempt survives a reload and a failed poll and downloads one image', async ({ page, request }) => {
   const prompt = 'Golden bottle in hard sunlight'
   await page.goto('/image')
-  await expect(page.getByLabel('Model', { exact: true })).toHaveValue('flux')
-  await page.getByLabel('Format', { exact: true }).selectOption('16:9')
-  await page.getByLabel('File format', { exact: true }).selectOption('webp')
+  await expect(page.getByRole('button', {name: /^Model: /})).toHaveText(/FLUX/)
+  await page.getByRole('button', {name: /^Aspect ratio:/}).click()
+  await page.getByRole('menuitemradio', {name: '16:9'}).click()
+  await page.getByRole('button', {name:/^File format:/}).click()
+  await page.getByRole('menuitemradio', {name:'WEBP'}).click()
   await page.getByLabel('Description', { exact: true }).fill(prompt)
-  await expect(page.getByLabel('Price breakdown', {exact:true})).toContainText('0.05')
+  await expect(page.getByRole('button', {name:/Generate/})).toContainText('$0.04')
   const accepted = page.waitForResponse(res => res.url().endsWith('/generate') && res.ok())
   await page.getByRole('button', { name: /Generate/ }).click()
   const { id } = await (await accepted).json()

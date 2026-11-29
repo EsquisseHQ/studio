@@ -2,16 +2,16 @@ import type { ReferenceInfo } from '../../lib/types'
 
 export type LibraryImage = ReferenceInfo & { data: string; created: number; origin: 'upload' | 'render' | 'element' }
 
-async function database(): Promise<IDBDatabase> {
+async function database(userId: string | null): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open('esquisse.reference-library', 1)
+    const request = indexedDB.open(userId ? 'esquisse.reference-library.' + userId : 'esquisse.reference-library', 1)
     request.onupgradeneeded = () => request.result.createObjectStore('images', {keyPath:'id'})
     request.onsuccess = () => resolve(request.result)
     request.onerror = () => reject(request.error)
   })
 }
-export async function loadLibrary(): Promise<LibraryImage[]> {
-  const db = await database()
+export async function loadLibrary(userId: string | null): Promise<LibraryImage[]> {
+  const db = await database(userId)
   try {
     return await new Promise<LibraryImage[]>((resolve, reject) => {
       const request = db.transaction('images').objectStore('images').getAll()
@@ -20,8 +20,8 @@ export async function loadLibrary(): Promise<LibraryImage[]> {
     })
   } finally { db.close() }
 }
-export async function saveImages(items: LibraryImage[]) {
-  const db = await database()
+export async function saveImages(items: LibraryImage[], userId: string | null) {
+  const db = await database(userId)
   try {
     await new Promise<void>((resolve, reject) => {
       const transaction = db.transaction('images', 'readwrite')
@@ -41,10 +41,8 @@ export async function importImage(file: Blob, name: string): Promise<LibraryImag
     canvas.width = Math.max(1, Math.round(bitmap.width * scale))
     canvas.height = Math.max(1, Math.round(bitmap.height * scale))
     const ctx = canvas.getContext('2d')!
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-    const data = canvas.toDataURL('image/jpeg', .88)
+    const data = canvas.toDataURL(file.type === 'image/jpeg' ? 'image/jpeg' : 'image/webp', .88)
     const bytes = Uint8Array.from(atob(data.split(',')[1]), c => c.charCodeAt(0))
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
     return {id:crypto.randomUUID(), name:name.trim().slice(0,100) || 'Reference', kind:'Image', origin:'upload', created:Date.now(),

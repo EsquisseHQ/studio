@@ -17,6 +17,8 @@ export default defineConfig({
       ESQUISSE_DATA_DIR: mkdtempSync(path.join(tmpdir(), 'esquisse-test-')),
       ESQUISSE_TEST_CALLS: process.env.ESQUISSE_TEST_CALLS,
       BFL_API_KEY: 'test-only',
+      GOOGLE_CLIENT_ID: 'test-only.apps.googleusercontent.com',
+      GOOGLE_CLIENT_SECRET: 'test-only',
       NODE_OPTIONS: [process.env.NODE_OPTIONS, '--require=./tests/mock-bfl.cjs'].filter(Boolean).join(' ')
     }
   }

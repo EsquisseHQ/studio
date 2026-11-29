@@ -14,7 +14,11 @@ Read our commitments on pricing, billing, cancellation and fair compensation in 
 
 ## Project status
 
-The hosted demo simulates image generation for free. In the repository version, open **Image** to start a prompt. Use **+** to import a reference or **@** to reuse a character, location or prop. Choose an aspect ratio and file format, review the quote, then download the result and its receipt from **My renders**. A local installation also supports FLUX with your own provider key. See the [developer setup](CONTRIBUTING.md#developer-setup).
+The hosted demo is free and runs in guest mode. Download any images you want to keep, as demo files expire when the service restarts. Open **Image** to start a prompt. Use **+** to import a reference or **@** to reuse a character, location or prop. Choose a model to see its aspect ratios and pixel dimensions. In Esquisse Demo, **Auto** follows the first reference or uses a square canvas when you start from text.
+
+The simulator can render one to four variations with adjustable detail, resolution and background. **2K** and **4K** resize the demo photograph or reference to 2048 or 3840 pixels on its longest edge. **Transparent** exports the sample bottle as a cutout or frames your imported artwork on a clear canvas, preserving any existing transparency. Choose PNG or WebP for transparent output. The **Generate** button shows the provider price or **Free demo**. Download individual files and receipts from **My renders**. A local installation also supports FLUX with your own provider key. See the [developer setup](CONTRIBUTING.md#developer-setup).
+
+In a local installation, choose **Sign in → Create an account** before generating. **My renders** retrieves your images and receipts when you sign back in from another browser. Email and password work out of the box. Google sign-in requires a configured OAuth client. [Account setup](CONTRIBUTING.md#accounts-and-saved-images)
 
 The [public product roadmaps](https://github.com/EsquisseHQ/studio/issues?q=is%3Aissue+is%3Aopen+roadmap+in%3Atitle+sort%3Acreated-asc) track the web app and website, the future local studio and the future phone app. Open a roadmap to find its tasks.
 

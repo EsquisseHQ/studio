@@ -1,5 +1,6 @@
-export const formats = ['1:1', '4:5', '16:9'] as const
-export type Format = typeof formats[number]
+import type { Format } from './image-formats'
+import type { ImageSettings } from './image-settings'
+export { formats, type Format } from './image-formats'
 export const fileFormats = ['png', 'jpeg', 'webp'] as const
 export type FileFormat = typeof fileFormats[number]
 export const elementKinds = ['Character', 'Location', 'Prop'] as const
@@ -8,10 +9,12 @@ export const maxReferences = 4
 export type ReferenceInfo = { id: string; name: string; kind: ElementKind | 'Image'; digest: string }
 export const examplePrompt = 'An amber perfume bottle on travertine. Late afternoon light shines through the glass.'
 export type Quote = {
+  settings?: ImageSettings
   id: string; format: Format; rate: string; currency: 'EUR' | 'USD'; providerCents: number;
   studioCents: number; taxCents: number; totalCents: number; expiresAt: string; fileFormat?: FileFormat; references?: ReferenceInfo[]
 }
 export type Receipt = {
+  variations?: Receipt[]
   id: string; quote: Quote; prompt: string; model: string; simulated: boolean;
   providerRequestId?: string;
   billing?: { providerPayer: 'BFL account holder'; providerQuotedCents: number; studioCollectedCents: number };

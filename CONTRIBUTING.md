@@ -28,9 +28,17 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the loopback address printed by Next.js. Open Image, describe your image or pick an example prompt, then choose an aspect ratio and file format. Review the quote beside Generate. Download your image and receipt from My renders. Reload the page to recover the last attempt in this browser. The receipt references the accepted quote and lists the amount actually charged in cents.
+Open the loopback address printed by Next.js. Open Image, describe your image or pick an example prompt, then choose an aspect ratio and file format. The Generate button shows the provider price or Free demo. Download your image and receipt from My renders. Reload the page to recover the last attempt in this browser. The receipt references the accepted quote and lists the amount actually charged in cents.
 
 The studio uses SQLite in `.esquisse/` and binds to loopback for single-user access. Set `ESQUISSE_DATA_DIR` to choose a separate data directory. The simulator needs no account, provider key or Docker daemon. See [quote and attempt storage](lib/server.ts) and [BFL submission and polling](lib/bfl.ts).
+
+### Accounts and saved images
+
+Open **Sign in → Create an account** and enter a display name, email address and password. Generate while signed in, then open **My renders** in another browser and sign in to the same installation. Completed images, variations and receipts are private to that account. Guest renders and previously imported reference files stay in their original browser's library. Email sign-in uses a password. Email verification and password recovery by email are pending.
+
+Better Auth stores accounts, password hashes and sessions in `accounts.sqlite`. The studio stores generated image bytes, receipts and their ownership in `studio.sqlite`. Both files live in `ESQUISSE_DATA_DIR`, which defaults to `.esquisse/`. Local development generates and persists a session secret on first use. For hosting, mount persistent storage, set the canonical HTTPS origin in `BETTER_AUTH_URL` and `ESQUISSE_PUBLIC_ORIGIN`, and set a stable `BETTER_AUTH_SECRET`. To generate one, run `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`. Configure these values on the server and back up both databases together using a SQLite-consistent backup.
+
+To enable **Continue with Google**, create a Google OAuth client of type **Web application**. Register the full callback URL including the preview port, for example `http://127.0.0.1:13469/api/auth/callback/google`. Add a separate callback for each origin you use. Put `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env.local` or your host's secrets and restart the server. While your Google consent screen is in testing, add the Google accounts used for the test. [Google provider setup](https://better-auth.com/docs/authentication/google)
 
 ### Try FLUX with your own BFL account
 

@@ -1,16 +1,22 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { displayReceipt, fileFormats, fluxRate, formats, money, type FileFormat, type Format, type Outcome, type Quote, type Receipt, type ReferenceInfo } from '../../lib/types'
+import { authClient } from '../../lib/auth-client'
+import { displayReceipt, fileFormats, fluxRate, money, type FileFormat, type Format, type Outcome, type Quote, type Receipt, type ReferenceInfo } from '../../lib/types'
+import { formatSize } from '../../lib/image-formats'
+import { FormatPicker, SettingPicker } from './format-picker'
+import { compatibleSettings, defaults, imageCapabilities, type ImageSettings } from '../../lib/image-settings'
 import { Navigation } from '../navigation'
 import { examples, GalleryCard, ImageDetails, renderItem, type GalleryItem } from '../gallery'
 import './creation.css'
 import { ReferencePicker } from './reference-picker'
+import { ModelPicker } from './model-picker'
 import { loadLibrary, type LibraryImage } from './reference-library'
 
-const storageKey = 'esquisse.attempt.v1'
 type StudioQuote = Quote & { missingKey?: boolean; publicDemo?: boolean }
-type Saved = { quoteId: string; prompt: string; format: Format; fileFormat?: FileFormat; model?: 'demo' | 'flux'; references?: ReferenceInfo[] }
+type Saved = { quoteId: string; prompt: string; format: Format; fileFormat?: FileFormat; model?: 'demo' | 'flux'; references?: ReferenceInfo[]; settings?: ImageSettings }
+const qualityDetail = { Auto:'Choose detail for this resolution', Low:'Soft detail', Medium:'Balanced detail',
+  High:'Natural detail', 'Very high':'Sharper edges', Max:'Strongest detail and finest encoding' }
 async function post<T>(action: string, data: unknown): Promise<T> {
   const res = await fetch('/api/studio/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
   const body = await res.json()
@@ -24,17 +30,33 @@ const inspiration = ['portrait', 'concrete', 'iris', 'coupe'].map(id => examples
 function recentFirst(a: Receipt, b: Receipt) { return b.createdAt.localeCompare(a.createdAt) }
 
 export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
+  const {data, isPending, error} = authClient.useSession()
+  if (isPending) return <><Navigation /><main aria-busy="true" aria-label="Image Studio" /></>
+  if (error && error.status !== 503) return <><Navigation /><main><p role="alert">Could not load your session. Refresh to try again.</p></main></>
+  const userId = data?.user.id ?? null
+  return <Workspace key={userId ?? 'guest'} userId={userId} fluxAvailable={fluxAvailable} />
+}
+
+function Workspace({userId, fluxAvailable}: {userId:string | null; fluxAvailable:boolean}) {
+  const storageKey = userId ? 'esquisse.account.attempt.' + userId : 'esquisse.attempt.v1'
   const [prompt, setPrompt] = useState('')
   const [images, setImages] = useState<LibraryImage[]>([])
   const [references, setReferences] = useState<ReferenceInfo[]>([])
   const [preparing, setPreparing] = useState(false)
-  async function refreshLibrary() { setImages(await loadLibrary()) }
+  async function refreshLibrary() { setImages(await loadLibrary(userId)) }
   useEffect(() => { refreshLibrary().catch(() => setError('The image reference library is unavailable.')) }, [])
   const attachments = references.map(ref => images.find(i => i.id === ref.id && i.digest === ref.digest))
-  const [format, setFormat] = useState<Format>('1:1')
+  const [preferredFormat, setFormat] = useState<Format>('1:1')
   const [fileFormat, setFileFormat] = useState<FileFormat>('png')
   const [model, setModel] = useState<'demo' | 'flux'>(fluxAvailable ? 'flux' : 'demo')
   const live = model === 'flux'
+  const caps = imageCapabilities[model]
+  const [preferredSettings, setSettings] = useState<ImageSettings>(defaults)
+  const {quality, resolution, background, count} = compatibleSettings(model, fileFormat, preferredSettings)
+  function changeSetting<K extends keyof ImageSettings>(key: K, value: ImageSettings[K]) {
+    setSettings({quality, resolution, background, count, [key]:value})
+  }
+  const format = formatSize(model, preferredFormat) ? preferredFormat : '1:1'
   const [quote, setQuote] = useState<StudioQuote>()
   const [history, setHistory] = useState<Receipt[]>([])
   const [filter, setFilter] = useState<Filter>('mine')
@@ -71,11 +93,26 @@ export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
   }, [panel])
 
   function remember(result: Receipt) {
-    setHistory(items => [result, ...items.filter(r => r.id !== result.id)].sort(recentFirst))
-    try { localStorage.setItem(historyPrefix + result.id, JSON.stringify(result)) }
+    const batch = [result, ...(result.variations ?? [])]
+    const ids = new Set(batch.map(item => item.id))
+    setHistory(items => [...batch, ...items.filter(r => !ids.has(r.id))].sort(recentFirst))
+    if (userId) return
+    try { for (const item of batch) localStorage.setItem(historyPrefix + item.id, JSON.stringify(item)) }
     catch { setError('Browser storage is full. Download the image to keep this render.') }
   }
   useEffect(() => {
+    if (userId) {
+      const controller = new AbortController()
+      fetch('/api/studio/gallery', {cache:'no-store', signal:controller.signal}).then(async res => {
+        if (!res.ok) throw Error()
+        const saved: Receipt[] = await res.json()
+        if (!controller.signal.aborted) setHistory(current => {
+          const items = new Map([...saved, ...current].map(r => [r.id, r]))
+          return Array.from(items.values()).sort(recentFirst)
+        })
+      }).catch(() => { if (!controller.signal.aborted) setError('Your saved images could not be loaded. Refresh to try again.') })
+      return () => controller.abort()
+    }
     function sync() {
       const items: Receipt[] = []
       for (const key of Object.keys(localStorage)) {
@@ -94,11 +131,12 @@ export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
   }, [])
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(storageKey)
+      const raw = (userId ? sessionStorage : localStorage).getItem(storageKey)
       if (raw) {
         const saved: Saved = JSON.parse(raw)
         setModel(saved.model || 'demo'); setFormat(saved.format); setPrompt(saved.prompt); setTracked(saved.quoteId)
         setFileFormat(saved.fileFormat ?? 'png')
+        setSettings(saved.settings ?? defaults)
         setReferences(saved.references ?? [])
       }
     } catch { setError('Local storage is unavailable.') }
@@ -143,10 +181,10 @@ export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
     if (!ready) return
     let active = true
     setQuote(undefined)
-    post<StudioQuote>('quote', { format, model, fileFormat, references }).then(q => { if (active) setQuote(q) })
-      .catch(() => { if (active) setError('The quote is unavailable. Refresh it to try again.') })
+    post<StudioQuote>('quote', { userId, format, model, fileFormat, references, settings:{quality, resolution, background, count} }).then(q => { if (active) setQuote(q) })
+      .catch(() => { if (active) setError('The price is unavailable. Try again to refresh it.') })
     return () => { active = false }
-  }, [format, model, fileFormat, references, reload, ready])
+  }, [format, model, fileFormat, references, reload, ready, quality, resolution, background, count])
 
   async function run() {
     if (lock.current || tracked || preparing || attachments.includes(undefined) || !price || price.missingKey || !prompt.trim()) return
@@ -156,9 +194,10 @@ export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
     window.scrollTo({ top: 0 })
     setError('')
     setProgress(''); setRetryId('')
-    const saved: Saved = { quoteId: price.id, prompt: prompt.trim(), format, fileFormat, model, references }
+    const saved: Saved = { quoteId: price.id, prompt: prompt.trim(), format, fileFormat, model, references, settings:price.settings }
     try {
-      localStorage.setItem(storageKey, JSON.stringify(saved))
+      const storage = userId ? sessionStorage : localStorage
+      storage.setItem(storageKey, JSON.stringify(saved))
       const result = await post<Outcome>('generate', {...saved, images:attachments.map(item => item!.data.split(',')[1])})
       if ('state' in result) {
         setProgress(result.message)
@@ -171,10 +210,14 @@ export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
   }
   const quotedRefs = quote?.references ?? []
   const sameRefs = quotedRefs.length === references.length && references.every((ref,i) => ref.id === quotedRefs[i].id && ref.digest === quotedRefs[i].digest)
-  const price = quote?.format === format && quote.fileFormat === fileFormat && (quote.rate === fluxRate) === live && sameRefs ? quote : undefined
+  const sameSettings = quote?.settings?.quality === quality && quote.settings.resolution === resolution &&
+    quote.settings.background === background && quote.settings.count === count
+  const price = quote?.format === format && quote.fileFormat === fileFormat && (quote.rate === fluxRate) === live && sameRefs && sameSettings ? quote : undefined
   const running = busy || Boolean(tracked)
   const formatted = (cents: number) => money(cents, price?.currency)
   function chooseModel(next: 'demo' | 'flux') {
+    setSettings(compatibleSettings(next, fileFormat, {quality, resolution, background, count}))
+    setFormat(formatSize(next, format) ? format : '1:1')
     setModel(next); setError(''); setProgress('')
   }
   function navigate(next: Filter) {
@@ -229,28 +272,31 @@ export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
         <textarea ref={input} id="prompt" aria-label="Description"
         value={prompt} maxLength={2000} disabled={running || !ready} onChange={e => setPrompt(e.target.value)}
         placeholder={live ? 'Describe the image you want to create…' : references.length ? 'Describe the lighting or framing for your reference…' : 'Describe the lighting or framing for the demo perfume photo…'}/></div>
-      <div className="dock-tools"><ReferencePicker images={images} selected={references} history={history} disabled={running || !ready}
+      <div className="dock-tools"><ReferencePicker userId={userId} images={images} selected={references} history={history} disabled={running || !ready}
         select={setReferences} refresh={refreshLibrary} preparing={setPreparing} />
-        <div className="select-shell"><span aria-hidden="true">◈</span>
-        <select aria-label="Model" value={model} disabled={running || !ready} onChange={e => chooseModel(e.target.value === 'flux' ? 'flux' : 'demo')}>
-          <option value="demo">Esquisse Demo</option><option value="flux">FLUX 1.1 [pro]{fluxAvailable ? '' : ' · Key required'}</option></select></div>
-        <div className="select-shell"><i className="ratio-icon" /><select aria-label="Format" value={format} disabled={running || !ready} onChange={e => setFormat(e.target.value as Format)}>
-          {formats.map(f => <option key={f}>{f}</option>)}</select></div>
-        <div className="select-shell"><select aria-label="File format" value={fileFormat} disabled={running || !ready} onChange={e => setFileFormat(e.target.value as FileFormat)}>
-          {fileFormats.map(f => <option key={f} value={f}>{f.toUpperCase()}</option>)}</select></div>
-        <details className="price"><summary aria-label="Price breakdown">Quote {price ? formatted(price.totalCents) : '…'} <span className="chevron" /></summary>
-          <div className="price-body"><strong>{live ? 'Estimate before tax · USD' : 'Simulated quote'}</strong>
-            <dl><div><dt>Provider</dt><dd>{price ? formatted(price.providerCents) : '—'}</dd></div>
-              <div><dt>{live ? 'Simulated studio fee' : 'Esquisse fee'}</dt><dd>{price ? formatted(price.studioCents) : '—'}</dd></div>
-              {!live && <div><dt>Simulated tax</dt><dd>{price ? formatted(price.taxCents) : '—'}</dd></div>}
-              <div className="total"><dt>{live ? 'Estimated total before tax' : 'Simulated total'}</dt><dd>{price ? formatted(price.totalCents) : '—'}</dd></div></dl>
-            <small>{live ? 'Your BFL account pays for generation. Esquisse collects $0.00.' : references.length ? 'This free demo adjusts your reference image.' : 'This demo uses the perfume photograph. You won’t be charged.'}</small>
-          </div></details>
+        <ModelPicker value={model} onChange={chooseModel} disabled={running || !ready} fluxAvailable={fluxAvailable} />
+        <FormatPicker value={format} resolution={resolution} onChange={setFormat} model={model} disabled={running || !ready} />
+        <SettingPicker label="File format" options={fileFormats} value={fileFormat} onChange={next => {
+          setFileFormat(next); setSettings(compatibleSettings(model, next, {quality, resolution, background, count}))
+        }} display={f => f.toUpperCase()} disabled={running || !ready} />
+        {caps.quality.length > 1 && <SettingPicker label="Quality" options={caps.quality} value={quality}
+          onChange={v => changeSetting('quality', v)} disabled={running || !ready} detail={v => qualityDetail[v]} />}
+        {caps.resolution.length > 1 && <SettingPicker label="Resolution" options={caps.resolution} value={resolution}
+          onChange={v => changeSetting('resolution', v)} disabled={running || !ready}
+          detail={v => v === '1K' ? 'Default size for this aspect ratio' : v === '2K' ? '2048 px on the long edge' : '3840 px on the long edge'} />}
+        {caps.background.length > 1 && <SettingPicker label="Background" options={caps.background.filter(v => v !== 'Transparent' || fileFormat !== 'jpeg')}
+          value={background} onChange={v => changeSetting('background', v)} disabled={running || !ready}
+          detail={v => v === 'Auto' ? 'Keep the source background' : v === 'Opaque' ? 'Flatten transparency to white' : 'Cutout sample or clear reference canvas'} />}
+        {caps.maxCount > 1 && <div className="image-count" role="group" aria-label="Number of images">
+          <button type="button" disabled={running || !ready || count === 1} aria-label="Fewer images" onClick={() => changeSetting('count', count - 1)}>−</button>
+          <span aria-live="polite">{count}<small>/{caps.maxCount}</small></span>
+          <button type="button" disabled={running || !ready || count === caps.maxCount} aria-label="More images" onClick={() => changeSetting('count', count + 1)}>+</button>
+        </div>}
       </div>
       <button className="generate" disabled={!price || price.missingKey || preparing || attachments.includes(undefined) || running || !prompt.trim()}>
-        <span>{running ? 'Generating…' : 'Generate'}</span><b>{live ? (price ? formatted(price.providerCents) : '…') : 'Free demo'}</b>
+        <span>{running ? 'Generating…' : count > 1 ? 'Generate ' + count : 'Generate'}</span><b>{live ? (price ? formatted(price.providerCents) : '…') : 'Free demo'}</b>
       </button>
-      {error && <p className="notice" role="alert">{error} <button type="button" onClick={() => { setError(''); setQuote(undefined); setReload(n => n + 1) }}>Refresh quote</button></p>}
+      {error && <p className="notice" role="alert">{error} <button type="button" onClick={() => { setError(''); setQuote(undefined); setReload(n => n + 1) }}>Refresh price</button></p>}
       {progress && <p className="notice" role="status">{progress}</p>}
       {references.length > 1 && <p className="notice">Your references are combined into one image in the order shown.</p>}
       {attachments.includes(undefined) && <p className="notice">A saved reference is unavailable in this browser. Remove it to generate.</p>}
@@ -261,7 +307,7 @@ export default function Studio({ fluxAvailable }: { fluxAvailable: boolean }) {
     {detail && <ImageDetails item={detail} close={() => setDetail(undefined)} running={running} reuse={() => {
       const r = detail.receipt
       if (r) { chooseModel(r.simulated ? 'demo' : 'flux'); setFormat(r.quote.format); setFileFormat(r.quote.fileFormat ?? 'png') }
-      if (r) setReferences(r.quote.references ?? [])
+      if (r) { setReferences(r.quote.references ?? []); setSettings(r.quote.settings ?? defaults) }
       setPrompt(detail.prompt); setDetail(undefined); requestAnimationFrame(() => input.current?.focus())
     }} />}
   </>

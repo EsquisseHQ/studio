@@ -7,11 +7,12 @@ import { importImage, saveImages, type LibraryImage } from './reference-library'
 
 type Tab = 'Imports' | 'Elements' | 'Generations'
 type Props = {
+  userId: string | null
   images: LibraryImage[]; selected: ReferenceInfo[]; history: Receipt[]; disabled: boolean
   select: (refs: ReferenceInfo[]) => void; refresh: () => Promise<void>; preparing: (busy: boolean) => void
 }
 
-export function ReferencePicker({images, selected, history, disabled, select, refresh, preparing}: Props) {
+export function ReferencePicker({userId, images, selected, history, disabled, select, refresh, preparing}: Props) {
   const [tab, setTab] = useState<Tab>()
   const [recent, setRecent] = useState(true)
   const [category, setCategory] = useState<ElementKind | 'All'>('All')
@@ -61,7 +62,7 @@ export function ReferencePicker({images, selected, history, disabled, select, re
   async function importFiles(files: File[], forElement: boolean) {
     const added: LibraryImage[] = []
     for (const file of files) added.push(await importImage(file, file.name))
-    await saveImages(added); await refresh()
+    await saveImages(added, userId); await refresh()
     if (forElement) setSource(added[0].id)
     else {
       const available = maxReferences - selected.length
@@ -78,7 +79,7 @@ export function ReferencePicker({images, selected, history, disabled, select, re
     const image = images.find(item => item.id === source)
     if (!image || !name.trim()) return
     const element: LibraryImage = {...image, id:crypto.randomUUID(), origin:'element', name:name.trim(), kind, created:Date.now()}
-    await saveImages([element]); await refresh()
+    await saveImages([element], userId); await refresh()
     setCategory('All'); setCreating(false); toggle(element)
   }
   async function useRender(r: Receipt) {
@@ -88,7 +89,7 @@ export function ReferencePicker({images, selected, history, disabled, select, re
     if (!response.ok) throw new Error('This render is no longer available.')
     const image = await importImage(await response.blob(), r.prompt)
     image.id = r.id; image.origin = 'render'
-    await saveImages([image]); await refresh(); toggle(image)
+    await saveImages([image], userId); await refresh(); toggle(image)
   }
   const shown = images.filter(item => tab === 'Elements'
     ? item.origin === 'element' && (category === 'All' || category === item.kind)

@@ -52,7 +52,7 @@ export function ImageDetails({ item, close, reuse, running }: {
         <div className="detail-top"><span>{r ? 'My renders' : 'Examples'}</span><button onClick={close} aria-label="Close">×</button></div>
         <h2 id="detail-title">{r ? r.model : item.title}</h2><h3>Description</h3><p>{item.prompt}</p>
         {r && <dl><div><dt>Dimensions</dt><dd>{r.width} × {r.height}</dd></div>
-          <div><dt>{r.simulated ? 'Simulated quote' : 'Estimate before tax'}</dt><dd>{money(r.quote.totalCents, r.quote.currency)}</dd></div>
+          <div><dt>{r.simulated ? 'Simulated quote' : 'Estimate before tax'}{(r.quote.settings?.count ?? 1) > 1 && ' · ' + r.quote.settings!.count + ' images'}</dt><dd>{money(r.quote.totalCents, r.quote.currency)}</dd></div>
           <div><dt>Collected by Esquisse</dt><dd>{money(r.chargedCents, r.quote.currency)}</dd></div></dl>}
         <button className="primary-light" onClick={reuse} disabled={running}>{r ? 'Reuse settings' : 'Use this prompt'}</button>
         {r && <div className="file-links"><a href={asset('image', r.id, true)} download>Download {(r.quote.fileFormat ?? 'png').toUpperCase()} ↓</a><a href={asset('receipt', r.id, true)} download>JSON receipt ↓</a></div>}

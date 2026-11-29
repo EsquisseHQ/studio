@@ -11,7 +11,7 @@ function PriceBreakdown() {
   return <section className="quote-example"><div><small>FLUX 1.1 [pro] · 1024 × 1024 · USD</small>
     <h2>One square image</h2>
     <p>Your BFL account pays the provider. Esquisse collects {money(0,'USD')} during the trial.</p>
-    <a className="quiet-link" href="/image?model=flux">Open the quote in the studio</a></div>
+    <a className="quiet-link" href="/image?model=flux">Open FLUX in Image Studio</a></div>
     <dl><div><dt>Estimated provider cost</dt><dd>{fluxPrice}</dd></div>
       <div><dt>Esquisse collects</dt><dd>{money(0,'USD')}</dd></div>
       <div className="total"><dt>You pay before tax</dt><dd>{fluxPrice}</dd></div>
