@@ -1,0 +1,42 @@
+:root[data-accent=mint] {
+  --brand-violet:#6ee3bd; --accent:#164b3c; --lavender:#a5f2d6; --brand-hover:#99f4d2; --brand-ink:#071b14;
+}
+:root[data-accent=amber] {
+  --brand-violet:#f6b963; --accent:#553713; --lavender:#ffd99a; --brand-hover:#ffd495; --brand-ink:#221504;
+}
+:root[data-surface=black] { --bg:#000; --panel:#0d0c0f; --control:#17141b }
+:root[data-surface=slate] { --bg:#151922; --panel:#202530; --control:#292f3b; --edge:#485160; --muted:#c0c7d2 }
+html[data-layout=focused] main { max-width:1040px; margin-inline:auto; padding-inline:clamp(18px,4vw,52px) }
+html:is([data-accent=mint],[data-accent=amber]) :is(.upgrade-action,.account-action,.nav-item>button[aria-expanded=true]) {
+  background:linear-gradient(125deg,var(--accent),var(--panel)); border-color:var(--lavender);
+}
+html:is([data-accent=mint],[data-accent=amber]) .upgrade-action svg { color:var(--lavender); filter:none }
+.account-wrap { position:relative }
+.account-panel { position:absolute; top:calc(100% + 8px); right:0; z-index:3; width:min(290px,calc(100vw - 16px)); max-height:calc(100dvh - 66px); overflow:auto;
+  display:grid; gap:2px; padding:10px; border:1px solid var(--edge); border-radius:15px; background:var(--panel); color:var(--text); box-shadow:0 14px 44px #000a }
+.account-identity { display:flex; align-items:center; gap:10px; padding:5px 4px 10px; overflow-wrap:anywhere }
+.account-avatar { display:grid; place-items:center; flex:none; width:38px; height:38px; border:1px solid var(--edge); background:var(--accent); color:var(--lavender); border-radius:50%; font-weight:700 }
+.account-avatar svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.7 }
+.account-identity small { display:block; color:var(--muted); margin-top:2px; font-size:12px }
+.account-money { padding:13px; margin-bottom:6px; display:grid; gap:6px; background:linear-gradient(120deg,var(--accent),var(--control)); border:1px solid var(--edge); border-radius:10px }
+.account-money strong { color:var(--lavender); font-size:12px }
+.account-money output { font-size:26px; line-height:1.2; font-weight:650; font-variant-numeric:tabular-nums }
+.account-money label,.account-language,.account-planned { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.account-money label { padding-top:9px; border-top:1px solid #ffffff29; font-size:12px }
+.account-panel select { padding:4px; border-radius:5px; font:inherit }
+.account-panel > :is(a,button,.account-language,.account-planned) { padding:8px 10px; border-radius:7px; font-size:13px; color:inherit; text-align:left }
+.account-panel > :is(a,button):hover { background:var(--control); text-decoration:none }
+.account-planned small { color:var(--muted) }
+.account-panel .account-end { margin-top:5px; border-top:1px solid var(--edge); border-radius:0 }
+.account-dialog-inner { display:grid; gap:14px; padding:20px }
+.account-dialog-inner .profile-title { margin:0 }
+.account-dialog-inner form { padding:0 }
+.account-dialog fieldset { min-width:0; border:0; margin:0; padding:0 }
+.account-dialog legend { margin-bottom:6px; font-size:13px; color:var(--muted) }
+.appearance-options { display:flex; flex-wrap:wrap; gap:5px }
+.appearance-options button,.account-reset { background:var(--control); color:var(--text); border:1px solid var(--edge); border-radius:8px; padding:7px 10px; font-size:13px }
+.appearance-options button[aria-pressed=true] { border-color:var(--lavender); background:var(--accent) }
+.appearance-options i { display:inline-block; width:9px; height:9px; border-radius:50%; background:#b050fb }
+.appearance-options [data-swatch=mint] { background:#6ee3bd }
+.appearance-options [data-swatch=amber] { background:#f6b963 }
+.account-reset { margin-top:5px }

@@ -12,7 +12,7 @@ test('a FLUX attempt survives a reload and a failed poll and downloads one image
   await page.goto('/image')
   await page.getByLabel('Model', { exact: true }).selectOption('flux')
   await page.getByLabel('Description', { exact: true }).fill(prompt)
-  await expect(page.getByLabel('Price breakdown')).toContainText('0.05')
+  await expect(page.getByLabel('Price breakdown', {exact:true})).toContainText('0.05')
   const accepted = page.waitForResponse(res => res.url().endsWith('/generate') && res.ok())
   await page.getByRole('button', { name: /Generate/ }).click()
   const { id } = await (await accepted).json()

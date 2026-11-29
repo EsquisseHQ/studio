@@ -153,19 +153,7 @@ export default function Studio() {
     ...(filter === 'mine' ? [] : examples)
   ]
   return <>
-    <Navigation imageMenu={close => <>
-          <div className="menu-tiles">
-            <button onClick={() => { close(); input.current?.focus() }}><img src={examples[0].image} alt="" /><strong>Create an image</strong></button>
-            <button onClick={() => { close(); navigate('examples') }}><img src={examples[1].image} alt="" /><strong>Browse examples</strong></button>
-          </div>
-          <div className="menu-columns"><div><h2>Tools</h2>
-            <button onClick={() => { close(); navigate('mine') }}>Render gallery</button>
-            <button onClick={() => { close(); if (pricePanel.current) { pricePanel.current.open = true; pricePanel.current.querySelector('summary')?.focus() } }}>Quote breakdown</button>
-          </div><div><h2>Models</h2>
-            <button disabled={running} onClick={() => { close(); chooseModel('demo') } }>Esquisse Demo <small>Local · free</small></button>
-            <button disabled={running} onClick={() => { close(); chooseModel('flux') } }>FLUX 1.1 [pro] <small>API · {fluxPrice}</small></button>
-          </div></div>
-    </>} />
+    <Navigation />
     <main><div className="page-head"><h1><em>Image</em> Studio</h1>
       <div className="view-switch" role="group" aria-label="Gallery density">
         <button aria-label="Comfortable grid" title="Comfortable grid" aria-pressed={!dense} onClick={() => setDense(false)}><i className="grid-icon" /></button>
@@ -182,7 +170,7 @@ export default function Studio() {
       {!cards.length && !running && <div className="empty"><h2>Your first render will appear here.</h2><button onClick={() => input.current?.focus()}>Write a prompt</button></div>}
     </main>
     <form className="dock" onSubmit={e => { e.preventDefault(); void run() }}>
-      <div className="prompt-row"><span className="spark" aria-hidden="true">✧</span><textarea ref={input} id="prompt" aria-label="Description"
+      <div className="prompt-row"><img className="prompt-logo" src="/esquisse-logo.png" width="24" height="24" alt="" /><textarea ref={input} id="prompt" aria-label="Description"
         value={prompt} maxLength={2000} disabled={running || !ready} onChange={e => setPrompt(e.target.value)}
         placeholder="Describe the image you want to create…"/></div>
       <div className="dock-tools"><div className="select-shell"><span aria-hidden="true">◈</span>
