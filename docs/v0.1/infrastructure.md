@@ -1,33 +1,33 @@
-# Infrastructure Esquisse V0.1
+# Esquisse V0.1 infrastructure
 
-Infrastructure cible validée par LO2 le 29 novembre 2026 pour le passage de la démo à une alpha partagée. Elle s’appuie sur le [stack](stack.md) et l’[architecture](architecture.md) retenus. À la date de validation, le fichier `render.yaml` décrit un service web gratuit sur la branche `prototype/image-studio`. Le budget et la taille des instances restent à déterminer.
+LO2 approved this infrastructure plan on November 29, 2026 for the transition from the demo to a shared alpha. It follows the approved [stack](stack.md) and [architecture](architecture.md). At approval, `render.yaml` defined a free web service on the `prototype/image-studio` branch. The budget and instance sizes remain open.
 
-## Où tourne chaque brique
+## Where each component runs
 
-| Brique | Choix retenu pour l’alpha | Rôle |
+| Component | Choice for the alpha | Purpose |
 | --- | --- | --- |
-| Studio et API | Un service web Render en permanence, à Francfort | Servir Next.js sur `esquisse.top`, contrôler les accès, établir les devis et accepter les générations. Francfort est l’hypothèse de départ pour un premier public européen. |
-| Génération | Un Background Worker Render dans la même région, issu du même commit que le web | Lire la file pg-boss, appeler les fournisseurs IA, reprendre le suivi après une interruption et conserver le résultat. Commencer avec un worker CPU. Mesurer l’âge des tâches et la mémoire consommée avant d’augmenter sa capacité. |
-| Base et file | Une instance Render Postgres payante avec restauration à un instant donné | Héberger les données métier et pg-boss. Utiliser la connexion interne pour le web et le worker, et restreindre les accès externes. |
-| Médias | Un bucket privé Cloudflare R2 Standard par environnement, avec juridiction UE pour l’alpha européenne | Conserver les références partagées et les rendus. Après vérification des droits, l’API émet une URL signée courte pour l’envoi ou le téléchargement direct. Le worker valide le fichier reçu avant utilisation. La localisation du traitement par les fournisseurs IA se vérifie séparément. |
-| Exécution IA | API officielles au départ, ComfyUI en local pour les essais | Mesurer le coût par rendu exploitable et le temps GPU avant de décider si une machine GPU dédiée apporte un gain. |
+| Studio and API | An always-on Render web service in Frankfurt | Serve Next.js at `esquisse.top`, check access, issue quotes and accept generation requests. Frankfurt is the initial choice for a European audience. |
+| Generation | A Render background worker in the same region, built from the same commit as the web service | Read the pg-boss queue, call AI providers, resume tracking after interruptions and save results. Start with a CPU worker. Measure job age and memory use before increasing capacity. |
+| Database and queue | A paid Render Postgres instance with point-in-time recovery | Store application data and host pg-boss. Connect the web service and worker over the internal network and restrict external access. |
+| Media | A private Cloudflare R2 Standard bucket per environment, with EU jurisdiction for the European alpha | Store shared references and renders. After checking access, the API issues a short-lived signed URL for direct upload or download. The worker validates each uploaded file before use. Verify separately where each AI provider processes data. |
+| AI execution | Official provider APIs initially, with local ComfyUI for trials | Measure cost per usable render and GPU time before deciding whether a dedicated GPU machine would help. |
 
-Sources techniques : [régions Render](https://render.com/docs/regions), [workers](https://render.com/docs/background-workers), [réseau privé](https://render.com/docs/private-network), [restauration PostgreSQL](https://render.com/docs/postgresql-backups), [localisation R2](https://developers.cloudflare.com/r2/reference/data-location/), [URL signées R2](https://developers.cloudflare.com/r2/api/s3/presigned-urls/).
+Technical references include [Render regions](https://render.com/docs/regions), [background workers](https://render.com/docs/background-workers), [private networking](https://render.com/docs/private-network), [Postgres recovery](https://render.com/docs/postgresql-backups), [R2 data location](https://developers.cloudflare.com/r2/reference/data-location/) and [R2 presigned URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/).
 
-## Du développement à la production
+## From development to production
 
-1. **Local.** Lancer le web et le worker depuis le dépôt. Docker Compose fournit PostgreSQL, un volume local conserve les fichiers et un fournisseur simulé permet de développer sans frais IA. Valider les opérations S3 réelles en préproduction.
-2. **Pull request.** GitHub Actions construit le projet, vérifie les types et exécute les tests unitaires et Playwright avec une base temporaire et le fournisseur simulé. Un parcours obligatoire couvre le devis, le double clic, la fermeture du navigateur et la reprise du worker.
-3. **Préproduction.** Tester une version identifiée par son commit, avec sa propre base, son bucket et ses secrets. Les appels IA réels sont déclenchés explicitement dans une enveloppe définie. Commencer avec un environnement partagé à la demande.
-4. **Production.** Décrire le web, le worker et la base dans le Blueprint Render versionné. Basculer la branche de publication vers `main` après vérification du déploiement actuel. Promouvoir le commit testé, appliquer les migrations rétrocompatibles une fois, vérifier un parcours synthétique, puis conserver la version précédente pour le retour arrière. Le retour du code à une ancienne version doit rester compatible avec les données écrites depuis le déploiement. [Déploiements Render](https://render.com/docs/deploys).
+1. **Local development.** Run the web service and worker from the repository. Docker Compose supplies PostgreSQL, a local volume holds files, and a simulated provider lets developers work without AI charges. Verify real S3 operations in staging.
+2. **Pull requests.** GitHub Actions builds the project, checks types and runs unit and Playwright tests with a temporary database and the simulated provider. A required test covers quoting, double-clicking Generate, closing the browser and restarting the worker.
+3. **Staging.** Test a specific commit with its own database, bucket and secrets. Trigger live AI calls explicitly within an agreed budget. Start with a shared, on-demand environment.
+4. **Production.** Define the web service, worker and database in the version-controlled Render Blueprint. Verify the current deployment before switching the deployment branch to `main`. Promote the tested commit, apply backward-compatible migrations once and verify a synthetic user journey. Keep the previous release available for rollback. It must be able to read data written after deployment. [Render deployments](https://render.com/docs/deploys)
 
-## Exploitation et coûts
+## Operations and costs
 
-- **Mesures.** Relier les journaux du web et du worker par l’identifiant de génération. Suivre la latence des devis, l’âge de la plus ancienne tâche, le délai fournisseur, les échecs de sauvegarde et le nombre de tentatives payantes au statut incertain.
-- **Accès.** Donner au worker les secrets fournisseurs nécessaires et limiter les autorisations de stockage à son environnement. Exclure les clés, prompts, images et URL signées des journaux techniques. Pour une alpha avec clés personnelles, définir leur mode de conservation et de révocation avant d’accueillir des testeurs.
-- **Reprise.** Tester une restauration PostgreSQL isolée et une copie indépendante des médias à conserver. Réussite du test : retrouver un rendu téléchargeable, le bon propriétaire et le reçu associé. Geler les appels payants pendant la restauration, puis rapprocher les tâches en cours avec les identifiants fournisseur avant de reprendre la file.
-- **Budget.** Additionner web permanent, worker, base, disque, sauvegardes et heures de préproduction. Suivre séparément stockage et opérations R2, trafic Render et appels IA. Fixer un plafond d’usage applicatif par testeur avant les essais réels. Le budget mensuel et la taille des instances restent à valider selon le trafic et les premiers essais. [Tarifs Render](https://render.com/pricing) · [Tarifs R2](https://developers.cloudflare.com/r2/pricing/).
+- **Metrics.** Correlate web and worker logs by generation ID. Track quote latency, age of the oldest job, provider turnaround, failed saves and the number of paid attempts with uncertain status.
+- **Access.** Give the worker the provider credentials it needs and limit storage permissions to its environment. Exclude keys, prompts, images and signed URLs from technical logs. Before inviting testers to an alpha that uses personal keys, define how to store and revoke them.
+- **Recovery.** Test an isolated PostgreSQL restore and an independent copy of the media that must be retained. Verify that the render can be downloaded and matches its owner and receipt. Freeze paid calls during restoration, then reconcile in-flight jobs with provider IDs before restarting the queue.
+- **Budget.** Include the always-on web service, worker, database, disk, backups and staging hours. Track R2 storage and operations, Render traffic and AI calls separately. Set an application-enforced usage cap per tester before live trials. Confirm the monthly budget and instance sizes using traffic measurements and early trial results. [Render pricing](https://render.com/pricing) · [R2 pricing](https://developers.cloudflare.com/r2/pricing/)
 
-## Critère de passage à l’alpha
+## Readiness for the alpha
 
-Sur la préproduction isolée, fermer le navigateur juste après l’acceptation d’un devis, redémarrer le worker pendant le suivi et retrouver un seul rendu et son reçu. Vérifier aussi qu’un second compte ne peut pas télécharger ce rendu et qu’un fichier restauré correspond encore au reçu. Une première génération réelle, explicitement budgétée, complète ces essais.
+In isolated staging, close the browser immediately after accepting a quote and restart the worker while it is tracking the job. Verify that the creator gets exactly one render and its receipt. Check that a second account cannot download the render and that the restored file still matches the receipt. Complete these checks with a first live generation on an explicitly approved budget.

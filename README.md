@@ -2,13 +2,13 @@
 
 # Esquisse
 
+**[Join the Esquisse Discord](https://discord.gg/qd6CPEhAQ)** · [Try the demo](https://esquisse.top/image) · [Get involved](#get-involved)
+
 We’re building Esquisse with the creators and developers who use it. You can try the demo, share what’s missing from your workflow, and help decide which tools we build next.
 
 Esquisse is an open-source web studio for generative media, starting with images. Before you generate, you should be able to see what the model provider charges, what Esquisse keeps, and how much you’ll pay.
 
 Read our commitments on pricing, billing, cancellation and fair compensation in the [business principles](BUSINESS_PRINCIPLES.md).
-
-**[Try the demo](https://esquisse.top/image)** · [Get involved](#get-involved)
 
 ![Image Studio with its prompt composer, reference and element pickers, model settings and upfront quote](.github/image-studio-demo.png)
 
@@ -20,7 +20,7 @@ The [public product roadmaps](https://github.com/EsquisseHQ/studio/issues?q=is%3
 
 ## V0.1 design decisions
 
-The approved plans for the shared alpha are available in French. The current prototype runs on SQLite. The alpha design calls for a separate generation worker, PostgreSQL and private object storage.
+The current prototype runs on SQLite. The approved design for the shared alpha calls for a separate generation worker, PostgreSQL and private object storage.
 
 - [Product](docs/v0.1/product.md) and [architecture](docs/v0.1/architecture.md)
 - [Engineering stack](docs/v0.1/stack.md) and [infrastructure](docs/v0.1/infrastructure.md)

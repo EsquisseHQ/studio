@@ -1,33 +1,33 @@
-# Architecture Esquisse V0.1
+# Esquisse V0.1 architecture
 
-Architecture cible validée par LO2 le 29 novembre 2026, sur la base du [stack V0.1](stack.md). Une révision ultérieure pourra préciser le choix qui change, sa raison et son effet sur les utilisateurs et les données existantes.
+LO2 approved this target architecture on November 29, 2026, based on the [V0.1 stack](stack.md). Future revisions should identify the decision being changed, the reason and the effects on users and existing data.
 
-## Découpage
+## Components
 
-Un seul dépôt contient un monolithe modulaire et deux programmes exécutables séparément. Le studio web et son API répondent aux créateurs. Un worker assure le suivi des générations jusqu’à la sauvegarde du résultat, y compris après la fermeture du navigateur.
+One repository holds a modular monolith with two processes that can run independently. The web studio and its API serve creators. A worker tracks each generation until it saves the result, even after the creator closes the browser.
 
-| Module | Responsabilité |
+| Module | Responsibility |
 | --- | --- |
-| Studio web | Présenter les outils Image, Vidéo et Audio, les références et éléments, le devis, la progression et la galerie. |
-| Catalogue | Déclarer les entrées, formats et réglages acceptés par chaque modèle. Ces capacités alimentent l’interface et la validation côté serveur. |
-| Tarifs et devis | Calculer et conserver le prix proposé, la devise, les frais, la version du tarif, les réglages, les références et l’expiration. |
-| Générations | Accepter un devis, identifier la tâche, gérer ses transitions et ses reprises, puis produire le reçu. Image, Vidéo et Audio partagent ce moteur. |
-| Fournisseurs | Traduire la soumission, le suivi et la récupération du résultat pour chaque API fournisseur. |
-| Médias et éléments | Gérer imports, éléments réutilisables et rendus. PostgreSQL porte les métadonnées et les relations. Le stockage objet privé conserve les fichiers partagés. |
-| Identité et accès | Appliquer les mêmes règles de propriété et d’autorisation au site et aux clients MCP. |
+| Web studio | Present the Image, Video and Audio tools, references and elements, quotes, progress and gallery. |
+| Catalog | Declare the inputs, formats and settings each model supports. Use these capabilities in the interface and in server-side validation. |
+| Pricing and quotes | Calculate and store the quoted price, currency, fees, rate version, settings, references and expiration time. |
+| Generation | Accept a quote, identify the job, manage state transitions and recovery, and issue a receipt. Image, Video and Audio share this engine. |
+| Providers | Adapt job submission, status tracking and result retrieval to each provider's API. |
+| Media and elements | Manage uploads, reusable elements and renders. PostgreSQL stores metadata and relationships. Private object storage holds shared files. |
+| Identity and access | Enforce the same ownership and authorization rules for the website and MCP clients. |
 
-## Parcours de référence
+## Generation workflow
 
-1. L’API vérifie les capacités du modèle et émet un devis lié aux réglages et aux versions des références. Une modification de ces entrées entraîne un nouveau devis.
-2. L’acceptation du devis et la mise en file avec pg-boss sont enregistrées dans la même transaction PostgreSQL. Une acceptation répétée retrouve la même tâche.
-3. Le worker soumet la demande, conserve l’identifiant fournisseur et poursuit le suivi indépendamment du navigateur. Si le fournisseur a pu accepter une commande payante dont l’état reste inconnu, la tâche passe à vérifier avant toute nouvelle soumission.
-4. Le worker récupère le fichier et le sauvegarde dans le stockage privé. La galerie donne accès au média et au reçu après contrôle des droits. Le reçu distingue le devis accepté, le montant collecté par Esquisse et le coût fournisseur confirmé lorsqu’il est disponible.
+1. The API checks the model's capabilities and issues a quote tied to the settings and reference versions. Changing any of those inputs requires a new quote.
+2. The API records quote acceptance and enqueues the job with pg-boss in one PostgreSQL transaction. Repeated acceptance returns the same job.
+3. The worker submits the request, stores the provider's request ID and continues tracking it independently of the browser. If the provider may have accepted a paid request and its status is unknown, flag the job for review before any resubmission.
+4. The worker retrieves the file and saves it in private storage. The gallery checks access before serving the media or receipt. The receipt shows the accepted quote, the amount Esquisse collected and the confirmed provider cost when available.
 
-## Ordre de réalisation et vérification
+## Implementation and verification order
 
-1. **Image avec fournisseur simulé.** Fermer l’onglet puis redémarrer le worker. Vérifier la livraison d’une image et d’un reçu pour la tâche initiale.
-2. **Premier fournisseur réel.** Vérifier les références, le résultat téléchargé et le rapprochement du devis avec la facturation fournisseur.
-3. **Deuxième fournisseur image.** Vérifier que le catalogue adapte les réglages et que le nouveau connecteur utilise le même parcours.
-4. **Deuxième média puis MCP.** Faire passer un extrait audio par le moteur commun, puis exposer une première action MCP. La demande de devis est l’exemple proposé.
+1. **Image with a simulated provider.** Close the tab and restart the worker. Verify that the original job delivers one image and one receipt.
+2. **First live provider.** Verify the references and downloaded result, then reconcile the quote with the provider's bill.
+3. **Second image provider.** Verify that the catalog adapts the available settings and that the new connector uses the same workflow.
+4. **Second media type, then MCP.** Run an audio clip through the shared engine, then expose a first MCP action. Requesting a quote is the proposed example.
 
-Mesurer séparément le délai d’affichage du devis, l’attente en file, le temps passé chez le fournisseur et le délai entre la disponibilité du résultat et son téléchargement. L’hébergement et le dimensionnement seront définis à l’étape infrastructure.
+Measure quote display latency, queue wait time, time at the provider and the delay between result availability and download separately. Hosting and capacity are infrastructure decisions.

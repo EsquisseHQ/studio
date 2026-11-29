@@ -1,32 +1,32 @@
-# Produit Esquisse V0.1
+# Esquisse V0.1 product scope
 
-Périmètre produit validé par LO2 le 29 novembre 2026.
+LO2 approved this scope on November 29, 2026.
 
-## Promesse et premier public
+## Product promise and first users
 
-Esquisse est un studio coopératif open source de création par IA. Sa promesse est « Know the price before you create. » La première alpha s’adresse à un créateur qui dispose d’une clé fournisseur compatible et veut obtenir une image exploitable à partir de son brief et de ses références. Il doit pouvoir décider si le résultat vaut son prix et emporter son travail.
+Esquisse is a cooperative, open-source AI creation studio. Its promise is “Know the price before you create.” The first alpha is for creators who have a compatible provider key and want a usable image from their own brief and references. They should be able to judge whether the result was worth the price and take their work with them.
 
-## Première expérience à livrer
+## First experience to deliver
 
-Un créateur veut un visuel vertical pour présenter son produit. Il ouvre **Image**, importe une photo avec **+** et enregistre le produit comme accessoire avec **@** pour le réutiliser lors d’une prochaine création. Il décrit la scène et choisit un modèle compatible avec sa référence.
+A creator needs a vertical image to showcase a product. They open **Image**, import a photo with **+**, and use **@** to save the product as a prop they can reuse. They describe the scene and select a model that supports their reference.
 
-Avant le clic sur **Generate**, il voit qui facture, dans quelle devise, le coût fournisseur estimé, les frais Esquisse applicables et le total. Changer un réglage qui affecte la demande actualise le devis. La démo gratuite est identifiable. Pour l’essai avec clé personnelle, l’écran distingue tout montant illustratif de la somme effectivement perçue par Esquisse.
+Before clicking **Generate**, the creator sees who will bill them, the currency, the estimated provider cost, any Esquisse fee and the total. Changing a setting that affects the request updates the quote. The free demo is clearly labeled. In a trial using a personal key, the screen distinguishes illustrative amounts from the amount Esquisse actually collects.
 
-Après acceptation, le créateur retrouve l’état de la demande, le rendu et son reçu dans sa galerie, même après avoir fermé le studio. Il télécharge l’image, compare le reçu au devis et peut réutiliser ses références pour un second visuel.
+After accepting the quote, the creator can find the request status, render and receipt in their gallery, even after closing the studio. They can download the image, compare the receipt with the quote and reuse the references for a second image.
 
-## Comment décider si l’alpha Image est prête
+## How to decide when the Image alpha is ready
 
-| Question produit | Preuve recherchée auprès du testeur |
+| Product question | Evidence from the tester |
 | --- | --- |
-| Le prix est-il compréhensible ? | Avant de cliquer, le testeur peut expliquer qui le facture, le montant estimé et la part Esquisse. Après livraison, il retrouve le devis accepté et peut le rapprocher de son relevé fournisseur. |
-| L’image sert-elle réellement au créateur ? | Sur son propre brief, le testeur indique s’il garderait ou utiliserait l’image et pourquoi. Pour le visuel produit, il vérifie notamment la forme, la couleur et les détails distinctifs de sa référence. |
-| Peut-il terminer seul ? | Il choisit son modèle, lance une génération réelle, retrouve son rendu et exporte image et reçu sans intervention de l’équipe. |
-| Peut-il faire confiance au bouton Générer ? | Un double clic retrouve la même demande. Après fermeture et réouverture, le rendu reste accessible. En cas de réponse fournisseur incertaine, le studio indique que la demande est à vérifier. |
+| Is the price clear? | Before clicking, the tester can explain who will bill them, the estimated amount and Esquisse's share. After delivery, they can find the accepted quote and reconcile it with their provider statement. |
+| Is the image useful? | Working from their own brief, the tester says whether they would keep or use the image and why. For a product image, they check the shape, color and distinctive details against the reference. |
+| Can the tester finish independently? | They choose a model, run a live generation, find the render and export the image and receipt without help from the team. |
+| Can the tester trust the Generate button? | A double-click returns the same request. The render remains accessible after closing and reopening the studio. If the provider's response is uncertain, the studio flags the request for review. |
 
-Pendant les essais, relever le délai entre le brief et le premier rendu que le créateur garderait, le nombre d’essais nécessaires et le coût cumulé de ces essais. Ces mesures serviront au choix des modèles et à la décision d’ouvrir plus largement la génération réelle.
+During trials, record the time from brief to first render the creator would keep, the number of attempts and their cumulative cost. Use these measures to choose models and decide when to open live generation to more people.
 
-## Après la première preuve Image
+## After validating the first Image workflow
 
-Comparer un deuxième fournisseur image sur les mêmes briefs, puis poursuivre les objectifs du jalon Foundation V0.01 : essai audio, courte vidéo, création de compte et reconnexion, première action MCP. Le premier usage audio et l’action MCP précise restent à choisir. L’alpha Image constitue la première livraison prévue de ce jalon. L’ouverture publique et les éventuels frais commerciaux seront décidés après les essais.
+Compare a second image provider using the same briefs. Then pursue the remaining Foundation V0.01 goals: an audio trial, a short video, account creation and sign-in, and a first MCP action. The first audio use case and the specific MCP action remain open. The Image alpha is the first planned delivery for this milestone. Decide on public access and any commercial fees after the trials.
 
-[Feuille de route Foundation](../../ROADMAP.md) · [Principes commerciaux publics](../../BUSINESS_PRINCIPLES.md) · [Architecture V0.1](architecture.md)
+[Foundation roadmap](../../ROADMAP.md) · [Public business principles](../../BUSINESS_PRINCIPLES.md) · [V0.1 architecture](architecture.md)

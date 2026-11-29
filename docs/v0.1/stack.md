@@ -1,26 +1,26 @@
-# Stack Esquisse V0.1
+# Esquisse V0.1 engineering stack
 
-Validé par LO2 le 29 novembre 2026. Cette version sert de base à la conception de l’architecture. Les choix peuvent évoluer selon les essais, les performances mesurées et les besoins du studio. La validation porte sur le choix des outils. Leur installation et leur mise en service suivent l’avancement du produit.
+LO2 approved these technology choices on November 29, 2026 as the basis for the architecture. Adoption follows the product rollout. Tests, measured performance and the studio's needs will inform future revisions.
 
-| Compartiment | Choix retenus |
+| Area | Technology choices |
 | --- | --- |
-| Front-end | TypeScript strict, React, Next.js App Router, HTML natif et CSS avec variables. Conserver le CSS existant. Utiliser Radix UI pour les interactions complexes. |
-| Design UI/UX | Penpot pour les maquettes et prototypes, variables partagées pour les couleurs, la typographie, les espacements et les états, Storybook pour examiner les composants implémentés. |
-| Back-end | Node.js LTS, TypeScript, Route Handlers de Next.js, Zod et Sharp. Introduire pg-boss pour les tâches longues, Better Auth à l’ouverture des comptes et FFmpeg au premier besoin de traitement audio ou vidéo. |
-| Data | PostgreSQL, Drizzle ORM et migrations SQL pour les données métier. Stockage objet compatible S3 pour les médias. IndexedDB pour les références locales du navigateur. |
-| IA, modèles et fournisseurs | API officielles, un connecteur TypeScript par fournisseur, ComfyUI pour les workflows locaux et SDK MCP TypeScript pour l’accès depuis les agents. |
-| Développement et tests | GitHub, pnpm, TypeScript strict, ESLint, Prettier, Vitest, Playwright et GitHub Actions. Utiliser axe pour les contrôles d’accessibilité et les Core Web Vitals pour mesurer l’expérience dans le navigateur. |
+| Frontend | Use strict TypeScript, React, Next.js App Router, native HTML and CSS custom properties. Keep the existing CSS. Use Radix UI for complex interactions. |
+| UI and UX design | Use Penpot for mockups and prototypes. Share design tokens for colors, typography, spacing and interaction states. Review implemented components in Storybook. |
+| Backend | Use Node.js LTS, TypeScript, Next.js Route Handlers, Zod and Sharp. Introduce pg-boss for long-running jobs, Better Auth when accounts launch, and FFmpeg when audio or video first needs processing. |
+| Data | Use PostgreSQL, Drizzle ORM and SQL migrations for application data. Store media in S3-compatible object storage and local browser references in IndexedDB. |
+| AI models and providers | Use official APIs with one TypeScript connector per provider, ComfyUI for local workflows and the TypeScript MCP SDK for agent access. |
+| Development and testing | Use GitHub, pnpm, strict TypeScript, ESLint, Prettier, Vitest, Playwright and GitHub Actions. Check accessibility with axe and measure the browser experience with Core Web Vitals. |
 
-## Essais IA retenus
+## Planned model trials
 
-| Usage | Candidat ou point de comparaison |
+| Use case | Candidate or baseline |
 | --- | --- |
-| Image depuis du texte | Prendre le connecteur FLUX 1.1 [pro] existant comme point de comparaison et tester GPT Image 2.6 Sunburst sous réserve d’accès API. |
-| Édition avec références | Tester MAI-Image-2.7 sous réserve d’accès API. Mesurer la fidélité au personnage, au produit ou au lieu, le délai et le coût par image retenue. |
-| Vidéo | Tester l’API vidéo de Google sur un clip guidé par une image. |
-| Voix | Tester ElevenLabs sur la voix française. Le choix du moteur musical reste ouvert. |
-| Agents | Tester Claude sur la transformation d’un brief en appels d’outils. |
+| Text to image | Use the existing FLUX 1.1 [pro] connector as the baseline. Test GPT Image 2.6 Sunburst if API access is available. |
+| Reference-guided editing | Test MAI-Image-2.7 if API access is available. Measure character, product or location fidelity, turnaround time and cost per image the creator keeps. |
+| Video | Test Google's video API on an image-guided clip. |
+| Voice | Test ElevenLabs for French speech. The choice of music engine remains open. |
+| Agents | Test how Claude translates a creative brief into tool calls. |
 
-## Suite
+## Next steps
 
-L’étape suivante consiste à définir l’architecture, puis à choisir l’infrastructure adaptée. Une révision du stack pourra préciser le choix modifié et la raison du changement.
+Use these choices to define the architecture, then select the infrastructure that supports it. Record what changes in each stack revision and why.
