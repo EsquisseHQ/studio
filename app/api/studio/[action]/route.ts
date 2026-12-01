@@ -1,7 +1,11 @@
 import { z } from 'zod'
-import { backgrounds, defaults, qualities, resolutions } from '../../../../lib/image-settings'
+import { backgrounds, defaults, qualities, studioResolutions, effortLevels } from '../../../../lib/image-settings'
+import { falIds, isFalModel } from '../../../../lib/fal-models'
+import { falUnavailable } from '../../../../lib/fal-provider'
 import { elementKinds, fileFormats, formats, maxReferences } from '../../../../lib/types'
 import { accountGallery, canAccessRender, generate, imageFor, quoteFor, receiptFor, statusFor, StudioError } from '../../../../lib/server'
+import { isNanoRoute } from '../../../../lib/nano-routes'
+import { nanoUnavailable } from '../../../../lib/nano-provider'
 import { accountId } from '../../../../lib/auth'
 
 export const runtime = 'nodejs'
@@ -26,11 +30,12 @@ export async function POST(request: Request, context: Context) {
     const userId = await accountId(request)
     if (action === 'quote') {
       if (data.userId !== undefined && data.userId !== userId) return error('Your session changed. Refresh before generating.',409)
-      const model = z.enum(['demo', 'flux']).default('demo').parse(data?.model)
+      const model = z.enum(['demo', 'flux', 'nano-rendergrid', 'nano-google', 'nano-getvibe', ...falIds] as const).default('demo').parse(data?.model)
       const fileFormat = z.enum(fileFormats).default('png').parse(data?.fileFormat)
-      const settings = z.object({quality:z.enum(qualities), resolution:z.enum(resolutions), background:z.enum(backgrounds),
-        count:z.number().int().min(1).max(4)}).default(defaults).parse(data?.settings)
-      return Response.json({ ...quoteFor(z.enum(formats).parse(data?.format), model, fileFormat, references.optional().parse(data?.references), settings, userId),
+      const settings = z.object({quality:z.enum(qualities), resolution:z.enum(studioResolutions), background:z.enum(backgrounds),
+        count:z.number().int().min(1).max(4),effort:z.enum(effortLevels).optional()}).default(defaults).parse(data?.settings)
+      const unavailable = isFalModel(model) ? falUnavailable(userId) : isNanoRoute(model) ? nanoUnavailable(model, userId) : undefined
+      return Response.json({ ...(unavailable ? {unavailable, missingKey: true} : {}), ...quoteFor(z.enum(formats).parse(data?.format), model, fileFormat, references.optional().parse(data?.references), settings, userId),
         ...(publicOrigin ? { publicDemo: true } : {}),
         ...(model === 'flux' && (publicOrigin || !process.env.BFL_API_KEY) ? { missingKey: true } : {}) })
     }

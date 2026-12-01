@@ -6,13 +6,20 @@ import sharp from 'sharp'
 import { displayReceipt, fluxRate, type AttemptStatus, type FileFormat, type Format, type Quote, type Receipt, type ReferenceInfo } from './types'
 import { fluxProviderCents, trialFeeCents } from './catalog'
 import { pollFlux, submitFlux } from './bfl'
-import { formatSize } from './image-formats'
+import { nanoUnavailable, nanoTimeout, submitNano } from './nano-provider'
+import { falModels, falPrice, isFalModel, type FalModelId } from './fal-models'
+import { falUnavailable, submitFal } from './fal-provider'
+import { isNanoRoute, nanoRoutes, nanoPrice, nanoFeeCents, supplierVersion, type NanoRoute } from './nano-routes'
+import { seedSuppliers } from './supplier-registry'
+import { formatSize, type ImageModelId } from './image-formats'
 import { compatibleSettings, defaults, outputSize, type ImageSettings } from './image-settings'
 import { demoSource, renderDemo } from './demo-render'
 
-const local = globalThis as typeof globalThis & { esquisseDb?: DatabaseSync }
-function db() {
-  if (local.esquisseDb) return local.esquisseDb
+import { initializeApi, apiBalance, apiMarkupCents } from './api-store'
+
+const local = globalThis as typeof globalThis & { esquisseGatewayDb?: DatabaseSync }
+export function db() {
+  if (local.esquisseGatewayDb) return local.esquisseGatewayDb
   const dir = path.resolve(process.env.ESQUISSE_DATA_DIR || '.esquisse')
   mkdirSync(dir, { recursive: true })
   const connection = new DatabaseSync(path.join(dir, 'studio.sqlite'))
@@ -24,34 +31,43 @@ function db() {
     CREATE INDEX IF NOT EXISTS renders_by_owner ON render_owners(user_id);
     CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY REFERENCES quotes(id), receipt TEXT NOT NULL, image BLOB NOT NULL);
     CREATE TABLE IF NOT EXISTS variations (id TEXT PRIMARY KEY, quote_id TEXT NOT NULL REFERENCES quotes(id), receipt TEXT NOT NULL, image BLOB NOT NULL);
+    CREATE TABLE IF NOT EXISTS nano_attempts (
+      id TEXT PRIMARY KEY REFERENCES quotes(id), prompt TEXT NOT NULL, started INTEGER NOT NULL, state TEXT NOT NULL, message TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS flux_attempts (
       id TEXT PRIMARY KEY REFERENCES quotes(id), prompt TEXT NOT NULL, started INTEGER NOT NULL,
       state TEXT NOT NULL, request_id TEXT, polling_url TEXT, message TEXT);`)
-  local.esquisseDb = connection
+  seedSuppliers(connection)
+  initializeApi(connection)
+  local.esquisseGatewayDb = connection
   return connection
 }
 export class StudioError extends Error {
   constructor(readonly status: number, message: string) { super(message) }
 }
-export function quoteFor(format: Format, model: 'demo' | 'flux' = 'demo', fileFormat: FileFormat = 'png', references?: ReferenceInfo[], settings: ImageSettings = defaults, userId: string | null = null): Quote {
-  const live = model === 'flux'
+export function quoteFor(format: Format, model: ImageModelId = 'demo', fileFormat: FileFormat = 'png', references?: ReferenceInfo[], settings: ImageSettings = defaults, userId: string | null = null, api = false): Quote {
+  const live = model !== 'demo'
+  const nano = isNanoRoute(model) ? nanoRoutes[model] : undefined
   const size = formatSize(model, format)
   if (!size) throw new StudioError(400, 'This model does not support the selected aspect ratio.')
   const demoCents = size !== 'reference' && size[0] * size[1] > 1024 * 1024 ? 5 : 4
   const allowed = compatibleSettings(model, fileFormat, settings)
-  if (Object.entries(allowed).some(([key, value]) => settings[key as keyof ImageSettings] !== value))
+  if (Object.entries(settings).some(([key, value]) => allowed[key as keyof ImageSettings] !== value))
     throw new StudioError(400, 'These image settings are unavailable for this model or file format.')
-  const providerCents = (live ? fluxProviderCents : demoCents) * settings.count
-  const studioCents = trialFeeCents * settings.count
-  const quote: Quote = { id: randomUUID(), format, rate: live ? fluxRate : 'demo-v1', currency: live ? 'USD' : 'EUR', providerCents,
-    settings, studioCents, fileFormat, ...(references?.length ? {references} : {}), taxCents: 0, totalCents: providerCents + studioCents, expiresAt: new Date(Date.now() + 900_000).toISOString() }
+  if (api && isFalModel(model)) throw new StudioError(403,'This model is available in Image Studio only.')
+  const unitCents = isFalModel(model) ? falPrice(model,settings.resolution,format,references?.length) : null
+  const providerCents = isFalModel(model) ? (unitCents === null ? null : unitCents * settings.count) :
+    api && model === 'demo' ? 0 : isNanoRoute(model) ? nanoPrice(model, settings.resolution) : (live ? fluxProviderCents : demoCents) * settings.count
+  const studioCents = isFalModel(model) ? 0 : api ? (nano ? apiMarkupCents() : 0) : nano ? nanoFeeCents : trialFeeCents * settings.count
+  const quote: Quote = { id: randomUUID(), format, modelId: model, ...(api ? {api: true} : {}), ...(nano ? {supplier: nano.supplier, estimated: nano.estimated} : {}), rate: nano ? model + '-' + supplierVersion : live ? fluxRate : 'demo-v1', currency: live || api ? 'USD' : 'EUR', providerCents,
+    ...(isFalModel(model) ? {supplier:'fal', rate:'fal-' + model + '-v1'} : {}),
+    settings:allowed, studioCents, fileFormat, ...(references?.length ? {references} : {}), taxCents: 0, totalCents: providerCents === null ? null : providerCents + studioCents, expiresAt: new Date(Date.now() + 900_000).toISOString() }
   const connection = db()
-  connection.exec('BEGIN IMMEDIATE')
+  connection.exec('SAVEPOINT save_quote')
   try {
     connection.prepare('INSERT INTO quotes VALUES (?, ?)').run(quote.id, JSON.stringify(quote))
     if (userId) connection.prepare('INSERT INTO render_owners VALUES (?, ?)').run(quote.id, userId)
-    connection.exec('COMMIT')
-  } catch (error) { connection.exec('ROLLBACK'); throw error }
+    connection.exec('RELEASE save_quote')
+  } catch (error) { connection.exec('ROLLBACK TO save_quote; RELEASE save_quote'); throw error }
   return quote
 }
 export function canAccessRender(id: string, userId: string | null) {
@@ -85,6 +101,12 @@ const uncertain = 'Check your BFL account to see whether the request was receive
 export async function statusFor(id: string): Promise<Receipt | AttemptStatus> {
   const receipt = receiptFor(id)
   if (receipt) return receipt
+  const nano = db().prepare('SELECT state, started, message FROM nano_attempts WHERE id=?').get(id)
+  if (nano) {
+    if (nano.state === 'pending' && Date.now() - Number(nano.started) > nanoTimeout + 30_000)
+      return {id, state: 'review', message: 'Check the supplier account before starting a new attempt.'}
+    return {id, state: nano.state as AttemptStatus['state'], message: String(nano.message)}
+  }
   const attempt = attemptFor(id)
   if (!attempt) throw new StudioError(404, 'Attempt not found.')
   if (attempt.state === 'failed') return { id, state: 'failed', message: String(attempt.message)
@@ -116,13 +138,67 @@ export async function statusFor(id: string): Promise<Receipt | AttemptStatus> {
   } catch { return pending(id, 'The result is temporarily unavailable. Checking the same attempt again…') }
 }
 
+async function referenceType(image: Buffer) {
+  const meta = await sharp(image, {limitInputPixels: 1024 * 1024}).metadata()
+  if (!['jpeg','webp','png'].includes(meta.format) || (meta.pages ?? 1) > 1 || meta.width > 1024 || meta.height > 1024)
+    throw new Error('Invalid reference')
+  return 'image/' + meta.format
+}
+
+async function generatePilotImage(route: NanoRoute | FalModelId, quote: Quote, prompt: string, buffers: Buffer[]) {
+  const connection = db()
+  const owner = connection.prepare('SELECT user_id FROM render_owners WHERE quote_id=?').get(quote.id)
+  if (quote.api && !connection.prepare("SELECT 1 FROM image_supplier_channels WHERE version=? AND supplier=? AND api='enabled'").get(supplierVersion,quote.supplier!))
+    throw new StudioError(403, 'Supplier unavailable through the Esquisse API.')
+  const userId = owner ? String(owner.user_id) : null
+  const unavailable = isFalModel(route) ? falUnavailable(userId) : nanoUnavailable(route,userId,quote.api)
+  if (unavailable) throw new StudioError(403, unavailable)
+  const refs = await Promise.all(buffers.map(async buffer => {
+    try { return {mimeType: await referenceType(buffer), data: buffer.toString('base64')} }
+    catch { throw new StudioError(400, 'Choose a valid reference image.') }
+  }))
+  connection.exec('BEGIN IMMEDIATE')
+  let claim
+  try {
+    if (quote.api && !connection.prepare('SELECT 1 FROM nano_attempts WHERE id=?').get(quote.id)
+      && (quote.totalCents === null || apiBalance(connection, String(owner!.user_id)) < quote.totalCents))
+      throw new StudioError(402, 'Insufficient Esquisse API credit.')
+    claim = connection.prepare("INSERT OR IGNORE INTO nano_attempts VALUES (?,?,?,'pending',?)")
+      .run(quote.id, prompt, Date.now(), 'Generating via ' + quote.supplier + '…')
+    connection.exec('COMMIT')
+  } catch (error) { connection.exec('ROLLBACK'); throw error }
+  if (!claim.changes) {
+    const attempt = connection.prepare('SELECT prompt FROM nano_attempts WHERE id=?').get(quote.id)
+    if (attempt?.prompt !== prompt) throw new StudioError(409, 'This quote has already been used.')
+    return statusFor(quote.id)
+  }
+  try {
+    type Submission = Awaited<ReturnType<typeof submitNano>>
+    type Delivered = Extract<Submission,{ok:true}>
+    const result: Exclude<Submission,Delivered> | (Delivered & {variations?: Delivered[]}) =
+      isFalModel(route) ? await submitFal(route,quote,prompt,refs) : await submitNano(route, quote, prompt, refs)
+    if (!result.ok) {
+      connection.prepare("UPDATE nano_attempts SET state='failed', message=? WHERE id=?").run(result.error, quote.id)
+      return statusFor(quote.id)
+    }
+    const receipt: Receipt = {id: quote.id, quote, prompt, model: isFalModel(route) ? falModels[route].name : 'Nano Banana Pro · ' + quote.supplier, simulated: false,
+      providerRequestId: result.requestId, chargedCents: quote.api ? quote.totalCents! : 0, createdAt: new Date().toISOString(), width: result.info.width, height: result.info.height,
+      billing: {providerPayer: quote.api ? 'Esquisse' : 'Supplier account holder', providerQuotedCents: quote.providerCents, studioCollectedCents: quote.api ? quote.studioCents : 0}}
+    const results = [{receipt, bytes:result.data}]
+    for (const variant of result.variations ?? []) results.push({receipt:{...receipt, id:randomUUID(),
+      width:variant.info.width, height:variant.info.height}, bytes:variant.data})
+    return saveResults(results)
+  } catch {
+    connection.prepare("UPDATE nano_attempts SET state='review', message=? WHERE id=?")
+      .run('Delivery is unconfirmed. Check your ' + quote.supplier + ' account before starting another generation.', quote.id)
+    return statusFor(quote.id)
+  }
+}
+
 async function referenceImage(images: Buffer[], live: boolean) {
   if (!images.length) return
   try {
-    for (const image of images) {
-      const meta = await sharp(image, { limitInputPixels: 1024 * 1024 }).metadata()
-      if (!['jpeg','webp','png'].includes(meta.format) || (meta.pages ?? 1) > 1 || meta.width > 1024 || meta.height > 1024) throw new Error()
-    }
+    for (const image of images) await referenceType(image)
     if (images.length === 1) return live ? sharp(images[0]).flatten({background:'#fff'}).jpeg().toBuffer() : images[0]
     const rows = Math.ceil(images.length / 2)
     const tiles = await Promise.all(images.map(async (image, i) => ({
@@ -134,22 +210,24 @@ async function referenceImage(images: Buffer[], live: boolean) {
   } catch { throw new StudioError(400, 'Choose a valid reference image.') }
 }
 
-export async function generate(id: string, prompt: string, images: string[] = []) {
+export async function generate(id: string, prompt: string, images: string[] = [], api = false) {
   const row = db().prepare('SELECT payload FROM quotes WHERE id = ?').get(id)
   if (!row) throw new StudioError(404, 'Quote not found.')
   const quote: Quote = JSON.parse(String(row.payload))
+  if (Boolean(quote.api) !== api) throw new StudioError(403, 'Use the endpoint that issued this quote.')
   const refs = quote.references ?? []
   const buffers = images.map(image => Buffer.from(image, 'base64'))
   if (refs.length !== buffers.length || buffers.some((b, i) => createHash('sha256').update(b).digest('hex') !== refs[i].digest))
     throw new StudioError(409, 'The references changed. Refresh the quote before generating.')
   const previous = receiptFor(id)
   if (previous) return replay(previous, prompt)
-  const existing = attemptFor(id)
+  const existing = isNanoRoute(quote.modelId) || isFalModel(quote.modelId) ? db().prepare('SELECT prompt FROM nano_attempts WHERE id=?').get(id) : attemptFor(id)
   if (existing) {
     if (existing.prompt !== prompt) throw new StudioError(409, 'This quote has already been used.')
     return statusFor(id)
   }
   if (Date.parse(quote.expiresAt) <= Date.now()) throw new StudioError(410, 'This quote has expired. Refresh it to get a new price.')
+  if (isNanoRoute(quote.modelId) || isFalModel(quote.modelId)) return generatePilotImage(quote.modelId, quote, prompt, buffers)
   const reference = await referenceImage(buffers, quote.rate === fluxRate)
   if (quote.rate === fluxRate) {
     const size = formatSize('flux', quote.format)
@@ -196,6 +274,12 @@ export async function generate(id: string, prompt: string, images: string[] = []
     const bytes = await renderDemo(source, width, height, settings, quote.fileFormat ?? 'png', prompt, i, Boolean(reference))
     results.push({receipt:i ? {...receipt, id:randomUUID()} : receipt, bytes})
   }
+  return saveResults(results)
+}
+
+function saveResults(results: {receipt: Receipt; bytes: Buffer}[]) {
+  const {receipt} = results[0]
+  const {id,prompt} = receipt
   const variants = results.slice(1)
   if (variants.length) receipt.variations = variants.map(item => item.receipt)
   const connection = db()

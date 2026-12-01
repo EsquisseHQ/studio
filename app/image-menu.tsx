@@ -1,4 +1,5 @@
 import { imageTools } from '../lib/image-tools'
+import { PendingCard, PendingList, WipBadge } from './pending-menu'
 
 const icons = [
   'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6 M8 16l8-8 M11 8h5v5',
@@ -14,22 +15,19 @@ export function ImageMenu() {
   return <>
     <div className="image-modes">
       <a href="/image#prompt"><img src="/studies/chrome.webp" alt="" /><strong>Create Image</strong></a>
-      <a href="/image/edit"><img src="/studies/portrait.webp" alt="" /><strong>Edit Image</strong></a>
+      <PendingCard name="Edit Image"><img src="/studies/portrait.webp" alt="" /></PendingCard>
     </div>
     <div className="image-menu-columns">
       <section aria-labelledby="image-features-title">
         <h2 id="image-features-title">Features</h2>
-        <div className="image-features">{imageTools.map((tool, i) =>
-          <a key={tool.id} href={'/image/edit?tool=' + tool.id} title={tool.hint}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[i]} /></svg>{tool.name}
-          </a>)}</div>
+        <ul className="image-features image-pending-features">{imageTools.map((tool, i) =>
+          <li key={tool.id}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[i]} /></svg>{tool.name}<WipBadge />
+          </li>)}</ul>
       </section>
       <section aria-labelledby="image-models-title">
-        <h2 id="image-models-title">Models <small>Mockups</small></h2>
-        <ul className="image-models">
-          {['Grain 01', 'Prism Studio', 'Velvet XL', 'Ink Draft', 'Halo Light'].map(name =>
-            <li key={name}>{name}</li>)}
-        </ul>
+        <h2 id="image-models-title">Models</h2>
+        <PendingList className="image-models" names={['Grain 01', 'Prism Studio', 'Velvet XL', 'Ink Draft', 'Halo Light']} />
       </section>
     </div>
   </>

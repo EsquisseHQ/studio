@@ -17,7 +17,7 @@ test('a FLUX attempt survives a reload and a failed poll and downloads one image
   await page.getByRole('menuitemradio', {name:'WEBP'}).click()
   await page.getByLabel('Description', { exact: true }).fill(prompt)
   await expect(page.getByRole('button', {name:/Generate/})).toContainText('$0.04')
-  const accepted = page.waitForResponse(res => res.url().endsWith('/generate') && res.ok())
+  const accepted = page.waitForResponse(res => res.url().endsWith('/v1/images/generations') && res.ok())
   await page.getByRole('button', { name: /Generate/ }).click()
   const { id } = await (await accepted).json()
   await page.reload()

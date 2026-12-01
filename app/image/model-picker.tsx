@@ -1,24 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { models } from '../../lib/catalog'
+import { studioImageModels as imageModels } from '../../lib/studio-image-models'
+import { ModelMark } from './model-mark'
 
-const imageModels = models.filter(entry => entry.medium === 'image')
 type ImageModel = typeof imageModels[number]
 type Props = {
   value: ImageModel['id']
   onChange: (value: ImageModel['id']) => void
   disabled: boolean
-  fluxAvailable: boolean
 }
 
-function ModelMark({ id }: { id: ImageModel['id'] }) {
-  return id === 'demo'
-    ? <img className="model-mark" src="/esquisse-logo.png" alt="" />
-    : <span aria-hidden="true" className="model-mark flux-mark">F<span>×</span></span>
-}
+const popularIds = new Set<ImageModel['id']>(['seedream-5.5','gpt-image-2.6-sunburst','nano-banana-pro'])
 
-export function ModelPicker({ value, onChange, disabled, fluxAvailable }: Props) {
+export function ModelPicker({ value, onChange, disabled }: Props) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const root = useRef<HTMLDivElement>(null)
@@ -26,7 +21,11 @@ export function ModelPicker({ value, onChange, disabled, fluxAvailable }: Props)
   const search = useRef<HTMLInputElement>(null)
   const selected = imageModels.find(entry => entry.id === value)!
   const matches = imageModels.filter(entry =>
-    [entry.name, entry.provider, entry.mode].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+    entry.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const groups = [
+    {title:'Popular models', models:matches.filter(model => popularIds.has(model.id))},
+    {title:'All models', models:matches.filter(model => !popularIds.has(model.id))}
+  ].filter(group => group.models.length)
 
   useEffect(() => {
     if (!open) return
@@ -54,7 +53,7 @@ export function ModelPicker({ value, onChange, disabled, fluxAvailable }: Props)
       close()
     } else if (event.key === 'Enter' && event.target === search.current) {
       event.preventDefault()
-      if (matches.length) select(matches[0].id)
+      if (groups.length) select(groups[0].models[0].id)
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('.model-option'))
@@ -71,7 +70,7 @@ export function ModelPicker({ value, onChange, disabled, fluxAvailable }: Props)
     <button ref={trigger} type="button" className="model-trigger" aria-label={'Model: ' + selected.name}
       disabled={disabled} aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? 'image-model-picker' : undefined}
       onClick={() => { setQuery(''); setOpen(!open) }}>
-      <ModelMark id={value} />{selected.name}<i aria-hidden="true" className="chevron" />
+      <ModelMark id={value} />{selected.name}
     </button>
     {open && <section id="image-model-picker" role="dialog" aria-label="Image models" className="model-panel" onKeyDown={onPanelKey}>
       <label className="model-search">
@@ -80,15 +79,17 @@ export function ModelPicker({ value, onChange, disabled, fluxAvailable }: Props)
           value={query} onChange={event => setQuery(event.target.value)} />
       </label>
       <div className="model-results">
-        {matches.map(entry => <button type="button" className="model-option" key={entry.id}
+        {groups.map(group => <div className="model-group" key={group.title} role="group" aria-label={group.title}>
+          <h3>{group.title}</h3>
+          {group.models.map(entry => <button type="button" className="model-option" key={entry.id}
           aria-pressed={entry.id === value} onClick={() => select(entry.id)}>
           <ModelMark id={entry.id} />
-          <span className="model-copy"><strong>{entry.name}</strong>
-            <small>{entry.id === 'demo' ? 'Free simulator for lighting and framing.' :
-              fluxAvailable ? 'Generate images with Black Forest Labs.' : 'Generate images with your own BFL key.'}</small>
+          <span className="model-option-copy"><strong>{entry.name}</strong>
+            <small>{entry.description}</small>
           </span>
           {entry.id === value && <span aria-hidden="true" className="model-check">✓</span>}
-        </button>)}
+          </button>)}
+        </div>)}
         {matches.length === 0 && <p role="status">No models found.</p>}
       </div>
     </section>}

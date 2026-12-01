@@ -2,6 +2,9 @@ import { Navigation } from '../navigation'
 import { pricingCategories } from '../pricing-menu'
 import { fluxPrice, fluxProviderCents, models, trialFeeCents } from '../../lib/catalog'
 import { languageModels, playgroundUrl } from '../../lib/language-models'
+import { nanoFeeCents, nanoRoutes } from '../../lib/nano-routes'
+import { falEndpoint, isFalModel } from '../../lib/fal-models'
+import { apiMarkupCents } from '../../lib/api-store'
 import { money } from '../../lib/types'
 
 export const metadata = {title:'Pricing · Esquisse'}
@@ -20,6 +23,20 @@ function PriceBreakdown() {
   </section>
 }
 
+function NanoPricing() {
+  return <section className="table-box"><table>
+    <caption>Nano Banana Pro · model by Google · USD per image</caption>
+    <thead><tr><th>Supplier</th><th>1K / 2K output</th><th>4K output</th><th>Esquisse markup</th></tr></thead>
+    <tbody>{Object.values(nanoRoutes).map(route => <tr key={route.supplier}>
+      <th scope="row"><a href={route.source}>{route.supplier}</a></th>
+      <td>{money(route.standardCents,'USD')}</td><td>{money(route.fourKCents,'USD')}</td>
+      <td>{money(nanoFeeCents,'USD')} (0%)</td>
+    </tr>)}</tbody></table>
+    <p className="studio-note">GetVibe White prices are estimates in USD. Rendergrid charges a fixed price per image. Google Cloud bills input, text and thinking tokens in addition to the image output shown. The supplier account pays for studio pilot generations.</p>
+    <p className="studio-note">Developer API via Rendergrid · Esquisse fee {money(apiMarkupCents(),'USD')} per image · total {money(nanoRoutes['nano-rendergrid'].standardCents + apiMarkupCents(),'USD')} at 1K/2K or {money(nanoRoutes['nano-rendergrid'].fourKCents + apiMarkupCents(),'USD')} at 4K, before tax.</p>
+  </section>
+}
+
 function CategoryPrices({category, cheapest}: {category:Category; cheapest:boolean}) {
   if (category === 'models') return <>
     <p className="pricing-intro">Live input and output token rates are pending. The playground previews requests locally.</p>
@@ -30,18 +47,18 @@ function CategoryPrices({category, cheapest}: {category:Category; cheapest:boole
       </tr>)}</tbody></table></div>
   </>
   const entries = models.filter(model => model.medium === category)
-  const liveRates = entries.filter(model => 'providerUsdCents' in model)
-    .sort((a, b) => a.providerUsdCents - b.providerUsdCents)
+  const liveRates = entries.flatMap(model => 'providerUsdCents' in model && typeof model.providerUsdCents === 'number'
+    ? [{model,cents:model.providerUsdCents}] : []).sort((a,b) => a.cents - b.cents).map(entry => entry.model)
   const listed = cheapest ? liveRates : entries
   return <>
     {cheapest && <p className="pricing-intro">{listed.length
       ? 'Published studio rates for a 1024 × 1024 image, lowest first.'
       : 'Live generation rates for this category are pending.'}</p>}
     {listed.length > 0 && <div className="table-box"><table><caption>Studio rates per {listed[0].unit}</caption>
-      <thead><tr><th>Model or engine</th><th>Access</th><th>Provider cost</th><th>Esquisse collects</th><th>You pay before tax</th></tr></thead>
+      <thead><tr><th>Model or engine</th><th>Supplier</th><th>Access</th><th>Provider cost</th><th>Esquisse collects</th><th>You pay before tax</th></tr></thead>
       <tbody>{listed.map(model => <tr key={model.id}>
-        <th scope="row"><a href={model.href}>{model.name}</a></th><td>{model.mode}</td><td>{model.price}</td>
-        <td>{money(0,model.id === 'flux' ? 'USD' : 'EUR')}</td><td>{model.price}</td>
+        <th scope="row"><a href={model.href}>{model.name}</a></th><td>{isFalModel(model.id) ? <a href={'https://fal.ai/models/' + falEndpoint(model.id,false)}>fal</a> : model.provider}</td><td>{model.mode}</td><td>{model.price}</td>
+        <td>{money(0,model.price === 'Free' ? 'EUR' : 'USD')}</td><td>{model.price}</td>
       </tr>)}</tbody></table></div>}
     {cheapest && entries.filter(model => model.price === 'Free').map(model =>
       <p className="studio-note" key={model.id}>Free local option · <a href={model.href}>{model.name}</a> ({model.mode})</p>)}
@@ -59,6 +76,7 @@ export default async function Pricing({searchParams}: {searchParams: Promise<{ca
       <a key={entry.id} aria-current={category === entry.id ? 'page' : undefined}
         href={'/pricing?category=' + entry.id + (cheapest ? '&view=cheapest' : '')}>{entry.name}</a>)}</nav>}
     {(breakdown || (!cheapest && category === 'image')) && <PriceBreakdown />}
+    {(breakdown || (!cheapest && category === 'image')) && <NanoPricing />}
     {!breakdown && <CategoryPrices category={category} cheapest={cheapest} />}
   </main></>
 }

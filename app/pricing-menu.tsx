@@ -1,3 +1,4 @@
+import { PendingCard, PendingList, WipBadge } from './pending-menu'
 import { fluxPrice } from '../lib/catalog'
 import { money } from '../lib/types'
 
@@ -11,21 +12,17 @@ export const pricingCategories = [
 export function PricingMenu() {
   return <>
     <div className="image-modes pricing-modes">{pricingCategories.map(category =>
-      <a key={category.id} href={'/pricing?category=' + category.id}>
+      <PendingCard key={category.id} name={category.name}>
         <img src={'/studies/' + category.art + '.webp'} alt="" loading="lazy" />
-        <strong>{category.name}</strong>
-      </a>)}</div>
+      </PendingCard>)}</div>
     <div className="image-menu-columns pricing-shortcuts">
-      <div className="image-features">
-        <a href="/models?view=compare">Compare Models</a>
-        <a href="/pricing?view=cheapest">Cheapest Models</a>
-      </div>
-      <a className="pricing-ticket" href="/pricing?view=breakdown" aria-label="Price Breakdown">
-        <strong>Price Breakdown</strong><small>FLUX · 1 square image</small>
+      <PendingList names={['Compare Models', 'Cheapest Models']} />
+      <div className="pricing-ticket">
+        <strong>Price Breakdown <WipBadge /></strong><small>FLUX · 1 square image</small>
         <span>Provider <b>{fluxPrice}</b></span>
         <span>Esquisse collects <b>{money(0,'USD')}</b></span>
         <span className="ticket-total">You pay <b>{fluxPrice}</b></span>
-      </a>
+      </div>
     </div>
   </>
 }

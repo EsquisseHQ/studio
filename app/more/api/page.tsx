@@ -1,11 +1,23 @@
 import { Navigation } from '../../navigation'
 
+import { ApiKeys } from './keys'
+import './api.css'
+
 export const metadata = { title: 'Studio API · Esquisse' }
 
 export default function ApiPage() {
   return <><Navigation /><main className="workspace directory">
     <div className="page-head"><h1>Studio API</h1></div>
-    <p className="pricing-intro">The image studio uses these endpoints to quote a render, track it and download the result.</p>
+    <p className="pricing-intro">Create or edit an image with an Esquisse key. Use the free simulator to test your integration. Nano Banana Pro runs through Rendergrid in the local pilot with funded API credit.</p>
+    <ApiKeys/>
+    <h2>Generate an image</h2>
+    <pre className="api-example">{`curl "$ESQUISSE_URL/v1/images/generations" \\
+  -H "Authorization: Bearer $ESQUISSE_API_KEY" \\
+  -H "Idempotency-Key: image-001" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"esquisse-demo","prompt":"Amber glass in morning light"}'`}</pre>
+    <p>Set ESQUISSE_URL to your studio origin. For a live image, use <code>nano-banana-pro</code>. To edit, include <code>references</code> with up to four objects containing a name and base64 image data (PNG, JPEG or WebP, up to 1024 px per side).</p>
+    <p>The response includes an image URL and a receipt. Download the image using the same account’s Bearer key. Retry the original request with the same Idempotency-Key to recover its result. Each account can start 100 API requests per UTC day. <a href="/pricing">See supplier costs and Esquisse fees.</a></p>
     <div className="table-box"><table>
       <caption>Image studio endpoints</caption>
       <thead><tr><th>Request</th><th>Inputs</th></tr></thead>

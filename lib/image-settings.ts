@@ -1,28 +1,43 @@
 import type { ImageModelId } from './image-formats'
+import { studioModelId, type StudioModelId } from './studio-image-models'
 import type { FileFormat } from './types'
 
 export const qualities = ['Auto', 'Low', 'Medium', 'High', 'Very high', 'Max'] as const
 export const resolutions = ['1K', '2K', '4K'] as const
+export const studioResolutions = ['0.5K', '1K', '1.5K', '2K', '4K'] as const
 export const backgrounds = ['Auto', 'Opaque', 'Transparent'] as const
-export type Resolution = typeof resolutions[number]
+export const effortLevels = ['Low','Medium','High'] as const
+export type Resolution = typeof studioResolutions[number]
 export type ImageSettings = {
   quality: typeof qualities[number]; resolution: Resolution
   background: typeof backgrounds[number]; count: number
+  effort?: typeof effortLevels[number]
 }
 type Capabilities = {
   quality: readonly ImageSettings['quality'][]; resolution: readonly Resolution[]
   background: readonly ImageSettings['background'][]; maxCount: number
 }
 export const defaults: ImageSettings = { quality: 'Auto', resolution: '1K', background: 'Auto', count: 1 }
-export const imageCapabilities: Record<ImageModelId, Capabilities> = {
+const bananaCaps: Capabilities = {quality:['Auto'], resolution:resolutions, background:['Auto'], maxCount:4}
+const gptCaps: Capabilities = {quality:qualities, resolution:resolutions, background:backgrounds, maxCount:4}
+export const imageCapabilities: Record<StudioModelId, Capabilities> = {
+  'seedream-5.5': {...bananaCaps, resolution:['1K','1.5K','2K'], background:backgrounds},
+  'nano-banana-2.1': bananaCaps,
+  'nano-banana-2': {...bananaCaps, resolution:['0.5K', ...resolutions]},
+  'nano-banana-2-lite': {...bananaCaps, resolution:['1K']},
+  'nano-banana': {...bananaCaps, resolution:['1K']},
+  'gpt-image-2.6-flare': gptCaps, 'gpt-image-2.6-sunburst': gptCaps,
+  'gpt-image-2.5-flare': gptCaps, 'gpt-image-2.5-sunburst': gptCaps,
+  'nano-banana-pro': {quality: ['Auto'], resolution: resolutions, background: ['Auto'], maxCount: 1},
   demo: { quality: qualities, resolution: resolutions, background: backgrounds, maxCount: 4 },
   flux: { quality: ['Auto'], resolution: ['1K'], background: ['Auto'], maxCount: 1 }
 }
 
 export function compatibleSettings(model: ImageModelId, file: FileFormat, input: ImageSettings): ImageSettings {
-  const caps = imageCapabilities[model]
+  const caps = imageCapabilities[studioModelId(model)]
   const transparentJpeg = file === 'jpeg' && input.background === 'Transparent'
   return {
+    ...(model.startsWith('gpt-image-2.6-') ? {effort: input.effort && effortLevels.includes(input.effort) ? input.effort : 'High' as const} : {}),
     quality: caps.quality.includes(input.quality) ? input.quality : defaults.quality,
     resolution: caps.resolution.includes(input.resolution) ? input.resolution : defaults.resolution,
     background: caps.background.includes(input.background) && !transparentJpeg ? input.background : defaults.background,

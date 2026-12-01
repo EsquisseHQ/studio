@@ -111,6 +111,7 @@ export function AccountMenu() {
           </select></label>
         </div>
         {session && <><button type="button" onClick={() => show('profile')}>{t('View profile','Voir le profil')}</button>
+        <a href="/more/api">{t('API keys','Clés API')}</a>
         <button type="button" onClick={() => show('manage')}>{t('Manage Account','Gérer le compte')}</button></>}
         <a href="https://github.com/EsquisseHQ/studio/wiki">{t('Help Center','Centre d’aide')}</a>
         <div className="account-planned">{t('Affiliate program','Programme d’affiliation')}<small>{t('Planned','À venir')}</small></div>

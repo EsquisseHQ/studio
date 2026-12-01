@@ -6,6 +6,17 @@ const originalFetch = global.fetch
 const requests = new Map()
 global.fetch = async function mockProvider(input, init) {
   const url = new URL(input.url || input)
+  if (url.hostname === 'api.rendergrid.io') {
+    const headers = new Headers(init?.headers || input.headers)
+    if (headers.get('x-goog-api-key') !== 'test-grid') return Response.json({}, {status:401})
+    const body = JSON.parse(init?.body || await input.text())
+    const parts = body.contents[0].parts
+    if (parts.at(-1).text === 'Reject image') return Response.json({}, {status:400})
+    const bytes = await require('sharp')(path.resolve('public/atelier.webp')).resize(32,32).png().toBuffer()
+    return Response.json({responseId:randomUUID(), candidates:[{content:{parts:[
+      {inlineData:{mimeType:'image/png', data:bytes.toString('base64')}}
+    ]}}]})
+  }
   if (!url.hostname.endsWith('.bfl.ai')) return originalFetch(input, init)
   const headers = new Headers(init?.headers || input.headers)
   if (url.hostname === 'delivery.test.bfl.ai') {

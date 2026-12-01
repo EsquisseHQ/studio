@@ -1,6 +1,6 @@
 import type { ReferenceInfo } from '../../lib/types'
 
-export type LibraryImage = ReferenceInfo & { data: string; created: number; origin: 'upload' | 'render' | 'element' }
+export type LibraryImage = ReferenceInfo & { data: string; created: number; origin: 'upload' | 'render' | 'element'; favorite?: boolean }
 
 async function database(userId: string | null): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {

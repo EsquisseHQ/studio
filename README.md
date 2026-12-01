@@ -12,6 +12,26 @@ Read our commitments on pricing, billing, cancellation and fair compensation in 
 
 ![Image Studio with its prompt composer, reference and element pickers, model settings and upfront quote](.github/image-studio-demo.png)
 
+In Image Studio, **Filter** narrows the gallery by source, model, date range, favorites or downloads. Open **View** to switch between square tiles and masonry, group renders by date or adjust card size up to one image per row. The studio remembers your view settings in this browser.
+
+## Esquisse API
+
+Open **More → API** to issue or revoke a personal `esq_` key. Send it as a Bearer token to `POST /v1/images/generations`. Each logical request needs its own `Idempotency-Key`. The free `esquisse-demo` model works without a supplier account. The `nano-banana-pro` API uses Rendergrid and the server's supplier key. GetVibe White and Google Cloud are available in the local studio pilot. Image Studio uses the same generation endpoint with a browser session and its accepted quote.
+
+The developer API accepts `prompt`, `aspect_ratio`, `resolution`, `output_format` and optional base64 `references`. Download the returned `image_url` with an active key belonging to the same account. Each account starts with zero API credit. A paid submission reserves its quoted price. A definitive rejection releases it, and an ambiguous delivery keeps it reserved to prevent duplicate spending. API credit is operator-issued, with no automatic top-ups or checkout.
+
+After opening the API key panel, an operator can grant pilot credit with `node --env-file-if-exists=.env.local scripts/grant-api-credit.mjs ACCOUNT_ID USD_CENTS UNIQUE_REFERENCE`. Use a unique grant reference to make retries safe. The daily pilot quota is 100 new requests per account (UTC). Set `ESQUISSE_API_MARKUP_CENTS` for a fixed per-image developer fee. It defaults to zero. Pricing shows the fee and the total before tax. Public demo deployments keep paid submissions disabled.
+
+## Nano Banana Pro pilot
+
+The other Nano Banana models (original, 2, 2 Lite and 2.1), Seedream 5.5 and GPT Image 2.5/2.6 (Flare and Sunburst) use fal in the local Image Studio. Set `FAL_KEY` in `.env.local` and use the same pilot account. Adding image references switches to the model’s edit endpoint. GPT Image, Nano Banana 2.1 and Nano Banana 2 Lite display “Usage-based” because the final charge depends on tokens. The pilot key holder pays fal directly.
+
+Image Studio offers creation and editing with up to four references through GetVibe White, Rendergrid or Google Cloud (express mode). Select the supplier in the model menu. Pricing lists the supplier's rate and Esquisse's current markup. Each receipt records the selected supplier. The hosted demo keeps paid calls disabled.
+
+For local use, set `ESQUISSE_NANO_PILOT_USER_ID` to the pilot's account ID and add the chosen supplier’s `GETVIBE_API_KEY`, `RENDERGRID_API_KEY` or `GOOGLE_CLOUD_EXPRESS_API_KEY` in `.env.local`. Restart the studio and sign in with that account. The server never reroutes a request to another supplier. Check the supplier account if delivery is unconfirmed.
+
+The local studio database retains the [pilot supplier registry](lib/supplier-registry.ts) and the [v0.03 research snapshot](lib/supplier-research-v003.ts) in `image_supplier_offers`. The latter includes 48 rated offers and 10 watchlist entries. Its `image_supplier_scores` table gives resale rights a 40% weight and price, scale and value 20% each. Conditional scores apply only under a qualifying reseller agreement. The three pilot routes can accept studio requests.
+
 ## Project status
 
 The hosted demo is free and runs in guest mode. Download any images you want to keep, as demo files expire when the service restarts. Open **Image** to start a prompt. Use **+** to import a reference or **@** to reuse a character, location or prop. Choose a model to see its aspect ratios and pixel dimensions. In Esquisse Demo, **Auto** follows the first reference or uses a square canvas when you start from text.

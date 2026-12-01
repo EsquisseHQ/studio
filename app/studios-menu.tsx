@@ -1,5 +1,6 @@
 'use client'
 
+import { PendingCard } from './pending-menu'
 import { useId, useState } from 'react'
 import { studios, studioCategories } from '../lib/studios'
 
@@ -15,9 +16,9 @@ export function StudiosMenu() {
         onClick={() => { setFilter(category); setExpanded(false) }}>{category}</button>)}
     </div>
     <div id={gridId} className="image-modes studios-grid">
-      {visible.map(studio => <a key={studio.slug} href={'/studios/' + studio.slug}>
-        <img src={studio.image} loading="lazy" alt="" /><strong>{studio.name}</strong>
-      </a>)}
+      {visible.map(studio => <PendingCard key={studio.slug} name={studio.name}>
+        <img src={studio.image} loading="lazy" alt="" />
+      </PendingCard>)}
     </div>
     {matches.length > 6 && <button className="video-more" type="button" aria-controls={gridId}
       aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Less' : 'More'}</button>}

@@ -1,0 +1,7 @@
+.developer-keys {max-width:48rem;padding:1.25rem;background:var(--panel);border:1px solid var(--edge);border-radius:14px}
+.developer-keys form,.developer-keys div {display:flex;align-items:end;gap:.75rem;flex-wrap:wrap;margin:.8rem 0}
+.developer-keys label {display:grid;gap:.4rem;flex:1;min-width:12rem}
+.developer-keys input {padding:.6rem;color:var(--text);background:var(--control);border:1px solid var(--edge);border-radius:6px}
+.developer-keys button {padding:.6rem .9rem;border-radius:6px;background:var(--control);color:var(--text)}
+.developer-keys button:disabled {opacity:.55}
+.api-example {overflow:auto;padding:1rem;background:var(--panel);border-radius:10px}
