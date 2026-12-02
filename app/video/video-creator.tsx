@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { VideoHistory } from './video-history'
 import type { HistoryFilters } from './history-controls'
 import { FilePreview, UploadTile, VideoIcon } from './video-media'
@@ -22,6 +22,10 @@ export function VideoCreator({study}: {study?:string}) {
   const [frames,setFrames] = useState<(File|null)[]>([null,null])
   const [error,setError] = useState('')
   const [prompt,setPrompt] = useState('')
+  useEffect(()=>{
+    const battlePrompt = new URLSearchParams(window.location.hash.slice(1)).get('prompt')
+    if (battlePrompt) setPrompt(battlePrompt)
+  },[])
   const [drafts,setDrafts] = useState<Draft[]>([])
   const [help,setHelp] = useState(false)
   const [filters,setFilters] = useState<HistoryFilters>({})

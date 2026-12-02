@@ -39,7 +39,7 @@ function NanoPricing() {
 
 function CategoryPrices({category, cheapest}: {category:Category; cheapest:boolean}) {
   if (category === 'models') return <>
-    <p className="pricing-intro">Live input and output token rates are pending. The playground previews requests locally.</p>
+    <p className="pricing-intro">Live studio pricing is pending. <a className="quiet-link" href="/models">Estimate provider costs in Model Catalog</a>.</p>
     <div className="table-box"><table><caption>Language models</caption>
       <thead><tr><th>Model</th><th>Provider</th><th>Token pricing</th></tr></thead>
       <tbody>{languageModels.map(model => <tr key={model.id}>

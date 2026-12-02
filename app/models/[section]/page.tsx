@@ -5,15 +5,16 @@ import { Playground } from '../playground'
 
 export default async function Page({params, searchParams}: {
   params: Promise<{section:string}>
-  searchParams: Promise<{model?:string}>
+  searchParams: Promise<{model?:string; compare?:string; mode?:string}>
 }) {
   const {section} = await params
   const title = section === 'playground' ? 'Playground' : discoveryViews.find(([id]) => id === section)?.[1]
   if (!title) notFound()
-  const {model} = await searchParams
+  const {model, compare, mode} = await searchParams
+  if (section === 'playground') return <><Navigation /><Playground key={JSON.stringify([model, compare, mode])}
+    initialModel={model} initialCompare={compare} initialMode={mode === 'battle' ? 'battle' : mode === 'classic' || model || compare ? 'classic' : 'agent'} /></>
   return <><Navigation /><main className="workspace directory">
     <div className="page-head"><h1>{title}</h1><a className="quiet-link" href="/models">Model Catalog</a></div>
-    {section === 'playground' && <Playground initialModel={model} />}
     {section === 'providers' && <><p className="pricing-intro">Model developers listed in the catalog. API connections are pending.</p>
       <div className="provider-list">{languageModels.map(m => <section key={m.id}><h2>{m.provider}</h2>
         <a href={playgroundUrl(m.id)}>{m.name}<small>Preview</small></a></section>)}</div></>}

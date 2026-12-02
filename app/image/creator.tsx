@@ -187,6 +187,8 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
       }
     } catch { setError('Local storage is unavailable.') }
     const params = new URLSearchParams(window.location.search)
+    const battlePrompt = new URLSearchParams(window.location.hash.slice(1)).get('prompt')
+    if (battlePrompt) setPrompt(battlePrompt)
     if (params.get('view') === 'mine') setFilters({source:'mine'})
     const requested = params.get('model')
     if (requested === 'nano-banana-pro') {

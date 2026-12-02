@@ -18,6 +18,14 @@ In Image Studio, **Filter** narrows the gallery by source, model, date range, fa
 
 **Audio → Text to Speech** offers a model picker, voice auditions, reference media and audio history. Generation calls the selected model through fal using the same server-side `FAL_KEY` and pilot-account access as the image studio. The public demo supports exploring the controls and voice previews. Recorded takes and settings are saved in the current browser.
 
+**Models → Model Catalog** compares the 29 featured variants from the Artificial Analysis Intelligence chart using the Artificial Analysis Intelligence Index and a dated snapshot of uncached input and output token rates. Adjust the token counts in the table header, inspect a price breakdown or select two variants to preview the same prompt. A dash indicates an unavailable estimate. Live language inference and Esquisse billing are pending.
+
+**Models → Playground** opens Agent chat with writing prompts and studio shortcuts. Classic chat offers a focused composer. Both modes support model selection, attachments and request previews. Use the toggle beside Playground to switch between the full sidebar and its icon rail. Under Folders, create a folder, then use the folder icon beside a discussion to move it. Folders and discussion history are available while the Playground page is open. Trying a catalog model opens Classic chat with that model selected.
+
+**Playground → Battle** compares two models side by side. Type @ to choose each contender, send a shared prompt, then vote on the replies. Each follow-up includes that contender’s own earlier answers. The first live request prompts for an OpenRouter key. Both requests use your OpenRouter account. The key, conversation and votes stay in tab memory until you leave the Playground.
+
+Choose **+ → Add files** for TXT, Markdown, CSV or JSON attachments up to 15 MB each. Choose Chat or Agent for the duel. The task menu offers Auto, Text, Code and Web Search, with **Model** beside it to edit either contender. The starters below the composer help you plan a mission, automate a task or compare answers to a question. Web Search runs a search for each contender through OpenRouter.
+
 ## Esquisse API
 
 Open **More → API** to issue or revoke a personal `esq_` key. Send it as a Bearer token to `POST /v1/images/generations`. Each logical request needs its own `Idempotency-Key`. The free `esquisse-demo` model works without a supplier account. The `nano-banana-pro` API uses Rendergrid and the server's supplier key. GetVibe White and Google Cloud are available in the local studio pilot. Image Studio uses the same generation endpoint with a browser session and its accepted quote.

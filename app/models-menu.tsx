@@ -1,11 +1,11 @@
 import { discoveryViews, languageModels } from '../lib/language-models'
-import { PendingCard, PendingList } from './pending-menu'
+import { PendingList } from './pending-menu'
 
 export function ModelsMenu() {
   return <>
     <div className="image-modes">
-      <PendingCard name="Model Catalog"><img src="/studies/chrome.webp" alt="" /></PendingCard>
-      <PendingCard name="Playground"><img src="/studies/iris.webp" alt="" /></PendingCard>
+      <a href="/models/playground"><img src="/studies/iris.webp" alt="" /><strong>Playground</strong></a>
+      <a href="/models"><img src="/studies/chrome.webp" alt="" /><strong>Model Catalog</strong></a>
     </div>
     <div className="image-menu-columns">
       <section aria-labelledby="model-discovery-title">
