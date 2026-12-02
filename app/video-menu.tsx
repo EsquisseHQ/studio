@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { PendingCard, PendingList } from './pending-menu'
 
 const modes = [
-  { name: 'Create Video', art: 'wave' },
   { name: 'Edit Video', art: 'concrete' },
   { name: 'Motion Control', art: 'coupe' }
 ]
@@ -14,7 +13,7 @@ const features = [
 export function VideoMenu() {
   const [more, setMore] = useState(false)
   return <>
-    <div className="image-modes video-modes">{modes.map(mode =>
+    <div className="image-modes video-modes"><a href="/video"><img src="/studies/wave.webp" alt=""/><strong>Create Video</strong></a>{modes.map(mode =>
       <PendingCard key={mode.name} name={mode.name}><img src={'/studies/' + mode.art + '.webp'} alt="" /></PendingCard>
     )}</div>
     <div className="image-menu-columns">

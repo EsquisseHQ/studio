@@ -1,4 +1,4 @@
-import { MediaStudio } from '../media-studio'
+import { VideoCreator } from './video-creator'
 import { Navigation } from '../navigation'
 import { ClipPreview } from './clip-preview'
 
@@ -12,5 +12,5 @@ export default async function Page({searchParams}: {searchParams: Promise<{study
       <ClipPreview motion={motion} />
     </main></>
   }
-  return <MediaStudio medium="video" selected={study}/>
+  return <><Navigation/><VideoCreator key={study} study={study}/></>
 }

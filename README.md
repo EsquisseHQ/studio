@@ -14,6 +14,10 @@ Read our commitments on pricing, billing, cancellation and fair compensation in 
 
 In Image Studio, **Filter** narrows the gallery by source, model, date range, favorites or downloads. Open **View** to switch between square tiles and masonry, group renders by date or adjust card size up to one image per row. The studio remembers your view settings in this browser.
 
+**Video → Create Video** lets you prepare a shot with references or start and end frames, choose a model and preview a draft. The history supports filters and list, grid and masonry layouts. Video drafts last for the current session.
+
+**Audio → Text to Speech** offers a model picker, voice auditions, reference media and audio history. Generation calls the selected model through fal using the same server-side `FAL_KEY` and pilot-account access as the image studio. The public demo supports exploring the controls and voice previews. Recorded takes and settings are saved in the current browser.
+
 ## Esquisse API
 
 Open **More → API** to issue or revoke a personal `esq_` key. Send it as a Bearer token to `POST /v1/images/generations`. Each logical request needs its own `Idempotency-Key`. The free `esquisse-demo` model works without a supplier account. The `nano-banana-pro` API uses Rendergrid and the server's supplier key. GetVibe White and Google Cloud are available in the local studio pilot. Image Studio uses the same generation endpoint with a browser session and its accepted quote.

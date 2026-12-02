@@ -10,9 +10,10 @@ function Waveform() {
 export function AudioMenu() {
   return <>
     <div className="image-modes audio-modes">
-      <PendingCard name="Text to Speech">
+      <a href="/audio?mode=speech">
         <span className="audio-card-art speech-art" aria-hidden="true"><i /><i /><Waveform /></span>
-      </PendingCard>
+        <strong>Text to Speech</strong>
+      </a>
       <PendingCard name="Voice Change">
         <span className="audio-card-art voice-art" aria-hidden="true"><span className="voice-disc" /><Waveform /><span className="voice-disc" /></span>
       </PendingCard>

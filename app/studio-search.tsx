@@ -27,7 +27,7 @@ const playground = {name:'Playground', href:'/models/playground', group:'Languag
 const tools: Entry[] = [
   create, {name:'Edit Image', href:'/image/edit', group:'Image', detail:'Edit a reference image'},
   ...imageTools.map(t => ({name:t.name, href:'/image/edit?tool=' + t.id, group:'Image', detail:t.hint})),
-  {name:'Create Video', href:'/video', group:'Video', detail:'Explore camera studies'},
+  {name:'Create Video', href:'/video', group:'Video', detail:'Compose a video draft with references or frames'},
   {name:'Edit Video', href:'/video?mode=edit', group:'Video', detail:'Preview and scrub a clip'}, motion, speech,
   {name:'Voice Change', href:'/audio?mode=voice', group:'Audio', detail:'Adjust pitch and speed'},
   {name:'Music', href:'/audio', group:'Audio', detail:'Preview and export loops'}, playground,
