@@ -32,7 +32,7 @@ const tools: Entry[] = [
   {name:'Voice Change', href:'/audio?mode=voice', group:'Audio', detail:'Adjust pitch and speed'},
   {name:'Music', href:'/audio', group:'Audio', detail:'Preview and export loops'}, playground,
   {name:'MCP', href:'/mcp', group:'Integrations', detail:'Explore clients and guides'},
-  {name:'Agentic', href:'/agent', group:'Agentic', detail:'Start with a creative brief'},
+  {name:'Régie', href:'/agent', group:'Agentic', detail:'Start with a creative brief'},
   ...agentTools.map(t => ({name:t.name, href:'/agent?tool=' + t.id, group:'Agentic', detail:'Planned · ' + t.detail})),
   ...studios.map(s => ({name:s.name, href:'/studios/' + s.slug, group:'Studios', detail:s.detail}))
 ]

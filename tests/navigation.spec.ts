@@ -131,7 +131,8 @@ test('pending navigation menus show one badge per destination on desktop and mob
       await page.getByRole('navigation', {name:'Main navigation'}).getByRole('button', {name, exact:true}).press('Enter')
       const menu = page.getByRole('region', {name:name + ' menu'})
       await expect(menu.getByText('WIP', {exact:true})).toHaveCount(count)
-      await expect(menu.locator('a,button')).toHaveCount(0)
+      await expect(menu.locator('a,button')).toHaveCount(name==='Agentic' ? 1 : 0)
+      if (name==='Agentic') await expect(menu.getByRole('link',{name:'Régie'})).toHaveAttribute('href','/agent')
       await page.keyboard.press('Escape')
     }
   }

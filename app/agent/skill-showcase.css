@@ -1,0 +1,53 @@
+.pg-dialog:has(.sc-layout) { position:fixed; inset:0; width:100%; max-width:none; height:100dvh; max-height:none; margin:0; border:0; border-radius:0; overflow:hidden; background:radial-gradient(ellipse at 100% 20%,#2d242b 0,transparent 45%),#121216 }
+.pg-dialog:has(.sc-layout)>div { height:100%; padding:8px }
+.pg-dialog:has(.sc-layout) header { margin:0 }
+.pg-dialog:has(.sc-layout) header h2 { display:none }
+.pg-dialog:has(.sc-layout) header button { position:absolute; z-index:2; top:20px; right:20px; width:38px; height:38px; border-radius:50%; background:#333035 }
+.sc-layout { display:grid; grid-template-columns:minmax(0,1fr) clamp(315px,27%,510px); gap:8px; height:100% }
+.sc-transcript { display:flex; flex-direction:column; min-height:0; min-width:0; background:#19191c; border:1px solid #ffffff12; border-radius:20px; overflow:hidden }
+.sc-transcript h3,.sc-result strong,.sc-launch button,.sc-result a { display:flex; align-items:center; gap:8px }
+.sc-transcript h3 { margin:0; padding:16px 18px; font-size:14px }
+.sc-scroll { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin }
+.sc-thread { max-width:790px; margin:auto; padding:24px clamp(15px,3vw,34px); display:grid; gap:30px }
+.pg-dialog .sc-thread p,.sc-thread figcaption { margin:0; font-size:15px; line-height:1.55; color:#d5d0da }
+.pg-dialog .sc-user { justify-self:end; max-width:85%; background:#2b292e; border-radius:14px; padding:14px 18px; color:#f5f0f8 }
+.sc-user b { color:#dfbaff }
+.sc-result { display:grid; gap:12px }
+.sc-result strong { font-size:14px; color:#ddd1e6 }
+.sc-result figure { margin:0; border-radius:14px; background:#27262b; overflow:hidden }
+.sc-result img,.sc-result video { display:block; width:100%; max-height:46dvh; object-fit:contain; background:#101013 }
+.sc-result figcaption { padding:14px 16px }
+.sc-result video { border-radius:14px }
+.sc-result a { justify-self:start; background:#d5aff3; color:#24152f; padding:8px 14px; border-radius:8px; font-weight:650; font-size:13px }
+.sc-config { display:flex; flex-direction:column; justify-content:space-between; gap:25px; padding:24px clamp(10px,1.3vw,28px); min-width:0; overflow:auto }
+.sc-intro h2 { font-size:clamp(23px,2.4vw,32px); margin:0 40px 8px 0 }
+.pg-dialog .sc-intro p { margin:0; color:#bdb2c5; line-height:1.5; font-size:16px }
+.sc-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px }
+.sc-tags span { padding:6px 9px; border-radius:7px; background:#ffffff0c; font-size:12px; font-weight:600 }
+.sc-tags span:first-child { color:#e4c5ff }
+.sc-compose { padding:5px; background:#28252a; border-radius:12px }
+.sc-drop { position:relative; border:1px dashed #ffffff25; background:#302c32; border-radius:8px }
+.sc-drop[data-dragging=true],.sc-drop:focus-within { border-color:#d5aff3 }
+.sc-drop>button:first-child { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; width:100%; min-height:clamp(112px,23dvh,230px); padding:22px; overflow-wrap:anywhere }
+.sc-drop>button:first-child svg { width:38px; height:38px; padding:10px; margin-bottom:6px; border-radius:50%; background:#ffffff12 }
+.sc-drop small,.sc-notice { color:#c6bccb; font-size:12px }
+.sc-remove { position:absolute; right:6px; top:6px; padding:6px }
+.sc-compose textarea { width:100%; min-height:clamp(100px,18dvh,180px); resize:vertical; display:block; padding:14px 10px; background:transparent; color:inherit; border:0; font:inherit; line-height:1.55 }
+.sc-launch { margin-top:12px; display:flex; gap:5px }
+.sc-launch>button,.sc-launch summary { min-height:44px; padding:9px 13px; border-radius:9px; background:#332e37; font-weight:650; cursor:pointer }
+.sc-launch>button:first-child,.sc-launch summary { justify-content:center; background:#e9d8f6; color:#26182e }
+.sc-launch>button:first-child { flex:1 }
+.pg .sc-launch>button:first-child:hover:not(:disabled),.sc-launch summary:hover,.pg .sc-result a:hover { background:#f6eaff }
+.sc-launch summary { display:grid; place-items:center }
+.sc-launch button:disabled { opacity:.5 }
+.sc-launch .sd-manage>div { left:auto; right:0; top:auto; bottom:calc(100% + 6px) }
+.sc-launch .sd-manage>div button { padding:10px; color:#f5eff8 }
+@media(max-width:720px) {
+  .pg-dialog:has(.sc-layout)>div { overflow:auto }
+  .sc-layout { display:flex; flex-direction:column; height:auto }
+  .sc-config { order:-1; overflow:visible; padding:15px 10px }
+  .sc-transcript { flex:none }
+  .sc-scroll { overflow:visible }
+  .sc-thread { gap:20px }
+  .sc-compose textarea { min-height:100px }
+}

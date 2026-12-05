@@ -9,7 +9,7 @@ export function googleEnabled() {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)
 }
 
-function authOrigin(request: Request) {
+export function authOrigin(request: Request) {
   const configured = process.env.BETTER_AUTH_URL || process.env.ESQUISSE_PUBLIC_ORIGIN
   if (configured) return new URL(configured).origin
   const url = new URL(request.url)

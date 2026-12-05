@@ -22,6 +22,10 @@ In Image Studio, **Filter** narrows the gallery by source, model, date range, fa
 
 **Models → Playground** opens Agent chat with writing prompts and studio shortcuts. Classic chat offers a focused composer. Both modes support model selection, attachments and request previews. Use the toggle beside Playground to switch between the full sidebar and its icon rail. Under Folders, create a folder, then use the folder icon beside a discussion to move it. Folders and discussion history are available while the Playground page is open. Trying a catalog model opens Classic chat with that model selected.
 
+**Agentic → Régie** opens the agent workspace. Use Projects to organize chats and Skills to add a workflow to your brief. Open Memory in the sidebar to save a note, import a TXT or Markdown file, or reuse a note in chat. Memories are stored in the current browser.
+
+Under **Connectors**, explore the app catalog or save a custom MCP endpoint. My connectors distinguishes saved entries from authorized accounts. To enable account authorization, configure the server-side Pipedream settings in `.env.example`.
+
 **Playground → Battle** compares two models side by side. Type @ to choose each contender, send a shared prompt, then vote on the replies. Each follow-up includes that contender’s own earlier answers. The first live request prompts for an OpenRouter key. Both requests use your OpenRouter account. The key, conversation and votes stay in tab memory until you leave the Playground.
 
 Choose **+ → Add files** for TXT, Markdown, CSV or JSON attachments up to 15 MB each. Choose Chat or Agent for the duel. The task menu offers Auto, Text, Code and Web Search, with **Model** beside it to edit either contender. The starters below the composer help you plan a mission, automate a task or compare answers to a question. Web Search runs a search for each contender through OpenRouter.

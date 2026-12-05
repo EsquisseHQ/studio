@@ -1,0 +1,36 @@
+.regie-projects { width:100%; max-width:1536px; margin-inline:auto; padding:24px clamp(18px,5vw,88px) 48px; overflow:auto; scrollbar-width:thin }
+.rp-header,.rp-toolbar,.rp-filters,.rp-new,.rp-search,.rp-caption,.rp-caption small { display:flex; align-items:center }
+.rp-header,.rp-toolbar,.rp-caption { justify-content:space-between; gap:12px }
+.rp-header h1 { margin:0; font-size:20px; letter-spacing:-.04em }
+.pg .rp-new { gap:6px; min-height:34px; padding:0 12px; border-radius:8px; background:#c995ff; color:#22112f; font-size:13px; font-weight:650 }
+.pg .rp-new:hover { background:#dbb4ff }
+.rp-toolbar { margin:24px 0 32px; border-bottom:1px solid var(--pg-line); flex-wrap:wrap }
+.rp-filters { gap:4px }
+.rp-filters button { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 9px; color:var(--pg-muted); border-bottom:2px solid transparent; font-size:13px }
+.rp-filters button[aria-pressed=true] { border-color:#d3aff1; color:#fbf5ff }
+.rp-filters svg,.rp-search svg { width:15px; height:15px }
+.rp-search { width:min(240px,100%); gap:8px; border-radius:8px; padding:0 10px; height:32px; color:var(--pg-muted); background:#232228 }
+.rp-search:focus-within { outline:1px solid #b78acc }
+.rp-search input { width:100%; min-width:0; color:inherit; background:none; border:0; outline:0; font:inherit; font-size:13px }
+.rp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr)); gap:16px }
+@media(min-width:1500px) { .rp-grid { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+.pg .rp-card { min-width:0; padding:4px; background:#201f25; border:1px solid #ffffff0b; border-radius:15px; text-align:left }
+.pg .rp-card:hover { background:#29262e; border-color:#ffffff29 }
+.rp-cover { display:grid; aspect-ratio:2.33; border-radius:10px; overflow:hidden }
+.rp-create .rp-cover { place-items:center; background:#2b292f; border:1px solid #ffffff14 }
+.rp-folder { display:grid; place-items:center; width:52px; height:52px; color:#efe7f5; border-radius:50%; background:linear-gradient(145deg,#49434e,#343138); border:1px solid #ffffff29; box-shadow:inset 0 1px 5px #ffffff12,0 4px 12px #0002 }
+.rp-folder svg { width:23px; height:23px }
+.rp-mosaic { grid-template-columns:1fr 22%; grid-template-rows:1fr 1fr; gap:5px }
+.rp-mosaic i { border-radius:6px; background:repeating-radial-gradient(ellipse at 115% -55%,#35313b 0 25%,#2b282f 26% 48%) }
+.rp-mosaic i:first-child { grid-row:span 2 }
+.rp-mosaic i:last-child { transform:rotate(180deg) }
+.rp-caption { padding:11px 8px 8px; min-height:39px; font-size:14px }
+.rp-caption strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.rp-caption small { flex:none; gap:4px; color:var(--pg-muted); font-size:11px }
+.rp-caption small svg { width:13px; height:13px }
+.rp-empty { padding:24px 0; color:var(--pg-muted); text-align:center; font-size:14px }
+@media(max-width:680px) {
+  .rp-toolbar { gap:8px; margin:18px 0 20px }
+  .rp-search { order:-1; width:100% }
+}
+.pg-canvas[data-directory=true]>.pg-center,.pg-canvas[data-directory=true]>.pg-thread { display:none }

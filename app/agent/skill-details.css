@@ -1,0 +1,80 @@
+.pg-dialog:has(.sd-employee,.sd-installed) { --sd-edge:#ffffff12; --sd-surface:#27272d; width:min(724px,calc(100vw - 24px)); max-height:92dvh; border:1px solid #ffffff20; border-radius:22px; background:#1e1e23; scrollbar-width:thin }
+.pg-dialog:has(.sd-employee,.sd-installed)>div { position:relative; padding:24px }
+.pg-dialog:has(.sd-employee,.sd-installed) header { display:block; margin:55px 0 0 }
+.pg-dialog:has(.sd-employee,.sd-installed) header h2 { margin:0; font-family:inherit; font-size:21px; line-height:1.3; font-weight:650 }
+.pg-dialog:has(.sd-employee,.sd-installed) header button { position:absolute; top:12px; right:12px; width:32px; height:32px; padding:0; border-radius:50%; background:#ffffff0b; color:#d5ccd9 }
+.sd-badge { position:absolute; top:24px; left:24px; display:grid; place-items:center; width:40px; height:40px; border:1px solid #ffffff23; border-radius:12px; background:linear-gradient(145deg,#4c4356,#27242e); color:#d7baff; box-shadow:inset 0 1px 3px #ffffff18 }
+.sd-badge svg { width:21px; height:21px }
+.sd-overview,.sd-actions,.sd-button,.sd-byline,.sd-handoff a,.sd-meta div,.sd-nav button,.sd-examples button { display:flex; align-items:center }
+.sd-overview { justify-content:space-between; gap:18px; margin:5px 0 24px }
+.sd-overview p { margin:0; line-height:1.55 }
+.sd-actions { flex:none; gap:8px }
+.sd-button,.pg .sd-actions .sk-create,.pg .sd-installed .sk-create { justify-content:center; gap:7px; padding:0 12px; min-height:38px; border-radius:9px; font-size:13px; font-weight:600 }
+.sd-button { border:1px solid #ffffff20; background:#28272d; color:#f3eef5; cursor:pointer }
+.sd-manage { position:relative }
+.sd-manage summary { list-style:none }
+.sd-manage summary::-webkit-details-marker { display:none }
+.sd-manage summary svg { transform:rotate(90deg); width:13px }
+.sd-manage[open] summary svg { transform:rotate(-90deg) }
+.sd-manage>div { position:absolute; z-index:2; left:0; top:calc(100% + 5px); min-width:155px; padding:5px; background:#302e35; border:1px solid var(--sd-edge); border-radius:10px; box-shadow:0 8px 20px #0005 }
+.sd-manage>div button { width:100%; justify-content:flex-start; border:0; background:none }
+.sd-workspace { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); grid-template-rows:auto 1fr auto; gap:8px; height:clamp(290px,calc(90dvh - 200px),600px) }
+.sd-document,.sd-nav,.sd-meta { min-width:0; border:1px solid var(--sd-edge); border-radius:15px }
+.sd-document { grid-row:1/4; display:flex; flex-direction:column; min-height:0; overflow:hidden }
+.sd-document h3,.sd-installed h3 { margin:0; padding:12px 14px; font-size:13px }
+.sd-paper { flex:1; min-height:0; padding:20px; overflow:auto; background:var(--sd-surface); border:1px solid var(--sd-edge); border-radius:12px; scrollbar-width:thin }
+.sd-paper h4 { margin:0; font-size:20px; letter-spacing:-.03em }
+.sd-paper h5 { margin:22px 0 0; font-size:14px }
+.sd-paper p { margin:8px 0 0; line-height:1.6 }
+.sd-nav,.sd-meta { padding:8px; align-self:start }
+.sd-nav button { width:100%; gap:9px; padding:10px; border-radius:8px; font-size:13px; font-weight:600; text-align:left }
+.sd-nav button[aria-pressed=true] { background:#ffffff0c }
+.sd-nav button svg { color:#ceadf1 }
+.sd-nav button span { margin-left:auto; color:var(--pg-muted) }
+.sd-nav small { display:block; margin:10px 10px 2px; color:var(--pg-muted) }
+.sd-meta { grid-column:2; grid-row:3; margin:0; padding:10px 14px }
+.sd-meta div { justify-content:space-between; gap:8px; padding:6px 0; font-size:12px }
+.sd-meta dt { color:var(--pg-muted) }
+.sd-meta dd { margin:0 }
+.sd-empty { height:100%; min-height:180px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center }
+.sd-empty>svg { margin-bottom:12px; color:#cbacdd; width:30px; height:30px }
+.sd-orbit { position:relative; width:min(210px,90%); aspect-ratio:1.4; display:grid; place-items:center; margin-bottom:16px; background:radial-gradient(#ffffff14 1px,transparent 1px) center/9px 9px }
+.sd-orbit i { position:absolute; width:68%; height:1px; background:#ffffff26 }
+.sd-orbit i::before,.sd-orbit i::after { content:''; position:absolute; top:-5px; width:18px; height:10px; border-radius:6px; background:#45404c }
+.sd-orbit i::after { right:0 }
+.sd-orbit b { z-index:1; padding:8px; border-radius:50%; display:grid; background:#51425f; color:#ebd7ff }
+.pg-dialog:has(.sd-installed) { width:min(750px,calc(100vw - 24px)); background:radial-gradient(ellipse at 50% 0%,#30293655,transparent 45%),#1e1e23 }
+.pg-dialog:has(.sd-installed) header { margin-top:68px; text-align:center }
+.sd-installed .sd-badge { top:32px; left:50%; transform:translateX(-50%) }
+.sd-description { max-width:48ch; margin:8px auto 12px; text-align:center; line-height:1.6 }
+.sd-byline { justify-content:center; gap:8px; font-size:12px; color:var(--pg-muted) }
+.sd-byline button { padding:4px; text-decoration:underline; text-underline-offset:3px }
+.sd-help { text-align:center }
+.sd-installed h3 { text-transform:uppercase; margin:28px 0 12px; padding:0; color:#d6cedb }
+.sd-stage { min-height:clamp(180px,34dvh,328px); padding:22px; display:grid; place-items:center; border-radius:15px; background:radial-gradient(#ffffff0b 1px,transparent 1px) center/10px 10px,#151519 }
+.sd-examples { width:min(100%,540px); display:grid; gap:5px }
+.sd-examples button { gap:8px; width:100%; min-width:0; min-height:42px; padding:7px 10px; border-radius:9px; border:1px solid var(--sd-edge); background:#26252b; text-align:left }
+.sd-examples button:only-child { border-radius:24px }
+.sd-examples small { border-radius:14px; background:#363139; padding:4px 8px; font-size:11px; color:#e7d6ef }
+.sd-examples span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px }
+.sd-examples svg { margin-left:auto }
+.sd-installed footer { flex-wrap:wrap; justify-content:flex-start; margin-top:24px }
+.sd-claude { margin-left:auto }
+.sd-handoff { margin-top:14px; font-size:13px }
+.sd-handoff textarea { width:100%; margin-top:8px; border:1px solid var(--sd-edge); padding:9px; background:var(--sd-surface); color:inherit; font:inherit }
+.sd-handoff a { justify-content:flex-end; gap:4px; color:#dab8f4 }
+@media(max-width:620px) {
+  .pg-dialog:has(.sd-employee,.sd-installed)>div { padding:18px }
+  .sd-badge { left:18px }
+  .sd-overview { flex-wrap:wrap; margin-bottom:14px; gap:12px }
+  .sd-workspace { display:flex; flex-direction:column; height:auto }
+  .sd-nav { order:-1; display:flex; flex-wrap:wrap; align-self:stretch }
+  .sd-nav button { padding:7px; font-size:12px; gap:4px }
+  .sd-nav small { display:none }
+  .sd-meta { width:100% }
+  .sd-paper { flex:auto; max-height:40dvh; padding:14px }
+  .sd-stage { padding:10px }
+  .sd-examples span { white-space:normal }
+  .sd-installed footer { gap:6px }
+  .sd-claude { margin-left:0 }
+}

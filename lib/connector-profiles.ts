@@ -1,0 +1,43 @@
+type Profile = {slug:string|null; website:string; docs:string; support:string; features:string[]}
+const profile=(slug:string|null,website:string,docs:string,support:string,...features:string[]):Profile=>({slug,website,docs,support,features})
+const googleHelp='https://support.google.com'
+const adobeHelp='https://helpx.adobe.com/support.html'
+export const connectorProfiles:Record<string,Profile>={
+  'WhatsApp Business':profile('whatsapp_business','https://business.whatsapp.com','https://developers.facebook.com/docs/whatsapp','https://business.whatsapp.com/resources','Send text messages to customers','Personalize approved message templates','Browse and manage message templates','Share images, documents and videos','Manage business profiles and phone numbers','Receive incoming messages through webhooks'),
+  'Meta Ads':profile('facebook_marketing','https://www.facebook.com/business/ads','https://developers.facebook.com/docs/marketing-apis','https://www.facebook.com/business/help','Browse ad accounts','Organize campaign creative','Review ad performance'),
+  'TikTok Ads':profile('tiktok_ads_manager','https://ads.tiktok.com','https://business-api.tiktok.com/portal/docs','https://ads.tiktok.com/help','Browse campaigns','Organize video ads','Review campaign reports'),
+  Slack:profile('slack','https://slack.com','https://docs.slack.dev','https://slack.com/help','Post channel updates','Share files with a team','Follow threaded conversations'),
+  'Discord Bot':profile('discord_bot','https://discord.com','https://discord.com/developers/docs/intro','https://support.discord.com','Post channel messages','Attach media','Receive message events'),
+  Twilio:profile('twilio','https://www.twilio.com','https://www.twilio.com/docs','https://help.twilio.com','Send SMS updates','Look up delivery status','Receive inbound messages'),
+  LinkedIn:profile('linkedin','https://www.linkedin.com','https://learn.microsoft.com/linkedin/','https://www.linkedin.com/help','Share professional updates','Attach media to posts','Publish organization updates'),
+  TikTok:profile('tiktok','https://www.tiktok.com','https://developers.tiktok.com/doc/','https://support.tiktok.com','Work with creator profiles','Prepare video uploads','Check publishing status'),
+  X:profile('twitter','https://x.com','https://docs.x.com','https://help.x.com','Read timelines','Publish posts','Track mentions'),
+  Gmail:profile('gmail','https://gmail.com','https://developers.google.com/workspace/gmail/api',googleHelp+'/mail','Find email threads','Prepare drafts','Send messages'),
+  'Google Calendar':profile('google_calendar','https://calendar.google.com','https://developers.google.com/calendar',googleHelp+'/calendar','Find upcoming events','Schedule a review','Update event details'),
+  SendGrid:profile('sendgrid','https://sendgrid.com','https://www.twilio.com/docs/sendgrid','https://support.sendgrid.com','Send transactional email','Use email templates','Track delivery events'),
+  'Microsoft Outlook':profile('microsoft_outlook','https://outlook.com','https://learn.microsoft.com/graph/outlook-mail-concept-overview','https://support.microsoft.com/outlook','Read messages','Prepare replies','Find calendar events'),
+  'Google Drive':profile('google_drive','https://drive.google.com','https://developers.google.com/drive',googleHelp+'/drive','Find files','Create project folders','Share production assets'),
+  'Google Docs':profile('google_docs','https://docs.google.com','https://developers.google.com/docs',googleHelp+'/docs','Read scripts','Create briefs','Update document content'),
+  'Microsoft OneDrive':profile('microsoft_onedrive','https://onedrive.com','https://learn.microsoft.com/onedrive/developer/','https://support.microsoft.com/onedrive','Find project files','Organize folders','Share assets'),
+  Notion:profile('notion','https://www.notion.com','https://developers.notion.com','https://www.notion.com/help','Read project pages','Add notes','Organize database entries'),
+  'Google Sheets':profile('google_sheets','https://sheets.google.com','https://developers.google.com/sheets',googleHelp+'/docs','Read production sheets','Append rows','Update cell values'),
+  Dropbox:profile('dropbox','https://www.dropbox.com','https://www.dropbox.com/developers','https://help.dropbox.com','Find files','Upload deliverables','Create shared links'),
+  HubSpot:profile('hubspot','https://www.hubspot.com','https://developers.hubspot.com','https://knowledge.hubspot.com','Look up contacts','Update deals','Track company records'),
+  Linear:profile('linear_app','https://linear.app','https://linear.app/developers','https://linear.app/docs','Find issues','Create production tasks','Update issue status'),
+  Jira:profile('jira','https://www.atlassian.com/software/jira','https://developer.atlassian.com/cloud/jira/platform/','https://support.atlassian.com/jira-software-cloud/','Browse projects','Create issues','Track milestones'),
+  Todoist:profile('todoist','https://todoist.com','https://developer.todoist.com','https://todoist.com/help','Create tasks','Set deadlines','Complete checklist items'),
+  Salesforce:profile('salesforce_rest_api','https://www.salesforce.com','https://developer.salesforce.com/docs','https://help.salesforce.com','Find accounts','Update leads','Review opportunities'),
+  GitHub:profile('github','https://github.com','https://docs.github.com','https://support.github.com','Review repositories','Track issues','Follow pull requests'),
+  Supabase:profile('supabase','https://supabase.com','https://supabase.com/docs','https://supabase.com/support','Work with database records','Organize storage buckets','Retrieve project assets'),
+  'OpenAI Whisper':profile('openai','https://openai.com','https://platform.openai.com/docs/guides/speech-to-text','https://help.openai.com','Transcribe audio','Translate speech to English','Prepare caption text'),
+  'YouTube Analytics':profile('youtube_analytics_api','https://studio.youtube.com','https://developers.google.com/youtube/analytics',googleHelp+'/youtube','Review watch time','Compare video performance','Analyze audience retention'),
+  Vimeo:profile('vimeo','https://vimeo.com','https://developer.vimeo.com','https://help.vimeo.com','Browse videos','Manage uploads','Share review cuts'),
+  'YouTube Data':profile('youtube_data_api','https://www.youtube.com','https://developers.google.com/youtube/v3',googleHelp+'/youtube','Find channel videos','Manage playlists','Update video metadata'),
+  'Frame.io':profile('frame','https://frame.io','https://developer.frame.io','https://support.frame.io','Organize review assets','Collect comments','Track feedback by timecode'),
+  'Adobe Photoshop':profile(null,'https://www.adobe.com/products/photoshop.html','https://developer.adobe.com/photoshop/',adobeHelp,'Import images as layers','Prepare assets for retouching'),
+  'Adobe After Effects':profile(null,'https://www.adobe.com/products/aftereffects.html','https://developer.adobe.com/after-effects/',adobeHelp,'Import footage','Prepare compositions'),
+  'Adobe Premiere Pro':profile(null,'https://www.adobe.com/products/premiere.html','https://developer.adobe.com/premiere-pro/',adobeHelp,'Organize project bins','Import rendered clips'),
+  'DaVinci Resolve':profile(null,'https://www.blackmagicdesign.com/products/davinciresolve','https://www.blackmagicdesign.com/developer','https://www.blackmagicdesign.com/support','Import footage into the Media Pool','Organize timeline assets'),
+  Figma:profile('figma','https://www.figma.com','https://developers.figma.com','https://help.figma.com','Read design files','Inspect frames','Review comments'),
+  Blender:profile(null,'https://www.blender.org','https://docs.blender.org','https://www.blender.org/support/','Import images as textures','Prepare materials for scenes')
+}

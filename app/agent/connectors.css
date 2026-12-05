@@ -1,0 +1,88 @@
+.cn-page { --sk-pad:clamp(20px,7%,140px); background:#121316 }
+.cn-hero { display:grid; grid-template-columns:0.9fr 1.25fr; align-items:center; gap:4%; padding:38px var(--sk-pad); min-height:clamp(310px,27vw,480px); background:radial-gradient(ellipse at 68% 48%,#231d2a55,transparent 58%) }
+.cn-copy { display:flex; flex-direction:column; align-items:start; align-self:stretch }
+.cn-copy h1 { margin:clamp(12px,2.6vw,48px) 0 16px; font-size:clamp(24px,2vw,34px); line-height:1.04; letter-spacing:-.05em; text-transform:uppercase }
+.cn-copy p { margin:6px 0; display:flex; align-items:center; gap:8px; color:#c7c1cc; font-size:14px; line-height:1.45 }
+.cn-copy svg { color:#dfc4f6; width:15px }
+.cn-copy .sk-create { margin-top:auto; translate:0 4px }
+.cn-network { position:relative; width:100%; aspect-ratio:1.9; pointer-events:none }
+.cn-network>svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#49414e; stroke-dasharray:4 5; stroke-width:1.25 }
+.cn-network>span,.cn-hub { position:absolute; transform:translate(-50%,-50%) }
+.cn-icon { display:inline-grid; flex:none; place-items:center; width:36px; height:36px; background:#28272c; border-radius:9px; font:700 13px/1 system-ui; color:#ece2f8 }
+.cn-icon img { display:block; width:67%; height:67%; object-fit:contain }
+.cn-icon[data-icon=github-icon] img,.cn-icon[data-icon=openai-icon] img { filter:brightness(0) invert(1) }
+.cn-network .cn-icon { border-radius:50%; width:clamp(24px,2vw,36px); height:auto; aspect-ratio:1; background:linear-gradient(145deg,#3b363f,#1f1e23); border:1px solid #49424e; box-shadow:inset 0 1px 3px #ffffff18 }
+.cn-network .cn-icon img { width:52%; height:52%; filter:grayscale(1) brightness(1.35); opacity:.85 }
+.cn-hub { display:grid; place-items:center; left:50%; top:50% }
+.cn-hub img { width:clamp(38px,3.8vw,60px); aspect-ratio:1; border-radius:14px; background:#b777fa; padding:6px; box-shadow:0 2px 3px #0007,0 0 40px #ac60e81a }
+.cn-hub strong { position:absolute; top:calc(100% + 13px); font-size:clamp(14px,1.45vw,24px); text-transform:uppercase; letter-spacing:-.045em }
+.cn-page .sk-controls { background:#121316 }
+.cn-body section { padding-top:32px }
+.cn-body section+section { margin-top:8px }
+.cn-body h2 { font-size:18px }
+.cn-grid,.cn-workflows { display:grid; gap:12px 20px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.cn-workflows { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px }
+.pg .cn-workflows>button { text-align:left; border-radius:14px; padding-bottom:8px; overflow:hidden }
+.cn-workflows strong,.cn-workflows small { display:block; margin:9px 5px 0 }
+.cn-workflows small { margin-top:4px; color:var(--pg-muted) }
+.cn-art { isolation:isolate; display:grid; place-items:center; position:relative; aspect-ratio:1.65; overflow:hidden; border-radius:13px; background:linear-gradient(140deg,#82ccff,#2a60ce) }
+.cn-art>img { width:82%; height:86%; object-fit:cover; transform:rotate(-8deg) translate(-4%,-10%); border:4px solid #faf2e2; box-shadow:0 8px 26px #0004 }
+.cn-art .cn-icon { position:absolute; bottom:10%; right:8%; width:clamp(34px,3.6vw,56px); height:auto; aspect-ratio:1; background:#fff; border-radius:26%; box-shadow:0 6px 14px #0004 }
+.cn-art-1 { background:linear-gradient(120deg,#99b7d9,#b5e3d2) }
+.cn-art-1>img { width:46%; height:115%; border:5px solid #27292d; border-radius:18px; transform:translateY(12%) rotate(5deg) }
+.cn-art-2 { background:linear-gradient(135deg,#3fb4be,#c982c8) }
+.cn-art-2>img { width:54%; height:110%; transform:translateY(8%); border-radius:12px; border:0 }
+.cn-art-3 { background:linear-gradient(135deg,#dfbb64,#b1cfa7) }
+.cn-art-3>img { transform:translate(-5%,10%); border:8px solid #26252b; border-radius:8px }
+.pg .cn-card { display:flex; align-items:center; gap:10px; min-width:0; text-align:left; border-radius:16px; background:#1c1d21; border:1px solid transparent; padding:11px 12px }
+.pg .cn-card:hover { background:#25242b; border-color:#423a48 }
+.cn-card>span { min-width:0; flex:1 }
+.cn-card strong,.cn-card small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.cn-card strong { font-size:14px }
+.cn-card small { margin-top:4px; color:#aaa4b0; font-size:12px }
+.cn-card>i:last-child { display:grid; flex:none; place-items:center; width:30px; height:30px; border-radius:50%; background:#ffffff0b }
+.cn-card>i:last-child svg { width:14px }
+.cn-empty { display:grid; place-content:center; justify-items:center; min-height:clamp(240px,45dvh,500px); gap:12px; color:#aaa6af; font-size:14px }
+.cn-card em { display:inline-block; padding:2px 6px; border-radius:8px; background:#302c36; color:#d5c7e0; font-size:11px; font-weight:500; line-height:1.4; font-style:normal }
+.pg-dialog:has(.cn-profile) { --profile-pad:24px; width:min(640px,calc(100% - 24px)); max-height:calc(100dvh - 24px); border:1px solid #ffffff0f; border-radius:22px; background:#1d1e22 }
+.pg-dialog:has(.cn-profile)>div { padding:var(--profile-pad); position:relative }
+.pg-dialog:has(.cn-profile) header { padding-top:56px; margin:0 0 8px }
+.pg-dialog:has(.cn-profile) h2 { margin:0; font-size:18px }
+.pg-dialog:has(.cn-profile) header button { position:absolute; top:8px; right:8px; width:32px; height:32px; border-radius:50%; padding:0; background:#ffffff0b }
+.cn-profile { display:grid; gap:20px }
+.cn-profile>.cn-icon { position:absolute; left:var(--profile-pad); top:var(--profile-pad); width:40px; height:40px; border-radius:10px }
+.pg-dialog .cn-profile>p { font-size:14px; line-height:1.5; color:#bab7c1 }
+.cn-account-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-bottom:18px; border-bottom:1px solid #ffffff10 }
+.cn-account-actions button { min-height:32px; padding:6px 12px; border-radius:8px; font-size:13px }
+.cn-account-actions .sk-create { display:inline-flex; align-items:center; gap:7px; color:#211228; background:#d7b1f4 }
+.cn-account-actions .sk-create:disabled { opacity:.75 }
+.cn-account-actions button i { width:14px; height:14px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:cn-spin .85s linear infinite }
+@keyframes cn-spin { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce) { .cn-account-actions button i { animation:none } }
+.cn-profile h3 { margin:0; font-size:14px }
+.cn-features { padding:24px clamp(16px,5vw,36px); border-radius:18px; background:#131417; border:1px solid #ffffff0c }
+.cn-features ul { display:grid; gap:10px; list-style:none; margin:18px 0 0; padding:0 }
+.cn-features li,.cn-links a { display:flex; align-items:center; gap:8px; font-size:14px }
+.cn-features svg,.cn-links svg { flex:none; width:15px; height:15px }
+.cn-features svg { color:#b8a9c2 }
+.cn-links>div { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px }
+.cn-links a { padding:7px 10px; border-radius:20px; font-size:12px; background:#302a36; color:#e4c2fc; text-decoration:none }
+.pg-dialog .cn-links a:hover { background:#43374d }
+@media(max-width:480px) { .pg-dialog:has(.cn-profile) { --profile-pad:17px } }
+.cn-dialog,.cn-dialog form,.cn-dialog label { display:grid; gap:12px }
+.cn-dialog label { gap:6px; font-size:13px }
+.cn-dialog form input { width:100% }
+.cn-dialog p { margin:0; line-height:1.55 }
+.cn-dialog small { color:#beb3c6; font-size:12px }
+.cn-dialog code { overflow-wrap:anywhere }
+.cn-dialog .pg-solid { padding:9px 15px }
+.cn-flow-app { display:flex; align-items:center; gap:10px; text-align:left; padding:6px; border-radius:8px }
+.cn-flow-app>svg { margin-left:auto }
+@container(max-width:980px) { .cn-grid,.cn-workflows { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@container(max-width:600px) {
+  .cn-hero { grid-template-columns:1fr; gap:16px; padding-block:22px }
+  .cn-copy h1 { margin:0 0 8px }
+  .cn-copy .sk-create { margin-top:12px }
+  .cn-network { width:min(340px,100%); justify-self:center }
+  .cn-grid { grid-template-columns:1fr }
+}
