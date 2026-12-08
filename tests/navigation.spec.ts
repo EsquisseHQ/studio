@@ -132,11 +132,21 @@ test('pending navigation menus show one badge per destination on desktop and mob
   for (const width of [1280, 320]) {
     await page.setViewportSize({width, height:800})
     await page.goto('/')
-    for (const [name, count] of [['MCP',16], ['Agentic',9], ['Pricing',3], ['Community',5], ['More',6]] as const) {
+    for (const [name, count] of [['MCP',16], ['Agentic',9], ['Pricing',3], ['Community',4], ['More',5]] as const) {
       await page.getByRole('navigation', {name:'Main navigation'}).getByRole('button', {name, exact:true}).press('Enter')
       const menu = page.getByRole('region', {name:name + ' menu'})
       await expect(menu.getByText('WIP', {exact:true})).toHaveCount(count)
-      await expect(menu.locator('a,button')).toHaveCount(name==='Pricing' ? 5 : name==='Agentic' ? 1 : 0)
+      await expect(menu.locator('a,button')).toHaveCount(name==='Pricing' ? 5 : name==='MCP' ? 0 : 1)
+      if (name==='More' || name==='Community') {
+        await menu.getByRole('button',{name:name==='More'?'GitHub':'Our GitHub',exact:true}).click()
+        const dialog = page.getByRole('dialog',{name:'EsquisseHQ / studio'})
+        await expect(dialog.getByRole('link',{name:'Open repository'})).toHaveAttribute('href','https://github.com/EsquisseHQ/studio')
+        if (width===320) await dialog.getByRole('button',{name:'Close GitHub window'}).click()
+        else await page.keyboard.press('Escape')
+        await expect(dialog).toBeHidden()
+        await expect(page.getByRole('button',{name,exact:true})).toBeFocused()
+        continue
+      }
       if (name==='Pricing') {
         await expect(menu.getByRole('link')).toHaveText(['All Model Prices','Image','Video','Audio','Models'])
         await expect(menu.getByRole('link',{name:'All Model Prices'})).toHaveAttribute('href','/pricing?view=all')

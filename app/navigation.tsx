@@ -12,6 +12,7 @@ import { StudiosMenu } from './studios-menu'
 import { PricingMenu } from './pricing-menu'
 import { CommunityMenu } from './community-menu'
 import { MoreMenu } from './more-menu'
+import { GitHubDialog } from './github-dialog'
 import { HeaderActions } from './header-actions'
 import { SearchIcon, StudioSearch } from './studio-search'
 
@@ -35,6 +36,13 @@ export function Navigation() {
   const hoverOpened = useRef(false)
   const searchButton = useRef<HTMLButtonElement>(null)
   const searching = menu === 'search'
+  const github = useRef<HTMLDialogElement>(null)
+  const githubReturn = useRef<HTMLElement | null>(null)
+  function openGitHub() {
+    githubReturn.current = trigger.current
+    setMenu('')
+    github.current?.showModal()
+  }
   function closeSearch() {
     setMenu('')
     requestAnimationFrame(() => searchButton.current?.focus())
@@ -65,7 +73,7 @@ export function Navigation() {
     document.addEventListener('keydown', escape)
     return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape) }
   }, [menu, searching])
-  return <header className="mast" data-menu-open={Boolean(menu)}><div className="mast-inner">
+  return <><header className="mast" data-menu-open={Boolean(menu)}><div className="mast-inner">
     <a className="brand" href="/" aria-label="Esquisse home"><img src="/esquisse-logo.png" alt="" /></a>
     <nav aria-label="Main navigation" ref={nav}>
       <div className={'nav-item home-item' + (path === '/' ? ' selected' : '')}>
@@ -109,7 +117,7 @@ export function Navigation() {
             <section hidden={!expanded} inert={!expanded} id={panelId}
               onClick={e => { if ((e.target as Element).closest('a')) setMenu('') }}
               className="image-menu" aria-label={label + ' menu'}>
-              <Menu />
+              <Menu onOpenGitHub={openGitHub} />
             </section>
           </div>
         })}
@@ -119,5 +127,5 @@ export function Navigation() {
         {searching && <StudioSearch close={closeSearch} />}
       </div>
     </nav><HeaderActions />
-  </div></header>
+  </div></header><GitHubDialog ref={github} onClose={()=>githubReturn.current?.focus()} /></>
 }

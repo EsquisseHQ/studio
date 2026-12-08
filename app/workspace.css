@@ -184,6 +184,22 @@ audio {width:100%;height:36px;margin-top:20px}
 .image-modes, .image-menu-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
 .image-modes a, .image-mode-pending { min-width:0; border-radius:10px; text-align:center; padding:3px }
 .image-mode-pending { color:var(--muted) }
+.github-card,.github-shortcut { cursor:pointer; font:inherit; color:inherit; border:0; background:transparent }
+.github-card { min-width:0; padding:3px; border-radius:10px }
+.github-shortcut { padding:0 }
+.github-card:hover,.github-card:focus-visible { background:#301738 }
+.github-shortcut:hover { text-decoration:underline }
+.github-dialog { width:min(390px,calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:0; color:var(--text); background:var(--panel,#211e25); border:1px solid var(--edge); border-radius:16px; box-shadow:0 20px 70px #0008 }
+.github-dialog::backdrop { background:#07060bc9 }
+.github-dialog > div { padding:22px }
+.github-dialog header,.github-dialog footer { display:flex; align-items:center; gap:18px }
+.github-dialog header { justify-content:space-between }
+.github-dialog header img { background:#fff; border-radius:8px; padding:4px }
+.github-dialog header button { cursor:pointer; color:inherit; background:transparent; border:0; padding:4px 8px; font-size:22px }
+.github-dialog h2 { margin:16px 0 6px; font-size:22px }
+.github-dialog p { margin:0 0 18px; color:var(--muted) }
+.github-primary { display:inline-block; padding:9px 14px; border-radius:8px; background:#e4c9ff; color:#21102f; font-weight:650 }
+.github-dialog footer { margin-top:20px; padding-top:14px; border-top:1px solid var(--edge); font-size:14px }
 .image-mode-pending img { opacity:.65 }
 .image-pending-features { list-style:none; margin:0; padding:0 }
 .image-pending-features li { display:flex; align-items:center; gap:8px; padding:9px 8px; color:var(--muted) }
