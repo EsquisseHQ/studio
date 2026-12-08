@@ -10,6 +10,12 @@ Esquisse is an open-source web studio for generative media, starting with images
 
 Read our commitments on pricing, billing, cancellation and fair compensation in the [business principles](BUSINESS_PRINCIPLES.md).
 
+**Pricing → Image and Video** compares Studio and API rates from seven selected platforms. Open a model configuration to see each source, billing unit and verification time. Each verified pay-per-use USD rate counts once in its channel for 24 hours. For supported subscriptions, the summary selects the individual annual plan with the lowest monthly commitment among those with a verified image or credit allowance for the configuration. Open the platform to compare the eligible tiers. Estimates assume full use of the allowance and stay outside the pay-per-use average. Video configurations compare five seconds at 16:9. Editing uses five seconds of source footage and five seconds of output. Draft prices cover the preview. Missing rates are marked “Price not found”.
+
+Run `python scripts/collect-image-prices.py` from the repository root to refresh the local snapshot. The script reads public pricing documents and catalogs, writes verification records under `.esquisse/price-evidence/`, and preserves the previous timestamp when a source fails. The fal model pages publish resolution adjustments and token billing terms.
+
+The **Image price panel** GitHub workflow schedules a collection every six hours and retains evidence artifacts for 90 days. To serve the feed after publication review, enable the repository variable `PUBLISH_IMAGE_PRICE_FEED=true` and set `ESQUISSE_IMAGE_PRICE_FEED=github` on the web service. The data branch is `image-prices`. Local previews read the snapshot from disk on each pricing request.
+
 ![Image Studio with its prompt composer, reference and element pickers, model settings and upfront quote](.github/image-studio-demo.png)
 
 In Image Studio, **Filter** narrows the gallery by source, model, date range, favorites or downloads. Open **View** to switch between square tiles and masonry, group renders by date or adjust card size up to one image per row. The studio remembers your view settings in this browser.

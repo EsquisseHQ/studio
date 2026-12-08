@@ -1,5 +1,5 @@
-import { PendingCard, PendingList, WipBadge } from './pending-menu'
-import { fluxPrice } from '../lib/catalog'
+import { PendingList, WipBadge } from './pending-menu'
+import { nanoFeeCents, nanoRoutes } from '../lib/nano-routes'
 import { money } from '../lib/types'
 
 export const pricingCategories = [
@@ -10,18 +10,22 @@ export const pricingCategories = [
 ] as const
 
 export function PricingMenu() {
+  const cost = nanoRoutes['nano-rendergrid'].standardCents
   return <>
-    <div className="image-modes pricing-modes">{pricingCategories.map(category =>
-      <PendingCard key={category.id} name={category.name}>
+    <div className="image-modes pricing-modes">
+      <a className="pricing-overview" href="/pricing?view=all"><strong>All Model Prices</strong></a>
+      {pricingCategories.map(category =>
+      <a key={category.id} href={'/pricing?category=' + category.id}>
         <img src={'/studies/' + category.art + '.webp'} alt="" loading="lazy" />
-      </PendingCard>)}</div>
+        <strong>{category.name}</strong>
+      </a>)}</div>
     <div className="image-menu-columns pricing-shortcuts">
       <PendingList names={['Compare Models', 'Cheapest Models']} />
       <div className="pricing-ticket">
-        <strong>Price Breakdown <WipBadge /></strong><small>FLUX · 1 square image</small>
-        <span>Provider <b>{fluxPrice}</b></span>
-        <span>Esquisse collects <b>{money(0,'USD')}</b></span>
-        <span className="ticket-total">You pay <b>{fluxPrice}</b></span>
+        <strong>Price Breakdown <WipBadge /></strong><small>Nano Banana Pro · 1K · 1:1</small>
+        <span>Provider <b>{money(cost,'USD')}</b></span>
+        <span>Esquisse collects <b>{money(nanoFeeCents,'USD')}</b></span>
+        <span className="ticket-total">You pay <b>{money(cost+nanoFeeCents,'USD')}</b></span>
       </div>
     </div>
   </>

@@ -21,7 +21,7 @@ test('all nine local pilot models generate, edit and replay private batches', as
     const ref = {id:randomUUID(),kind:'Image' as const,name:'Sample',digest:createHash('sha256').update(image).digest('hex')}
     for (const id of falIds) for (const edit of [false,true]) {
       const model = falModels[id]
-      const quote = quoteFor('1:1',id,'webp',edit ? [ref] : [],{...defaults,count:2},owner)
+      const quote = quoteFor('1:1',id,'webp',edit ? [ref] : [],{...defaults,resolution:id==='seedream-5.5'?'2K':defaults.resolution,count:2},owner)
       let submissions = 0
       global.fetch = async (url, init) => {
         submissions++
@@ -44,7 +44,7 @@ test('all nine local pilot models generate, edit and replay private batches', as
       expect((await sharp(imageFor(result.id)).metadata()).format).toBe('webp')
       expect(await generate(quote.id,'Test image',edit ? [b64] : [])).toEqual(result)
       expect(submissions).toBe(1)
-      if (id === 'seedream-5.5') expect(quote.totalCents).toBeCloseTo(edit ? 8.4 : 6)
+      if (id === 'seedream-5.5') expect(quote.totalCents).toBeCloseTo(edit ? 12.9 : 10.5)
       if (model.family === 'gpt') expect(quote.totalCents).toBeNull()
     }
     expect(() => quoteFor('1:1','nano-banana-2-lite','png',[],{...defaults,resolution:'4K'})).toThrow('settings')

@@ -1,25 +1,26 @@
 import { Navigation } from '../navigation'
 import { pricingCategories } from '../pricing-menu'
-import { fluxPrice, fluxProviderCents, models, trialFeeCents } from '../../lib/catalog'
 import { languageModels, playgroundUrl } from '../../lib/language-models'
 import { nanoFeeCents, nanoRoutes } from '../../lib/nano-routes'
 import { falEndpoint, isFalModel } from '../../lib/fal-models'
 import { apiMarkupCents } from '../../lib/api-store'
 import { money } from '../../lib/types'
+import { loadImageMarket } from '../../lib/image-market-server'
+import { Comparison } from './comparison'
+import { comparisonRows, offersChecked, pricingModels, tokenComparisonRows } from '../../lib/price-comparison'
 
 export const metadata = {title:'Pricing · Esquisse'}
 type Category = typeof pricingCategories[number]['id']
 
 function PriceBreakdown() {
-  return <section className="quote-example"><div><small>FLUX 1.1 [pro] · 1024 × 1024 · USD</small>
+  const cost = nanoRoutes['nano-rendergrid'].standardCents
+  return <section className="quote-example"><div><small>Nano Banana Pro · 1K · 1:1 · USD</small>
     <h2>One square image</h2>
-    <p>Your BFL account pays the provider. Esquisse collects {money(0,'USD')} during the trial.</p>
-    <a className="quiet-link" href="/image?model=flux">Open FLUX in Image Studio</a></div>
-    <dl><div><dt>Estimated provider cost</dt><dd>{fluxPrice}</dd></div>
-      <div><dt>Esquisse collects</dt><dd>{money(0,'USD')}</dd></div>
-      <div className="total"><dt>You pay before tax</dt><dd>{fluxPrice}</dd></div>
-      <div><dt>Simulated studio fee</dt><dd>{money(trialFeeCents,'USD')}</dd></div>
-      <div><dt>Example total with simulated fee</dt><dd>{money(fluxProviderCents + trialFeeCents,'USD')}</dd></div></dl>
+    <p>Studio pricing through Rendergrid.</p>
+    <a className="quiet-link" href="/image?model=nano-rendergrid">Open Nano Banana Pro in Image Studio</a></div>
+    <dl><div><dt>Provider cost</dt><dd>{money(cost,'USD')}</dd></div>
+      <div><dt>Esquisse collects</dt><dd>{money(nanoFeeCents,'USD')}</dd></div>
+      <div className="total"><dt>You pay before tax</dt><dd>{money(cost+nanoFeeCents,'USD')}</dd></div></dl>
   </section>
 }
 
@@ -46,7 +47,7 @@ function CategoryPrices({category, cheapest}: {category:Category; cheapest:boole
         <th scope="row"><a href={playgroundUrl(model.id)}>{model.name}</a></th><td>{model.provider}</td><td>Pending</td>
       </tr>)}</tbody></table></div>
   </>
-  const entries = models.filter(model => model.medium === category)
+  const entries = pricingModels.filter(model => model.medium === category)
   const liveRates = entries.flatMap(model => 'providerUsdCents' in model && typeof model.providerUsdCents === 'number'
     ? [{model,cents:model.providerUsdCents}] : []).sort((a,b) => a.cents - b.cents).map(entry => entry.model)
   const listed = cheapest ? liveRates : entries
@@ -65,18 +66,26 @@ function CategoryPrices({category, cheapest}: {category:Category; cheapest:boole
   </>
 }
 
-export default async function Pricing({searchParams}: {searchParams: Promise<{category?: string; view?: string}>}) {
+export default async function Pricing({searchParams}: {searchParams: Promise<{category?: string; view?: string; channel?:string}>}) {
   const params = await searchParams
   const category = pricingCategories.find(entry => entry.id === params.category)?.id ?? 'image'
   const cheapest = params.view === 'cheapest'
   const breakdown = params.view === 'breakdown'
+  if (!cheapest && !breakdown) {
+    const channel = params.channel === 'api' ? 'api' : 'studio'
+    const selected = params.view === 'all' || !params.category ? 'all' : category
+    return <><Navigation/><main className="workspace directory">
+      <div className="page-head"><h1>{selected==='all' ? 'All Model Prices' : pricingCategories.find(c=>c.id===selected)?.name+' Prices'}</h1></div>
+      <Comparison rows={comparisonRows(channel,apiMarkupCents(),await loadImageMarket())} tokenModels={selected==='all' || selected==='models' ? tokenComparisonRows() : []} category={selected} channel={channel} checked={offersChecked}/>
+    </main></>
+  }
   return <><Navigation/><main className="workspace directory">
-    <div className="page-head"><h1>{cheapest ? 'Cheapest Models' : breakdown ? 'Price Breakdown' : 'Studio Pricing'}</h1></div>
-    {!breakdown && <nav className="section-tabs" aria-label="Pricing category">{pricingCategories.map(entry =>
+    <div className="page-head"><h1>{cheapest ? 'Cheapest Models' : 'Price Breakdown'}</h1></div>
+    {!breakdown && <nav className="section-tabs" aria-label="Pricing category">
+      {pricingCategories.map(entry =>
       <a key={entry.id} aria-current={category === entry.id ? 'page' : undefined}
         href={'/pricing?category=' + entry.id + (cheapest ? '&view=cheapest' : '')}>{entry.name}</a>)}</nav>}
-    {(breakdown || (!cheapest && category === 'image')) && <PriceBreakdown />}
-    {(breakdown || (!cheapest && category === 'image')) && <NanoPricing />}
+    {breakdown && <><PriceBreakdown /><NanoPricing /></>}
     {!breakdown && <CategoryPrices category={category} cheapest={cheapest} />}
   </main></>
 }

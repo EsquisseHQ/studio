@@ -1,4 +1,9 @@
 import { expect, test } from '@playwright/test'
+import { panelOffers, localMarket } from '../lib/image-market'
+import { imageCapabilities } from '../lib/image-settings'
+import { marketTokenRates } from '../lib/price-comparison'
+import videoResolutions from '../lib/video-price-configs.json'
+import { videoModels } from '../app/video/video-models'
 
 test('the navigation blends back into the header on a second click or Escape', async ({page}) => {
   await page.goto('/')
@@ -127,11 +132,15 @@ test('pending navigation menus show one badge per destination on desktop and mob
   for (const width of [1280, 320]) {
     await page.setViewportSize({width, height:800})
     await page.goto('/')
-    for (const [name, count] of [['MCP',16], ['Agentic',9], ['Pricing',7], ['Community',5], ['More',6]] as const) {
+    for (const [name, count] of [['MCP',16], ['Agentic',9], ['Pricing',3], ['Community',5], ['More',6]] as const) {
       await page.getByRole('navigation', {name:'Main navigation'}).getByRole('button', {name, exact:true}).press('Enter')
       const menu = page.getByRole('region', {name:name + ' menu'})
       await expect(menu.getByText('WIP', {exact:true})).toHaveCount(count)
-      await expect(menu.locator('a,button')).toHaveCount(name==='Agentic' ? 1 : 0)
+      await expect(menu.locator('a,button')).toHaveCount(name==='Pricing' ? 5 : name==='Agentic' ? 1 : 0)
+      if (name==='Pricing') {
+        await expect(menu.getByRole('link')).toHaveText(['All Model Prices','Image','Video','Audio','Models'])
+        await expect(menu.getByRole('link',{name:'All Model Prices'})).toHaveAttribute('href','/pricing?view=all')
+      }
       if (name==='Agentic') await expect(menu.getByRole('link',{name:'Régie'})).toHaveAttribute('href','/agent')
       await page.keyboard.press('Escape')
     }
@@ -284,17 +293,119 @@ test('catalog discovery, comparison and pricing lead to the selected image model
   await expect(page.getByRole('cell',{name:'WAV',exact:true})).toBeVisible()
   await page.goto('/pricing?view=breakdown')
   await expect(page.getByText('You pay before tax')).toBeVisible()
-  await page.getByRole('link',{name:'Open FLUX in Image Studio'}).click()
-  await expect(page.getByRole('button', {name: /^Model: /})).toHaveText(/FLUX/)
+  await page.getByRole('link',{name:'Open Nano Banana Pro in Image Studio'}).click()
+  await expect(page).toHaveURL(/model=nano-rendergrid/)
+})
+
+test('Market token averages count comparable platforms independently for each rate', () => {
+  expect(marketTokenRates([{rates:[0,8,null,null]}, {rates:[2,12,0.2,null]}])).toEqual([
+    {mean:1,count:2}, {mean:10,count:2}, {mean:0.2,count:1}, {mean:null,count:0}
+  ])
 })
 
 test('Pricing opens category rates, comparison and lowest live rates', async ({page}) => {
   for (const width of [1280, 320]) {
     await page.setViewportSize({width, height:800})
     await page.goto('/pricing?category=models')
-    await expect(page.getByRole('row', {name:/Claude Opus/})).toContainText('Pending')
+    const modelTable = page.getByRole('table',{name:'Models price comparison'})
+    await expect(modelTable.getByRole('columnheader')).toHaveText(['Model','Market average','Esquisse price','Platforms','Difference','Supplier','Supplier cost','Gross margin','Input','Output','Cached input','Weighted average input'])
+    const deepseek = modelTable.getByRole('row').filter({hasText:'DeepSeek V4.1 Flash 1017'})
+    await expect(deepseek).toContainText('$0.001')
+    await expect(deepseek).toContainText('$0.012')
+    await expect(deepseek.getByRole('rowheader')).toHaveText('DeepSeek V4.1 Flash 1017')
+    const rates = deepseek.locator('td:nth-child(n+2):nth-child(-n+5)')
+    await expect(rates).toHaveText(['$0.02','$0.20','$0.001','$0.012'])
+    const ergo = modelTable.getByRole('row').filter({hasText:'Amazon Ergo'})
+    await expect(ergo.getByRole('cell').first()).toHaveText('—')
+    await expect(page.getByRole('combobox',{name:'Show rates'})).toHaveCount(0)
+    await expect(modelTable.getByRole('columnheader',{name:'Platforms'})).toHaveCSS('text-align','center')
+    await expect(deepseek.getByRole('button',{name:/Compare platform/}).locator('..')).toHaveCSS('text-align','center')
+    await expect(deepseek.getByRole('button',{name:'Unpublished'})).toBeVisible()
+    await deepseek.getByRole('button',{name:/Compare platform/}).click()
+    const ratesDialog = page.getByRole('dialog',{name:'DeepSeek V4.1 Flash 1017'})
+    await expect(ratesDialog.getByRole('row',{name:/Cached input/})).toContainText('$0.006')
+    await expect(ratesDialog.getByText('Esquisse price details')).toContainText('Unpublished')
+    await page.keyboard.press('Escape')
+    await expect(ratesDialog).toBeHidden()
+    await page.getByRole('button',{name:'Pricing',exact:true}).press('Enter')
+    await page.getByRole('region',{name:'Pricing menu'}).getByRole('link',{name:'All Model Prices'}).click()
+    await expect(page.getByRole('heading',{level:1})).toHaveText('All Model Prices')
+    await expect(page.locator('main h2')).toHaveText(['Image','Video','Audio','Models'])
+    await expect(page.getByRole('button',{name:/^Nano Banana 2\s+1 image · 1K/})).toBeVisible()
+    await expect(page.getByRole('button',{name:/^Nano Banana 2.*0\.5K/})).toBeHidden()
+    await page.getByRole('searchbox',{name:'Search model prices'}).fill('4K')
+    await expect(page.getByRole('button',{name:/^Nano Banana Pro.*4K/})).toBeVisible()
+    await page.getByRole('searchbox',{name:'Search model prices'}).fill('nano banana pro')
+    const primary = page.getByRole('button',{name:/^Nano Banana Pro.*1K/})
+    const config = page.getByRole('button',{name:/^Nano Banana Pro.*2K/})
+    await expect(page.locator('.pc-row:visible')).toHaveCount(1)
+    await expect(config).toBeHidden()
+    await primary.press('Enter')
+    await expect(page.locator('.pc-row:visible')).toHaveCount(3)
+    await expect(primary.locator('.pc-model-mark')).toHaveCSS('width','20px')
+    await expect(config.locator('.pc-model-mark')).toHaveCount(0)
+    await expect(config).toContainText('2K · 1:1')
+    await expect(page.getByRole('button',{name:/^Nano Banana Pro.*4K/})).toContainText('4K · 1:1')
+    await primary.click()
+    await expect(config).toBeHidden()
+    await primary.click()
+    const table = page.getByRole('table',{name:'Image price comparison'})
+    const priceCell = table.locator('.pc-row').filter({has:config}).locator('.pc-price')
+    await expect(priceCell).toHaveCSS('text-align','right')
+    if (width > 850) {
+      await expect(table.getByRole('columnheader')).toHaveText(['Model / configuration','Esquisse price','Market average','Platforms','Difference','Supplier','Supplier cost','Gross margin'])
+    } else {
+      await expect(table.getByRole('columnheader',{name:'Platforms'})).toHaveCount(0)
+    }
+    const compare = page.locator('.pc-row').filter({has:config}).getByRole('button',{name:width > 850 ? /Compare prices across 7 platforms/ : /View price details/})
+    await expect(compare.locator('svg')).toBeVisible()
+    await compare.click()
+    const dialog = page.getByRole('dialog',{name:'Nano Banana Pro'})
+    await expect(dialog.getByRole('heading',{name:'Platforms (7)'})).toBeVisible()
+    await expect(dialog.getByText(/^\d of 7 included in the average$/)).toBeVisible()
+    const ranked = dialog.locator('.pc-dialog-body > .pc-offer > summary')
+    await expect(ranked).toHaveCount(7)
+    for (const name of ['fal','WaveSpeed','Krea','OpenArt','Sume','Higgsfield','Kie AI']) {
+      await expect(ranked.filter({hasText:name})).toHaveCount(1)
+    }
+    await expect.poll(()=>ranked.locator('img').evaluateAll(imgs=>imgs.filter(img=>(img as HTMLImageElement).naturalWidth>0).length)).toBe(7)
+    const higgs = dialog.locator('summary').filter({hasText:'Higgsfield'})
+    await higgs.click()
+    if (await higgs.locator('.pc-offer-plan').count()) {
+      const plans = dialog.getByRole('table',{name:'Higgsfield individual annual plans'})
+      await expect(plans.getByRole('row').nth(1)).toContainText('Starter')
+      await expect(plans.getByRole('row').filter({hasText:'Ultra'}).first()).toBeVisible()
+    }
+    await higgs.click()
+    await dialog.getByText('Esquisse price details').click()
+    await expect(dialog.locator('dl')).toContainText('Supplier cost$0.04')
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await page.getByRole('navigation',{name:'Pricing channel'}).getByRole('link',{name:'API',exact:true}).click()
+    await expect(page.locator('main h2')).toHaveText(['Image','Video','Audio','Models'])
+    const seedream = page.getByRole('table',{name:'Image price comparison'}).getByRole('row').filter({hasText:'Seedream 5.5'}).first()
+    await expect(seedream.locator('.pc-price')).toHaveText('Unpublished')
+    if (width > 850) {
+      await expect(seedream.getByRole('cell',{name:'fal',exact:true})).toBeVisible()
+      await expect(seedream.getByRole('cell',{name:'$0.03',exact:true}).last()).toBeVisible()
+    }
+    await primary.click()
+    await config.click()
+    await expect(dialog.locator('summary').filter({hasText:'Kie AI'})).toBeVisible()
+    await dialog.getByText('Esquisse price details').click()
+    await expect(dialog).toContainText('$0.06')
+    await expect(dialog.locator('dl')).toContainText('33.3%')
+    await dialog.getByRole('button',{name:'Close price details'}).click()
+    const categoryTabs = page.getByRole('navigation',{name:'Pricing category'})
+    for (const name of ['Audio','Models']) {
+      await categoryTabs.getByRole('link',{name,exact:true}).click()
+      await expect(page).toHaveURL(new RegExp('category='+name.toLowerCase()+'&channel=api'))
+      await expect(page.locator('main h2')).toHaveText([name])
+      await expect(page.getByRole('table',{name:name+' price comparison'})).toBeVisible()
+    }
     await page.goto('/pricing?view=cheapest')
-    await expect(page.getByRole('table')).toContainText('FLUX')
+    await expect(page.getByRole('table')).toContainText('Nano Banana Pro')
+    await expect(page.locator('main')).not.toContainText(/Esquisse Demo|FLUX 1\.1/)
     await page.getByRole('navigation', {name:'Pricing category'}).getByRole('link', {name:'Video'}).click()
     await expect(page.getByText('Live generation rates for this category are pending.')).toBeVisible()
     await page.goto('/models?view=compare')
@@ -375,5 +486,65 @@ test('model search keeps categories beside results and counts matches while typi
     await expect(search.getByRole('link', {name:/Claude Opus/})).toBeInViewport()
     await search.getByRole('searchbox').press('Enter')
     await expect(page).toHaveURL(/playground\?model=claude-opus$/)
+  }
+})
+
+test('image panel uses fresh unit quotes separately for Studio and API', () => {
+  const checked = Date.parse(localMarket.Krea.checked)
+  const offers = (channel:'studio'|'api', time:number) => panelOffers(localMarket,'nano-banana-pro','2K',channel,time)
+  const studio = offers('studio',checked).find(o=>o.name==='Krea')!
+  const api = offers('api',checked).find(o=>o.name==='Krea')!
+  expect(studio.cents).toBeNull()
+  expect(studio.display).toContain('credits')
+  expect(api.cents).toBeGreaterThan(0)
+  expect(api.url).toContain('/api-reference/')
+  const stale = offers('api',checked+86_400_001).find(o=>o.name==='Krea')!
+  expect(stale.cents).toBeNull()
+  expect(stale.checked).toBe(api.checked)
+  const planOffer = (time:number) => panelOffers(localMarket,'nano-banana-pro','1K','studio',time).find(o=>o.name==='Krea')!
+  expect(planOffer(checked).planCents).toBeGreaterThan(0)
+  expect(planOffer(checked).cents).toBeNull()
+  expect(planOffer(checked+86_400_001).planCents).toBeUndefined()
+  expect(planOffer(checked+86_400_001).planOptions).toBeUndefined()
+  const options = planOffer(checked).planOptions!
+  expect(options.length).toBeGreaterThan(1)
+  expect(options[0].monthlyUsd).toBe(Math.min(...options.map(opt=>opt.monthlyUsd)))
+  expect(planOffer(checked).planCents).toBe(options[0].imageCents)
+  expect(api.planCents).toBeUndefined()
+})
+
+test('every commercial image configuration has a comparable market quote in both channels', () => {
+  const rows = Object.values(localMarket).flatMap(source=>source.rows)
+  for (const [model,sizes] of Object.entries(imageCapabilities)) {
+    if (model === 'demo') continue
+    for (const size of sizes.resolution) {
+      for (const channel of ['studio','api'] as const) {
+        expect(rows.some(r=>r.model===model && r.size===size && r.channels.includes(channel) && r.cents!==null),
+          model+' '+size+' '+channel).toBe(true)
+      }
+    }
+  }
+})
+
+test('video pricing covers every configured clip in Studio and API', async ({page}) => {
+  expect(Object.keys(videoResolutions)).toEqual(videoModels.map(model=>model.name))
+  const checked = Math.max(...Object.entries(localMarket).filter(([key])=>key.startsWith('video/')).map(([,entry])=>Date.parse(entry.checked)))
+  for (const channel of ['studio','api'] as const) {
+    for (const [model,sizes] of Object.entries(videoResolutions)) {
+      for (const size of sizes) {
+        const offers = panelOffers(localMarket,model,size,channel,checked,'video')
+        expect(offers).toHaveLength(7)
+        expect(offers.some(o=>o.cents!==null),model+' '+size+' '+channel).toBe(true)
+      }
+    }
+    await page.goto('/pricing?category=video&channel='+channel)
+    const table = page.getByRole('table',{name:'Video price comparison'})
+    await expect(table.getByRole('rowheader')).toHaveCount(videoModels.length)
+    await expect(table).not.toContainText('Motion Studies')
+    const edit = table.getByRole('row').filter({hasText:'Gemini Omni Flash 1.2 Edit'})
+    await expect(edit).toContainText('5 s source → 5 s output · 720p · 16:9')
+    await edit.getByRole('button',{name:/View price details/}).click()
+    await expect(page.getByRole('dialog')).toContainText('Platforms (7)')
+    await page.keyboard.press('Escape')
   }
 })

@@ -36,7 +36,9 @@ export function falPrice(id: FalModelId, resolution: string, ratio: string, refe
     return resolution === '4K' ? 16 : resolution === '2K' ? 12 : resolution === '0.5K' ? 6 : 8
   if (id === 'seedream-5.5') {
     const {width,height} = falDimensions(ratio,resolution)
-    return (width * height > 2_610_000 ? 4.05 : 3) + 1.2 * references
+    const pixels = width * height
+    const outputCents = pixels <= 2_601_123 ? 3 : pixels <= 4_624_220 ? 5.25 : 11.85
+    return outputCents + 1.2 * references
   }
   return null
 }

@@ -5,7 +5,7 @@ import { SearchIcon } from '../studio-search'
 import { VideoIcon } from './video-media'
 import { videoModels, videoSeries, type VideoModel } from './video-models'
 
-function SeriesMark({series}: {series:VideoModel['series']}) {
+export function SeriesMark({series}: {series:VideoModel['series']}) {
   const creator = series === 'Seedance' ? 'bytedance' : series === 'Gemini Omni Flash' ? 'google' : null
   const paths = {MAGI:'M6 4h12v4l-5 4 5 4v4H6v-4l5-4-5-4z',
     Kling:'m6 11 5-5a4 4 0 0 1 6 6l-5 5 M18 13l-5 5a4 4 0 0 1-6-6l5-5',

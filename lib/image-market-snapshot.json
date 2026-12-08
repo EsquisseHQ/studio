@@ -1,0 +1,3389 @@
+{
+  "Sume": {
+    "checked": "2026-12-08T11:36:46+00:00",
+    "rows": [
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 1.317,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 2.457,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 4.449,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 1.317,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 2.457,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 4.449,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 4.347,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 8.109,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 14.682,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 4.347,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 8.109,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 14.682,
+        "display": null,
+        "terms": "Medium quality. Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 2.0,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1.5K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 2.0,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 3.5,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 3.36,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 5.04,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 11.34,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 12.15,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 12.15,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 21.6,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      },
+      {
+        "model": "nano-banana",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 3.51,
+        "display": null,
+        "terms": "Standard metered workspace rate. Studio and API spend the same USD balance."
+      }
+    ]
+  },
+  "Kie AI": {
+    "checked": "2026-12-08T11:36:49+00:00",
+    "rows": [
+      {
+        "model": "nano-banana-2.1",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 4.5,
+        "display": null,
+        "terms": "9 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 3.0,
+        "display": null,
+        "terms": "6 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 2.0,
+        "display": null,
+        "terms": "4 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-2-lite",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 2.0,
+        "display": null,
+        "terms": "4 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 9.0,
+        "display": null,
+        "terms": "18 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 6.0,
+        "display": null,
+        "terms": "12 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 4.0,
+        "display": null,
+        "terms": "8 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 9.0,
+        "display": null,
+        "terms": "18.0 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 9.0,
+        "display": null,
+        "terms": "18.0 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 12.0,
+        "display": null,
+        "terms": "24.0 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "nano-banana",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 2.0,
+        "display": null,
+        "terms": "4.0 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-6?model=gpt-image-2-6%2Fsunburst-text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Image output costs $27 per million tokens. Input is billed separately."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-6?model=gpt-image-2-6%2Fsunburst-text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Image output costs $27 per million tokens. Input is billed separately."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-6?model=gpt-image-2-6%2Fsunburst-text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Image output costs $27 per million tokens. Input is billed separately."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-6?model=gpt-image-2-6%2Fflare-text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Image output costs $27 per million tokens. Input is billed separately."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-6?model=gpt-image-2-6%2Fflare-text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Image output costs $27 per million tokens. Input is billed separately."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-6?model=gpt-image-2-6%2Fflare-text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Image output costs $27 per million tokens. Input is billed separately."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-5?model=gpt-image-2-5-sunburst-text-to-image",
+        "cents": null,
+        "display": "$0.08 / image",
+        "terms": "Kie publishes a flat resolution rate. The quality setting for this endpoint is unspecified, so it is excluded from the Medium average."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-5?model=gpt-image-2-5-sunburst-text-to-image",
+        "cents": null,
+        "display": "$0.05 / image",
+        "terms": "Kie publishes a flat resolution rate. The quality setting for this endpoint is unspecified, so it is excluded from the Medium average."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-5?model=gpt-image-2-5-sunburst-text-to-image",
+        "cents": null,
+        "display": "$0.03 / image",
+        "terms": "Kie publishes a flat resolution rate. The quality setting for this endpoint is unspecified, so it is excluded from the Medium average."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-5",
+        "cents": null,
+        "display": "$0.08 / image",
+        "terms": "Kie publishes a flat resolution rate. The quality setting for this endpoint is unspecified, so it is excluded from the Medium average."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-5",
+        "cents": null,
+        "display": "$0.05 / image",
+        "terms": "Kie publishes a flat resolution rate. The quality setting for this endpoint is unspecified, so it is excluded from the Medium average."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gpt-image-2-5",
+        "cents": null,
+        "display": "$0.03 / image",
+        "terms": "Kie publishes a flat resolution rate. The quality setting for this endpoint is unspecified, so it is excluded from the Medium average."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 3.15,
+        "display": null,
+        "terms": "6.3 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1.5K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 1.8,
+        "display": null,
+        "terms": "3.6 credits per image at the published USD rate. Playground and API use Kie credits."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/pricing",
+        "cents": 1.8,
+        "display": null,
+        "terms": "3.6 credits per image at the published USD rate. Playground and API use Kie credits."
+      }
+    ]
+  },
+  "Higgsfield": {
+    "checked": "2026-12-08T11:36:51+00:00",
+    "rows": [
+      {
+        "model": "seedream-5.5",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/best-platform-to-access-seedream-5-8f9c59",
+        "cents": null,
+        "display": null,
+        "terms": "2.5 credits per image. The model guide confirms access on the listed tiers. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Plus (1,200 credits) · annual",
+        "planCents": 6.25,
+        "planOptions": [
+          {
+            "name": "Plus (1,200 credits)",
+            "monthlyUsd": 30.0,
+            "imageCents": 6.25
+          },
+          {
+            "name": "Ultra (3,000 credits)",
+            "monthlyUsd": 45.0,
+            "imageCents": 3.75
+          },
+          {
+            "name": "Ultra (6,000 credits)",
+            "monthlyUsd": 80.0,
+            "imageCents": 3.3333333333333335
+          },
+          {
+            "name": "Ultra (9,000 credits)",
+            "monthlyUsd": 115.0,
+            "imageCents": 3.1944444444444446
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1.5K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/best-platform-to-access-seedream-5-8f9c59",
+        "cents": null,
+        "display": null,
+        "terms": "2.5 credits per image. The model guide confirms access on the listed tiers. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Plus (1,200 credits) · annual",
+        "planCents": 6.25,
+        "planOptions": [
+          {
+            "name": "Plus (1,200 credits)",
+            "monthlyUsd": 30.0,
+            "imageCents": 6.25
+          },
+          {
+            "name": "Ultra (3,000 credits)",
+            "monthlyUsd": 45.0,
+            "imageCents": 3.75
+          },
+          {
+            "name": "Ultra (6,000 credits)",
+            "monthlyUsd": 80.0,
+            "imageCents": 3.3333333333333335
+          },
+          {
+            "name": "Ultra (9,000 credits)",
+            "monthlyUsd": 115.0,
+            "imageCents": 3.1944444444444446
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/best-platform-to-access-seedream-5-8f9c59",
+        "cents": null,
+        "display": null,
+        "terms": "3.5 credits per image. The model guide confirms access on the listed tiers. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Plus (1,200 credits) · annual",
+        "planCents": 8.75,
+        "planOptions": [
+          {
+            "name": "Plus (1,200 credits)",
+            "monthlyUsd": 30.0,
+            "imageCents": 8.75
+          },
+          {
+            "name": "Ultra (3,000 credits)",
+            "monthlyUsd": 45.0,
+            "imageCents": 5.25
+          },
+          {
+            "name": "Ultra (6,000 credits)",
+            "monthlyUsd": 80.0,
+            "imageCents": 4.666666666666667
+          },
+          {
+            "name": "Ultra (9,000 credits)",
+            "monthlyUsd": 115.0,
+            "imageCents": 4.472222222222222
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": null,
+        "terms": "US credit-mode price for 2 credits per image. Separate unlimited modes may apply depending on plan, period and resolution. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Starter (270 credits) · annual",
+        "planCents": 14.074074074074074,
+        "planOptions": [
+          {
+            "name": "Starter (270 credits)",
+            "monthlyUsd": 19.0,
+            "imageCents": 14.074074074074074
+          },
+          {
+            "name": "Plus (1,200 credits)",
+            "monthlyUsd": 30.0,
+            "imageCents": 5.0
+          },
+          {
+            "name": "Ultra (3,000 credits)",
+            "monthlyUsd": 45.0,
+            "imageCents": 3.0
+          },
+          {
+            "name": "Ultra (6,000 credits)",
+            "monthlyUsd": 80.0,
+            "imageCents": 2.6666666666666665
+          },
+          {
+            "name": "Ultra (9,000 credits)",
+            "monthlyUsd": 115.0,
+            "imageCents": 2.5555555555555554
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": null,
+        "terms": "US credit-mode price for 2 credits per image. Separate unlimited modes may apply depending on plan, period and resolution. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Starter (270 credits) · annual",
+        "planCents": 14.074074074074074,
+        "planOptions": [
+          {
+            "name": "Starter (270 credits)",
+            "monthlyUsd": 19.0,
+            "imageCents": 14.074074074074074
+          },
+          {
+            "name": "Plus (1,200 credits)",
+            "monthlyUsd": 30.0,
+            "imageCents": 5.0
+          },
+          {
+            "name": "Ultra (3,000 credits)",
+            "monthlyUsd": 45.0,
+            "imageCents": 3.0
+          },
+          {
+            "name": "Ultra (6,000 credits)",
+            "monthlyUsd": 80.0,
+            "imageCents": 2.6666666666666665
+          },
+          {
+            "name": "Ultra (9,000 credits)",
+            "monthlyUsd": 115.0,
+            "imageCents": 2.5555555555555554
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": null,
+        "terms": "US credit-mode price for 4 credits per image. Separate unlimited modes may apply depending on plan, period and resolution. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Starter (270 credits) · annual",
+        "planCents": 28.14814814814815,
+        "planOptions": [
+          {
+            "name": "Starter (270 credits)",
+            "monthlyUsd": 19.0,
+            "imageCents": 28.14814814814815
+          },
+          {
+            "name": "Plus (1,200 credits)",
+            "monthlyUsd": 30.0,
+            "imageCents": 10.0
+          },
+          {
+            "name": "Ultra (3,000 credits)",
+            "monthlyUsd": 45.0,
+            "imageCents": 6.0
+          },
+          {
+            "name": "Ultra (6,000 credits)",
+            "monthlyUsd": 80.0,
+            "imageCents": 5.333333333333333
+          },
+          {
+            "name": "Ultra (9,000 credits)",
+            "monthlyUsd": 115.0,
+            "imageCents": 5.111111111111111
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "nano-banana",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": null,
+        "terms": "US credit-mode price for 1 credits per image. Separate unlimited modes may apply depending on plan, period and resolution. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Starter (270 credits) · annual",
+        "planCents": 7.037037037037037,
+        "planOptions": [
+          {
+            "name": "Starter (270 credits)",
+            "monthlyUsd": 19.0,
+            "imageCents": 7.037037037037037
+          },
+          {
+            "name": "Plus (1,200 credits)",
+            "monthlyUsd": 30.0,
+            "imageCents": 2.5
+          },
+          {
+            "name": "Ultra (3,000 credits)",
+            "monthlyUsd": 45.0,
+            "imageCents": 1.5
+          },
+          {
+            "name": "Ultra (6,000 credits)",
+            "monthlyUsd": 80.0,
+            "imageCents": 1.3333333333333333
+          },
+          {
+            "name": "Ultra (9,000 credits)",
+            "monthlyUsd": 115.0,
+            "imageCents": 1.2777777777777777
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": "1.5 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": "2 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "4K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": "3 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": "1.5 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": "2 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "4K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": "3 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
+      },
+      {
+        "model": "nano-banana-2-lite",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
+        "cents": null,
+        "display": "1 credit / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
+      }
+    ]
+  },
+  "Krea": {
+    "checked": "2026-12-08T11:36:56+00:00",
+    "rows": [
+      {
+        "model": "nano-banana",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 4.29,
+        "display": null,
+        "terms": "Fixed API price for one generation."
+      },
+      {
+        "model": "nano-banana-2-lite",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 3.4,
+        "display": null,
+        "terms": "Fixed API price for one generation."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 4.5,
+        "display": null,
+        "terms": "Fixed API price for one generation."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "2K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 6.0,
+        "display": null,
+        "terms": "Fixed API price for one generation."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 12.0,
+        "display": null,
+        "terms": "Fixed API price for one generation."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "2K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "2K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "2K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "2K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": null,
+        "display": "Usage-based",
+        "terms": "Krea calculates the price after generation. No fixed USD rate for this configuration."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/models/seedream-5-5",
+        "cents": null,
+        "display": "1.5K and 2K only",
+        "terms": "Krea lists 1.5K and 2K. Its model page does not specify the compute units per image."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1.5K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/models/seedream-5-5",
+        "cents": null,
+        "display": "Per-image rate unknown",
+        "terms": "Krea lists 1.5K and 2K. Its model page does not specify the compute units per image."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/models/seedream-5-5",
+        "cents": null,
+        "display": "Per-image rate unknown",
+        "terms": "Krea lists 1.5K and 2K. Its model page does not specify the compute units per image."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/docs/api-reference/image/nano-banana-pro.md",
+        "cents": 15.0,
+        "display": null,
+        "terms": "Published fixed API rate in USD."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/docs/api-reference/image/nano-banana-pro.md",
+        "cents": 15.0,
+        "display": null,
+        "terms": "Published fixed API rate in USD."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/docs/api-reference/image/nano-banana-pro.md",
+        "cents": 30.0,
+        "display": null,
+        "terms": "Published fixed API rate in USD."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/pricing",
+        "cents": null,
+        "display": null,
+        "terms": "Monthly equivalent divided by the plan's published approximate number of Nano Banana Pro 1K images. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Basic · annual",
+        "planCents": 8.203125,
+        "planOptions": [
+          {
+            "name": "Basic",
+            "monthlyUsd": 5.25,
+            "imageCents": 8.203125
+          },
+          {
+            "name": "Pro",
+            "monthlyUsd": 21.0,
+            "imageCents": 8.171206225680933
+          },
+          {
+            "name": "Max",
+            "monthlyUsd": 63.0,
+            "imageCents": 12.256809338521402
+          }
+        ]
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/docs/user-guide/features/model-overview.md",
+        "cents": null,
+        "display": "≈ 100 credits (model)",
+        "terms": "General model estimate. The guide does not specify a resolution. Excluded from the unit average."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/docs/user-guide/features/model-overview.md",
+        "cents": null,
+        "display": "≈ 100 credits (model)",
+        "terms": "General model estimate. The guide does not specify a resolution. Excluded from the unit average."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "1K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/docs/api-reference/image/nano-banana-2.md",
+        "cents": 8.0,
+        "display": null,
+        "terms": "Published fixed API rate in USD."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "2K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/docs/api-reference/image/nano-banana-2.md",
+        "cents": 12.0,
+        "display": null,
+        "terms": "Published fixed API rate in USD."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/docs/api-reference/image/nano-banana-2.md",
+        "cents": 16.0,
+        "display": null,
+        "terms": "Published fixed API rate in USD."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "0.5K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/docs/user-guide/features/model-overview.md",
+        "cents": null,
+        "display": "≈ 50 credits (model)",
+        "terms": "General model estimate. The guide does not specify a resolution. Excluded from the unit average."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/docs/user-guide/features/model-overview.md",
+        "cents": null,
+        "display": "≈ 50 credits (model)",
+        "terms": "General model estimate. The guide does not specify a resolution. Excluded from the unit average."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/docs/user-guide/features/model-overview.md",
+        "cents": null,
+        "display": "≈ 50 credits (model)",
+        "terms": "General model estimate. The guide does not specify a resolution. Excluded from the unit average."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "4K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/docs/user-guide/features/model-overview.md",
+        "cents": null,
+        "display": "≈ 50 credits (model)",
+        "terms": "General model estimate. The guide does not specify a resolution. Excluded from the unit average."
+      }
+    ]
+  },
+  "WaveSpeed": {
+    "checked": "2026-12-08T11:36:56+00:00",
+    "rows": [
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-pro/text-to-image.md",
+        "cents": 12.6,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-pro/text-to-image.md",
+        "cents": 12.6,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-pro/text-to-image.md",
+        "cents": 21.6,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "0.5K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2/text-to-image.md",
+        "cents": 4.05,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2/text-to-image.md",
+        "cents": 6.3,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2/text-to-image.md",
+        "cents": 9.45,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2/text-to-image.md",
+        "cents": 12.6,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2.1/text-to-image.md",
+        "cents": 3.6,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2.1/text-to-image.md",
+        "cents": 5.4,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2.1/text-to-image.md",
+        "cents": 12.15,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedream-v5.5.md",
+        "cents": 1.9,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1.5K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedream-v5.5.md",
+        "cents": 1.9,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedream-v5.5.md",
+        "cents": 3.325,
+        "display": null,
+        "terms": "Public playground and API unit price, including the displayed public discount where applicable. Search disabled."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.5-sunburst/text-to-image.md",
+        "cents": 2.4,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.5-sunburst/text-to-image.md",
+        "cents": 4.0,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.5-sunburst/text-to-image.md",
+        "cents": 7.0,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.5-flare/text-to-image.md",
+        "cents": 2.4,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.5-flare/text-to-image.md",
+        "cents": 4.0,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.5-flare/text-to-image.md",
+        "cents": 7.0,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.6-sunburst/text-to-image.md",
+        "cents": 4.5,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.6-sunburst/text-to-image.md",
+        "cents": 9.0,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.6-sunburst/text-to-image.md",
+        "cents": 16.2,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.6-flare/text-to-image.md",
+        "cents": 4.5,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.6-flare/text-to-image.md",
+        "cents": 9.0,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/openai/gpt-image-2.6-flare/text-to-image.md",
+        "cents": 16.2,
+        "display": null,
+        "terms": "One text-to-image output at medium quality, PNG, no references."
+      },
+      {
+        "model": "nano-banana",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana/text-to-image.md",
+        "cents": 3.8,
+        "display": null,
+        "terms": "Published price for one standard text-to-image output."
+      },
+      {
+        "model": "nano-banana-2-lite",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/nano-banana-2-lite/text-to-image.md",
+        "cents": 4.0,
+        "display": null,
+        "terms": "Published price for one standard text-to-image output."
+      },
+      {
+        "model": "flux",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/wavespeed-ai/flux-1.1-pro.md",
+        "cents": 4.0,
+        "display": null,
+        "terms": "Published price for one standard text-to-image output."
+      }
+    ]
+  },
+  "OpenArt": {
+    "checked": "2026-12-08T11:36:56+00:00",
+    "rows": [
+      {
+        "model": "seedream-5.5",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://openart.ai/blog/seedream-image-models-compared/",
+        "cents": null,
+        "display": "Credits per image unknown",
+        "terms": "OpenArt lists this resolution and says it costs fewer credits than Seedream 5.0 Pro. The guide gives no exact credit charge."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1.5K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://openart.ai/blog/seedream-image-models-compared/",
+        "cents": null,
+        "display": "Credits per image unknown",
+        "terms": "OpenArt lists this resolution and says it costs fewer credits than Seedream 5.0 Pro. The guide gives no exact credit charge."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://openart.ai/blog/seedream-image-models-compared/",
+        "cents": null,
+        "display": "Credits per image unknown",
+        "terms": "OpenArt lists this resolution and says it costs fewer credits than Seedream 5.0 Pro. The guide gives no exact credit charge."
+      },
+      {
+        "model": "nano-banana-2-lite",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://i18n.openart.ai/ai-model/nano-banana-2-lite/",
+        "cents": null,
+        "display": "15 credits / image",
+        "terms": "At the Starter annual allowance rate, 15 credits are equivalent to $0.04875 if all credits are used. OpenArt dates its plan guide 2026-10-02."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://i18n.openart.ai/ai-model/nano-banana-2-lite/",
+        "cents": null,
+        "display": "20 credits / image",
+        "terms": "At the Starter annual allowance rate, 20 credits are equivalent to $0.06500 if all credits are used. OpenArt dates its plan guide 2026-10-02."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://i18n.openart.ai/ai-model/nano-banana-2-lite/",
+        "cents": null,
+        "display": "30 credits / image",
+        "terms": "At the Starter annual allowance rate, 30 credits are equivalent to $0.09750 if all credits are used. OpenArt dates its plan guide 2026-10-02."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "4K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://i18n.openart.ai/ai-model/nano-banana-2-lite/",
+        "cents": null,
+        "display": "50 credits / image",
+        "terms": "At the Starter annual allowance rate, 50 credits are equivalent to $0.16250 if all credits are used. OpenArt dates its plan guide 2026-10-02."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://openart.ai/llms-full.txt",
+        "cents": null,
+        "display": "$0.00325 / credit",
+        "terms": "Starter includes 4,000 monthly credits. At full use, $13 ÷ 4,000 = $0.00325 per credit. OpenArt dates its price guide 2026-10-02. The model's credit charge is unverified."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://openart.ai/llms-full.txt",
+        "cents": null,
+        "display": "$0.00325 / credit",
+        "terms": "Starter includes 4,000 monthly credits. At full use, $13 ÷ 4,000 = $0.00325 per credit. OpenArt dates its price guide 2026-10-02. The model's credit charge is unverified."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://openart.ai/llms-full.txt",
+        "cents": null,
+        "display": "$0.00325 / credit",
+        "terms": "Starter includes 4,000 monthly credits. At full use, $13 ÷ 4,000 = $0.00325 per credit. OpenArt dates its price guide 2026-10-02. The model's credit charge is unverified."
+      }
+    ]
+  },
+  "fal": {
+    "checked": "2026-12-08T11:37:02+00:00",
+    "rows": [
+      {
+        "model": "seedream-5.5",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedream/v5.5/text-to-image",
+        "cents": 3.0,
+        "display": null,
+        "terms": "One output image at the selected resolution, with no reference images."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "1.5K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedream/v5.5/text-to-image",
+        "cents": 3.0,
+        "display": null,
+        "terms": "One output image at the selected resolution, with no reference images."
+      },
+      {
+        "model": "seedream-5.5",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedream/v5.5/text-to-image",
+        "cents": 5.25,
+        "display": null,
+        "terms": "One output image at the selected resolution, with no reference images."
+      },
+      {
+        "model": "nano-banana",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana",
+        "cents": 3.98,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana-pro",
+        "cents": 15.0,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana-pro",
+        "cents": 15.0,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-pro",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana-pro",
+        "cents": 30.0,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana-2",
+        "cents": 8.0,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana-2",
+        "cents": 12.0,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana-2",
+        "cents": 16.0,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-2",
+        "size": "0.5K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/fal-ai/nano-banana-2",
+        "cents": 6.0,
+        "display": null,
+        "terms": "One standard output, with optional search and extra thinking disabled."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/nano-banana-2.1",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. The total depends on the request."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/nano-banana-2.1",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. The total depends on the request."
+      },
+      {
+        "model": "nano-banana-2.1",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/nano-banana-2.1",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. The total depends on the request."
+      },
+      {
+        "model": "nano-banana-2-lite",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/nano-banana-2-lite",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $0.3125 input, $1.875 output. Image tokens (per 1M): $0.3125 input, $37.50 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.5-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.5-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "1K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "2K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      },
+      {
+        "model": "gpt-image-2.6-flare",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+        "cents": null,
+        "display": "Token-based",
+        "terms": "Text tokens (per 1M): $5.00 input, $1.25 cached, $10.00 output. Image tokens (per 1M): $8.00 input, $2.00 cached, $30.00 output. The total depends on the request."
+      }
+    ]
+  },
+  "video/Higgsfield": {
+    "checked": "2026-12-08T11:37:02+00:00",
+    "rows": [
+      {
+        "model": "Seedance 2.5",
+        "size": "480p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/text-to-video/api-reference",
+        "cents": 58.85,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/text-to-video/api-reference",
+        "cents": 132.35,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "1080p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/text-to-video/api-reference",
+        "cents": 325.9,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Draft",
+        "size": "480p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/text-to-video/api-reference",
+        "cents": 58.85,
+        "display": null,
+        "terms": "Standalone draft, excluding the separate finalization charge."
+      },
+      {
+        "model": "Seedance 2.5 Edit",
+        "size": "480p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/video-edit/api-reference",
+        "cents": 69.35,
+        "display": null,
+        "terms": "Five-second source clip edited to the same length."
+      },
+      {
+        "model": "Seedance 2.5 Edit",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/video-edit/api-reference",
+        "cents": 163.2,
+        "display": null,
+        "terms": "Five-second source clip edited to the same length."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "480p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video/api-reference",
+        "cents": 25.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video/api-reference",
+        "cents": 52.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "1080p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video/api-reference",
+        "cents": 105.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/kling-video/v4.0/text-to-video/api-reference",
+        "cents": 62.85,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "1080p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/kling-video/v4.0/text-to-video/api-reference",
+        "cents": 93.95,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/kling-video/v4.0/text-to-video/api-reference",
+        "cents": 274.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "MAGI-2",
+        "size": "1080p",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/best-platform-music-videos-ai-visuals",
+        "cents": null,
+        "display": null,
+        "terms": "12.5 credits per clip. The model guide verifies the Plus plan. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Plus · annual",
+        "planCents": 31.25,
+        "planOptions": [
+          {
+            "name": "Plus",
+            "monthlyUsd": 30.0,
+            "imageCents": 31.25
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/best-platform-music-videos-ai-visuals",
+        "cents": null,
+        "display": null,
+        "terms": "35 credits per clip. The model guide verifies the Plus plan. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Plus · annual",
+        "planCents": 87.5,
+        "planOptions": [
+          {
+            "name": "Plus",
+            "monthlyUsd": 30.0,
+            "imageCents": 87.5
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "1080p",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://geo.higgsfield.ai/blog/best-platform-music-videos-ai-visuals",
+        "cents": null,
+        "display": null,
+        "terms": "80 credits per clip. The model guide verifies the Plus plan. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Plus · annual",
+        "planCents": 200.0,
+        "planOptions": [
+          {
+            "name": "Plus",
+            "monthlyUsd": 30.0,
+            "imageCents": 200.0
+          }
+        ],
+        "planUrl": "https://higgsfield.ai/pricing.md"
+      },
+      {
+        "model": "Kling 4.0 Flash",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/explore/video",
+        "cents": 47.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      }
+    ]
+  },
+  "video/Kie AI": {
+    "checked": "2026-12-08T11:37:02+00:00",
+    "rows": [
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/seedance-2-5-flash",
+        "cents": 102.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/seedance-2-5-flash",
+        "cents": 46.25,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/seedance-2-5",
+        "cents": 627.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/seedance-2-5",
+        "cents": 395.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/seedance-2-5",
+        "cents": 157.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/seedance-2-5",
+        "cents": 70.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0 Flash",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/kling-4-0-flash?model=kling-4.0%2Fflash-reference-to-video",
+        "cents": 42.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/kling-4-0?model=kling-4.0%2Freference-to-video",
+        "cents": 247.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/kling-4-0?model=kling-4.0%2Freference-to-video",
+        "cents": 106.25,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/kling-4-0?model=kling-4.0%2Freference-to-video",
+        "cents": 71.25,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gemini-omni-1-2-flash",
+        "cents": 55.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gemini-omni-1-2-flash",
+        "cents": 25.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gemini-omni-1-2-flash",
+        "cents": 22.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2 Edit",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://kie.ai/gemini-omni-1-2-flash",
+        "cents": 22.5,
+        "display": null,
+        "terms": "Five-second source clip edited to the same length."
+      }
+    ]
+  },
+  "video/WaveSpeed": {
+    "checked": "2026-12-08T11:37:04+00:00",
+    "rows": [
+      {
+        "model": "Seedance 2.5",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/text-to-video.md",
+        "cents": 81.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/text-to-video.md",
+        "cents": 162.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/text-to-video.md",
+        "cents": 405.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/text-to-video.md",
+        "cents": 810.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5-flash/text-to-video.md",
+        "cents": 54.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5-flash/text-to-video.md",
+        "cents": 108.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Edit",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/video-edit.md",
+        "cents": 99.0,
+        "display": null,
+        "terms": "Five-second source clip edited to the same length."
+      },
+      {
+        "model": "Seedance 2.5 Edit",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/video-edit.md",
+        "cents": 198.0,
+        "display": null,
+        "terms": "Five-second source clip edited to the same length."
+      },
+      {
+        "model": "Seedance 2.5 Flash Edit",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5-flash/video-edit.md",
+        "cents": 135.0,
+        "display": null,
+        "terms": "Five-second source clip edited to the same length."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/kwaivgi/kling-v4.0/text-to-video.md",
+        "cents": 70.65,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/kwaivgi/kling-v4.0/text-to-video.md",
+        "cents": 105.75,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/kwaivgi/kling-v4.0/text-to-video.md",
+        "cents": 247.05,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0 Flash",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/kwaivgi/kling-v4.0-flash/text-to-video.md",
+        "cents": 47.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "MAGI-2",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/sand-ai/magi-2/text-to-video.md",
+        "cents": 40.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/alibaba/wan-3.0-prime/text-to-video.md",
+        "cents": 31.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/alibaba/wan-3.0-prime/text-to-video.md",
+        "cents": 63.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/alibaba/wan-3.0-prime/text-to-video.md",
+        "cents": 126.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/gemini-omni-1.2-flash/text-to-video.md",
+        "cents": 35.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/gemini-omni-1.2-flash/text-to-video.md",
+        "cents": 52.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/gemini-omni-1.2-flash/text-to-video.md",
+        "cents": 105.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2 Edit",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://wavespeed.ai/docs/docs-api/google/gemini-omni-1.2-flash/video-edit.md",
+        "cents": 52.0,
+        "display": null,
+        "terms": "Five-second source clip edited to the same length."
+      }
+    ]
+  },
+  "video/Sume": {
+    "checked": "2026-12-08T11:37:04+00:00",
+    "rows": [
+      {
+        "model": "Seedance 2.5",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 48.85,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Draft",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 48.85,
+        "display": null,
+        "terms": "Five-second draft only. Finalization is billed separately."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 109.85,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 270.1,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 586.1,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 33.6265,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 75.6,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 64.4,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 96.35,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 210.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "MAGI-2",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 40.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 30.6,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 63.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://api.sume.com/v1/open/catalog",
+        "cents": 126.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Edit",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://www.sume.com/compare/seedance-2-5-price",
+        "cents": 61.4,
+        "display": null,
+        "terms": "Five input seconds plus five output seconds at Sume's published edit rate."
+      },
+      {
+        "model": "Seedance 2.5 Edit",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://www.sume.com/compare/seedance-2-5-price",
+        "cents": 138.2,
+        "display": null,
+        "terms": "Five input seconds plus five output seconds at Sume's published edit rate."
+      }
+    ]
+  },
+  "video/OpenArt": {
+    "checked": "2026-12-08T11:37:04+00:00",
+    "rows": [
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://openart.ai/blog/seedance-2-5-black-friday-pricing/",
+        "cents": null,
+        "display": null,
+        "terms": "650 credits per five-second clip with audio. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Starter · annual",
+        "planCents": 211.25,
+        "planOptions": [
+          {
+            "name": "Starter",
+            "monthlyUsd": 13.0,
+            "imageCents": 211.25
+          },
+          {
+            "name": "Plus",
+            "monthlyUsd": 27.0,
+            "imageCents": 146.25
+          },
+          {
+            "name": "Pro",
+            "monthlyUsd": 44.0,
+            "imageCents": 119.16666666666667
+          },
+          {
+            "name": "Wonder",
+            "monthlyUsd": 175.0,
+            "imageCents": 107.31132075471699
+          }
+        ],
+        "planUrl": "https://openart.ai/llms-full.txt"
+      }
+    ]
+  },
+  "video/fal": {
+    "checked": "2026-12-08T11:37:04+00:00",
+    "rows": [
+      {
+        "model": "Kling 4.0",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/kling/v4/text-to-video",
+        "cents": 78.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/kling/v4/text-to-video",
+        "cents": 117.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/kling/v4/text-to-video",
+        "cents": 274.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0 Flash",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/kling/v4/flash/text-to-video",
+        "cents": 47.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video",
+        "cents": null,
+        "display": "$0.4095 + input",
+        "terms": "Five seconds of output plus separately metered input tokens."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video",
+        "cents": null,
+        "display": "$0.6145 + input",
+        "terms": "Five seconds of output plus separately metered input tokens."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video",
+        "cents": null,
+        "display": "$1.2285 + input",
+        "terms": "Five seconds of output plus separately metered input tokens."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2 Edit",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/google/gemini-omni-flash/v1.2/edit",
+        "cents": null,
+        "display": "$0.4095 + input",
+        "terms": "Five seconds of output plus separately metered input tokens."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video",
+        "cents": null,
+        "display": "≈ $1.1025 / clip",
+        "terms": "fal's approximate output charge for five seconds. Final billing uses tokens."
+      },
+      {
+        "model": "Seedance 2.5 Draft",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/learn/tools/how-to-access-seedance-2-5-on-fal",
+        "cents": null,
+        "display": "≈ $1.1025 / draft",
+        "terms": "Estimated charge for a 480p draft only. Finalization is separate."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video",
+        "cents": null,
+        "display": "≈ $2.3650 / clip",
+        "terms": "fal's approximate output charge for five seconds. Final billing uses tokens."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "1080p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video",
+        "cents": null,
+        "display": "≈ $5.820 / clip",
+        "terms": "fal's approximate output charge for five seconds. Final billing uses tokens."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "4K",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video",
+        "cents": null,
+        "display": "≈ $9.200 / clip",
+        "terms": "fal's approximate output charge for five seconds. Final billing uses tokens."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "480p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedance-2.5/flash/text-to-video",
+        "cents": null,
+        "display": "≈ $0.6725 / clip",
+        "terms": "fal's approximate output charge for five seconds. Final billing uses tokens."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "720p",
+        "channels": [
+          "studio",
+          "api"
+        ],
+        "url": "https://fal.ai/models/bytedance/seedance-2.5/flash/text-to-video",
+        "cents": null,
+        "display": "≈ $1.5120 / clip",
+        "terms": "fal's approximate output charge for five seconds. Final billing uses tokens."
+      }
+    ]
+  },
+  "video/Krea": {
+    "checked": "2026-12-08T11:37:04+00:00",
+    "rows": [
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 35.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "1080p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 50.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Gemini Omni Flash 1.2",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 105.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 78.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "1080p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 117.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 274.5,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Kling 4.0 Flash",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 47.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "480p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 51.345,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 115.56,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "1080p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 284.31,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 456.84,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "480p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 33.5895,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5 Flash",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 75.6,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "480p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 34.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "720p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 70.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Wan 3.0 Prime",
+        "size": "1080p",
+        "channels": [
+          "api"
+        ],
+        "url": "https://www.krea.ai/app/api/pricing",
+        "cents": 140.0,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "720p",
+        "channels": [
+          "studio"
+        ],
+        "url": "https://www.krea.ai/pricing",
+        "cents": null,
+        "display": null,
+        "terms": "Published five-second clip allowances. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
+        "plan": "Basic · annual",
+        "planCents": 105.0,
+        "planOptions": [
+          {
+            "name": "Basic",
+            "monthlyUsd": 5.25,
+            "imageCents": 105.0
+          },
+          {
+            "name": "Pro",
+            "monthlyUsd": 21.0,
+            "imageCents": 91.30434782608695
+          },
+          {
+            "name": "Max",
+            "monthlyUsd": 63.0,
+            "imageCents": 136.95652173913044
+          }
+        ]
+      }
+    ]
+  }
+}

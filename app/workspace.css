@@ -218,6 +218,13 @@ audio {width:100%;height:36px;margin-top:20px}
 .more-resources strong { white-space:normal; overflow-wrap:anywhere; font-size:clamp(12px,2.5vw,15px) }
 @media(min-width:881px) { #more-nav-menu { left:auto; right:0; width:min(560px,60vw) } }
 .pricing-modes { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.pricing-modes a.pricing-overview {
+  grid-column:1/-1; display:flex; align-items:flex-end; min-height:112px; padding:16px 20px;
+  border:1px solid var(--edge); text-align:left; color:white;
+  background:linear-gradient(90deg,#160d20ef,transparent),url('/studies/iris.webp') center 50% / cover;
+}
+.pricing-modes .pricing-overview strong { padding:0; font-size:clamp(23px,3vw,32px); line-height:1.1; letter-spacing:-.04em }
+.pricing-modes a.pricing-overview:is(:hover,:focus-visible) { border-color:var(--lavender); text-decoration:none }
 .pricing-modes img { height:auto; aspect-ratio:1.45 }
 .pricing-shortcuts { align-items:start }
 .pricing-ticket { display:grid; gap:5px; padding:12px; border-radius:10px; border:1px solid var(--edge); background:linear-gradient(125deg,#211528,var(--panel)); white-space:normal }

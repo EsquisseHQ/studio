@@ -99,17 +99,22 @@ test('the local pilot edits through the quoted supplier and saves a private, rep
   }
 })
 
-test('pricing identifies each supplier and opens its Image Studio route', async ({page}) => {
+test('pricing shows the quoted supplier and cost without navigation links', async ({page}) => {
   await page.goto('/pricing')
-  const rates = page.getByRole('table', {name:/Nano Banana Pro/})
-  await expect(rates.getByRole('row',{name:/Rendergrid/})).toContainText('$0.07')
-  await expect(rates.getByRole('row',{name:/Google Cloud/})).toContainText('$0.134')
-  await expect(rates.getByRole('row',{name:/GetVibe White/})).toContainText('$0.0375')
-  await page.getByRole('link',{name:'Nano Banana Pro · GetVibe White',exact:true}).click()
+  await page.getByRole('button',{name:/^Nano Banana Pro.*1K/}).click()
+  await page.getByRole('button',{name:/^Nano Banana Pro.*4K/}).click()
+  await page.getByText('Esquisse price details').click()
+  const breakdown = page.getByRole('dialog').locator('.pc-fold')
+  await expect(breakdown).toContainText('SupplierRendergrid')
+  await expect(breakdown).toContainText('Supplier cost$0.07')
+  await expect(breakdown.getByRole('link')).toHaveCount(0)
+})
+
+test('Nano Banana Pro supplier routes open with the correct generation price', async ({page}) => {
+  await page.goto('/image?model=nano-getvibe')
   await expect(page.getByRole('button',{name:'Model: Nano Banana Pro',exact:true})).toBeVisible()
   await expect(page.getByRole('button',{name:/Generate.*\$0\.0375/})).toBeDisabled()
-  await page.goto('/pricing')
-  await page.getByRole('link',{name:'Nano Banana Pro · Rendergrid',exact:true}).click()
+  await page.goto('/image?model=nano-rendergrid')
   await expect(page.getByRole('button',{name:'Model: Nano Banana Pro',exact:true})).toBeVisible()
   await expect(page.getByText('Sign in with the configured pilot account to generate.')).toBeVisible()
   await expect(page.getByRole('button',{name:/Generate.*\$0\.04/})).toBeDisabled()

@@ -1,0 +1,78 @@
+name: Image price panel
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: image-price-panel
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    outputs:
+      snapshot_ready: ${{ steps.snapshot.outcome }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Restore last published observation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/image-prices" --silent; then
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/lib/image-market-snapshot.json?ref=image-prices" > /tmp/previous.json
+            python -m json.tool /tmp/previous.json > lib/image-market-snapshot.json
+          fi
+      - id: collect
+        run: python3 scripts/collect-image-prices.py
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-price-evidence
+          path: .esquisse/price-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        id: snapshot
+        with:
+          name: image-price-panel
+          path: lib/image-market-snapshot.json
+          if-no-files-found: error
+      - if: steps.collect.outcome == 'failure'
+        run: exit 1
+
+  publish:
+    needs: collect
+    if: ${{ !cancelled() && needs.collect.outputs.snapshot_ready == 'success' && vars.PUBLISH_IMAGE_PRICE_FEED == 'true' && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Select data branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/image-prices; then
+            git fetch --depth=1 origin refs/heads/image-prices
+            git switch -c image-prices FETCH_HEAD
+          else
+            git switch --orphan image-prices
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: image-price-panel
+          path: lib
+      - name: Publish normalized prices
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- lib/image-market-snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh image price panel'
+            git push origin HEAD:refs/heads/image-prices
+          fi
