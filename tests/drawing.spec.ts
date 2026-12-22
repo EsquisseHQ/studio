@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
+import {expectSavedLayers} from './saved-layers'
 const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true})
 async function start(page:Page){
   await page.goto('/image/edit')
@@ -30,6 +31,7 @@ test('drawing shelf, colour, shapes, shortcuts, eraser and undo',async({page})=>
   await expect(button(page,'Eraser')).toHaveAttribute('aria-pressed','true')
   await drag(page,[[.25,.75],[.75,.25]])
   await expect.poll(()=>pixel(page,.5)).toEqual(before)
+  await expectSavedLayers(page,2,true)
   await expect(button(page,'Undo')).toBeEnabled()
   await page.keyboard.press('Control+z')
   await expect.poll(()=>pixel(page,.5)).toEqual([255,86,86,255])

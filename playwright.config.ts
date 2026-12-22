@@ -10,7 +10,11 @@ process.env.ESQUISSE_TEST_CALLS ||= path.join(mkdtempSync(path.join(tmpdir(), 'e
 process.env.ESQUISSE_TEST_DATA_DIR ||= mkdtempSync(path.join(tmpdir(), 'esquisse-test-'))
 export default defineConfig({
   testDir: './tests',
-  use: { baseURL, channel: process.env.PLAYWRIGHT_CHANNEL || undefined },
+  retries: process.env.CI ? 1 : 0,
+  use: { baseURL, channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+    // Each concurrent browser represents a different visitor on the loopback server.
+    extraHTTPHeaders: { 'X-Forwarded-For': '192.0.2.' + (100 + Number(process.env.TEST_WORKER_INDEX || 0)) },
+    trace: 'on-first-retry' },
   webServer: {
     command: 'node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port ' + port,
     url: baseURL,
