@@ -12,6 +12,8 @@ export default defineConfig({
   testDir: './tests',
   retries: process.env.CI ? 1 : 0,
   use: { baseURL, channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+    // Each concurrent browser represents a different visitor on the loopback server.
+    extraHTTPHeaders: { 'X-Forwarded-For': '192.0.2.' + (100 + Number(process.env.TEST_WORKER_INDEX || 0)) },
     trace: 'on-first-retry' },
   webServer: {
     command: 'node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port ' + port,
