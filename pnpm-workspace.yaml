@@ -1,3 +1,6 @@
 packages:
   - '.'
 fetchTimeout: 600000
+# Tesseract ships its browser worker. Its optional postinstall prints a funding message.
+allowBuilds:
+  tesseract.js: false
