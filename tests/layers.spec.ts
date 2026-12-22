@@ -1,6 +1,7 @@
 import {unzipSync} from 'fflate'
 import {readFile} from 'node:fs/promises'
 import {test,expect,type Page} from '@playwright/test'
+import {expectSavedLayers} from './saved-layers'
 
 const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true})
 async function choose(page:Page,name:string){
@@ -97,6 +98,7 @@ test('local edits, original comparison, draw, undo, redo, layers and export',asy
   await page.getByRole('textbox',{name:'Text',exact:true}).fill('Esquisse')
   await button(page,'Apply').click()
   await expect(page.locator('.ly-layer')).toHaveCount(10)
+  await expectSavedLayers(page,10)
   await page.reload()
   await button(page,'Edit text layer').click()
   await expect(page.getByRole('textbox',{name:'Text',exact:true})).toHaveValue('Esquisse')
@@ -109,8 +111,10 @@ test('local edits, original comparison, draw, undo, redo, layers and export',asy
   await expect(page.locator('.ly-layer')).toHaveCount(11)
   await button(page,'Undo').click()
   await expect(page.locator('.ly-layer')).toHaveCount(10)
+  await expectSavedLayers(page,10)
   await button(page,'Redo').click()
   await expect(page.locator('.ly-layer')).toHaveCount(11)
+  await expectSavedLayers(page,11)
   await page.reload()
   await expect(page.locator('.ly-layer')).toHaveCount(11)
   const download=page.waitForEvent('download')
