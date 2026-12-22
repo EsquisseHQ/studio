@@ -37,6 +37,7 @@ export function ShotChoice({label,value,options,onChange,icon}: {
 }
 
 function ratioShape(option:string) {
+  if(option==='Auto')return <VideoIcon name="auto"/>
   const [width,height] = option.split(':').map(Number)
   return <span className="vc-ratio-shape" aria-hidden="true"><i style={{width:16*width/Math.max(width,height),height:16*height/Math.max(width,height)}}/></span>
 }
@@ -44,7 +45,7 @@ function ratioShape(option:string) {
 export function ShotSettings({seconds,duration,ratios,ratio,onDuration,onRatio}: Props) {
   const durationId = useId()
   const [min,max] = seconds
-  const marks = [min,...[10,15,20].filter(value => value > min && value < max),max]
+  const marks = [min,...[10,15,20,30].filter(value => value > min && value < max),max]
   // Each pair of marked durations occupies the same width, including 20–30s.
   const segment = marks.findIndex((_,index) => duration <= marks[index+1])
   const position = segment + (duration-marks[segment])/(marks[segment+1]-marks[segment])
@@ -72,6 +73,6 @@ export function ShotSettings({seconds,duration,ratios,ratio,onDuration,onRatio}:
       <div className="vc-scale" aria-hidden="true">{marks.map((mark,index) =>
         <span key={mark} style={{left:index/last*100+'%'}}>{mark}</span>)}</div>
     </div>
-    <ShotChoice label="Aspect ratio" value={ratio} options={ratios} onChange={onRatio} icon={ratioShape}/>
+    {ratios.length?<ShotChoice label="Aspect ratio" value={ratio} options={ratios} onChange={onRatio} icon={ratioShape}/>:<span className="vc-setting"><small>Aspect ratio</small><strong>Source ratio</strong></span>}
   </div>
 }

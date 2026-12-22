@@ -1,31 +1,53 @@
-import { useState } from 'react'
-import { PendingCard, PendingList } from './pending-menu'
+import Link from 'next/link'
+import { useState, type ReactNode } from 'react'
+import { videoModels } from './video/video-models'
+import { SeriesMark } from './video/video-model-picker'
+import { imageToolUrl } from '../lib/image-tools'
 
-const modes = [
-  { name: 'Edit Video', art: 'concrete' },
-  { name: 'Motion Control', art: 'coupe' }
-]
 const features = [
-  'Editing Room', 'Upscale', 'Click to Ad', 'Reframe', 'Intone', 'Shorts Maker',
-  'Faceless Channel', 'Short Series', 'Effects', 'Canvas', 'Video Remix'
+  {name:'Upscale', href:'/video/upscale', icon:'M14 4h6v6 M20 4l-7 7 M10 20H4v-6 M4 20l7-7'},
+  {name:'Effects', href:'/video/effects', icon:'M3 18 14 7l3 3L6 21z M11 10l3 3 M6 3v5 M3.5 5.5h5 M19 2v4 M17 4h4 M19 14v6 M16 17h6'},
+  {name:'Canvas', href:imageToolUrl('canvas'), icon:'M3 9h6v6H3z M16 3h5v5h-5z M16 16h5v5h-5z M9 12h1a3 3 0 0 0 3-3v-1a2.5 2.5 0 0 1 2.5-2.5h.5 M9 12h1a3 3 0 0 1 3 3v1a2.5 2.5 0 0 0 2.5 2.5h.5'},
 ]
+// Keep one shortcut per series up front and expose every variant under More.
+const featured = videoModels.filter((model,index) =>
+  videoModels.findIndex(item => item.series === model.series) === index)
+const models = [...featured,...videoModels.filter(model => !featured.includes(model))]
+
+function VideoColumn({title,limit,children}:{title:'Features'|'Models';limit:number;children:ReactNode[]}) {
+  const [expanded,setExpanded]=useState(false)
+  const id='video-'+title.toLowerCase()
+  return <section aria-labelledby={id+'-title'}>
+    <h2 id={id+'-title'}>{title}</h2>
+    <ul id={id}>{expanded?children:children.slice(0,limit)}</ul>
+    {children.length>limit&&<button className="video-more" type="button" aria-expanded={expanded}
+      aria-controls={id} onClick={()=>setExpanded(value=>!value)}>
+      {expanded?'Less':'More'}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>}
+  </section>
+}
 
 export function VideoMenu() {
-  const [more, setMore] = useState(false)
   return <>
-    <div className="image-modes video-modes"><a href="/video"><img src="/studies/wave.webp" alt=""/><strong>Create Video</strong></a>{modes.map(mode =>
-      <PendingCard key={mode.name} name={mode.name}><img src={'/studies/' + mode.art + '.webp'} alt="" /></PendingCard>
-    )}</div>
-    <div className="image-menu-columns">
-      <section aria-labelledby="video-features-title">
-        <h2 id="video-features-title">Features</h2>
-        <PendingList names={more ? features : features.slice(0, 5)} className="image-features image-pending-features video-features" />
-        <button className="video-more" type="button" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Less' : 'More'}</button>
-      </section>
-      <section aria-labelledby="video-models-title">
-        <h2 id="video-models-title">Models</h2>
-        <PendingList className="image-models" names={['Frame 01', 'Frame Swift', 'Orbit Motion', 'Reel Draft', 'Vela Studio']} />
-      </section>
+    <div className="image-modes video-modes">
+      <Link href="/video"><img src="/studies/wave.webp" alt=""/><strong>Create Video</strong></Link>
+      <Link prefetch href="/video/edit"><img src="/studies/portrait.webp" alt=""/><strong>Edit Video</strong></Link>
+      <Link href="/video?mode=motion"><img src="/motion/groove.webp" alt=""/><strong>Motion Control</strong></Link>
+    </div>
+    <div className="video-menu-columns">
+      <VideoColumn title="Features" limit={featured.length}>
+        {features.map(({name,icon,href})=><li key={name}>
+          <Link href={href}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon}/></svg><span>{name}</span></Link>
+        </li>)}
+      </VideoColumn>
+      <VideoColumn title="Models" limit={featured.length}>
+        {models.map(model=>
+          <li key={model.name}>
+            <Link href={'/video?model='+encodeURIComponent(model.name)} prefetch={false}>
+              <SeriesMark series={model.series}/><span>{model.name}</span>
+            </Link>
+          </li>)}
+      </VideoColumn>
     </div>
   </>
 }

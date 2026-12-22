@@ -13,8 +13,9 @@ export const connectorGroups:Group[] = [
   {title:'Communication',icon:'chatBubble',apps:[
     app('WhatsApp Business','Manage customer conversations on WhatsApp with business messaging, reusable templates, and media sharing.','whatsapp-icon'),
     app('Slack','Share creative work and collect feedback in team channels.','slack-icon'),
-    app('Discord Bot','Bring project updates into community channels.','discord-icon'),
-    app('Twilio','Prepare SMS notifications for a production workflow.','twilio-icon')
+    app('Twilio','Prepare SMS notifications for a production workflow.','twilio-icon'),
+    app('Telegram','Collect reference images and creative briefs from a Telegram chat.','telegram'),
+    app('Discord Bot','Bring project updates into community channels.','discord-icon')
   ]},
   {title:'Social media & publishing',icon:'workflow',apps:[
     app('LinkedIn','Prepare posts, images and video for your professional audience.','linkedin-icon'),
@@ -31,16 +32,16 @@ export const connectorGroups:Group[] = [
     app('Google Drive','Organize source files and shared project folders.','google-drive'),
     app('Google Docs','Work from shared briefs, scripts and treatments.'),
     app('Microsoft OneDrive','Find creative assets in your shared files.','microsoft-onedrive'),
-    app('Notion','Collect project notes and production references.','notion-icon'),
     app('Google Sheets','Track schedules, shot lists and campaign deliverables.'),
-    app('Dropbox','Organize files for review and delivery.','dropbox')
+    app('Dropbox','Organize files for review and delivery.','dropbox'),
+    app('Notion','Collect project notes and production references.','notion-icon')
   ]},
   {title:'Management',icon:'list',apps:[
     app('HubSpot','Coordinate campaigns with contacts and deals.','hubspot'),
+    app('Salesforce','Work from CRM accounts, leads and opportunities.','salesforce'),
     app('Linear','Track creative requests and production issues.','linear-icon'),
     app('Jira','Organize tasks and production milestones.','jira'),
-    app('Todoist','Turn project checklists into tasks.','todoist-icon'),
-    app('Salesforce','Work from CRM accounts, leads and opportunities.','salesforce')
+    app('Todoist','Turn project checklists into tasks.','todoist-icon')
   ]},
   {title:'Development',icon:'code',apps:[
     app('GitHub','Coordinate changes, issues and reviews across repositories.','github-icon'),
@@ -53,14 +54,18 @@ export const connectorGroups:Group[] = [
     app('YouTube Data','Work with channel videos and playlists.','youtube-icon'),
     app('Frame.io','Collect timecoded review notes on your cuts.')
   ]},
+  {title:'Other',icon:'grid',apps:[
+    app('WebScraping.AI','Gather text from public reference pages for a brief.'),
+    app('ElevenLabs','Prepare voiceovers and sound effects for your edit.')
+  ]},
   {title:'Creative tools',icon:'prompt',apps:mcpPlugins.map(p=>app(p.name,p.detail,pluginIcons[p.id]))}
 ]
 
 export const workflows = [
-  {name:'Build an ad kit',app:'Meta Ads',tool:'Google Drive',image:'/atelier.webp',detail:'Collect the approved product shots in Drive, then group the square and vertical crops for a Meta campaign.'},
-  {name:'Brief from your phone',app:'WhatsApp Business',tool:'Google Docs',image:'/studies/coupe.webp',detail:'Collect the client’s voice notes and reference frames in WhatsApp and turn them into a shared production brief.'},
-  {name:'Prepare a TikTok release',app:'TikTok',tool:'Google Sheets',image:'/studies/wave.webp',detail:'Pair each vertical cut with its caption, cover frame and release date in a publishing sheet.'},
-  {name:'Review a cut together',app:'Slack',tool:'Frame.io',image:'/studies/concrete.webp',detail:'Bring a review cut into the production channel, then collect timestamped feedback for the next edit.'}
+  {name:'Turn product shots into a Meta ad campaign',app:'Meta Ads',tool:'Google Drive',detail:'Collect the approved product shots in Drive, then group the square and vertical crops for a Meta campaign.'},
+  {name:'Share a creative brief with Régie on Telegram',app:'Telegram',tool:'Google Docs',detail:'Gather a client’s notes and reference frames from Telegram into a shared production brief in Google Docs.'},
+  {name:'Prepare a TikTok post from your latest cut',app:'TikTok',tool:'Google Sheets',detail:'Pair each vertical cut with its caption, cover frame and release date in a publishing sheet.'},
+  {name:'Review a rough cut with your team in Slack',app:'Slack',tool:'Frame.io',detail:'Bring a review cut into the production channel, then collect timestamped feedback for the next edit.'}
 ]
 
 const storageKey='esquisse.regie.connector-library.v1'

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { models, mediaNames } from '../lib/catalog'
 import { languageModels, playgroundUrl } from '../lib/language-models'
-import { imageTools } from '../lib/image-tools'
+import { imageFeatures, imageToolUrl } from '../lib/image-tools'
 import { studios } from '../lib/studios'
 import { agentTools } from '../lib/agent-tools'
+import { modelIds, speechModels } from '../lib/speech-catalog'
 
 type Entry = { name: string; href: string; group: string; detail: string }
 const modelIcons = {
@@ -18,26 +19,34 @@ type ModelGroup = keyof typeof modelIcons
 type ModelEntry = Entry & { group: Exclude<ModelGroup, 'All models'>; description: string }
 const modelEntries: ModelEntry[] = [
   ...languageModels.map(m => ({name:m.name, href:playgroundUrl(m.id), group:'Language' as const, detail:m.provider + ' · Playground preview', description:'Preview a request to ' + m.provider + ' in the playground.'})),
-  ...models.map(m => ({name:m.name, href:m.href, group:mediaNames[m.medium], detail:m.provider + ' · ' + m.mode, description:m.description}))
+  ...models.map(m => ({name:m.name, href:m.href, group:mediaNames[m.medium], detail:m.provider + ' · ' + m.mode, description:m.description})),
+  ...modelIds.map(id => ({name:speechModels[id].name, href:'/audio?mode=speech&model='+id, group:'Audio' as const, detail:speechModels[id].family+' · Text to Speech', description:speechModels[id].detail}))
 ]
 const create = {name:'Create Image', href:'/image#prompt', group:'Image', detail:'Generate from a prompt'}
 const motion = {name:'Motion Control', href:'/video?mode=motion', group:'Video', detail:'Explore motion references'}
 const speech = {name:'Text to Speech', href:'/audio?mode=speech', group:'Audio', detail:'Read a script aloud'}
 const playground = {name:'Playground', href:'/models/playground', group:'Language', detail:'Preview a model request'}
 const tools: Entry[] = [
+  {name:'Help Center', href:'/creator-hub/help-center', group:'Creator Hub', detail:'Browse guides for creators and agents'},
+  {name:'Affiliate program', href:'/affiliate', group:'Account', detail:'Preview referral links and estimate commissions'},
   create, {name:'Edit Image', href:'/image/edit', group:'Image', detail:'Edit a reference image'},
-  ...imageTools.map(t => ({name:t.name, href:'/image/edit?tool=' + t.id, group:'Image', detail:t.hint})),
+  ...imageFeatures.map(t => ({name:t.name, href:imageToolUrl(t.id), group:'Image', detail:t.hint})),
+  {name:'Character Swap',href:'/image/character-swap',group:'Image',detail:'Place a character into another scene.'},
   {name:'Create Video', href:'/video', group:'Video', detail:'Compose a video draft with references or frames'},
-  {name:'Edit Video', href:'/video?mode=edit', group:'Video', detail:'Preview and scrub a clip'}, motion, speech,
-  {name:'Voice Change', href:'/audio?mode=voice', group:'Audio', detail:'Adjust pitch and speed'},
-  {name:'Music', href:'/audio', group:'Audio', detail:'Preview and export loops'}, playground,
-  {name:'MCP', href:'/mcp', group:'Integrations', detail:'Explore clients and guides'},
+  {name:'Edit Video', href:'/video/edit', group:'Video', detail:'Trim, restyle, extend or reframe a clip'}, motion, speech,
+  {name:'Video Upscale', href:'/video/upscale', group:'Video', detail:'Increase resolution and sharpen video details'},
+  {name:'Video Effects', href:'/video/effects', group:'Video', detail:'Browse presets and animate characters, locations and products'},
+  {name:'Voice Change', href:'/audio?mode=voice', group:'Audio', detail:'Change the voice in an audio clip or video'},
+  {name:'Translate', href:'/audio?mode=translate', group:'Audio', detail:'Dub an audio clip or video in another language'},
+  {name:'Sound effects', href:'/audio?mode=sfx', group:'Audio', detail:'Generate SFX from a description'},
+  {name:'Music', href:'/audio?mode=music', group:'Audio', detail:'Create instrumental tracks and songs'}, playground,
+  {name:'MCP', href:'/mcp', group:'Integrations', detail:'Connect your agent and prepare Studio drafts'},
   {name:'Régie', href:'/agent', group:'Agentic', detail:'Start with a creative brief'},
   ...agentTools.map(t => ({name:t.name, href:'/agent?tool=' + t.id, group:'Agentic', detail:'Planned · ' + t.detail})),
   ...studios.map(s => ({name:s.name, href:'/studios/' + s.slug, group:'Studios', detail:s.detail}))
 ]
 const popular = [[create,'chrome'], [motion,'coupe'], [speech,'iris'], [playground,'concrete']] as const
-const trending = tools.filter(t => ['/image/edit?tool=relight','/audio?mode=voice','/studios/ads'].includes(t.href))
+const trending = tools.filter(t => ['/canvas','/audio?mode=voice','/studios/ads'].includes(t.href))
 
 export function SearchIcon() {
   return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
@@ -46,7 +55,7 @@ export function SearchIcon() {
 function Results({title, entries}: {title:string; entries:Entry[]}) {
   if (!entries.length) return null
   return <section><h2>{title}</h2><div className="search-rows">
-    {entries.map(e => <a key={e.href} href={e.href}>
+    {entries.map(e => <a key={e.name+e.href} href={e.href}>
       <strong>{e.name}</strong><small>{e.group} · {e.detail}</small>
     </a>)}
   </div></section>

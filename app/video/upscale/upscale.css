@@ -1,0 +1,28 @@
+.ve-single .ve-bar .gallery-controls {margin-left:auto}
+.ve-single .vc-feed {font:normal 13px/normal var(--font-instrument),system-ui,sans-serif}
+.ve-single .vc-stage {border-radius:13px;max-height:none;background:radial-gradient(ellipse at center,#28292c,#18191b 80%)}
+.ve-single .vc-feed[data-layout=list] .vc-stage {aspect-ratio:auto}
+.ve-single .vc-review {min-width:0}
+.ve-single .ve-player .ve-rail,.ve-single .ve-float,
+.ve-single .vc-review:is(:hover,:focus-within,[data-checked=true]) .ve-select {opacity:1}
+.ve-single .vc-review[data-checked=true] .ve-player {outline:2px solid var(--lavender);outline-offset:-2px}
+.vu-actions {display:flex;flex-wrap:wrap;gap:6px}
+.vu-actions button {border-radius:8px;border:1px solid var(--ve-stroke);background:#ffffff08;padding:7px 9px;font-size:12px}
+.vu-actions button:hover {background:#ffffff14}
+.ve-upscale .ve-hero {border-radius:16px 16px 0 0}
+.ve-upscale .ve-fields {margin-top:0;font-size:14px}
+.ve-upscale .ve-option .ve-model {border:0;border-radius:0 0 16px 16px;min-height:60px;padding-inline:16px}
+.ve-upscale .ve-compose {background:#ffffff0b;border-radius:15px;padding:13px 15px}
+.ve-upscale .ve-compose textarea {min-height:96px;font-size:14px}
+@media (min-width:761px) and (min-height:800px) {
+  .ve-upscale .ve-pick>button:first-child {min-height:144px}
+}
+@media (max-width:760px), (max-height:780px) {
+  .ve-upscale .ve-hero {height:98px}
+  .ve-upscale .ve-compose textarea {min-height:64px}
+}
+@media (max-width:760px) {
+  .ve-upscale .ve-settings:has(.ve-compose) {padding-bottom:8px;mask-image:none}
+  .ve-upscale .ve-fields {gap:6px}
+  .ve-upscale .ve-left footer {padding-top:8px}
+}

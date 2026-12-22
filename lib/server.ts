@@ -19,7 +19,10 @@ import { initializeApi, apiBalance, apiMarkupCents } from './api-store'
 
 const local = globalThis as typeof globalThis & { esquisseGatewayDb?: DatabaseSync }
 export function db() {
-  if (local.esquisseGatewayDb) return local.esquisseGatewayDb
+  if (local.esquisseGatewayDb) {
+    initializeApi(local.esquisseGatewayDb)
+    return local.esquisseGatewayDb
+  }
   const dir = path.resolve(process.env.ESQUISSE_DATA_DIR || '.esquisse')
   mkdirSync(dir, { recursive: true })
   const connection = new DatabaseSync(path.join(dir, 'studio.sqlite'))

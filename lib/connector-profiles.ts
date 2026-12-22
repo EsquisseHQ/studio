@@ -3,6 +3,9 @@ const profile=(slug:string|null,website:string,docs:string,support:string,...fea
 const googleHelp='https://support.google.com'
 const adobeHelp='https://helpx.adobe.com/support.html'
 export const connectorProfiles:Record<string,Profile>={
+  Telegram:profile(null,'https://telegram.org','https://core.telegram.org/bots','https://telegram.org/faq','Receive creative briefs','Share images and video previews','Send project updates'),
+  ElevenLabs:profile(null,'https://elevenlabs.io','https://elevenlabs.io/docs','https://help.elevenlabs.io','Prepare voiceovers','Create sound effects'),
+  'WebScraping.AI':profile(null,'https://webscraping.ai','https://webscraping.ai/docs','https://webscraping.ai/faq','Extract reference text','Collect page metadata'),
   'WhatsApp Business':profile('whatsapp_business','https://business.whatsapp.com','https://developers.facebook.com/docs/whatsapp','https://business.whatsapp.com/resources','Send text messages to customers','Personalize approved message templates','Browse and manage message templates','Share images, documents and videos','Manage business profiles and phone numbers','Receive incoming messages through webhooks'),
   'Meta Ads':profile('facebook_marketing','https://www.facebook.com/business/ads','https://developers.facebook.com/docs/marketing-apis','https://www.facebook.com/business/help','Browse ad accounts','Organize campaign creative','Review ad performance'),
   'TikTok Ads':profile('tiktok_ads_manager','https://ads.tiktok.com','https://business-api.tiktok.com/portal/docs','https://ads.tiktok.com/help','Browse campaigns','Organize video ads','Review campaign reports'),

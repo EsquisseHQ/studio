@@ -1,0 +1,101 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+
+export const defaultLook = {
+  accent:'violet', surface:'graphite', layout:'studio', navigation:'top',
+  density:'normal', corners:'original', typeface:'instrument',
+}
+export type Look = typeof defaultLook
+export const lookKeys = Object.keys(defaultLook) as (keyof Look)[]
+export const colors:Record<string,string> = {
+  violet:'#b050fb', mint:'#6ee3bd', amber:'#f6b963', ice:'#8dcbff', rose:'#ff93bf',
+}
+const prefix='esquisse.profile.'
+const appearanceKey=prefix+'appearance.v1'
+const allowed:Record<keyof Look,string[]> = {
+  accent:Object.keys(colors), surface:['graphite','black','slate'], layout:['studio','focused'],
+  navigation:['top','dock','side'], density:['compact','normal','roomy'],
+  corners:['sharp','original','round'], typeface:['instrument','system','serif'],
+}
+
+function valid(key:keyof Look,value:unknown):value is string {
+  if(typeof value!=='string')return false
+  if(allowed[key].includes(value))return true
+  if(key==='accent')return /^#[0-9a-f]{6}$/i.test(value)
+  if(!/^(0|[1-9]\d{0,3})$/.test(value))return false
+  if(key==='layout')return +value>=960 && +value<=1800 && +value%20===0
+  return key==='corners' && +value<=36
+}
+export function isLook(value:unknown):value is Look {
+  return !!value && typeof value==='object' && lookKeys.every(k=>valid(k,(value as Look)[k]))
+}
+export function sameLook(a:Look,b:Look) {
+  return lookKeys.every(key=>a[key]===b[key])
+}
+
+function read() {
+  const raw=localStorage.getItem(appearanceKey)
+  if(raw!==null) {
+    try {
+      const current:unknown=JSON.parse(raw)
+      if(isLook(current))return current
+    } catch { /* Recover the last valid legacy settings below. */ }
+  }
+  const look={...defaultLook}
+  for (const key of lookKeys) {
+    const value=localStorage.getItem(prefix+key)
+    if(valid(key,value))look[key]=value
+  }
+  return look
+}
+
+function apply(look:Look) {
+  const root=document.documentElement
+  for(const key of lookKeys) root.dataset[key]=look[key]
+  const customColor=/^#[0-9a-f]{6}$/i.test(look.accent)
+  root.style.setProperty('--look-color',customColor?look.accent:'')
+  if(customColor) root.dataset.accent='custom'
+  const radius=Number(look.corners)
+  const customRadius=Number.isInteger(radius)&&radius>=0&&radius<=36
+  root.style.setProperty('--look-radius',customRadius?radius+'px':'')
+  if(customRadius) root.dataset.corners='custom'
+  const width=Number(look.layout)
+  const customWidth=Number.isInteger(width)&&width>=960&&width<=1800
+  root.style.setProperty('--look-width',customWidth?width+'px':'')
+  if(customWidth) root.dataset.layout='custom'
+}
+
+export function useAppearance() {
+  const [look,setLook]=useState(defaultLook)
+  const [failed,setFailed]=useState(false)
+  const [initial,setInitial]=useState<Look|null>(null)
+  useEffect(()=>{
+    function sync(event?:StorageEvent) {
+      if(event?.key && event.key!==appearanceKey)return
+      try {
+        const next=read()
+        apply(next)
+        setLook(next)
+        setInitial(previous=>previous??next)
+        setFailed(false)
+      } catch {setFailed(true)}
+    }
+    sync()
+    window.addEventListener('storage',sync)
+    return ()=>window.removeEventListener('storage',sync)
+  },[])
+  function save(patch:Partial<Look>) {
+    try {
+      // Apply a complete preset in one write, even if the storage quota runs out.
+      const next={...read(),...patch}
+      if(!isLook(next)){setFailed(true);return false}
+      localStorage.setItem(appearanceKey,JSON.stringify(next))
+      apply(next)
+      setLook(next)
+      setFailed(false)
+      return true
+    } catch {setFailed(true); return false}
+  }
+  return {look,save,failed,ready:initial!==null,initial:initial??defaultLook}
+}

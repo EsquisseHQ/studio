@@ -1,20 +1,13 @@
-import { PendingCard, PendingList } from './pending-menu'
-import { mcpClients, mcpGuides, mcpPlugins } from '../lib/mcp-directory'
+import Link from 'next/link'
+import { clientLink, mcpClients } from '../lib/mcp-directory'
+import { ClientIcon } from './mcp/client-icon'
+import './mcp/clients.css'
 
 export function McpMenu() {
-  return <>
-    <div className="image-modes mcp-clients">
-      {mcpClients.map(client => <PendingCard key={client.id} name={client.name}>
-        <span className="client-tile" aria-hidden="true"><i data-tone={client.tone}>{client.mark}</i></span>
-      </PendingCard>)}
-    </div>
-    <div className="image-menu-columns">
-      <section aria-labelledby="mcp-guides-title"><h2 id="mcp-guides-title">Guides</h2>
-        <PendingList names={mcpGuides.map(item => item.name)} />
-      </section>
-      <section aria-labelledby="mcp-plugins-title"><h2 id="mcp-plugins-title">Plugins</h2>
-        <PendingList names={mcpPlugins.map(item => item.name)} />
-      </section>
-    </div>
-  </>
+  return <div className="image-modes mcp-clients">
+    {mcpClients.map(client => <Link key={client.id} href={clientLink(client)} prefetch={false}>
+      <span className="client-tile"><ClientIcon id={client.id}/></span>
+      <strong>{client.name}</strong>
+    </Link>)}
+  </div>
 }

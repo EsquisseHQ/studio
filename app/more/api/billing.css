@@ -1,0 +1,53 @@
+.billing-nav-balance { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums }
+.api-main:has(> .bill) { padding:18px clamp(16px,4vw,64px) 52px }
+.bill { min-width:0; font-variant-numeric:tabular-nums }
+.api-main .bill > h1 { margin:0 0 0 min(0px,calc(16px - 4vw)); font-size:15px; font-weight:650; letter-spacing:-.03em }
+.bill h2,.bill h3 { margin:0; color:var(--muted); font-size:14px; letter-spacing:-.02em; font-weight:600 }
+.bill section { margin-top:32px }
+.bill-balance { min-height:clamp(245px,32vh,340px); display:grid; justify-items:center; align-content:center; gap:7px }
+.bill-amount { font-size:clamp(24px,2vw,32px); line-height:1.15; font-weight:580; letter-spacing:-.05em }
+.bill-amount span,.bill-balance .ua-button span { color:var(--muted) }
+.bill-balance .bill-amount { font-size:clamp(48px,4vw,62px) }
+.bill-balance .ua-actions { margin-top:22px }
+.bill .ua-button { min-height:32px; padding:6px 12px }
+.bill button:disabled { opacity:.5; cursor:default }
+.bill-link { background:transparent; color:var(--lavender); font-size:13px }
+.bill-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:14px }
+.bill-cards article { display:flex; flex-direction:column; gap:4px; min-height:clamp(160px,19vh,200px); padding:15px; border-radius:15px; background:var(--panel); border:1px solid var(--edge) }
+.bill-cards article:first-child { background:linear-gradient(145deg,#2c2932,#1e1c22) }
+.bill-cards p,.bill-empty p { font-size:13px; color:var(--muted); margin:0 }
+.bill-cards p { margin-top:auto }
+.bill-toolbar,.bill-address footer,.bill-table footer { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.bill-toolbar .ua-actions { flex-wrap:wrap; justify-content:flex-end }
+.bill-toolbar .ua-button { font-size:12px }
+.bill-empty,.bill-address,.bill-table { margin-top:12px; border:1px solid var(--edge); border-radius:12px; background:var(--panel) }
+.bill-empty { display:grid; min-height:177px; justify-items:center; align-content:center; text-align:center; gap:7px; padding:16px }
+.bill-empty > svg { box-sizing:content-box; padding:9px; border:1px solid var(--edge); border-radius:9px; background:var(--control); color:var(--muted) }
+.bill-empty strong { font-size:15px }
+.bill-empty .ua-button { margin-top:5px }
+.bill-filter { position:relative }
+.bill-filter summary { cursor:pointer; list-style:none }
+.bill-filter summary::-webkit-details-marker { display:none }
+.bill-filter > div { position:absolute; z-index:4; right:0; top:calc(100% + 6px); width:205px; padding:12px; border-radius:10px; border:1px solid var(--edge); background:var(--panel); box-shadow:0 10px 24px #0007 }
+.bill-filter label,.bill-address label { display:grid; gap:5px; font-size:12px; color:var(--muted) }
+.bill-filter label + label { margin-top:10px }
+.bill-filter select,.bill-address input { width:100%; min-width:0; padding:9px; font:inherit; font-size:14px; border:1px solid var(--edge); color:var(--text); background:var(--control); border-radius:7px }
+.bill-table { overflow-x:auto; padding:10px }
+.bill-table table { width:100%; border-collapse:collapse; text-align:left; font-size:13px }
+.bill-table td,.bill-table th { padding:10px 6px; border-bottom:1px solid var(--edge) }
+.bill-table td:last-child,.bill-table th:last-child { text-align:right }
+.bill-table footer { justify-content:flex-end; padding:8px }
+.bill-table footer button { background:var(--control); border-radius:6px; padding:4px 8px }
+.bill-address { padding:16px }
+.bill-address fieldset { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:0; padding:0; border:0 }
+.bill-address footer { justify-content:flex-end; padding-top:14px; font-size:13px }
+.bill-test-card { margin:4px auto; width:min(265px,95%); padding:15px; display:grid; gap:8px; border-radius:12px; border:1px solid var(--edge); background:linear-gradient(135deg,#402c50,#211d28); }
+.bill-test-card span { font:15px ui-monospace,monospace }
+.bill-card-dialog footer { gap:8px }
+@media(max-width:700px) {
+  .api-main .bill > h1 { margin-left:0 }
+  .bill-cards { grid-template-columns:1fr }
+  .bill-cards article { min-height:112px }
+  .bill-address fieldset { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .bill-toolbar .ua-calendar { position:fixed; top:50%; left:50%; right:auto; transform:translate(-50%,-50%); max-height:90dvh; overflow:auto }
+}

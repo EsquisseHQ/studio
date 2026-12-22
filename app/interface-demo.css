@@ -1,0 +1,184 @@
+/* Appearance controls sit above the current route, without a dimmed preview. */
+dialog.site-look {
+  position:fixed; inset:76px 16px auto auto; margin:0; padding:0; width:min(356px,100vw - 24px);
+  max-width:none; max-height:none; overflow:hidden; background:var(--panel); color:var(--text);
+  border:1px solid var(--edge); border-radius:17px; box-shadow:0 12px 54px #0009,0 1px 5px #0004;
+  font:500 13px/1.35 var(--font-instrument),system-ui,sans-serif;
+}
+.site-look::backdrop { background:transparent }
+.site-look[data-left=true] { left:16px; right:auto }
+.look-wrap { display:flex; flex-direction:column; max-height:calc(100dvh - 94px) }
+.look-head,.look-actions,.look-options,.look-footer { display:flex; align-items:center }
+.look-head { gap:8px; padding:13px 10px 12px 17px }
+.look-head h2 { margin:0; font-size:17px; font-weight:650; letter-spacing:-.04em }
+.look-actions { margin-left:auto }
+.site-look button { padding:0; border-radius:7px; color:inherit; min-width:0 }
+.site-look button:focus-visible { outline-offset:-2px }
+.look-actions button { width:27px; height:28px; font-size:19px; display:grid; place-items:center }
+.look-actions button:hover,.look-footer button:enabled:hover { background:var(--control); color:var(--text) }
+.look-body { padding:0 16px 16px; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--edge) transparent; overscroll-behavior:contain }
+.look-body p { margin:0 0 16px; color:var(--muted); font-size:12px }
+.look-body fieldset { margin:0; padding:0; border:0; min-width:0 }
+.look-body fieldset+fieldset { margin-top:11px }
+.look-body legend { padding:0; margin-bottom:5px; font-size:13px; font-weight:600 }
+.look-options { align-items:stretch; gap:5px }
+.look-options button { flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:var(--control); border:1px solid transparent; font-size:12px; min-height:33px; padding:5px 2px; overflow-wrap:anywhere }
+.look-options button:hover { border-color:var(--muted) }
+.look-options button[aria-pressed=true] { border-color:var(--brand-hover); background:color-mix(in srgb,var(--accent) 70%,var(--panel)); color:var(--lavender) }
+.look-presets .look-options button,.look-navigation button,.look-typeface button,.look-accent button { flex-direction:column; gap:5px }
+.look-presets button { font-weight:600 }
+.look-mini { --sample:#c48bff; display:grid; width:calc(100% - 6px); background:#0b0a0d; padding:6px; border-radius:5px; text-align:left; color:var(--sample); gap:3px; border:1px solid #ffffff0f }
+.look-mini b,.look-typeface b { font-size:18px; font-weight:550; letter-spacing:-.04em; line-height:1.15 }
+.look-mini i { height:4px; background:linear-gradient(to right,var(--sample) 28%,transparent 28% 35%,#ffffff38 35%); border-radius:4px }
+.look-mini i:last-child { background:var(--sample); width:43%; height:5px }
+[data-preset=Polar] .look-mini { --sample:#8dcbff; background:#172132; border-radius:2px; grid-template-columns:6px 1fr; gap:4px; font-family:system-ui,sans-serif }
+[data-preset=Polar] i:first-child { grid-row:1/3; height:auto; background:#8dcbff55; border-radius:1px }
+[data-preset=Neon] .look-mini { --sample:#71e8c1; text-align:center; justify-items:center; background:#000; border-radius:10px }
+[data-preset=Neon] i:first-child { width:80%; background:#71e8c166 }
+[data-preset=Editorial] .look-mini { --sample:#ffbe69; background:#090808; font-family:Georgia,serif; border-radius:0 }
+.look-accent [data-choice=violet] { --dot:#b050fb }
+.look-accent [data-choice=mint] { --dot:#6ee3bd }
+.look-accent [data-choice=amber] { --dot:#f6b963 }
+.look-accent [data-choice=ice] { --dot:#8dcbff }
+.look-accent [data-choice=rose] { --dot:#ff93bf }
+.look-dot { width:24px; height:24px; display:grid; place-items:center; border-radius:50%; background:var(--dot) }
+.look-dot svg { color:#120c17; stroke-width:2.6 }
+.look-surface i { border:1px solid #ffffff45; border-radius:4px; width:15px; height:15px; flex:none; background:#161419 }
+.look-surface [data-choice=black] i { background:#000 }
+.look-surface [data-choice=slate] i { background:#333e51 }
+.look-sketch { width:49px; height:32px; border:1px solid currentColor; border-radius:5px; display:grid; padding:4px; gap:3px; grid-template-columns:1fr 1fr; grid-template-rows:5px 1fr }
+.look-sketch i { background:currentColor; opacity:.3; border-radius:1px }
+.look-sketch i:first-child { grid-column:1/3; opacity:.95 }
+[data-choice=dock] .look-sketch i:first-child { width:68%; justify-self:center; border-radius:8px }
+[data-choice=side] .look-sketch { grid-template-columns:9px 1fr; grid-template-rows:1fr 1fr }
+[data-choice=side] .look-sketch i:first-child { grid-area:1/1/3/2 }
+[data-choice=system] b { font-family:system-ui,sans-serif }
+[data-choice=serif] b { font-family:Georgia,serif }
+.look-corners i { width:14px; height:14px; border:1.5px solid currentColor; border-radius:4px }
+[data-choice=sharp] i { border-radius:0 }
+[data-choice=round] i { border-radius:7px }
+.site-look .look-bottom { padding:10px 14px 5px; border-top:1px solid var(--edge) }
+dialog.site-look .look-body fieldset+fieldset { margin-top:8px }
+dialog.site-look .look-body p { margin-bottom:10px }
+dialog.site-look .look-body { padding-bottom:10px }
+.look-more { display:flex; justify-content:center; align-items:center; gap:7px; background:var(--lavender); color:var(--brand-ink); min-height:36px; border-radius:9px; font-weight:650 }
+.look-more:hover { text-decoration:none; filter:brightness(1.08) }
+.look-footer { padding-top:4px; justify-content:space-between; gap:3px }
+.look-footer button { color:var(--muted); padding:7px; font-size:12px }
+.look-footer button:enabled:last-child { color:var(--lavender) }
+.site-look [role=alert] { padding:0 16px; color:#ff959d }
+@media(max-width:620px), (max-height:520px) {
+  dialog.site-look { inset:auto 8px 8px; width:min(410px,100vw - 16px); margin-inline:auto }
+  .look-wrap { max-height:68dvh }
+  .look-head { padding:8px 10px 8px 13px }
+  .look-head h2 { font-size:15px }
+  .look-actions button { min-width:34px; min-height:36px }
+  .look-actions .look-move { display:none }
+  .look-body { padding-inline:10px }
+  .look-options button { min-height:39px; gap:4px }
+  .look-options { gap:4px }
+  .look-body .look-accent button { font-size:11px }
+  .look-footer button { min-height:36px }
+}
+
+/* Shared site-level settings. Leave the existing design untouched at the defaults. */
+:root[data-accent=custom] {
+  --brand-violet:oklch(from var(--look-color) max(.68,l) c h); --accent:color-mix(in srgb,var(--look-color) 29%,#100e14);
+  --lavender:color-mix(in srgb,var(--look-color) 42%,white); --brand-hover:color-mix(in srgb,var(--look-color) 60%,white);
+}
+:root[data-layout=custom] main:not(.look-page) { max-width:var(--look-width); margin-inline:auto }
+:root[data-corners=custom] { --look-small:var(--look-radius); --look-large:var(--look-radius) }
+:root[data-typeface=system] body > :not(.site-look) { --font-instrument:system-ui; font-family:system-ui,sans-serif }
+:root[data-typeface=serif] body > :not(.site-look) { --font-instrument:Georgia,'Times New Roman'; font-family:var(--font-instrument),serif }
+:root[data-typeface=serif] main :is(h1,h2,h3) { letter-spacing:-.025em }
+:root[data-surface]:not([data-surface=graphite]) :is(.af-shell,.hc-shell,.mast,main.af,main.hc,.ms-layout,.ms-gate,.pg,.asset-library,.api-shell,.ms-content) {
+  background-color:var(--bg); --af-panel:var(--panel); --af-muted:var(--muted); --ms-card:var(--panel);
+  --al-panel:var(--panel); --al-line:var(--edge); --al-surface:var(--control); --al-soft:var(--muted);
+}
+:root[data-surface]:not([data-surface=graphite]) :is(.home-hero,.sample-quote,.hc-box,.hc-results,.hc-slide,.ms-surface,.pg-rail,.api-rail) { background:var(--panel) }
+:root[data-surface]:not([data-surface=graphite]) :is(.ms-sessions,.ms-usage,.ms-subscription) { --surface:var(--panel); --line:var(--edge); --caption:var(--muted) }
+:root[data-surface]:not([data-surface=graphite]) .ms-panel { background:var(--control) }
+:root[data-accent]:not([data-accent=violet]) :is(.af-tag,.image-wip,.image-features a:hover,.image-modes a:hover) { background:var(--accent); color:var(--lavender); border-color:var(--brand-hover) }
+:root[data-accent]:not([data-accent=violet]) .hc-bar [aria-current]::after { background:var(--brand-violet) }
+:root[data-corners=sharp] { --look-small:2px; --look-large:3px }
+:root[data-corners=round] { --look-small:22px; --look-large:29px }
+:root:is([data-corners=sharp],[data-corners=round],[data-corners=custom]) :is(
+  .nav-item>a,.nav-item>button,.header-actions>a,.auth-entry,.account-panel>button,.account-panel>a,
+  .hero-open,.af-apply,.af-tag,.generate,.select-shell,.gallery-controls>button,.vc-setting,.vc-prompt,
+  .ms-sidebar a,.al-rail button,.sp-choice>button,.pg button,.hc-icon,.ms-surface button,.section-tabs a,
+  .api-shell button,.workspace button,.upgrade-page button,.creator-profile button,.vc-sidebar button
+) { border-radius:var(--look-small) }
+:root:is([data-corners=sharp],[data-corners=round],[data-corners=custom]) :is(
+  .home-hero,.studio-cover,.sample-quote,.af-hero,.af-cards article,.af-stats,.af-section article,.af-hero small,
+  .image-menu,.account-panel,.account-money,.search-panel,.image-modes img,.model-card,.workspace article,
+  .hc-box,.hc-results,.hc-slide,.dock,.vc-sidebar,.vc-banner,.ms-surface,.ms-card,.ms-panel,.sp-form,.sp-take,
+  .al-rail,.al-content,.profile-editor,.pg-rail,.developer-keys,.ua-section,.gallery article
+) { border-radius:var(--look-large) }
+:root[data-density=compact] { --look-gap:6px; --look-pad:12px; --look-space:32px; --look-nav:5px; --look-row:29px; --gutter:14px }
+:root[data-density=roomy] { --look-gap:20px; --look-pad:26px; --look-space:88px; --look-nav:14px; --look-row:40px; --gutter:clamp(20px,4vw,70px) }
+:root:is([data-density=compact],[data-density=roomy]) .mast .nav-item>:is(a,button) { padding-inline:var(--look-nav); min-height:var(--look-row) }
+:root:is([data-density=compact],[data-density=roomy]) :is(.account-panel>a,.account-panel>button,.image-features a,.ms-sidebar a,.al-rail button) { min-height:var(--look-row); padding-block:calc(var(--look-gap)*.4) }
+:root:is([data-density=compact],[data-density=roomy]) :is(.model-grid,.home-studios,.af-cards,.vc-scroll,.sp-studio,.ms-layout,.image-menu-columns,.pg,.asset-library,.dock-tools,.image-features) { gap:var(--look-gap) }
+:root:is([data-density=compact],[data-density=roomy]) :is(.studio-shelf,.workspace .page-head,.af-section) { padding-top:var(--look-space) }
+:root:is([data-density=compact],[data-density=roomy]) :is(.hc-popular,.hc-browse) { margin-top:var(--look-space) }
+:root:is([data-density=compact],[data-density=roomy]) :is(.sample-quote,.af-cards article,.image-menu,.hc-box) { padding:var(--look-pad) }
+:root[data-density=compact] .home-hero { height:clamp(475px,72svh,720px) }
+:root[data-density=compact] .af-hero { min-height:clamp(390px,35vw,640px) }
+:root[data-density=roomy] .af-hero { min-height:clamp(610px,50vw,920px) }
+:root[data-density=roomy] .hero-copy p { margin-block:34px }
+@media(min-width:960px) {
+  :root:is([data-density=compact],[data-density=roomy]) .creation-dock { padding:var(--look-pad) }
+}
+
+/* Navigation keeps the same links, keyboard controls and menus in every layout. */
+.mast .rail-toggle,.mast .nav-item>:is(a,button)>.account-icon { display:none }
+:root[data-navigation=dock] .mast nav {
+  justify-self:center; padding:2px 6px; border:1px solid var(--edge); background:var(--panel);
+  border-radius:var(--look-small,18px); box-shadow:0 6px 20px #0003; max-width:100%;
+}
+:root[data-navigation=dock] .mast .studio-links { justify-content:center }
+:root[data-navigation=dock] .mast .nav-item>:is(a,button) { padding-inline:min(var(--look-nav,8px),.8vw) }
+:root[data-navigation=side] { --rail:150px }
+:root[data-navigation=side] .mast .mast-inner { display:flex; gap:9px; min-height:52px; padding:6px 12px }
+:root[data-navigation=side] .mast nav {
+  position:fixed; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  inset:52px auto 0 0; width:var(--rail); height:auto; overflow:auto; scrollbar-width:thin;
+  background:var(--panel); border-right:1px solid var(--edge); padding:10px 0; gap:0;
+}
+:root[data-navigation=side] .mast .studio-links { display:flex; flex-direction:column; padding:0; border:0; gap:0; flex-wrap:nowrap; align-items:stretch }
+:root[data-navigation=side] .mast .nav-item { width:100%; padding:2px 6px; flex:none }
+:root[data-navigation=side] .mast .nav-item::after { display:none }
+:root[data-navigation=side] .mast .nav-item>:is(a,button) {
+  display:flex; gap:9px; justify-content:flex-start; text-align:left; width:100%; min-height:var(--look-row,36px);
+  white-space:normal; overflow-wrap:anywhere; padding-inline:10px; font-size:13px; line-height:1.2;
+}
+:root[data-navigation=side] .mast .nav-item>:is(a,button)>.account-icon { display:block; color:inherit }
+:root[data-navigation=side] .mast .nav-item:is(.selected,:hover)>:is(a,button) { background:var(--accent); color:var(--lavender) }
+:root[data-navigation=side] .mast .search-trigger { margin:5px 8px; background:var(--control); width:calc(100% - 16px); border-radius:var(--look-small,9px) }
+:root[data-navigation=side] .mast #site-nav .image-menu { position:fixed; inset:52px auto auto var(--rail); transform:none; max-height:calc(100dvh - 60px); max-width:calc(100vw - var(--rail) - 8px) }
+:root[data-navigation=side] .mast .studio-search { position:fixed; inset:6px auto auto 60px; height:40px; width:min(600px,100vw - 380px); background:var(--control); border-radius:10px }
+:root[data-navigation=side] .mast .search-panel { width:100% }
+:root[data-navigation=side] .mast::before { left:var(--rail) }
+@media(min-width:960px) {
+  :root[data-navigation=side] body:has(.mast) { padding-left:var(--rail) }
+  :root[data-navigation=side] .mast { margin-left:calc(-1 * var(--rail)); border-bottom:1px solid var(--edge) }
+  :root[data-navigation=side] .dock { left:calc(50% + var(--rail)/2); max-width:calc(100% - var(--rail) - 26px) }
+}
+@media(max-width:959px) {
+  :root[data-navigation=side] .mast .rail-toggle { display:grid; place-items:center; width:34px; height:34px; background:var(--control); border-radius:8px; flex:none }
+  :root[data-navigation=side] .mast[data-sidebar=false] nav { display:none }
+  :root[data-navigation=side] .mast .studio-search { inset:55px 8px auto; width:auto; z-index:2; border:1px solid var(--edge) }
+  :root[data-navigation=side] .mast .search-panel { max-height:calc(100dvh - 108px) }
+  :root[data-navigation=side] .mast #site-nav .image-menu { inset:100px 6px auto; max-width:none; width:auto; max-height:calc(100dvh - 108px) }
+  :root[data-navigation=side] .mast nav:has(.image-menu:not([hidden])) { width:100%; height:48px; flex-direction:row; overflow-x:auto; padding:2px }
+  :root[data-navigation=side] .mast nav:has(.image-menu:not([hidden])) .studio-links { flex-direction:row; flex:none }
+  :root[data-navigation=side] .mast nav:has(.image-menu:not([hidden])) .nav-item { width:auto }
+  :root[data-navigation=side] .mast nav:has(.image-menu:not([hidden])) .search-trigger { width:40px }
+  :root[data-navigation=side] .mast[data-sidebar=true]::before { opacity:1; left:0 }
+  :root[data-navigation=side] .mast .nav-item>:is(a,button) { min-height:38px }
+}
+@media(max-width:620px) {
+  :root[data-navigation=side] .mast .mast-inner { padding:5px 6px; gap:4px }
+  :root[data-navigation=side] .mast .header-actions { gap:4px }
+  :root[data-navigation=side] .mast .auth-entry { padding-inline:6px; font-size:12px }
+}

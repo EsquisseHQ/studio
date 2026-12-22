@@ -1,0 +1,75 @@
+.account-fund { width:100%; display:flex; align-items:center; gap:8px; border-top:1px solid var(--edge); margin-top:4px; padding:8px 0 3px; font-size:13px; font-weight:600 }
+.account-fund span { display:grid; place-items:center; margin-left:auto; width:30px; height:22px; background:var(--accent); color:var(--lavender); border-radius:20px; font-size:17px }
+.account-fund:hover span { background:var(--brand-violet); color:var(--brand-ink) }
+.balance-top-up { box-sizing:border-box; position:fixed; inset:0; width:100%; max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0; overflow:auto; overscroll-behavior:contain; background:var(--bg); color:var(--text); text-align:left }
+.balance-top-up::backdrop { background:var(--bg) }
+.fund-close { position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; background:var(--control); color:var(--text); font-size:21px }
+.fund-body { width:min(660px,calc(100% - 32px)); margin:0 auto; padding:clamp(36px,6vh,70px) 0 42px; display:grid; gap:12px }
+.fund-title { text-align:center; margin:0 0 12px }
+.fund-wallet { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:14px; background:var(--accent) }
+.fund-wallet .account-icon { width:21px; height:21px; color:var(--lavender) }
+.fund-title h2 { font-size:clamp(30px,5vw,46px); line-height:1.08; letter-spacing:-.05em; margin:14px 0 0 }
+.fund-body .currency-picker { padding:5px 12px; border:1px solid var(--edge); border-radius:12px; background:var(--panel) }
+.fund-body .currency-choices { grid-template-columns:repeat(auto-fit,minmax(115px,1fr)) }
+.fund-rate,.fund-feature p { font-size:13px; color:var(--muted); margin:0 }
+.fund-feature { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px 24px; padding:clamp(18px,4vw,30px); border:1px solid var(--accent); border-radius:17px; background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 54%,var(--panel)),var(--panel) 75%) }
+.fund-value { grid-column:1; display:grid; gap:4px; min-width:0 }
+.fund-value span,.fund-presets h3 { font-size:14px; font-weight:550; color:var(--muted) }
+.fund-value strong { font-size:clamp(25px,4vw,38px); line-height:1.15; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.fund-value small,.fund-limits,.fund-presets small { color:var(--muted); font-size:12px }
+.fund-feature input[type=range] { grid-column:1; width:100%; margin:0; accent-color:var(--brand-violet); cursor:pointer }
+.fund-custom { display:grid; gap:7px; color:var(--muted); font-size:14px; font-weight:550 }
+.fund-entry { display:flex; align-items:center; gap:8px; padding:6px 12px; border:1px solid var(--edge); border-radius:9px; background:var(--panel) }
+.fund-entry:focus-within { border-color:var(--lavender) }
+.fund-entry input,.fund-entry b { font:inherit; font-size:clamp(22px,3vw,30px); font-weight:650; color:var(--text) }
+.fund-entry input { field-sizing:content; min-width:1ch; padding:0; border:0; outline:0; background:transparent }
+.fund-entry b { flex:none }
+.fund-primary:disabled { opacity:.45; cursor:default }
+.fund-limits { grid-column:1; display:flex; justify-content:space-between; margin-top:-7px }
+.fund-primary { grid-column:2; grid-row:1 / span 2; background:var(--brand-violet); color:var(--brand-ink); padding:12px 20px; border-radius:10px; font-weight:650 }
+.fund-primary:hover { background:var(--brand-hover) }
+.fund-presets { display:grid; gap:5px }
+.fund-presets h3 { margin:12px 0 4px }
+.fund-presets button { width:100%; display:flex; align-items:center; gap:12px; padding:16px 18px; background:var(--panel); border:1px solid var(--edge); border-radius:10px; text-align:left }
+.fund-presets button:hover { background:var(--control) }
+.fund-presets strong { font-size:18px }
+.fund-presets button > svg { margin-left:auto }
+.fund-preset-detail,.fund-estimates { display:grid; gap:4px }
+.fund-estimates { margin-top:4px }
+.fund-estimates small { display:flex; align-items:baseline; gap:6px; font-size:12px; font-weight:400; color:var(--muted); line-height:1.4 }
+.fund-estimates svg { width:11px; height:11px; color:var(--lavender); align-self:center }
+.fund-preset-row { display:flex; align-items:center; gap:8px; padding-right:12px; background:var(--panel); border:1px solid var(--edge); border-radius:12px }
+.fund-preset-row > button:first-child { flex:1; min-width:0; border:0 }
+.fund-presets .fund-buy { width:auto; padding:9px 14px; font-weight:650; background:var(--text); color:var(--bg); border:0 }
+.fund-checkout { position:fixed; inset:0; margin:auto; box-sizing:border-box; width:min(418px,calc(100% - 24px)); max-height:92dvh; overflow:auto; padding:28px 20px 20px; border:1px solid var(--edge); border-radius:20px; background:var(--panel); color:var(--text); text-align:center }
+.fund-checkout::backdrop { background:#050408ba }
+.fund-checkout h2 { margin:12px 0 20px; font-size:24px; letter-spacing:-.04em }
+.fund-checkout h2:focus { outline:none }
+.pay-ledger,.pay-options { overflow:hidden; border:1px solid var(--edge); border-radius:12px; text-align:left }
+.pay-ledger { margin:0; background:var(--control); font-size:14px }
+.pay-ledger > div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 15px }
+.pay-ledger > div + div,.pay-options button + button { border-top:1px solid var(--edge) }
+.pay-ledger dd { margin:0; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap }
+.pay-total { font-weight:700; font-size:18px }
+.pay-ledger small,.pay-selection small,.pay-options small { display:block; margin-top:3px; font-size:12px; font-weight:400; color:var(--muted) }
+.pay-selection,.pay-options button { display:flex; align-items:center; gap:12px; width:100%; text-align:left; font-size:14px }
+.pay-selection { padding:14px 0; border-bottom:1px solid var(--edge) }
+.pay-selection small { margin:0 0 3px }
+.pay-selection button { margin-left:auto; color:var(--lavender); padding:8px; border-radius:8px }
+.pay-card-icon { display:inline-grid; place-items:center; width:30px; height:26px; border-radius:6px; background:var(--accent); color:var(--lavender) }
+.pay-heading { display:flex; align-items:center; gap:8px; margin-right:34px }
+.fund-checkout .pay-heading h2 { margin:0; font-size:19px; text-align:left }
+.pay-heading button { width:30px; height:30px; border-radius:50%; display:grid; place-items:center }
+.pay-heading button svg { transform:rotate(180deg) }
+.pay-group-title { margin:20px 0 7px; color:var(--muted); font-size:13px; font-weight:550; text-align:left }
+.pay-options button { min-height:46px; padding:8px 12px }
+.pay-options button:hover,.pay-selection button:hover,.pay-heading button:hover { background:var(--control) }
+.pay-options button[aria-pressed=true] { background:var(--accent) }
+.pay-options button > svg:last-child { margin-left:auto; color:var(--lavender) }
+.pay-options .currency-coin,.pay-selection .currency-coin { width:26px; height:26px }
+.fund-checkout p { color:var(--muted); font-size:13px; margin:16px 0 }
+.fund-checkout .fund-primary { width:100% }
+@media (max-width:520px) {
+  .fund-feature { grid-template-columns:1fr }
+  .fund-primary { grid-row:auto; grid-column:1 }
+}

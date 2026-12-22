@@ -1,0 +1,67 @@
+.fx-panel {display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.ve .fx-feature {display:grid;grid-template-columns:1.55fr 1fr;gap:4px;height:clamp(140px,20dvh,196px);border-radius:16px;overflow:hidden;text-align:left}
+.fx-current,.fx-browse,.fx-grid button {position:relative;overflow:hidden;height:100%;isolation:isolate;border-radius:8px;background:#19191c}
+.fx-current video,.fx-grid video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.fx-current span,.fx-grid strong {position:absolute;inset:auto 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,#07070af2);text-transform:uppercase;pointer-events:none;color:white}
+.fx-current small {display:block;letter-spacing:.1em;color:var(--lavender);font-size:11px;font-weight:700}
+.fx-current strong {display:block;font-size:19px;line-height:1.05;letter-spacing:-.04em;margin-top:3px}
+.fx-browse {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:2px}
+.fx-browse img {width:100%;height:100%;min-height:0;object-fit:cover;filter:saturate(.75)}
+.fx-browse span {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:white;font-size:13px;font-weight:600;background:#0a071168;transition:background .15s}
+.fx-browse b,.fx-modal header button,.fx-grid i {display:grid;place-content:center;border:1px solid #fff3;background:#111119ab;backdrop-filter:blur(10px);border-radius:50%;width:34px;height:34px;font-size:22px;font-weight:400}
+.fx-feature:hover .fx-browse span {background:#0a07113b}
+.fx-panel .ve-option .ve-model {min-height:54px}
+.fx-refs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fx-slot {position:relative;border-radius:13px;background:linear-gradient(150deg,#ffffff10,#ffffff07);padding:4px}
+.ve .fx-slot>button:first-child {position:relative;flex-direction:column;gap:9px;width:100%;height:clamp(76px,10.5dvh,106px);border:1px dashed #ffffff26;border-radius:10px;font-size:12px;overflow:hidden}
+.fx-slot>button:first-child:hover {border-color:var(--lavender)}
+.fx-slot b {font-weight:550;position:relative}
+.fx-slot em {color:var(--lavender);font-style:normal;margin-left:2px}
+.fx-slot small {position:absolute;right:4px;top:3px;font-size:15px;line-height:1}
+.fx-slot span {position:absolute;inset:0;display:flex}
+.fx-slot span img {flex:1;min-width:0;height:100%;object-fit:cover}
+.fx-slot span+b {margin-top:auto;background:linear-gradient(transparent,#000c);width:100%;padding:16px 0 6px;color:white}
+.ve .fx-remove {position:absolute;top:6px;left:6px;width:21px;height:21px;border-radius:50%;background:#000c;color:white}
+.fx-remove svg {width:13px}
+.fx-remove:nth-child(3){left:calc(50% - 10px)}
+.fx-remove:nth-child(4){left:auto;right:6px}
+.fx-panel .ve-compose {background:#ffffff0b;padding:13px 15px;border-radius:14px}
+.fx-panel textarea {font-size:14px;min-height:68px}
+.fx-panel .ve-depth-settings button {min-height:42px}
+.fx-panel summary {cursor:pointer;font-size:12px;color:var(--ve-muted);padding:6px 5px}
+.fx-modal {width:min(920px,95vw);max-width:95vw;max-height:90dvh;padding:0;border-radius:21px;border:1px solid #ffffff21;background:#17171b;color:white;scrollbar-width:thin;margin:auto}
+.fx-modal::backdrop {background:#030408bf;backdrop-filter:blur(8px)}
+.fx-modal>div {padding:20px}
+.fx-modal header,.fx-tools {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fx-modal h2 {font-size:24px;letter-spacing:-.045em}
+.fx-tools {justify-content:flex-start;flex-wrap:wrap;margin:15px 0}
+.fx-tools button,.fx-tools input,.fx-clear {font-size:13px;border-radius:9px;padding:8px 11px;background:#ffffff09}
+.fx-tools button:hover,.fx-tools button[aria-pressed=true] {background:#ffffff1a}
+.fx-tools input {margin-left:auto;border:1px solid #ffffff17;width:185px}
+.fx-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fx-grid button {aspect-ratio:1.28;outline-offset:-2px}
+.fx-grid button[aria-pressed=true],.fx-grid button:hover {outline:2px solid var(--lavender)}
+.fx-grid strong {text-align:left;letter-spacing:-.035em;font-size:14px}
+.fx-grid i {position:absolute;top:8px;right:8px;color:#17101e;background:var(--lavender);width:24px;height:24px}
+.fx-modal p {font-size:12px;color:var(--ve-muted);margin-top:16px}
+@media(max-height:820px),(max-width:760px){
+  .ve .fx-feature {height:126px}
+  .fx-panel {gap:6px}
+  .fx-panel .ve-compose textarea {min-height:36px;height:40px}
+  .fx-panel .ve-depth-settings button {min-height:38px;padding-block:8px}
+  .ve-effects .ve-settings:has(.fx-panel) {padding-bottom:6px;mask-image:none}
+}
+@media(max-width:760px){
+  .ve-effects .ve-left footer {padding-top:6px;gap:4px}
+  .fx-panel .ve-depth-settings button {min-height:34px;padding-block:6px}
+  .fx-panel .ve-compose {padding:8px 12px}
+  .ve .fx-slot>button:first-child {height:69px;gap:6px}
+  .fx-panel .ve-option .ve-model {min-height:48px;padding-block:5px}
+}
+@media(max-width:670px){
+  .fx-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .fx-modal>div {padding:12px}
+  .fx-grid strong {font-size:12px;padding:25px 8px 8px}
+  .fx-tools input {width:100%}
+  .fx-tools button {padding:7px 6px;font-size:12px}
+}

@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --bg: #111114;
+  --bg: #08080a;
   --brand-violet: #b050fb;
   --brand-ink: #100919;
   --accent: #44205f;
   --brand-hover: #c47dff;
-  --panel: #201e24;
-  --control: #2b2830;
-  --edge: #413c47;
+  --panel: #121115;
+  --control: #1d1b21;
+  --edge: #353139;
   --text: #fcfaff;
   --muted: #c1bbc7;
   --lavender: #dbb2ff;

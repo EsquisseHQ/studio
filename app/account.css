@@ -4,13 +4,15 @@
 :root[data-accent=amber] {
   --brand-violet:#f6b963; --accent:#553713; --lavender:#ffd99a; --brand-hover:#ffd495; --brand-ink:#221504;
 }
+:root[data-accent=ice] { --brand-violet:#8dcbff; --accent:#173c60; --lavender:#b3ddff; --brand-hover:#a6d8ff; --brand-ink:#081824 }
+:root[data-accent=rose] { --brand-violet:#ff93bf; --accent:#61223f; --lavender:#ffc5df; --brand-hover:#ffb5d4; --brand-ink:#250917 }
 :root[data-surface=black] { --bg:#000; --panel:#0d0c0f; --control:#17141b }
 :root[data-surface=slate] { --bg:#151922; --panel:#202530; --control:#292f3b; --edge:#485160; --muted:#c0c7d2 }
-html[data-layout=focused] main { max-width:1040px; margin-inline:auto; padding-inline:clamp(18px,4vw,52px) }
-html:is([data-accent=mint],[data-accent=amber]) :is(.upgrade-action,.account-action,.nav-item>button[aria-expanded=true]) {
+html[data-layout=focused] main:not(.look-page) { max-width:1040px; margin-inline:auto; padding-inline:clamp(18px,4vw,52px) }
+html[data-accent]:not([data-accent=violet]) :is(.upgrade-action,.account-action,.nav-item>button[aria-expanded=true]) {
   background:linear-gradient(125deg,var(--accent),var(--panel)); border-color:var(--lavender);
 }
-html:is([data-accent=mint],[data-accent=amber]) .upgrade-action svg { color:var(--lavender); filter:none }
+html[data-accent]:not([data-accent=violet]) .upgrade-action svg { color:var(--lavender); filter:none }
 .account-wrap { position:relative; display:flex; align-items:center; gap:5px }
 .auth-entry,.auth-submit { background:var(--brand-violet); color:var(--brand-ink); font-weight:650; border-radius:9px; padding:8px 12px; white-space:nowrap }
 .auth-dialog { width:min(418px,94vw); max-height:92dvh; overflow:auto; border-radius:20px }
@@ -27,31 +29,77 @@ html:is([data-accent=mint],[data-accent=amber]) .upgrade-action svg { color:var(
 .auth-inner label { display:grid; gap:5px; font-size:13px }
 .auth-inner input,.auth-submit { width:100% }
 .auth-switch { color:var(--lavender); font-size:13px; padding:4px }
-.account-panel { position:absolute; top:calc(100% + 8px); right:0; z-index:3; width:min(290px,calc(100vw - 16px)); max-height:calc(100dvh - 66px); overflow:auto;
-  display:grid; gap:2px; padding:10px; border:1px solid var(--edge); border-radius:15px; background:var(--panel); color:var(--text); box-shadow:0 14px 44px #000a }
+.account-panel { position:absolute; top:calc(100% + 7px); right:0; z-index:3; width:min(290px,calc(100vw - 16px)); max-height:calc(100dvh - 66px); overflow:auto; overscroll-behavior:contain;
+  display:grid; gap:1px; padding:6px; border:1px solid var(--edge); border-radius:16px; background:var(--panel); color:var(--text); box-shadow:0 14px 44px #000a }
 .account-identity { display:flex; align-items:center; gap:10px; padding:5px 4px 10px; overflow-wrap:anywhere }
 .account-avatar { display:grid; place-items:center; flex:none; width:38px; height:38px; border:1px solid var(--edge); background:var(--accent); color:var(--lavender); border-radius:50%; font-weight:700 }
 .account-avatar svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.7 }
 .account-identity small { display:block; color:var(--muted); margin-top:2px; font-size:12px }
-.account-money { padding:13px; margin-bottom:6px; display:grid; gap:6px; background:linear-gradient(120deg,var(--accent),var(--control)); border:1px solid var(--edge); border-radius:10px }
-.account-money strong { color:var(--lavender); font-size:12px }
-.account-money output { font-size:26px; line-height:1.2; font-weight:650; font-variant-numeric:tabular-nums }
-.account-money label,.account-language,.account-planned { display:flex; align-items:center; justify-content:space-between; gap:6px }
-.account-money label { padding-top:9px; border-top:1px solid #ffffff29; font-size:12px }
-.account-panel select { padding:4px; border-radius:5px; font:inherit }
-.account-panel > :is(a,button,.account-language,.account-planned) { padding:8px 10px; border-radius:7px; font-size:13px; color:inherit; text-align:left }
+.account-icon { flex:none; color:var(--muted) }
+.account-discord { filter:grayscale(1) brightness(1.7) }
+.account-panel > :is(a,button),.account-language { display:flex; align-items:center; gap:10px; min-height:32px; padding:6px 10px; border-radius:8px; font-size:13px; font-weight:550; color:inherit; text-align:left }
+.account-panel .account-head { padding:7px 10px; min-height:52px; border-radius:11px; background:var(--control) }
+.account-head:disabled { opacity:1; cursor:default }
+.account-head .account-avatar { width:35px; height:35px; border-color:var(--brand-violet); box-shadow:0 0 0 2px var(--panel) }
+.account-name { min-width:0 }
+.account-name strong,.account-name small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.account-name small { font-weight:450 }
+.account-head > .account-icon { margin-left:auto; width:13px }
+.account-money { padding:11px 12px 6px; margin:6px 0; background:var(--control); border-radius:11px }
+.account-balance,.currency-trigger { display:flex; gap:8px; align-items:center; font-size:13px; font-weight:550 }
+.account-money .account-icon { color:var(--lavender) }
+.account-money output { margin-left:auto; font-size:15px; line-height:1.2; font-weight:650; font-variant-numeric:tabular-nums }
+.account-dots { height:6px; margin:8px 0 11px; background:radial-gradient(circle closest-side,color-mix(in srgb,var(--lavender) 28%,var(--control)) 85%,transparent) left center / 8px 6px repeat-x }
+.currency-picker { border-top:1px solid var(--edge); padding-top:5px }
+.currency-trigger { width:100%; min-height:33px; padding:0; text-align:left }
+.currency-current { display:inline-flex; align-items:center; gap:6px; margin-left:auto; padding:3px 7px 3px 4px; background:var(--panel); border:1px solid var(--edge); border-radius:20px; font-size:12px }
+.currency-trigger:is(:hover,[aria-expanded=true]) .currency-current { border-color:var(--lavender) }
+.currency-current .account-icon { width:11px; height:11px; transform:rotate(90deg) }
+.currency-trigger[aria-expanded=true] .currency-current .account-icon { transform:rotate(-90deg) }
+.currency-coin { --coin:#a6c1ff; display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; color:var(--coin); background:color-mix(in srgb,var(--coin) 15%,var(--panel)); font:700 15px/1 'Segoe UI Symbol','Segoe UI',sans-serif }
+.currency-coin[data-code=USD] { --coin:#a6d7ab }
+.currency-coin[data-code=BTC] { --coin:#ffc074 }
+.currency-coin[data-code=ETH] { --coin:#b2b9ff }
+.currency-coin[data-code=SOL] { --coin:#cb9eff }
+.currency-coin[data-code=KAS] { --coin:#70c7ba }
+.currency-coin[data-code=XMR] { --coin:#ff924d }
+.currency-coin svg { width:1em; height:1em }
+.currency-coin[data-code=USDT] { --coin:#7bdcc8 }
+.currency-current .currency-coin { width:18px; height:18px; font-size:12px }
+.currency-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; padding:5px 0 }
+.currency-choices button { display:flex; align-items:center; gap:6px; padding:7px; min-height:44px; border:1px solid var(--edge); border-radius:8px; background:var(--panel); text-align:left }
+.currency-choices button:hover { border-color:var(--muted) }
+.currency-choices button[aria-pressed=true] { border-color:var(--lavender); background:color-mix(in srgb,var(--accent) 45%,var(--panel)) }
+.currency-choices .account-icon { margin-left:auto; width:12px; height:12px }
+.currency-title { display:grid; line-height:1.2 }
+.currency-title strong { font-size:12px }.currency-title small { font-size:11px; color:var(--muted) }
+.account-language { width:100% }
+.account-language:is(:hover,[aria-expanded=true]) { background:var(--control) }
+.account-language span { margin-left:auto; display:flex; align-items:center; gap:5px; color:var(--muted); font-size:12px; font-weight:500 }
+.account-language span svg { width:12px; transform:rotate(90deg) }
+.account-language[aria-expanded=true] span svg { transform:rotate(-90deg) }
+.lang-list { position:fixed; z-index:5; width:min(276px,100vw - 24px); max-height:calc(100dvh - 16px); overflow:auto; overscroll-behavior:contain; display:grid; gap:2px; padding:7px; background:var(--panel); border:1px solid var(--edge); border-radius:13px; box-shadow:0 12px 40px #0007 }
+.lang-list button { display:flex; gap:9px; align-items:center; padding:7px 9px; min-height:36px; border-radius:8px; text-align:left; font-size:14px; font-weight:600 }
+.lang-list button:is(:hover,[aria-checked=true]) { background:var(--control) }
+.lang-list button:focus-visible { outline-offset:-2px }
+.lang-list .account-icon { margin-left:auto; color:var(--text) }
+.lang-flag { display:inline-block; flex:none; width:20px; height:20px; border-radius:50%; overflow:hidden; background:white }
+.lang-flag svg { display:block; width:100%; height:100% }
+.lang-flag[data-flag=en] { background:repeating-linear-gradient(#bc3447 0 7.69%,white 7.69% 15.38%) }
+.lang-flag[data-flag=fr] { background:linear-gradient(90deg,#1646a4 33.33%,white 33.33% 66.67%,#ed384b 66.67%) }
+.lang-flag[data-flag=es] { background:linear-gradient(#c41627 25%,#ffcd15 25% 75%,#c41627 75%) }
+.lang-flag[data-flag=ja] { background:radial-gradient(circle,#bc002d 41%,white 43%) }
+.lang-flag[data-flag=de] { background:linear-gradient(black 33.33%,#dc1724 33.33% 66.67%,#ffcc00 66.67%) }
+.lang-flag[data-flag=zh-CN] { background:#e5261e }
+.lang-flag[data-flag=pt-BR] { background:#009b3a }
+@media(max-width:420px) {
+  .header-actions > .upgrade-action { padding:0; width:34px }
+  .upgrade-action span { display:none }
+  .lang-list button { min-height:42px }
+}
 .account-panel > :is(a,button):hover { background:var(--control); text-decoration:none }
-.account-planned small { color:var(--muted) }
+.account-panel .account-head:hover:enabled { background:color-mix(in srgb,var(--control) 87%,var(--muted)) }
+.account-panel > :is(a,button):is(:hover,:focus-visible) .account-icon { color:var(--lavender) }
 .account-panel .account-end { margin-top:5px; border-top:1px solid var(--edge); border-radius:0 }
-.account-dialog-inner { display:grid; gap:14px; padding:20px }
-.account-dialog-inner .profile-title { margin:0 }
-.account-dialog-inner form { padding:0 }
-.account-dialog fieldset { min-width:0; border:0; margin:0; padding:0 }
-.account-dialog legend { margin-bottom:6px; font-size:13px; color:var(--muted) }
-.appearance-options { display:flex; flex-wrap:wrap; gap:5px }
-.appearance-options button,.account-reset { background:var(--control); color:var(--text); border:1px solid var(--edge); border-radius:8px; padding:7px 10px; font-size:13px }
-.appearance-options button[aria-pressed=true] { border-color:var(--lavender); background:var(--accent) }
-.appearance-options i { display:inline-block; width:9px; height:9px; border-radius:50%; background:#b050fb }
-.appearance-options [data-swatch=mint] { background:#6ee3bd }
-.appearance-options [data-swatch=amber] { background:#f6b963 }
-.account-reset { margin-top:5px }
+.interface-wip { font-size:10px; font-weight:700; letter-spacing:.06em; line-height:18px; padding:0 6px; border-radius:5px; background:var(--accent); color:var(--lavender) }
+.account-panel .interface-wip { margin-left:auto }

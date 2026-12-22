@@ -1,0 +1,75 @@
+import { expect,test } from '@playwright/test'
+
+for(const width of [1440,320]){
+  test('subscription benefits, credits, billing and free plan settings at '+width+'px',async({page},testInfo)=>{
+    await page.setViewportSize({width,height:960})
+    const user={id:'sub-preview',name:'Preview',createdAt:'2026-01-03T00:00:00Z',email:'preview@example.test'}
+    const billing={balance:750,monthlySpend:250,demoCard:false,address:{}}
+    const writes:string[]=[]
+    await page.route('**/api/**',route=>{
+      const request=route.request()
+      const url=new URL(request.url())
+      if(request.method()!=='GET')writes.push(request.method()+' '+url.pathname)
+      switch(url.pathname) {
+        case '/api/auth/get-session':return route.fulfill({json:{user,session:{id:'here',userId:user.id,expiresAt:'2099-01-01T00:00:00Z'}}})
+        case '/api/account/billing':
+          if(request.method()==='PUT'){
+            Object.assign(billing,request.postDataJSON())
+            return route.fulfill({json:{saved:true}})
+          }
+          if(url.searchParams.has('part'))return route.fulfill({json:{entries:width===320?[]:[{date:Date.now(),amount:1000}],more:false}})
+          return route.fulfill({json:billing})
+        case '/api/studio/gallery':return route.fulfill({json:width===320?[]:[{id:'one',model:'Esquisse Demo',quote:{modelId:'demo'}}]})
+        case '/api/studio/image':return route.fulfill({path:'public/studies/iris.webp'})
+        default:return route.fulfill({status:404,json:{}})
+      }
+    })
+    await page.goto('/me/settings?view=subscription')
+    const button=(name:string)=>page.getByRole('button',{name,exact:true})
+    const fits=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    await expect(page.getByText('Free Plan',{exact:true})).toBeVisible()
+    await expect(page.getByText('$7.50',{exact:true})).toBeVisible()
+    await expect(page.getByText(width===320?'No top-ups recorded.':'+$10.00',{exact:true})).toBeVisible()
+    await expect(page.getByText(width===320?'0 images':'1 image',{exact:true})).toBeVisible()
+    await expect(page.getByRole('meter')).toHaveAttribute('aria-valuenow','75')
+    await expect(page.getByRole('link',{name:'View plans'})).toHaveAttribute('href','/upgrade')
+    await fits()
+    await page.screenshot({path:testInfo.outputPath('subscription.png'),fullPage:true})
+    await button('Next card').click()
+    await expect(button('Previous card')).toBeEnabled()
+    await button('Previous card').click()
+    await button('Top up').click()
+    await expect(page.getByRole('dialog',{name:'Top up your balance'})).toBeVisible()
+    await page.keyboard.press('Escape')
+    await button('Set up').click()
+    await expect(page.getByRole('dialog',{name:'Auto top-up'})).toBeVisible()
+    await page.keyboard.press('Escape')
+    await button('＋ Add new payment method').click()
+    await button('Add test card').click()
+    await expect(page.getByText('Test card •••• 4242')).toBeVisible()
+    await button('Remove test card').click()
+    await button('Remove').click()
+    await expect(button('＋ Add new payment method')).toBeVisible()
+    await button('Manage').click()
+    await page.getByLabel('City',{exact:true}).fill('Lyon')
+    await fits()
+    await button('Save').click()
+    await expect(page.getByText('Billing address saved.')).toBeVisible()
+    await button('Close').click()
+    await button('Manage').click()
+    await expect(page.getByLabel('City',{exact:true})).toHaveValue('Lyon')
+    await button('Show').click()
+    await expect(page.getByText(/no paid subscription to cancel/)).toBeVisible()
+    await fits()
+    await button('Hide').click()
+    await button('↑ Scroll up').click()
+    await page.getByRole('link',{name:'Personal profile'}).click()
+    await page.getByLabel('Application language').selectOption('fr')
+    await page.getByRole('link',{name:'Abonnement',exact:true}).click()
+    await expect(page.getByText('Offre gratuite',{exact:true})).toBeVisible()
+    await button('Gérer').click()
+    await expect(page.getByLabel('Ville',{exact:true})).toHaveValue('Lyon')
+    await fits()
+    expect(writes).toEqual(Array(3).fill('PUT /api/account/billing'))
+  })
+}

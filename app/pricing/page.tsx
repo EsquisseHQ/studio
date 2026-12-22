@@ -1,16 +1,10 @@
 import { Navigation } from '../navigation'
-import { pricingCategories } from '../pricing-menu'
-import { languageModels, playgroundUrl } from '../../lib/language-models'
 import { nanoFeeCents, nanoRoutes } from '../../lib/nano-routes'
-import { falEndpoint, isFalModel } from '../../lib/fal-models'
 import { apiMarkupCents } from '../../lib/api-store'
 import { money } from '../../lib/types'
-import { loadImageMarket } from '../../lib/image-market-server'
-import { Comparison } from './comparison'
-import { comparisonRows, offersChecked, pricingModels, tokenComparisonRows } from '../../lib/price-comparison'
+import { ModelPrices } from './model-prices'
 
 export const metadata = {title:'Pricing · Esquisse'}
-type Category = typeof pricingCategories[number]['id']
 
 function PriceBreakdown() {
   const cost = nanoRoutes['nano-rendergrid'].standardCents
@@ -38,54 +32,13 @@ function NanoPricing() {
   </section>
 }
 
-function CategoryPrices({category, cheapest}: {category:Category; cheapest:boolean}) {
-  if (category === 'models') return <>
-    <p className="pricing-intro">Live studio pricing is pending. <a className="quiet-link" href="/models">Estimate provider costs in Model Catalog</a>.</p>
-    <div className="table-box"><table><caption>Language models</caption>
-      <thead><tr><th>Model</th><th>Provider</th><th>Token pricing</th></tr></thead>
-      <tbody>{languageModels.map(model => <tr key={model.id}>
-        <th scope="row"><a href={playgroundUrl(model.id)}>{model.name}</a></th><td>{model.provider}</td><td>Pending</td>
-      </tr>)}</tbody></table></div>
-  </>
-  const entries = pricingModels.filter(model => model.medium === category)
-  const liveRates = entries.flatMap(model => 'providerUsdCents' in model && typeof model.providerUsdCents === 'number'
-    ? [{model,cents:model.providerUsdCents}] : []).sort((a,b) => a.cents - b.cents).map(entry => entry.model)
-  const listed = cheapest ? liveRates : entries
-  return <>
-    {cheapest && <p className="pricing-intro">{listed.length
-      ? 'Published studio rates for a 1024 × 1024 image, lowest first.'
-      : 'Live generation rates for this category are pending.'}</p>}
-    {listed.length > 0 && <div className="table-box"><table><caption>Studio rates per {listed[0].unit}</caption>
-      <thead><tr><th>Model or engine</th><th>Supplier</th><th>Access</th><th>Provider cost</th><th>Esquisse collects</th><th>You pay before tax</th></tr></thead>
-      <tbody>{listed.map(model => <tr key={model.id}>
-        <th scope="row"><a href={model.href}>{model.name}</a></th><td>{isFalModel(model.id) ? <a href={'https://fal.ai/models/' + falEndpoint(model.id,false)}>fal</a> : model.provider}</td><td>{model.mode}</td><td>{model.price}</td>
-        <td>{money(0,model.price === 'Free' ? 'EUR' : 'USD')}</td><td>{model.price}</td>
-      </tr>)}</tbody></table></div>}
-    {cheapest && entries.filter(model => model.price === 'Free').map(model =>
-      <p className="studio-note" key={model.id}>Free local option · <a href={model.href}>{model.name}</a> ({model.mode})</p>)}
-  </>
-}
-
-export default async function Pricing({searchParams}: {searchParams: Promise<{category?: string; view?: string; channel?:string}>}) {
-  const params = await searchParams
-  const category = pricingCategories.find(entry => entry.id === params.category)?.id ?? 'image'
-  const cheapest = params.view === 'cheapest'
-  const breakdown = params.view === 'breakdown'
-  if (!cheapest && !breakdown) {
-    const channel = params.channel === 'api' ? 'api' : 'studio'
-    const selected = params.view === 'all' || !params.category ? 'all' : category
-    return <><Navigation/><main className="workspace directory">
-      <div className="page-head"><h1>{selected==='all' ? 'All Model Prices' : pricingCategories.find(c=>c.id===selected)?.name+' Prices'}</h1></div>
-      <Comparison rows={comparisonRows(channel,apiMarkupCents(),await loadImageMarket())} tokenModels={selected==='all' || selected==='models' ? tokenComparisonRows() : []} category={selected} channel={channel} checked={offersChecked}/>
-    </main></>
-  }
-  return <><Navigation/><main className="workspace directory">
-    <div className="page-head"><h1>{cheapest ? 'Cheapest Models' : 'Price Breakdown'}</h1></div>
-    {!breakdown && <nav className="section-tabs" aria-label="Pricing category">
-      {pricingCategories.map(entry =>
-      <a key={entry.id} aria-current={category === entry.id ? 'page' : undefined}
-        href={'/pricing?category=' + entry.id + (cheapest ? '&view=cheapest' : '')}>{entry.name}</a>)}</nav>}
-    {breakdown && <><PriceBreakdown /><NanoPricing /></>}
-    {!breakdown && <CategoryPrices category={category} cheapest={cheapest} />}
+export default async function Pricing({searchParams}: {searchParams: Promise<{view?: string; channel?:string}>}) {
+  const {view,channel} = await searchParams
+  if (view === 'breakdown') return <><Navigation/><main className="workspace directory">
+    <div className="page-head"><h1>Price Breakdown</h1></div>
+    <PriceBreakdown /><NanoPricing />
+  </main></>
+  return <><Navigation/><main className="workspace directory pc-page">
+    <ModelPrices channel={channel === 'api' ? 'api' : 'studio'} tools={view==='compare' || view==='cheapest'}/>
   </main></>
 }

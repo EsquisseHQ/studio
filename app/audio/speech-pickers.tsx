@@ -7,13 +7,14 @@ import { SearchIcon } from '../studio-search'
 import { asset } from '../gallery'
 import { authClient } from '../../lib/auth-client'
 import type { Take } from './speech-takes'
+import {SoundMark} from './marks'
 
 export function ModelMark({model}:{model:SpeechModel}) {
   const family=speechModels[model].family
-  return <i className={'sp-mark mark-'+family} aria-hidden="true">{family==='ElevenLabs'?'Ⅱ':family==='Qwen'?'✥':<VideoIcon name="audio"/>}</i>
+  return <i className="sp-mark" aria-hidden="true"><SoundMark name={family}/></i>
 }
 
-function show(panel:HTMLElement, anchor:HTMLElement, width:number, height:number, atTop=false) {
+export function show(panel:HTMLElement, anchor:HTMLElement, width:number, height:number, atTop=false) {
   const rect=anchor.getBoundingClientRect()
   const form=anchor.closest('form')!.getBoundingClientRect()
   const mobile=innerWidth<761
@@ -87,7 +88,7 @@ export function SpeechMedia({model,files,voiceIds,takes,add,remove,select}:Props
       }
     } catch {setError('Could not load your images.')}
   }
-  const recordings=takes.filter(t=>t.date && t.audio)
+  const recordings=takes.filter(t=>t.date && t.audio?.type.startsWith('audio/'))
   return <div className="sp-upload" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();attach(Array.from(e.dataTransfer.files))}}>
     <button className="sp-upload-trigger" type="button" aria-label="Upload media" aria-expanded={open} aria-controls={id} onClick={e=>{
       if(open){panel.current?.hidePopover();return}

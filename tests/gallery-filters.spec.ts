@@ -38,7 +38,7 @@ test('gallery filters combine, clear and use saved activity', async ({page}) => 
   await search.fill('demo')
   await page.getByRole('checkbox',{name:'Esquisse Demo'}).check()
   await expect(gallery.getByRole('article')).toHaveCount(1)
-  await page.getByRole('button',{name:'API',exact:true}).click()
+  await page.getByRole('group',{name:'Filter gallery'}).getByRole('button',{name:'API',exact:true}).click()
   await expect(gallery.getByRole('article')).toHaveCount(0)
   await page.getByRole('button',{name:'Remove filter: API',exact:true}).click()
   await expect(gallery.getByRole('article')).toHaveCount(1)

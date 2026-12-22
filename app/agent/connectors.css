@@ -1,41 +1,80 @@
-.cn-page { --sk-pad:clamp(20px,7%,140px); background:#121316 }
-.cn-hero { display:grid; grid-template-columns:0.9fr 1.25fr; align-items:center; gap:4%; padding:38px var(--sk-pad); min-height:clamp(310px,27vw,480px); background:radial-gradient(ellipse at 68% 48%,#231d2a55,transparent 58%) }
+.pg-playground .pg-canvas:has(.cn-page) { border:0; background:color-mix(in srgb,var(--panel) 62%,var(--bg)) }
+.skill-gallery.cn-page { --sk-pad:clamp(16px,5%,115px); background:transparent; flex:1; scrollbar-gutter:stable }
+.cn-hero { display:grid; grid-template-columns:minmax(272px,.9fr) 1.35fr; align-items:center; gap:4%; padding:clamp(22px,3vw,46px) var(--sk-pad); min-height:clamp(295px,25vw,465px); background:radial-gradient(ellipse at 68% 48%,#231d2a55,transparent 58%) }
 .cn-copy { display:flex; flex-direction:column; align-items:start; align-self:stretch }
-.cn-copy h1 { margin:clamp(12px,2.6vw,48px) 0 16px; font-size:clamp(24px,2vw,34px); line-height:1.04; letter-spacing:-.05em; text-transform:uppercase }
-.cn-copy p { margin:6px 0; display:flex; align-items:center; gap:8px; color:#c7c1cc; font-size:14px; line-height:1.45 }
+.cn-copy h1 { margin:clamp(12px,2.6vw,48px) 0 16px; font-size:clamp(24px,2vw,32px); line-height:1.04; letter-spacing:-.05em; font-weight:620 }
+.cn-copy p { margin:6px 0; display:flex; align-items:center; gap:8px; color:var(--pg-muted); font-size:14px; line-height:1.45 }
 .cn-copy svg { color:#dfc4f6; width:15px }
 .cn-copy .sk-create { margin-top:auto; translate:0 4px }
 .cn-network { position:relative; width:100%; aspect-ratio:1.9; pointer-events:none }
-.cn-network>svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#49414e; stroke-dasharray:4 5; stroke-width:1.25 }
+.cn-network>svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#b69be343; stroke-dasharray:4 5; stroke-width:1.25 }
 .cn-network>span,.cn-hub { position:absolute; transform:translate(-50%,-50%) }
 .cn-icon { display:inline-grid; flex:none; place-items:center; width:36px; height:36px; background:#28272c; border-radius:9px; font:700 13px/1 system-ui; color:#ece2f8 }
 .cn-icon img { display:block; width:67%; height:67%; object-fit:contain }
 .cn-icon[data-icon=github-icon] img,.cn-icon[data-icon=openai-icon] img { filter:brightness(0) invert(1) }
-.cn-network .cn-icon { border-radius:50%; width:clamp(24px,2vw,36px); height:auto; aspect-ratio:1; background:linear-gradient(145deg,#3b363f,#1f1e23); border:1px solid #49424e; box-shadow:inset 0 1px 3px #ffffff18 }
-.cn-network .cn-icon img { width:52%; height:52%; filter:grayscale(1) brightness(1.35); opacity:.85 }
+.cn-page .cn-network .cn-icon { border-radius:50%; width:clamp(24px,2vw,36px); height:auto; aspect-ratio:1; background:linear-gradient(145deg,#3b363f,#1f1e23); border:1px solid #49424e; box-shadow:inset 0 1px 3px #ffffff18 }
+.cn-page .cn-network .cn-icon img { width:52%; height:52%; filter:grayscale(1) brightness(1.35) contrast(.45); opacity:.9 }
 .cn-hub { display:grid; place-items:center; left:50%; top:50% }
 .cn-hub img { width:clamp(38px,3.8vw,60px); aspect-ratio:1; border-radius:14px; background:#b777fa; padding:6px; box-shadow:0 2px 3px #0007,0 0 40px #ac60e81a }
-.cn-hub strong { position:absolute; top:calc(100% + 13px); font-size:clamp(14px,1.45vw,24px); text-transform:uppercase; letter-spacing:-.045em }
-.cn-page .sk-controls { background:#121316 }
+.cn-hub strong { position:absolute; top:calc(100% + 13px); font-size:clamp(14px,1.45vw,24px); color:var(--text); letter-spacing:-.045em }
+.cn-page .sk-controls { background:color-mix(in srgb,var(--panel) 75%,transparent); backdrop-filter:blur(20px); border-bottom:0 }
+.cn-page .sk-tabs { border-color:color-mix(in srgb,var(--text) 5%,transparent) }
+.cn-page .sk-tabs [aria-pressed=true] { border-color:var(--lavender) }
+.cn-page .sk-filters>.regie-tool-search,.cn-page .sk-selects>button { background:color-mix(in srgb,var(--text) 5%,transparent); border:none }
+.cn-page .sk-selects>button { max-width:100%; min-width:0 }
+.cn-page .sk-selects>button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.cn-page .sk-create { min-height:38px; background:var(--pg-active); color:var(--lavender); border-radius:11px }
+.cn-page .sk-create:hover:not(:disabled) { background:var(--lavender); color:var(--brand-ink) }
+.cn-page .sk-create svg { color:inherit }
+.cn-page .cn-body h2 { font-size:clamp(17px,1.3vw,20px); text-transform:none; letter-spacing:-.03em; font-weight:600 }
+.cn-page .cn-body h2 svg { width:18px; height:18px }
+.cn-icon[data-icon=telegram] { background:linear-gradient(145deg,#42ccff,#087dba) }
+.cn-icon[data-icon=meta-icon] { background:linear-gradient(145deg,#359bff,#0062de) }
+.cn-icon[data-icon=meta-icon] img { filter:brightness(0) invert(1) }
+.cn-icon[data-icon=tiktok-icon] { background:#101016 }
+.cn-icon[data-icon=whatsapp-icon] { background:#28be65 }
+.cn-icon[data-icon=twilio-icon] { background:#fff }
 .cn-body section { padding-top:32px }
 .cn-body section+section { margin-top:8px }
-.cn-body h2 { font-size:18px }
 .cn-grid,.cn-workflows { display:grid; gap:12px 20px; grid-template-columns:repeat(3,minmax(0,1fr)) }
-.cn-workflows { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px }
-.pg .cn-workflows>button { text-align:left; border-radius:14px; padding-bottom:8px; overflow:hidden }
-.cn-workflows strong,.cn-workflows small { display:block; margin:9px 5px 0 }
-.cn-workflows small { margin-top:4px; color:var(--pg-muted) }
-.cn-art { isolation:isolate; display:grid; place-items:center; position:relative; aspect-ratio:1.65; overflow:hidden; border-radius:13px; background:linear-gradient(140deg,#82ccff,#2a60ce) }
-.cn-art>img { width:82%; height:86%; object-fit:cover; transform:rotate(-8deg) translate(-4%,-10%); border:4px solid #faf2e2; box-shadow:0 8px 26px #0004 }
-.cn-art .cn-icon { position:absolute; bottom:10%; right:8%; width:clamp(34px,3.6vw,56px); height:auto; aspect-ratio:1; background:#fff; border-radius:26%; box-shadow:0 6px 14px #0004 }
-.cn-art-1 { background:linear-gradient(120deg,#99b7d9,#b5e3d2) }
-.cn-art-1>img { width:46%; height:115%; border:5px solid #27292d; border-radius:18px; transform:translateY(12%) rotate(5deg) }
-.cn-art-2 { background:linear-gradient(135deg,#3fb4be,#c982c8) }
-.cn-art-2>img { width:54%; height:110%; transform:translateY(8%); border-radius:12px; border:0 }
-.cn-art-3 { background:linear-gradient(135deg,#dfbb64,#b1cfa7) }
-.cn-art-3>img { transform:translate(-5%,10%); border:8px solid #26252b; border-radius:8px }
-.pg .cn-card { display:flex; align-items:center; gap:10px; min-width:0; text-align:left; border-radius:16px; background:#1c1d21; border:1px solid transparent; padding:11px 12px }
-.pg .cn-card:hover { background:#25242b; border-color:#423a48 }
+.cn-workflows { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+.pg .cn-workflows>button { display:flex; flex-direction:column; text-align:left; border-radius:16px; overflow:hidden; background:var(--control); min-width:0; padding:0 }
+.pg .cn-workflows>button:hover { background:var(--pg-active) }
+.cn-workflows strong { display:flex; padding:11px; gap:9px; font-size:clamp(13px,1vw,15px); line-height:1.35; letter-spacing:-.015em; font-weight:580 }
+.cn-workflows .cn-icon { width:25px; height:25px; border-radius:7px }
+.cn-art { container-type:inline-size; width:100%; position:relative; aspect-ratio:1.14; overflow:hidden; background:linear-gradient(155deg,#74c4ff,#0963e4 54%,#2631ac); color:white; line-height:1.35 }
+.cn-art img { object-fit:cover; display:block }
+.cn-art[data-app="Meta Ads"]>img { position:absolute; width:39%; height:43%; border-radius:3cqw; box-shadow:0 4px 12px #09093b30 }
+.cn-art[data-app="Meta Ads"] img:nth-child(1) { left:-9%; top:-12%; transform:rotate(-17deg) }
+.cn-art[data-app="Meta Ads"] img:nth-child(2) { left:30%; top:-19%; transform:rotate(7deg) }
+.cn-art[data-app="Meta Ads"] img:nth-child(3) { left:69%; top:-11%; transform:rotate(14deg) }
+.cn-art[data-app="Meta Ads"] img:nth-child(4) { left:-9%; bottom:-14%; transform:rotate(13deg) }
+.cn-art[data-app="Meta Ads"] img:nth-child(5) { left:30%; bottom:-17%; transform:rotate(4deg) }
+.cn-art[data-app="Meta Ads"] img:nth-child(6) { left:69%; bottom:-10%; transform:rotate(-12deg) }
+.cn-art[data-app="Meta Ads"] img.cn-meta { inset:39% 39%; width:22%; height:22%; object-fit:contain; filter:brightness(0) invert(1); box-shadow:none }
+.cn-art[data-app=Telegram] { background:linear-gradient(135deg,#c7b7f7,#81c5ec) }
+.cn-phone { margin:5% auto 0; width:52%; background:#dedff4; color:#211d36; font-size:3.3cqw; border:1.6cqw solid #312c46; border-radius:9cqw; padding:5% 2.5% 10%; box-shadow:0 8px 26px #201c573d }
+.cn-phone b,.cn-channel span,.cn-draft b { display:flex; align-items:center; gap:2cqw }
+.cn-phone b { justify-content:center; font-size:4cqw }
+.cn-phone b img,.cn-channel span img { width:6cqw; border-radius:30%; background:#c395ff; padding:1cqw }
+.cn-phone span,.cn-phone div { display:block; background:#fff; margin-top:3cqw; padding:2cqw; border-radius:3cqw; width:89% }
+.cn-phone span { background:#c5f8ee; margin-left:auto }
+.cn-phone div img { width:100%; aspect-ratio:1; border-radius:2cqw; margin-bottom:1cqw }
+.cn-art[data-app=TikTok] { background:linear-gradient(125deg,#40cabb,#8489db 51%,#e35e99) }
+.cn-art[data-app=TikTok]>img { width:57%; height:85%; margin:8% auto; border-radius:4cqw; object-position:50% 34% }
+.cn-art[data-app=TikTok]>span,.cn-draft { position:absolute; font-size:3.5cqw; bottom:4%; left:6%; width:88%; padding:4%; border-radius:4cqw; background:#140f24bd; backdrop-filter:blur(10px) }
+.cn-art[data-app=TikTok]>span { top:6%; bottom:auto; width:auto; padding:2% 4%; border-radius:20cqw }
+.cn-draft b { margin-top:3cqw; justify-content:space-between; color:var(--lavender) }
+.cn-draft svg { background:var(--lavender); color:#20142a; border-radius:50%; padding:1.2cqw; width:6cqw; height:6cqw; transform:rotate(-90deg) }
+.cn-art[data-app=Slack] { background:linear-gradient(140deg,#ffe49d,#ab9be6 57%,#82c8cd) }
+.cn-channel { background:#16151e; width:95%; margin:9% 0 0 -3%; padding:5% 5% 12%; border-radius:4cqw; border-left:13cqw solid #352841; box-shadow:0 5px 25px #3217404a; font-size:3.5cqw }
+.cn-channel b { display:block; border-bottom:1px solid #ffffff26; padding-bottom:3cqw; font-size:4cqw }
+.cn-channel span { margin:4cqw 0 1.5cqw; color:var(--lavender) }
+.cn-channel div { display:flex; gap:2cqw; margin-block:3cqw }
+.cn-channel div img { width:48%; aspect-ratio:1; border-radius:2cqw }
+.cn-channel small { font-size:3.2cqw; color:#cab8db }
+.pg .cn-card { display:flex; align-items:center; gap:10px; min-width:0; text-align:left; border-radius:16px; background:color-mix(in srgb,var(--control) 62%,var(--panel)); padding:12px }
+.pg .cn-card:hover { background:var(--pg-active) }
 .cn-card>span { min-width:0; flex:1 }
 .cn-card strong,.cn-card small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .cn-card strong { font-size:14px }
@@ -79,10 +118,26 @@
 .cn-flow-app { display:flex; align-items:center; gap:10px; text-align:left; padding:6px; border-radius:8px }
 .cn-flow-app>svg { margin-left:auto }
 @container(max-width:980px) { .cn-grid,.cn-workflows { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@container(min-width:756px) and (max-width:980px) {
+  .cn-workflows { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .cn-workflows strong { font-size:12px; padding:9px; gap:6px }
+  .cn-workflows .cn-icon { width:20px; height:20px }
+}
 @container(max-width:600px) {
   .cn-hero { grid-template-columns:1fr; gap:16px; padding-block:22px }
   .cn-copy h1 { margin:0 0 8px }
   .cn-copy .sk-create { margin-top:12px }
   .cn-network { width:min(340px,100%); justify-self:center }
   .cn-grid { grid-template-columns:1fr }
+  .cn-workflows strong { padding:9px; gap:6px; font-size:12px; flex-direction:column }
+  .cn-page .sk-selects { max-width:100% }
+  .cn-page .sk-filters>.sk-create { font-size:12px; padding-inline:8px; min-height:34px }
+  .cn-page .sk-tabs { height:44px }
+  .cn-page .sk-filters>.regie-tool-search { flex-basis:100% }
+  .cn-page .sk-selects { flex:1; min-width:0 }
+  .cn-page .sk-selects>button { flex:1; justify-content:space-between }
+}
+@container(max-width:305px) {
+  .cn-page .sk-selects { flex-basis:100% }
+  .cn-page .sk-filters>.sk-create { width:100% }
 }

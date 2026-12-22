@@ -8,8 +8,8 @@
 .rp-filters { gap:4px }
 .rp-filters button { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 9px; color:var(--pg-muted); border-bottom:2px solid transparent; font-size:13px }
 .rp-filters button[aria-pressed=true] { border-color:#d3aff1; color:#fbf5ff }
-.rp-filters svg,.rp-search svg { width:15px; height:15px }
-.rp-search { width:min(240px,100%); gap:8px; border-radius:8px; padding:0 10px; height:32px; color:var(--pg-muted); background:#232228 }
+.rp-filters svg { width:15px; height:15px }
+.rp-search { width:min(240px,100%); border-radius:8px; padding:0 10px; height:32px; color:var(--pg-muted); background:#232228 }
 .rp-search:focus-within { outline:1px solid #b78acc }
 .rp-search input { width:100%; min-width:0; color:inherit; background:none; border:0; outline:0; font:inherit; font-size:13px }
 .rp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr)); gap:16px }

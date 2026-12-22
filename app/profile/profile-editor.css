@@ -1,0 +1,55 @@
+.profile-editor {
+  --pe-field:color-mix(in srgb,var(--control) 90%,white 5%);
+  width:min(480px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 40px);margin:auto;
+  padding:0;border:1px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--panel) 95%,white 5%);color:var(--text);overflow:hidden;
+  box-shadow:0 20px 70px #0007;font-size:14px;
+}
+.profile-editor[open] {display:flex;flex-direction:column}
+.profile-editor::backdrop {background:#000b}
+.profile-editor header,.profile-editor footer {flex:none;display:flex;align-items:center;padding:10px 12px 10px 15px}
+.profile-editor header {justify-content:space-between;min-height:50px;border-bottom:1px solid var(--edge)}
+.profile-editor header h2 {margin:0;font-size:15px;letter-spacing:-.02em}
+.profile-editor header button {display:grid;place-items:center;width:28px;height:28px;border-radius:6px;color:var(--muted)}
+.profile-editor header button:hover {background:var(--control)}
+.profile-editor form {display:flex;flex-direction:column;min-height:0;padding:0;gap:0}
+.pe-body {overflow:auto;overscroll-behavior:contain;scrollbar-color:#6f6b73 transparent;scrollbar-width:thin;padding:15px;display:grid;gap:16px}
+.pe-body fieldset {border:0;margin:0;padding:0;min-width:0}
+.pe-body legend,.pe-body label {font-size:13px;font-weight:600}
+.pe-body legend {padding:0;margin-bottom:8px}
+.pe-body>label,.pe-field {display:grid;gap:5px}
+.pe-body input:not([type=checkbox],[type=file]),.pe-body textarea {
+  width:100%;min-width:0;min-height:40px;padding:9px 12px;background:var(--pe-field);border:1px solid transparent;border-radius:10px;color:var(--text);font-size:14px;font-weight:500;
+}
+.pe-body input::placeholder,.pe-body textarea::placeholder {color:var(--muted);opacity:.74}
+.pe-field small {color:var(--muted);font-size:12px}
+.pe-pictures {display:flex;align-items:flex-end;gap:8px}
+.pe-picture,.pe-icon,.pe-picture b {display:grid;place-items:center;padding:0}
+.pe-picture {position:relative;width:64px;height:64px;border-radius:50%;background:var(--accent);font-size:25px;font-weight:650}
+.pe-picture img {height:100%;width:100%;object-fit:cover;border-radius:50%}
+.pe-picture b {position:absolute;bottom:0;right:0;width:24px;height:24px;background:var(--edge);border-radius:6px}
+.pe-picture b svg {width:12px}
+.pe-icon {width:32px;height:32px;background:var(--edge);border-radius:8px}
+.pe-icon svg {width:16px;height:16px}
+.pe-field-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pe-visibility {display:flex;align-items:center;gap:7px;color:var(--muted);cursor:pointer}
+.pe-visibility input {appearance:none;display:inline-block;width:28px;height:16px;padding:2px;margin:0;background:#64636c;border:0;border-radius:10px;cursor:pointer}
+.pe-visibility input::before {content:'';display:block;width:12px;height:12px;background:white;border-radius:50%}
+.pe-visibility input:checked {background:var(--brand-violet)}
+.pe-visibility input:checked::before {transform:translateX(12px)}
+.pe-bio {position:relative}
+.pe-bio textarea {display:block;height:144px;resize:none;padding-bottom:30px}
+.pe-bio small {position:absolute;bottom:9px;right:12px;pointer-events:none}
+.pe-socials label {display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--pe-field);border-radius:10px;color:var(--muted)}
+.pe-socials label + label {margin-top:8px}
+.pe-socials input:not([type=checkbox],[type=file]) {background:transparent;padding-inline:0}
+.pe-socials label:focus-within {outline:2px solid var(--brand-hover)}
+.pe-socials svg {flex:none}
+.pe-extra label {justify-content:space-between;min-height:36px;color:var(--text)}
+.pe-extra small {color:var(--muted);font-size:12px}
+.pe-socials input:focus-visible {outline:none}
+.profile-editor footer {justify-content:flex-end;gap:6px;border-top:1px solid var(--edge)}
+.profile-editor footer button {min-height:32px;padding:5px 13px;border-radius:8px;background:var(--edge);font-size:14px;font-weight:600}
+.profile-editor footer .pe-save {background:var(--text);color:var(--bg)}
+.profile-editor footer [role=alert] {margin-right:auto;font-size:12px;color:var(--lavender)}
+.cp-headline {margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+@media(max-height:600px){.profile-editor {max-height:calc(100dvh - 16px)}}

@@ -1,16 +1,17 @@
 
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { ModelPriceHint } from './model-rates'
+import { useStudioProvider } from '../studio-provider'
 import { catalogModels } from '../../lib/language-models'
 import { ChatDialog } from './playground-dialogs'
 import { VideoIcon } from '../video/video-media'
-import { agentChallenges, attachmentLimitMB, BattleMenus, BattleShortcuts, resolveTask, type BattleTask } from './battle-toolbar'
-import { connectBattle, getBattleReply, liveMatch, type BattleState, type Connection, type Contender, type Reply, type Round } from './battle-provider'
+import { agentChallenges, attachmentLimitMB, BattleMenus, BattleShortcuts, BattleEffort, resolveTask, type BattleTask } from './battle-toolbar'
+import { battleLevels, connectBattle, getBattleReply, liveMatch, type BattleState, type Connection, type Contender, type Reply, type Round } from './battle-provider'
 
-export function BattleIcon() {
-  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 3 4 1 11 12-2 2L4 7 3 3Zm18 0-4 1-4 5m-4 4-3 3 2 2 3-3m3 4 5-5m-1 4 3 3M5 14l5 5m-4-1-3 3"/></svg>
-}
+import { BattleIcon } from './battle-icon'
+export { BattleIcon }
 
 function Mark({model,side}:{model:Contender;side:number}) {
   return <span aria-hidden="true" className={'bt-mark side-'+side}>{model.icon ? <img src={'/model-creators/'+model.icon} alt=""/> : side?'B':'A'}</span>
@@ -24,7 +25,13 @@ type Props = {
 
 export function Battle({state,update,draft,setDraft,connection,setConnection}:Props) {
   const {pair,rounds}=state
+  const provider=useStudioProvider('battle')
   const [picker,setPicker]=useState<number|null>(null)
+  const chooser=useRef<HTMLDivElement>(null)
+  const modelButton=useRef<HTMLButtonElement>(null)
+  const chooserId=useId()
+  const levels=battleLevels(pair)
+  const effort=state.effort&&levels.includes(state.effort)?state.effort:undefined
   const [search,setSearch]=useState('')
   const [keyDialog,setKeyDialog]=useState(false)
   const [keyInput,setKeyInput]=useState('')
@@ -66,11 +73,34 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
   const pending=rounds.some(r=>r.replies.some(answer=>answer.pending))
   const busy=useRef(false)
   const last=rounds.at(-1)
+  useEffect(()=>{
+    if(picker===null)return
+    const menu=chooser.current!
+    const button=modelButton.current!
+    menu.showPopover()
+    const position=()=>{
+      const rect=button.getBoundingClientRect()
+      const above=rect.top>innerHeight-rect.bottom
+      const roomForPrices=innerWidth>=820?178:8
+      menu.style.left=Math.max(8,Math.min(rect.left,innerWidth-menu.offsetWidth-roomForPrices))+'px'
+      menu.style.top=above?'auto':rect.bottom+6+'px'
+      menu.style.bottom=above?innerHeight-rect.top+6+'px':'auto'
+      menu.style.maxHeight=Math.max(130,(above?rect.top:innerHeight-rect.bottom)-14)+'px'
+    }
+    position()
+    menu.querySelector('input')?.focus({preventScroll:true})
+    menu.querySelector('.pg-quick-list')?.scrollTo(0,0)
+    window.addEventListener('resize',position)
+    return ()=>window.removeEventListener('resize',position)
+  },[picker])
   useEffect(()=>{ if(feed.current) feed.current.scrollTop=feed.current.scrollHeight },[rounds.length])
   function choose(model:Contender) {
     if(picker===null) return
     const slot=picker
-    update(b=>({...b,pair:b.pair.map((m,i)=>i===slot?model:m)}))
+    update(b=>{
+      const pair=b.pair.map((m,i)=>i===slot?model:m)
+      return {...b,pair,effort:effort&&battleLevels(pair).includes(effort)?effort:undefined}
+    })
     nextSlot.current=1-slot
     const token=mention.current
     if(token) setDraft(draft.slice(0,token.start)+draft.slice(token.end))
@@ -95,7 +125,7 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
       const connected=await connectBattle(keyInput.trim())
       setConnection(connected);setKeyDialog(false);setKeyInput('')
       const mapped=pair.map(m=>liveMatch(m,connected.models) || m)
-      update(b=>({...b,pair:mapped}))
+      update(b=>({...b,pair:mapped,effort:effort&&battleLevels(mapped).includes(effort)?effort:undefined}))
       const missing=mapped.findIndex(m=>!connected.models.some(o=>o.id===m.id))
       if(missing>=0) { showPicker(missing);setNotice('Choose your live models before sending.') }
     } catch(error) {
@@ -106,13 +136,14 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
     update(b=>({...b,rounds:b.rounds.map(r=>r.id!==id?r:{...r,replies:r.replies.map((v,i)=>i===side?answer:v)})}))
   }
   async function send() {
+    if(provider.preview)return
     const prompt=draft.trim()
     if(pending || busy.current || reading) return
     if(!prompt) return
     if(!connection) { setAuthError('');setKeyDialog(true);return }
     const missing=pair.findIndex(m=>!connection.models.some(o=>o.id===m.id))
     if(missing>=0) {setNotice('Select an available live model.');showPicker(missing);return}
-    const round:Round={id:crypto.randomUUID(),prompt,pair:[...pair],files,mode,task:effectiveTask,replies:pair.map(()=>({text:'',pending:true}))}
+    const round:Round={id:crypto.randomUUID(),prompt,pair:[...pair],files,mode,effort,task:effectiveTask,replies:pair.map(()=>({text:'',pending:true}))}
     busy.current=true
     update(b=>({...b,files:[],rounds:[...b.rounds,round]}));setDraft('');setNotice('')
     try {
@@ -124,7 +155,7 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
   function vote(id:string,label:string) {
     update(b=>({...b,rounds:b.rounds.map(r=>r.id===id?{...r,vote:label}:r)}))
   }
-  const matches=options.filter(m=>picker!==null && m.id!==pair[1-picker].id && (m.name+' '+m.id).toLowerCase().includes(search.trim().toLowerCase()))
+  const matches=options.filter(m=>picker!==null && m.id!==pair[1-picker].id && (m.name+' '+m.id+' '+(m.provider??'')).toLowerCase().includes(search.trim().toLowerCase()))
   return <>
     {last && <div ref={feed} className="pg-thread bt-feed" role="region" aria-label="Battle rounds">
       {rounds.map((round,i)=><article key={round.id}>
@@ -141,32 +172,42 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
       {!last && <div className="pg-welcome"><BattleIcon/><h1>Which model wins this round?</h1></div>}
       <form className="pg-composer" onSubmit={e=>{e.preventDefault();void send()}}>
         {files.length>0 && <div className="pg-attached">{files.map((f,i)=><button type="button" key={i} aria-label={'Remove '+f.name} onClick={()=>update(b=>({...b,files:b.files?.filter((_,j)=>i!==j)}))}>{f.name}<VideoIcon name="close"/></button>)}</div>}
-        <textarea ref={input} aria-label="Battle prompt" placeholder={task==='Code'?'Describe the website or app…':task==='Web Search'?'What would you like to look up?':last?'Ask a follow-up…':'Type @ to pick your models, then give them a prompt…'} rows={2} value={draft}
+        <div className="pg-provider-line"><textarea ref={input} aria-label="Battle prompt" placeholder={task==='Code'?'Describe the website or app…':task==='Web Search'?'What would you like to look up?':last?'Ask a follow-up…':'Type @ to pick your models, then give them a prompt…'} rows={2} value={draft}
           onChange={e=>edit(e.target.value,e.target.selectionStart)}
           onKeyDown={e=>{if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing){e.preventDefault();void send()}}}/>
+          {provider.picker({busy:pending||reading,price:connection?'Connected':'Key required'})}
+        </div>
         <div className="pg-controls bt-controls">
           <input ref={upload} type="file" hidden multiple accept=".txt,.md,.csv,.json" onChange={e=>{const selection=Array.from(e.target.files??[]);e.target.value='';if(selection.length) void attach(selection)}}/>
           <BattleMenus task={task} onTask={selectTask} mode={mode} onMode={mode=>update(b=>({...b,mode}))} onUpload={()=>upload.current?.click()} disabled={pending || reading}/>
-          <button type="button" className="bt-model" disabled={pending} onClick={()=>showPicker(0)} aria-label="Model" title={pair.map(m=>m.name).join(' / ')}>
+          <button type="button" ref={modelButton} className="bt-model" disabled={pending} onClick={()=>picker===null?showPicker(0):chooser.current?.hidePopover()} aria-label="Model" aria-expanded={picker!==null} aria-controls={chooserId} aria-haspopup="dialog" title={pair.map(m=>m.name).join(' / ')}>
             <span className="bt-pair-icons">{pair.map((m,i)=><Mark key={i} model={m} side={i}/>)}</span>Model<i className="bt-caret"/></button>
-          <button type="submit" className="pg-send" aria-label="Send" title="Send" disabled={!draft.trim() || pending || reading}>
+          <BattleEffort levels={levels} value={effort} change={effort=>update(b=>({...b,effort}))} disabled={pending}/>
+          {!provider.preview && <button type="submit" className="pg-send" aria-label="Send" title="Send" disabled={!draft.trim() || pending || reading}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
-          </button>
+          </button>}
         </div>
+        {provider.preview&&provider.simulate('chat-simulation')}
       </form>
       {notice && <p className="bt-notice" role="status">{notice}</p>}
       {!last && <BattleShortcuts onTask={selectTask} onChallenge={selectChallenge}/>}
     </div></div>
-    {picker!==null && <ChatDialog title={'Choose model '+(picker?'B':'A')} close={()=>{setPicker(null);mention.current=null}}>
+    {picker!==null && <div ref={chooser} id={chooserId} role="dialog" aria-label={'Choose model '+(picker?'B':'A')} className="pg-agent-menu bt-chooser" popover="auto"
+      onToggle={event=>{if(event.newState==='closed'){setPicker(null);mention.current=null}}}>
       <div className="bt-slots">{pair.map((m,i)=><button key={i} aria-pressed={picker===i} onClick={()=>{setSearch('');setPicker(i)}}><Mark model={m} side={i}/><span><small>Model {i?'B':'A'}</small><strong>{m.name}</strong></span></button>)}</div>
-      <input className="pg-search" autoFocus aria-label="Search battle models" placeholder="Search models…" value={search} onChange={e=>setSearch(e.target.value)}
+      <div className="pg-model-search"><VideoIcon name="search"/><input className="pg-search" aria-label="Search battle models" placeholder="Search models…" value={search} onChange={e=>setSearch(e.target.value)}
         onKeyDown={e=>{if(e.key==='Enter' && matches.length){e.preventDefault();choose(matches[0])}}}/>
-      <div className="pg-models">{matches.map(m=><button key={m.id} aria-pressed={pair[picker].id===m.id} onClick={()=>choose(m)}>
-        <Mark model={m} side={picker}/><span><strong>{m.name}</strong><small>{'provider' in m ? String(m.provider) : m.id}{'effort' in m && m.effort ? ' · '+m.effort : ''}</small></span>
-        {'score' in m && <span className="pg-index" title="AA Intelligence Index">{String(m.score)} pts</span>}</button>)}
+      </div>
+      <div className="pg-quick-list" key={picker+':'+search}>{matches.map(m=><div key={m.id} className="pg-priced-model">
+        <button aria-pressed={pair[picker].id===m.id} onClick={()=>choose(m)}>
+          <span className="pg-selection-mark">{pair[picker].id===m.id&&<VideoIcon name="check"/>}</span>
+          <Mark model={m} side={picker}/><span><strong>{m.name}</strong><small>{m.provider||m.id}</small></span>
+        </button>
+        <ModelPriceHint model={m}/>
+      </div>)}
         {!matches.length && <p>No matching models.</p>}</div>
       <a className="pg-catalog-link" href="/models" target="_blank" rel="noopener">View model catalog</a>
-    </ChatDialog>}
+    </div>}
     {keyDialog && <ChatDialog title="Connect OpenRouter" close={()=>{if(!connecting){setKeyDialog(false);setKeyInput('')}}}>
       <form className="bt-connect" onSubmit={e=>{e.preventDefault();void connect()}}>
         <p>Each prompt goes to both models using your OpenRouter credits. Your key stays in this tab.</p>

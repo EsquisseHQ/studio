@@ -1,0 +1,103 @@
+.model-explorer {
+  --explore-gap: clamp(12px, 1.2vw, 22px);
+  --explore-gutter: clamp(16px, 3vw, 56px);
+  --explore-cols: 4;
+  padding: 0 0 64px;
+}
+.explore-hero {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap;
+  min-height: clamp(320px, 32vw, 510px); align-items: flex-end; justify-content: space-between;
+  gap: 20px; padding: 42px var(--explore-gutter) 32px; color: white; background: #17141c;
+}
+.explore-backdrop, .explore-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+.explore-backdrop { object-fit: cover; object-position: center 46% }
+.explore-hero::after {
+  content: ''; background: linear-gradient(0deg, var(--bg), transparent 55%),
+    linear-gradient(90deg, #0b0910ed 0%, #0c08138c 48%, #1210180a 85%);
+}
+.explore-hero-body { max-width: min(550px, 100%) }
+.explore-hero small { font-size: 13px; font-weight: 600 }
+.explore-hero h2 { font-size: clamp(37px, 4vw, 68px); font-weight: 650; letter-spacing: -.055em; line-height: 1.04; margin: 10px 0 }
+.explore-hero p { color: #e6e1ea; line-height: 1.5 }
+.explore-action, .explore-thumbs { display: flex; align-items: center; gap: 10px }
+.explore-action { margin-top: 21px; flex-wrap: wrap; font-size: 13px }
+.explore-thumbs { gap: 5px }
+.explore-thumbs button { width: 34px; height: 34px; overflow: hidden; border-radius: 22px; border: 1px solid #ffffff88; padding: 2px; background: #151219 }
+.explore-thumbs button[aria-pressed=true] { width: 58px; border: 2px solid white }
+.explore-thumbs img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover }
+.explore-body { padding-inline: var(--explore-gutter) }
+.explore-toolbar {
+  position: sticky; top: var(--header-height, 53px); z-index: 2; background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 9px; padding: 14px 0; border-bottom: 1px solid var(--edge); margin-bottom: 20px;
+}
+.explore-tabs, .explore-search, .explore-results { display: flex; align-items: center; gap: 5px }
+.explore-search { margin-left: auto }
+.explore-toolbar button, .explore-toolbar input, .explore-toolbar select, .explore-results button {
+  border: 1px solid transparent; border-radius: 7px; padding: 7px 10px; font-size: 13px;
+}
+.explore-tabs button, .provider-trigger { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap }
+.explore-tabs button { color: var(--muted); padding-inline:8px }
+.explore-tabs { flex-wrap:wrap }
+.explore-tabs button svg { flex: none; width: 15px; height: 15px }
+.explore-tabs button[aria-pressed=true] svg { color: var(--lavender) }
+.explore-tabs button[aria-pressed=true], .explore-search button, .explore-toolbar select { background: var(--control); border-color: var(--edge); color: var(--text) }
+.explore-search input { width: clamp(135px, 15vw, 230px); background: var(--panel); color: var(--text) }
+.explore-query, .provider-search { position: relative; display: flex; align-items: center; min-width: 0 }
+.explore-query > svg, .provider-search > svg { position: absolute; left: 10px; pointer-events: none; color: var(--muted) }
+.explore-query input, .provider-search input { padding-left: 32px }
+.provider-trigger { anchor-name: --explore-filter; justify-content: center }
+.provider-count { border-radius: 12px; padding: 0 5px; background: var(--accent); color: var(--lavender); font-size: 11px }
+#explore-filters {
+  position: fixed; width: min(245px, calc(100vw - 24px)); max-height: min(385px, 70dvh);
+  padding: 7px; color: var(--text); background: var(--panel); border: 1px solid var(--edge);
+  border-radius: 12px; box-shadow: 0 12px 36px #0006; font-size: 13px;
+}
+#explore-filters:popover-open { display: flex; flex-direction: column }
+@supports (position-area: bottom span-left) {
+  #explore-filters {
+    position-anchor: --explore-filter; inset: auto; position-area: bottom span-left; justify-self: end;
+    margin: 5px 0; max-height: min(385px, calc(100% - 12px)); position-try-fallbacks: flip-block;
+    position-try-order: most-height;
+  }
+}
+.provider-search { flex: none; padding-bottom: 6px; border-bottom: 1px solid var(--edge) }
+.provider-search input { width: 100%; background: var(--control) }
+.provider-list-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-top: 3px }
+.provider-option { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 550 }
+.provider-option:hover, .provider-option:focus-within { background: var(--control) }
+.provider-option img, .provider-monogram { width: 16px; height: 16px; object-fit: contain; flex: none }
+.provider-option img[src$=".svg"] { filter: brightness(0) invert(1) }
+.provider-monogram { display: grid; place-items: center; font: bold 10px/1 monospace; border: 1px solid currentColor; border-radius: 5px }
+.provider-option input {
+  appearance: none; width: 16px; height: 16px; min-width: 16px; flex: none; padding: 0; margin: 0 0 0 auto;
+  border-radius: 50%; border: 1px solid var(--edge); background: transparent; cursor: pointer;
+}
+.provider-option input:checked { background: var(--lavender); border-color: var(--lavender); box-shadow: inset 0 0 0 3px var(--panel) }
+.provider-list-scroll p { padding: 12px 8px; color: var(--muted) }
+.explore-results { justify-content: space-between; margin-bottom: 12px; color: var(--muted) }
+.explore-grid { display: grid; grid-template-columns: repeat(var(--explore-cols), minmax(0, 1fr)); gap: var(--explore-gap) }
+.explore-shelf { margin-top: 38px }
+.explore-shelf header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px }
+.explore-shelf h2 { font-size: 21px; letter-spacing: -.03em }
+.explore-shelf header button { border: 1px solid var(--edge); width: 32px; height: 32px; border-radius: 50%; margin-left: 5px; font-size: 18px }
+.explore-strip {
+  display: grid; grid-auto-flow: column; gap: var(--explore-gap); overflow-x: auto; scroll-snap-type: x mandatory;
+  grid-auto-columns: calc((100% + var(--explore-gap)) / var(--explore-cols) - var(--explore-gap)); scrollbar-width: thin;
+  padding: 3px 0 7px;
+}
+.explore-strip > a { scroll-snap-align: start }
+.explore-strip > a:focus-visible { outline-offset: -2px }
+@media (max-width: 1200px) { .model-explorer { --explore-cols: 3 } }
+@media (max-width: 940px) { .model-explorer { --explore-cols: 2 } }
+@media (max-width: 700px) {
+  .explore-toolbar { position: static }
+  .explore-hero { padding-block: 65px 22px }
+  .explore-thumbs { flex-basis: 100% }
+  .explore-search { width: 100% }
+  .explore-query { flex: 1 }
+  .explore-query input { width: 100%; min-width: 0 }
+  .explore-tabs { gap: 1px; flex-wrap: wrap }
+  .explore-tabs button { padding: 7px }
+}
+@media (max-width: 480px) { .model-explorer { --explore-cols: 1 } }

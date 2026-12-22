@@ -1,0 +1,46 @@
+const paths = {
+  tree:'M8 3h8v6H8zM12 9v4M5 16v-3h14v3M2 16h6v5H2zm14 0h6v5h-6z',
+  rename:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+  remove:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  save:'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5z',
+  update:'M5 8a8 8 0 1 1-1 7M5 3v5h5',
+  expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+  shrink:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+  undo:'M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2',
+  home: 'm3 10 9-7 9 7v11h-7v-7h-4v7H3z',
+  diamond: 'M2 9l5-6h10l5 6-10 12zM2 9h20M12 21 8 9l4-6 4 6-4 12',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  receipt: 'M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h4',
+  video: 'M3 5h12v14H3zM15 10l6-4v12l-6-4',
+  audio: 'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',
+  info: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10h.01',
+  phone: 'M6 3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM11 19h2',
+  plug: 'M8 3v5m8-5v5M5 8h14v4a7 7 0 0 1-14 0zM12 19v3',
+  shield: 'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM9 9l6 6m0-6-6 6',
+  sparkle: 'M10 4q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9ZM19 2v6m-3-3h6',
+  image: 'M3 3h18v18H3zM3 17l6-6 5 5 3-3 4 4M17 8a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  folder: 'M2 5h8l2 3h10v12H2z',
+  tag: 'M3 3h9l10 10-9 9L3 12zM8 8h.1',
+  device: 'M3 4h18v13H3zM1 20h22',
+  code: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  usage: 'M3 3v17h18M6 15l4-5 4 2 6-7',
+  card: 'M3 5h18v14H3zM3 10h18M6 15h4',
+  check: 'm5 12 4 4L19 6',
+  profile: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',
+  keys: 'M14 3a6 6 0 0 0-5.5 8.5L2 18v3h4v-3h3v-3l3-3A6 6 0 1 0 14 3ZM16 7h.1',
+  settings: 'm9.5 3-.6 2.2-2 .9-2-.7-2 3.3 1.6 1.6v3.4l-1.6 1.6 2 3.3 2-.7 2 .9.6 2.2h5l.6-2.2 2-.9 2 .7 2-3.3-1.6-1.6v-3.4l1.6-1.6-2-3.3-2 .7-2-.9-.6-2.2z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  help: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 5m0 3h.01',
+  affiliate: 'M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  community: 'M3 4h13v10H8l-5 4zm7 13h7l4 4V9h-2',
+  language: 'M2 5h12M8 2v3m3 0c-1 5-4 9-9 12m2-9c2 4 4 6 8 8m1 5 5-12 5 12m-8-4h6',
+  appearance: 'M3 6h6m5 0h7M3 17h10m5 0h3M14 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+  exit: 'M10 3H4v18h6m4-14 5 5-5 5M8 12h11',
+  wallet: 'M3 8V6l13-3v4M3 7h18v13H3zm12 5h6v4h-6z',
+  currency: 'M16 8c0 2-3 3.5-6.5 3.5S3 10 3 8s3-3.5 6.5-3.5S16 6 16 8ZM3 8v4c0 2 3 3.5 6.5 3.5M16 8v2m-5 3.5c0-2 2.3-3.5 5.2-3.5s5.3 1.5 5.3 3.5-2.4 3.5-5.3 3.5-5.2-1.5-5.2-3.5zm0 0v4c0 2 2.3 3.5 5.2 3.5s5.3-1.5 5.3-3.5v-4',
+  chevron: 'm9 6 6 6-6 6'
+}
+
+export function AccountIcon({name}:{name:keyof typeof paths}) {
+  return <svg className="account-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>
+}

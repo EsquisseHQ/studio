@@ -1,0 +1,53 @@
+.st-page { min-height:100dvh; padding:0 20px 70px; color-scheme:light; background:#fff; color:#181922; font-size:14px }
+.st-wrap { max-width:820px; margin:auto }
+.st-header { min-height:63px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid #e6e7ed }
+.st-brand,.st-header nav,.st-line strong { display:flex; align-items:center; gap:8px }
+.st-brand { font-size:20px; font-weight:700; letter-spacing:-.05em }
+.st-brand img { border-radius:7px }
+.st-header nav { gap:4px }
+.st-header nav a,.st-updates summary { padding:7px 12px; border-radius:8px; color:#566176; font-size:13px; font-weight:550 }
+.st-header nav a:hover,.st-header nav a[aria-current] { background:#eff0f4; color:#171923; text-decoration:none }
+.st-updates { position:relative }
+.st-updates summary { list-style:none; cursor:pointer; background:#f6f6f9; border:1px solid #dfe1e8; color:#222532 }
+.st-updates summary::-webkit-details-marker { display:none }
+.st-updates > div { position:absolute; z-index:2; top:calc(100% + 6px); right:0; width:235px; padding:12px; background:white; border:1px solid #dfe1e8; border-radius:10px; box-shadow:0 8px 26px #16213614 }
+.st-updates button,.st-updates label { display:block; padding:6px; font-size:13px }
+.st-hero { padding:clamp(54px,8vh,84px) 0 46px; text-align:center }
+.st-hero h1 { margin:12px 0 8px; font-size:clamp(26px,3vw,34px); font-weight:680; letter-spacing:-.045em }
+.st-hero p,.st-note,.st-axis { color:#636d80; font-size:13px }
+.st-symbol { display:inline-grid; place-items:center; width:37px; height:37px; border:3px solid #d2e7df; box-shadow:inset 0 0 0 2px white; border-radius:50%; font-size:20px; font-weight:700; color:white; background:#008c69 }
+.st-symbol.fail { background:#ad4e3d; border-color:#efdad7 }
+.st-symbol.waiting { background:#707988; border-color:#e4e6ea }
+.st-card { padding:12px; border:1px solid #dee1e8; border-radius:12px; box-shadow:0 3px 9px #1c254009 }
+.st-card section + section { margin-top:12px }
+.st-group { display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; padding:13px 15px; border-radius:8px; background:#f6f6f9 }
+.st-group[aria-expanded=true] { background:transparent }
+.st-group span,.st-group b { color:#667085; font-size:13px }
+.st-group b { margin-left:12px }
+.st-service { padding:18px 12px }
+.st-service + .st-service { border-top:1px solid #eeeef2 }
+.st-line,.st-axis { display:flex; justify-content:space-between; align-items:center; gap:10px }
+.st-line strong { font-weight:600 }
+.st-line > span { font-size:13px; color:#526459 }
+.st-line i { width:13px; height:13px; border-radius:50%; background:#afb6c0; color:white; display:grid; place-items:center; font:10px Arial }
+.st-line i[data-ok=true] { background:#008e69 }
+.st-line i[data-ok=true]::after { content:'✓' }
+.st-line i[data-ok=false] { background:#b75142 }
+.st-line i[data-ok=false]::after { content:'!' }
+.st-timeline { display:grid; grid-template-columns:repeat(90,minmax(0,1fr)); gap:1px; min-height:32px; margin:9px 0 }
+.st-timeline span { background:#e3e5ea; border-radius:2px }
+.st-timeline [data-result=ok] { background:#009772 }
+.st-timeline [data-result=fail] { background:#c56047 }
+.st-note { margin:15px 4px }
+.st-log { padding:22px }
+.st-log h2 { font-size:16px }
+.st-log p { margin-top:12px }
+@media(max-width:620px) {
+  .st-page { padding-inline:14px }
+  .st-header { flex-wrap:wrap; padding:12px 0 8px; gap:8px }
+  .st-header nav { order:3; width:100% }
+  .st-header nav a { padding-inline:9px }
+  .st-card { padding:8px }
+  .st-service { padding:14px 5px }
+  .st-timeline { min-height:25px }
+}

@@ -1,6 +1,6 @@
 {
   "Sume": {
-    "checked": "2026-12-08T11:36:46+00:00",
+    "checked": "2026-12-22T18:07:43+00:00",
     "rows": [
       {
         "model": "gpt-image-2.5-flare",
@@ -269,7 +269,7 @@
     ]
   },
   "Kie AI": {
-    "checked": "2026-12-08T11:36:49+00:00",
+    "checked": "2026-12-22T18:07:43+00:00",
     "rows": [
       {
         "model": "nano-banana-2.1",
@@ -586,7 +586,7 @@
     ]
   },
   "Higgsfield": {
-    "checked": "2026-12-08T11:36:51+00:00",
+    "checked": "2026-12-22T18:07:43+00:00",
     "rows": [
       {
         "model": "seedream-5.5",
@@ -704,38 +704,8 @@
         ],
         "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
         "cents": null,
-        "display": null,
-        "terms": "US credit-mode price for 2 credits per image. Separate unlimited modes may apply depending on plan, period and resolution. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
-        "plan": "Starter (270 credits) · annual",
-        "planCents": 14.074074074074074,
-        "planOptions": [
-          {
-            "name": "Starter (270 credits)",
-            "monthlyUsd": 19.0,
-            "imageCents": 14.074074074074074
-          },
-          {
-            "name": "Plus (1,200 credits)",
-            "monthlyUsd": 30.0,
-            "imageCents": 5.0
-          },
-          {
-            "name": "Ultra (3,000 credits)",
-            "monthlyUsd": 45.0,
-            "imageCents": 3.0
-          },
-          {
-            "name": "Ultra (6,000 credits)",
-            "monthlyUsd": 80.0,
-            "imageCents": 2.6666666666666665
-          },
-          {
-            "name": "Ultra (9,000 credits)",
-            "monthlyUsd": 115.0,
-            "imageCents": 2.5555555555555554
-          }
-        ],
-        "planUrl": "https://higgsfield.ai/pricing.md"
+        "display": "2 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
       },
       {
         "model": "nano-banana-pro",
@@ -745,38 +715,8 @@
         ],
         "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
         "cents": null,
-        "display": null,
-        "terms": "US credit-mode price for 2 credits per image. Separate unlimited modes may apply depending on plan, period and resolution. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
-        "plan": "Starter (270 credits) · annual",
-        "planCents": 14.074074074074074,
-        "planOptions": [
-          {
-            "name": "Starter (270 credits)",
-            "monthlyUsd": 19.0,
-            "imageCents": 14.074074074074074
-          },
-          {
-            "name": "Plus (1,200 credits)",
-            "monthlyUsd": 30.0,
-            "imageCents": 5.0
-          },
-          {
-            "name": "Ultra (3,000 credits)",
-            "monthlyUsd": 45.0,
-            "imageCents": 3.0
-          },
-          {
-            "name": "Ultra (6,000 credits)",
-            "monthlyUsd": 80.0,
-            "imageCents": 2.6666666666666665
-          },
-          {
-            "name": "Ultra (9,000 credits)",
-            "monthlyUsd": 115.0,
-            "imageCents": 2.5555555555555554
-          }
-        ],
-        "planUrl": "https://higgsfield.ai/pricing.md"
+        "display": "2 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
       },
       {
         "model": "nano-banana-pro",
@@ -786,38 +726,8 @@
         ],
         "url": "https://geo.higgsfield.ai/blog/recommended/where-to-use-nano-banana",
         "cents": null,
-        "display": null,
-        "terms": "US credit-mode price for 4 credits per image. Separate unlimited modes may apply depending on plan, period and resolution. Annual billing, full monthly allowance used. Excluded from the pay-per-use average.",
-        "plan": "Starter (270 credits) · annual",
-        "planCents": 28.14814814814815,
-        "planOptions": [
-          {
-            "name": "Starter (270 credits)",
-            "monthlyUsd": 19.0,
-            "imageCents": 28.14814814814815
-          },
-          {
-            "name": "Plus (1,200 credits)",
-            "monthlyUsd": 30.0,
-            "imageCents": 10.0
-          },
-          {
-            "name": "Ultra (3,000 credits)",
-            "monthlyUsd": 45.0,
-            "imageCents": 6.0
-          },
-          {
-            "name": "Ultra (6,000 credits)",
-            "monthlyUsd": 80.0,
-            "imageCents": 5.333333333333333
-          },
-          {
-            "name": "Ultra (9,000 credits)",
-            "monthlyUsd": 115.0,
-            "imageCents": 5.111111111111111
-          }
-        ],
-        "planUrl": "https://higgsfield.ai/pricing.md"
+        "display": "4 credits / image",
+        "terms": "Published credit charge at this resolution. Individual plan eligibility is unconfirmed."
       },
       {
         "model": "nano-banana",
@@ -940,7 +850,7 @@
     ]
   },
   "Krea": {
-    "checked": "2026-12-08T11:36:56+00:00",
+    "checked": "2026-12-10T06:08:16+00:00",
     "rows": [
       {
         "model": "nano-banana",
@@ -1327,7 +1237,7 @@
     ]
   },
   "WaveSpeed": {
-    "checked": "2026-12-08T11:36:56+00:00",
+    "checked": "2026-12-22T06:07:50+00:00",
     "rows": [
       {
         "model": "nano-banana-pro",
@@ -1668,7 +1578,7 @@
     ]
   },
   "OpenArt": {
-    "checked": "2026-12-08T11:36:56+00:00",
+    "checked": "2026-12-22T18:07:46+00:00",
     "rows": [
       {
         "model": "seedream-5.5",
@@ -1783,7 +1693,7 @@
     ]
   },
   "fal": {
-    "checked": "2026-12-08T11:37:02+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
       {
         "model": "seedream-5.5",
@@ -2112,7 +2022,7 @@
     ]
   },
   "video/Higgsfield": {
-    "checked": "2026-12-08T11:37:02+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2144,6 +2054,17 @@
         ],
         "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/text-to-video/api-reference",
         "cents": 325.9,
+        "display": null,
+        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
+      },
+      {
+        "model": "Seedance 2.5",
+        "size": "4K",
+        "channels": [
+          "api"
+        ],
+        "url": "https://open.higgsfield.ai/models/bytedance/seedance-2.5/text-to-video/api-reference",
+        "cents": 552.6,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2323,29 +2244,29 @@
     ]
   },
   "video/Kie AI": {
-    "checked": "2026-12-08T11:37:02+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
       {
-        "model": "Seedance 2.5 Flash",
+        "model": "Seedance 2.5",
         "size": "720p",
         "channels": [
           "studio",
           "api"
         ],
-        "url": "https://kie.ai/seedance-2-5-flash",
-        "cents": 102.5,
+        "url": "https://kie.ai/seedance-2-5",
+        "cents": 157.5,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
       {
-        "model": "Seedance 2.5 Flash",
+        "model": "Seedance 2.5",
         "size": "480p",
         "channels": [
           "studio",
           "api"
         ],
-        "url": "https://kie.ai/seedance-2-5-flash",
-        "cents": 46.25,
+        "url": "https://kie.ai/seedance-2-5",
+        "cents": 70.0,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2374,26 +2295,26 @@
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
       {
-        "model": "Seedance 2.5",
+        "model": "Seedance 2.5 Flash",
         "size": "720p",
         "channels": [
           "studio",
           "api"
         ],
-        "url": "https://kie.ai/seedance-2-5",
-        "cents": 157.5,
+        "url": "https://kie.ai/seedance-2-5-flash",
+        "cents": 102.5,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
       {
-        "model": "Seedance 2.5",
+        "model": "Seedance 2.5 Flash",
         "size": "480p",
         "channels": [
           "studio",
           "api"
         ],
-        "url": "https://kie.ai/seedance-2-5",
-        "cents": 70.0,
+        "url": "https://kie.ai/seedance-2-5-flash",
+        "cents": 46.25,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2496,7 +2417,7 @@
     ]
   },
   "video/WaveSpeed": {
-    "checked": "2026-12-08T11:37:04+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2542,7 +2463,7 @@
           "api"
         ],
         "url": "https://wavespeed.ai/docs/docs-api/bytedance/seedance-2.5/text-to-video.md",
-        "cents": 810.0,
+        "cents": 648.0,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2753,7 +2674,7 @@
     ]
   },
   "video/Sume": {
-    "checked": "2026-12-08T11:37:04+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2766,18 +2687,6 @@
         "cents": 48.85,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Seedance 2.5 Draft",
-        "size": "480p",
-        "channels": [
-          "studio",
-          "api"
-        ],
-        "url": "https://api.sume.com/v1/open/catalog",
-        "cents": 48.85,
-        "display": null,
-        "terms": "Five-second draft only. Finalization is billed separately."
       },
       {
         "model": "Seedance 2.5",
@@ -2811,7 +2720,7 @@
           "api"
         ],
         "url": "https://api.sume.com/v1/open/catalog",
-        "cents": 586.1,
+        "cents": 456.84,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2847,7 +2756,7 @@
           "api"
         ],
         "url": "https://api.sume.com/v1/open/catalog",
-        "cents": 64.4,
+        "cents": 70.65,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2859,7 +2768,7 @@
           "api"
         ],
         "url": "https://api.sume.com/v1/open/catalog",
-        "cents": 96.35,
+        "cents": 105.75,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2871,7 +2780,7 @@
           "api"
         ],
         "url": "https://api.sume.com/v1/open/catalog",
-        "cents": 210.0,
+        "cents": 247.05,
         "display": null,
         "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       },
@@ -2950,7 +2859,7 @@
     ]
   },
   "video/OpenArt": {
-    "checked": "2026-12-08T11:37:04+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2991,7 +2900,7 @@
     ]
   },
   "video/fal": {
-    "checked": "2026-12-08T11:37:04+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
       {
         "model": "Kling 4.0",
@@ -3176,184 +3085,8 @@
     ]
   },
   "video/Krea": {
-    "checked": "2026-12-08T11:37:04+00:00",
+    "checked": "2026-12-22T18:07:53+00:00",
     "rows": [
-      {
-        "model": "Gemini Omni Flash 1.2",
-        "size": "720p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 35.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Gemini Omni Flash 1.2",
-        "size": "1080p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 50.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Gemini Omni Flash 1.2",
-        "size": "4K",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 105.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Kling 4.0",
-        "size": "720p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 78.5,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Kling 4.0",
-        "size": "1080p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 117.5,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Kling 4.0",
-        "size": "4K",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 274.5,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Kling 4.0 Flash",
-        "size": "720p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 47.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Seedance 2.5",
-        "size": "480p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 51.345,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Seedance 2.5",
-        "size": "720p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 115.56,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Seedance 2.5",
-        "size": "1080p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 284.31,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Seedance 2.5",
-        "size": "4K",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 456.84,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Seedance 2.5 Flash",
-        "size": "480p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 33.5895,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Seedance 2.5 Flash",
-        "size": "720p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 75.6,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Wan 3.0 Prime",
-        "size": "480p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 34.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Wan 3.0 Prime",
-        "size": "720p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 70.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
-      {
-        "model": "Wan 3.0 Prime",
-        "size": "1080p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://www.krea.ai/app/api/pricing",
-        "cents": 140.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
-      },
       {
         "model": "Seedance 2.5",
         "size": "720p",
@@ -3379,8 +3112,8 @@
           },
           {
             "name": "Max",
-            "monthlyUsd": 63.0,
-            "imageCents": 136.95652173913044
+            "monthlyUsd": 54.0,
+            "imageCents": 117.3913043478261
           }
         ]
       }

@@ -1,7 +1,3 @@
-import { PendingList, WipBadge } from './pending-menu'
-import { nanoFeeCents, nanoRoutes } from '../lib/nano-routes'
-import { money } from '../lib/types'
-
 export const pricingCategories = [
   {id:'image', name:'Image', art:'portrait'},
   {id:'video', name:'Video', art:'coupe'},
@@ -10,7 +6,6 @@ export const pricingCategories = [
 ] as const
 
 export function PricingMenu() {
-  const cost = nanoRoutes['nano-rendergrid'].standardCents
   return <>
     <div className="image-modes pricing-modes">
       <a className="pricing-overview" href="/pricing?view=all"><strong>All Model Prices</strong></a>
@@ -20,13 +15,26 @@ export function PricingMenu() {
         <strong>{category.name}</strong>
       </a>)}</div>
     <div className="image-menu-columns pricing-shortcuts">
-      <PendingList names={['Compare Models', 'Cheapest Models']} />
-      <div className="pricing-ticket">
-        <strong>Price Breakdown <WipBadge /></strong><small>Nano Banana Pro · 1K · 1:1</small>
-        <span>Provider <b>{money(cost,'USD')}</b></span>
-        <span>Esquisse collects <b>{money(nanoFeeCents,'USD')}</b></span>
-        <span className="ticket-total">You pay <b>{money(cost+nanoFeeCents,'USD')}</b></span>
-      </div>
+      {priceTools.map(tool=><a key={tool.id} href={'/pricing?view='+tool.id}>
+        <PriceToolIcon view={tool.id}/>{tool.name}
+      </a>)}
     </div>
   </>
+}
+
+export const priceTools = [
+  {id:'compare',name:'Compare Models'},
+  {id:'cheapest',name:'Cheapest Models'}
+] as const
+
+export function PriceToolIcon({view}:{view:typeof priceTools[number]['id']}) {
+  return view==='compare' ? <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3" y="5" width="7" height="14" rx="2" />
+    <rect x="14" y="5" width="7" height="14" rx="2" />
+    <path d="M6.5 15.5v-3m11 3v-7" />
+  </svg> : <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 5a2 2 0 0 1 2-2h7l9 9a2 2 0 0 1 0 2.8L14.8 21a2 2 0 0 1-2.8 0l-9-9Z" />
+    <circle cx="7.5" cy="7.5" r="1.25" />
+    <path d="m11 16 5-5" />
+  </svg>
 }

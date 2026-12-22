@@ -22,6 +22,16 @@ export function saveProject(name:string, projects:string[]) {
   return updated
 }
 
+export function changeProjectName(previous:string,next?:string) {
+  const saved=readProjects()
+  if(!saved.includes(previous) || next && saved.some(item=>item!==previous && item.toLowerCase()===next.toLowerCase())) {
+    throw new Error('Project list changed')
+  }
+  const updated=saved.flatMap(item=>item!==previous?[item]:next?[next]:[])
+  localStorage.setItem(storageKey,JSON.stringify(updated))
+  return updated
+}
+
 export function ProjectEditor({projects,create,close}:{
   projects:string[]; create:(name:string)=>void; close:()=>void
 }) {
@@ -59,7 +69,7 @@ export function Projects({projects,create,open}:{
           <VideoIcon name={icons[item]}/>{item}
         </button>)}
       </div>
-      <label className="rp-search"><VideoIcon name="search"/><input type="search" aria-label="Search projects" placeholder="Search"
+      <label className="rp-search"><input type="search" aria-label="Search projects" placeholder="Search"
         value={query} onChange={event=>setQuery(event.target.value)}/></label>
     </div>
     <div className="rp-grid">

@@ -9,11 +9,12 @@ type Props = {
   value: ImageModel['id']
   onChange: (value: ImageModel['id']) => void
   disabled: boolean
+  include?: (id: ImageModel['id']) => boolean
 }
 
 const popularIds = new Set<ImageModel['id']>(['seedream-5.5','gpt-image-2.6-sunburst','nano-banana-pro'])
 
-export function ModelPicker({ value, onChange, disabled }: Props) {
+export function ModelPicker({ value, onChange, disabled, include }: Props) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const root = useRef<HTMLDivElement>(null)
@@ -21,7 +22,7 @@ export function ModelPicker({ value, onChange, disabled }: Props) {
   const search = useRef<HTMLInputElement>(null)
   const selected = imageModels.find(entry => entry.id === value)!
   const matches = imageModels.filter(entry =>
-    entry.name.toLowerCase().includes(query.trim().toLowerCase()))
+    (!include || include(entry.id)) && entry.name.toLowerCase().includes(query.trim().toLowerCase()))
   const groups = [
     {title:'Popular models', models:matches.filter(model => popularIds.has(model.id))},
     {title:'All models', models:matches.filter(model => !popularIds.has(model.id))}

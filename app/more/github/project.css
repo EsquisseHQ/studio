@@ -1,0 +1,29 @@
+.open-project { width:min(1220px,100%); margin:auto; padding:clamp(18px,3vw,44px) var(--gutter) 64px }
+.project-hero { position:relative; isolation:isolate; overflow:hidden; padding:clamp(28px,5vw,72px); border:1px solid #443c4a; border-radius:22px; background:#18151c }
+.project-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#18151c 12%,#18151cf2 38%,#18151c55 68%,transparent),url('/studies/chrome.webp') right center / cover no-repeat }
+.project-intro { max-width: min(60%,640px) }
+.project-repo { display:inline-flex; align-items:center; gap:9px; color:#e7dce9; font:13px/1.5 ui-monospace,monospace }
+.project-repo img { filter:brightness(0) invert(1) }
+.project-intro h1 { margin:28px 0 16px; font-size:clamp(42px,5.6vw,80px); line-height:1; letter-spacing:-.06em; text-wrap:balance }
+.project-intro p,.project-pricing p,.project-resources p { color:#d5cfd8; line-height:1.55; margin:0 0 23px; max-width:53ch }
+.project-intro p { font-size:clamp(16px,1.4vw,19px) }
+.project-actions { display:flex; flex-wrap:wrap; align-items:center; gap:13px 22px }
+.open-project a { font-weight:600 }
+.project-primary { display:inline-flex; align-items:center; gap:18px; border-radius:9px; padding:12px 17px; background:#eacfff; color:#251430 }
+.project-pricing { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:clamp(24px,6vw,96px); padding:clamp(28px,4vw,60px) clamp(6px,3vw,46px) }
+.open-project h2 { margin:0 0 12px; font-size:clamp(26px,3vw,42px); letter-spacing:-.045em; line-height:1.1 }
+.project-pricing a,.project-resources a { color:var(--lavender) }
+.project-receipt { background:var(--panel); border:1px solid var(--edge); border-radius:14px; padding:20px 24px }
+.project-receipt h3 { margin:0; font-size:18px }
+.project-receipt p { font-size:13px; margin:2px 0 13px; color:var(--muted) }
+.project-receipt dl,.project-receipt dd { margin:0 }
+.project-receipt dl > div { display:flex; justify-content:space-between; gap:14px; padding:3px 0; font-variant-numeric:tabular-nums }
+.project-receipt dl > div:last-child { border-top:1px dashed var(--edge); margin-top:10px; padding-top:10px; color:var(--lavender); font-weight:650 }
+.project-resources { display:grid; grid-template-columns:1fr 1fr; gap:30px; border-top:1px solid var(--edge); padding:32px clamp(6px,3vw,46px) 0 }
+.project-resources h2 { font-size:26px }
+@media(max-width:720px) {
+  .project-intro { max-width:100% }
+  .project-hero { padding-top:96px }
+  .project-hero::before { background:linear-gradient(0deg,#18151c 25%,#18151cea 62%,#18151c44),url('/studies/chrome.webp') center top / cover no-repeat }
+  .project-pricing,.project-resources { grid-template-columns:1fr }
+}

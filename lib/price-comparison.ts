@@ -1,5 +1,5 @@
 import { models } from './catalog'
-import { falPrice, isFalModel } from './fal-models'
+import { falEndpoint, falPrice, isFalModel } from './fal-models'
 import { imageCapabilities, resolutions } from './image-settings'
 import { catalogModels } from './language-models'
 import { isNanoRoute, nanoFeeCents, nanoPrice, nanoRoutes, type NanoRoute } from './nano-routes'
@@ -17,8 +17,19 @@ export type Supplier = {name:string; cents:number|null; estimated?:boolean; href
 export type PriceRow = {
   mark:{image:StudioModelId}|{series:VideoModel['series']}|{speech:SpeechModel}|{src:string};
   id:string; name:string; category:Category; unit:string; suppliers:Supplier[]; fee:number|null;
+  // All remaining expenses allocated to this unit, including taxes on earnings.
+  otherCostsCents?:number|null;
   variant?:string;
   offers:Offer[]; href:string; note?:string
+}
+export function priceMargins(cost:number|null, fee:number|null, otherCosts:number|null = null) {
+  const price = cost !== null && fee !== null ? cost + fee : null
+  return {
+    price,
+    gross: price !== null && price > 0 && fee !== null ? 100 * fee / price : null,
+    markup: cost !== null && cost > 0 && fee !== null ? 100 * fee / cost : null,
+    net: price !== null && price > 0 && fee !== null && otherCosts !== null ? 100 * (fee - otherCosts) / price : null,
+  }
 }
 export const offersChecked = '2026-12-05'
 // OpenRouter USD per million tokens, checked 2026-12-06. Listed rates come from
@@ -90,7 +101,8 @@ export function comparisonRows(channel:Channel, apiFee:number, market:ImageMarke
       const offers = panelOffers(market,model.id,size,channel)
       rows.push({id:model.id+'-'+size,category:model.medium,name:model.name,href:model.href,fee:channel === 'studio' ? 0 : null,variant:size || undefined,
         mark:fal ? {image:fal} : {src:'/esquisse-logo.png'},
-        suppliers:free && channel === 'api' ? [] : [{name:model.provider,cents:free ? 0 : cents ?? null}],offers,
+        suppliers:free && channel === 'api' ? [] : [{name:model.provider,cents:free ? 0 : cents ?? null,
+          source:fal ? 'https://fal.ai/models/'+falEndpoint(fal,false) : undefined,href:model.href}],offers,
         unit:size ? '1 image · '+size+' · 1:1'+(model.id.startsWith('gpt-image-') ? ' · Medium' : '') : '1 '+model.unit,
         note:free ? model.mode+' · free to use.' : 'Text prompt, one output, default quality and no reference images. Usage-based endpoints are quoted individually.'})
     }

@@ -3,6 +3,15 @@
 import { useEffect, useState } from 'react'
 
 const paths = {
+  copy:'M9 8h11v13H9z M15 8V3H4v13h5',
+  open:'M5 19 19 5M6 5h13v13',
+  rerun:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  share:'M3 19q2-10 11-10V4l8 8-8 8v-5q-7-2-11 4Z',
+  palette:'M4 17V3h6v14a3 3 0 1 1-6 0Zm6-7 6-6 4 4-10 10M6 20h15v-6h-7M7 16h.1',
+  relight:'M3 18h18M6 18a6 6 0 0 1 12 0M12 4v4M3 8l3 3m15-3-3 3M5 21h14',
+  mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6',
+  box: 'm12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10',
+  trash: 'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7',
   trend: 'm3 17 6-6 4 4 8-10m-6 0h6v6',
   clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2',
   lock: 'M6 10h12v10H6z M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v2',
@@ -18,6 +27,7 @@ const paths = {
   folderPlus: 'M12 19H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v3m-2 2v7m-3.5-3.5h7',
   check: 'm4 12 5 5L20 6',
   milestones: 'M6 4v17m0-16h12l-3 3 3 3H6m3 5h9m-3 3h3',
+  puzzle: 'M4 5h5a2.5 2.5 0 1 1 5 0h5v5a2.5 2.5 0 1 1 0 5v5h-5a2.5 2.5 0 1 0-5 0H4v-5a2.5 2.5 0 1 0 0-5Z',
   workflow: 'M3 3h6v6H3z M15 15h6v6h-6z M6 9v6a3 3 0 0 0 3 3h6m-2-5 3 3 3-3M9 6h4a3 3 0 0 1 3 3v7',
   website: 'M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v11.5A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5Zm-1.5 4h19M6 6.5h.1m2.5 0h.1m-.2 5-2 2 2 2m4-4 2 2-2 2',
   chatBubble: 'M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-6 3v-3a3 3 0 0 1-2-3V7a3 3 0 0 1 3-3Zm1 5h10M7 13h6',
@@ -49,6 +59,10 @@ const paths = {
   download: 'M12 3v12m-5-5 5 5 5-5 M4 17v4h16v-4',
   close: 'm6 6 12 12M18 6 6 18',
   plus: 'M12 4v16M4 12h16',
+  pin: 'M14 3l7 7-3 1-4 5v3l-9-9h3l5-4zM9.5 14.5 3 21',
+  archive: 'M3 4h18v4H3z M5 8v12h14V8 M10 12h4',
+  eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  fork: 'M3 12h4c5 0 5-7 10-7h4m-4-3 4 3-4 3M7 12c5 0 5 7 10 7h4m-4-3 4 3-4 3',
   arrow: 'm9 6 6 6-6 6',
 } as const
 
@@ -70,8 +84,8 @@ export function FilePreview({file, large = false}: {file:File; large?:boolean}) 
   return large ? <audio controls src={url} aria-label={file.name}/> : <VideoIcon name="audio"/>
 }
 
-export function UploadTile({label, accept, multiple = false, add, small = false}: {
-  label:string; accept:string; multiple?:boolean; add:(files:File[])=>void; small?:boolean
+export function UploadTile({label, accept, multiple = false, add, small = false,hint}: {
+  label:string; accept:string; multiple?:boolean; add:(files:File[])=>void; small?:boolean;hint?:string
 }) {
   return <label className={'vc-upload' + (small ? ' small' : '')}>
     <input type="file" aria-label={label} accept={accept} multiple={multiple} onChange={event => {
@@ -80,6 +94,6 @@ export function UploadTile({label, accept, multiple = false, add, small = false}
     }}/>
     {multiple && !small ? <span className="vc-upload-icons" aria-hidden="true"><i><VideoIcon name="photo"/></i><i><VideoIcon name="camera"/></i><i><VideoIcon name="audio"/></i></span> : <VideoIcon name={small ? 'plus' : accept === 'video/*' ? 'camera' : 'photo'}/>}
     {!small && <strong>{label}</strong>}
-    {multiple && !small && <small>Images, video & audio</small>}
+    {multiple && !small && <small>{hint??'Images, video & audio'}</small>}
   </label>
 }

@@ -1,7 +1,18 @@
 import { voiceById } from '../../lib/speech-catalog'
 import { speechDefaults, type SpeechSettings } from '../../lib/speech'
+import type {Settings} from '../../lib/video-edit'
+
+import type {DubModel,Mix,Track} from '../../lib/audio-studio'
+import type {MusicDraft} from '../../lib/music'
+
+export type AudioMode='speech'|'voice'|'translate'|'sfx'
+export const modeNames={speech:'Text to Speech',voice:'Voice Change',translate:'Translate',sfx:'SFX'}
+export type SoundJob={mode:'sfx';text:string;duration?:number;loop?:boolean;file?:File;effects?:number;music?:number;mix?:Mix}
+export type AudioJob={mode:'translate'|'voice';params:Settings;file:File;reference?:File;lipSync?:boolean;dubModel?:DubModel}|SoundJob
 
 export type Take = {
+  music?:MusicDraft
+  job?:AudioJob;tracks?:Track[]
   id:string;script:string;settings:SpeechSettings & {voice?:string};notes:string;references:File[]
   peaks:number[];duration:number;date?:string;audio?:Blob;src?:string;liked?:boolean;downloaded?:boolean
 }
@@ -11,24 +22,25 @@ export const samples:Take[] = previewMeasurements.map(({id,...waveform}) => {
   return {...waveform,id:'preview-'+id,script:voice.detail,notes:'',references:[],settings:{...speechDefaults,model:'eleven-v4',voiceIds:[id],sampleRate:44100},src:voice.preview}
 })
 
-async function database():Promise<IDBDatabase> {
+type Library = 'speech'|'music'
+async function database(owner:string | null,library:Library):Promise<IDBDatabase> {
   return new Promise((resolve,reject) => {
-    const request = indexedDB.open('esquisse-speech',1)
+    const request = indexedDB.open('esquisse-'+library+(owner?'.'+owner:''),1)
     request.onupgradeneeded = () => request.result.createObjectStore('takes',{keyPath:'id'})
     request.onsuccess = () => resolve(request.result)
     request.onerror = () => reject(request.error)
   })
 }
-export async function savedTakes():Promise<Take[]> {
-  const db = await database()
+export async function savedTakes(owner:string | null,library:Library='speech'):Promise<Take[]> {
+  const db = await database(owner,library)
   try { return await new Promise<Take[]>((resolve,reject) => {
     const request = db.transaction('takes').objectStore('takes').getAll()
     request.onsuccess = () => resolve(request.result)
     request.onerror = () => reject(request.error)
   }) } finally { db.close() }
 }
-export async function saveTake(take:Take) {
-  const db = await database()
+export async function saveTake(take:Take,owner:string | null) {
+  const db = await database(owner,take.music?'music':'speech')
   try { await new Promise<void>((resolve,reject) => {
     const tx = db.transaction('takes','readwrite')
     tx.objectStore('takes').put(take)
@@ -50,4 +62,21 @@ export async function measureAudio(audio:Blob) {
     const max = Math.max(...peaks,0.001)
     return {duration:buffer.duration,peaks:peaks.map(value => Math.round(value/max*100))}
   } finally { await context.close() }
+}
+export async function voiceLibrary(owner:string|null,save?:File):Promise<File[]>{
+  const request=indexedDB.open('esquisse-voices.'+(owner??'guest'),1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('voices',{keyPath:'name'})
+  const db=await new Promise<IDBDatabase>((resolve,reject)=>{
+    request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)
+  })
+  try{
+    return await new Promise<File[]>((resolve,reject)=>{
+      const tx=db.transaction('voices',save?'readwrite':'readonly')
+      const store=tx.objectStore('voices')
+      if(save)store.put(save)
+      const rows=store.getAll()
+      tx.oncomplete=()=>resolve(rows.result)
+      tx.onabort=()=>reject(tx.error)
+    })
+  }finally{db.close()}
 }

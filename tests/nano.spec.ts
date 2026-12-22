@@ -99,15 +99,30 @@ test('the local pilot edits through the quoted supplier and saves a private, rep
   }
 })
 
-test('pricing shows the quoted supplier and cost without navigation links', async ({page}) => {
+test('pricing links the quoted supplier and keeps the selected configuration', async ({page}) => {
   await page.goto('/pricing')
+  const table = page.getByRole('table',{name:'Image price comparison'})
+  const rendergrid = table.getByRole('link',{name:'Rendergrid',exact:true})
+  await expect(rendergrid).toHaveAttribute('href','https://rendergrid.io/models/nano-banana-pro')
+  await expect.poll(()=>rendergrid.locator('img').evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  const seedream = table.getByRole('row').filter({hasText:'Seedream 5.5'})
+  await expect(seedream.getByRole('link',{name:'fal',exact:true})).toHaveAttribute('href','https://fal.ai/models/bytedance/seedream/v5.5/text-to-image')
+  await page.setViewportSize({width:390,height:820})
   await page.getByRole('button',{name:/^Nano Banana Pro.*1K/}).click()
   await page.getByRole('button',{name:/^Nano Banana Pro.*4K/}).click()
   await page.getByText('Esquisse price details').click()
   const breakdown = page.getByRole('dialog').locator('.pc-fold')
   await expect(breakdown).toContainText('SupplierRendergrid')
   await expect(breakdown).toContainText('Supplier cost$0.07')
-  await expect(breakdown.getByRole('link')).toHaveCount(0)
+  const supplier = breakdown.getByRole('link',{name:'Rendergrid',exact:true})
+  await expect(supplier).toHaveAttribute('target','_blank')
+  await page.context().route('https://rendergrid.io/**',route=>route.fulfill({body:'Supplier page'}))
+  const popup = page.waitForEvent('popup')
+  await supplier.click()
+  const tab = await popup
+  await expect(tab).toHaveURL('https://rendergrid.io/models/nano-banana-pro')
+  await tab.close()
+  await expect(breakdown).toBeVisible()
 })
 
 test('Nano Banana Pro supplier routes open with the correct generation price', async ({page}) => {

@@ -14,7 +14,7 @@ export function readGalleryView(key: string): GalleryView {
   return defaultView
 }
 
-export function GalleryViewMenu({view,change}: {view:GalleryView; change:(view:GalleryView)=>void}) {
+export function GalleryViewMenu({view,change,fit,toggleFit}: {view:GalleryView; change:(view:GalleryView)=>void;fit?:boolean;toggleFit?:()=>void}) {
   return <section id="creation-view" aria-label="Gallery view" className="gallery-view-menu filter-surface">
     <h3>Layout</h3>
     {(['square','masonry'] as const).map(layout => <button key={layout} aria-pressed={layout === view.layout}
@@ -27,6 +27,7 @@ export function GalleryViewMenu({view,change}: {view:GalleryView; change:(view:G
       Split by date <span className="view-switch" aria-hidden="true" />
     </button></div>
     <div className="view-divider"><label htmlFor="gallery-card-size">Card size <span>{sizes[view.size]}</span></label>
+      {toggleFit && <button aria-pressed={fit} onClick={toggleFit}>Fit previews</button>}
       <input id="gallery-card-size" type="range" min="0" max={sizes.length-1} step="1" value={view.size}
         aria-valuetext={sizes[view.size]} onChange={e => change({...view,size:e.currentTarget.valueAsNumber})}/>
     </div>

@@ -1,14 +1,21 @@
 'use client'
+import { useStudioProvider } from '../studio-provider'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import Link from 'next/link'
+import {useRouter} from 'next/navigation'
 import { speechDefaults, speechSettings, type SpeechSettings } from '../../lib/speech'
 import { VideoIcon } from '../video/video-media'
+import { authClient } from '../../lib/auth-client'
 import { speechModels, type SpeechModel } from '../../lib/speech-catalog'
 import { ModelPicker, SpeechMedia, validMedia } from './speech-pickers'
 import { SpeechHistory } from './speech-history'
-import { measureAudio, samples, savedTakes, saveTake, type Take } from './speech-takes'
+import { measureAudio, samples, savedTakes, saveTake, modeNames, type AudioMode, type AudioJob, type Take } from './speech-takes'
+import {AudioTools} from './audio-tools'
 import '../gallery-controls.css'
 import './speech.css'
+import './voice-change.css'
+import './audio-tools.css'
 
 const settingsKey='esquisse:speech-model-settings'
 
@@ -33,34 +40,52 @@ function Choice({label,value,choices,change}: {label:string;value:string;choices
     </div></div>
 }
 
-export function SpeechStudio() {
+type StudioProps={mode:AudioMode;model?:string}
+export function SpeechStudio({mode,model}:StudioProps) {
+  const {data,isPending,error} = authClient.useSession()
+  if (isPending) return <main aria-label="Speech studio" aria-busy="true"/>
+  if (error && error.status !== 503) return <main role="alert">Could not load your session.</main>
+  const owner = data?.user.id ?? null
+  return <SpeechWorkspace key={owner ?? 'guest'} owner={owner} mode={mode} model={model}/>
+}
+
+function SpeechWorkspace({owner,mode,model}:StudioProps&{owner:string | null}) {
+  const router=useRouter()
+  const [restore,setRestore]=useState<AudioJob>()
   const [settings,setSettings]=useState<SpeechSettings>(speechDefaults)
   const [remember,setRemember]=useState(false)
   const [script,setScript]=useState('')
   const [notes,setNotes]=useState('')
   const [files,setFiles]=useState<File[]>([])
   const [batch,setBatch]=useState(1)
+  const provider=useStudioProvider('audio',batch)
   const [takes,setTakes]=useState<Take[]>(samples)
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
+  const [storageError,setStorageError]=useState('')
   const [latest,setLatest]=useState('')
   const [ready,setReady]=useState(false)
   const textBox=useRef<HTMLTextAreaElement>(null)
   const pending=useRef<AbortController|null>(null)
   useEffect(() => {
     let active=true
+    const script=new URLSearchParams(location.hash.slice(1)).get('canvasScript')
+    if(script)setScript(script.slice(0,2000))
     try {
       const saved=speechSettings.safeParse(JSON.parse(localStorage.getItem(settingsKey)??'null'))
       if (saved.success) {setSettings(saved.data);setRemember(true)}
     } catch { /* Settings are optional. */ }
-    savedTakes().then(rows => {
+    savedTakes(owner).then(rows => {
       if (!active) return
       const existing=new Map(rows.map(take => [take.id,take]))
       setTakes([...rows.filter(take => take.date).sort((a,b) => b.date!.localeCompare(a.date!)),...samples.map(sample => existing.get(sample.id)??sample)])
-    }).catch(() => {if (active) setMessage('Browser storage is unavailable. Takes will last for this session.')})
+    }).catch(() => {if (active) setStorageError('Browser storage is unavailable. Takes will last for this session.')})
       .finally(() => {if (active) setReady(true)})
     return () => {active=false;pending.current?.abort()}
   },[])
+  useEffect(()=>{
+    if(model&&Object.hasOwn(speechModels,model))changeModel(model as SpeechModel)
+  },[model])
   useEffect(() => {
     if (!ready) return
     try { if (remember) localStorage.setItem(settingsKey,JSON.stringify(settings));else localStorage.removeItem(settingsKey) } catch { /* Optional. */ }
@@ -68,7 +93,7 @@ export function SpeechStudio() {
   function update<K extends keyof SpeechSettings>(key:K,value:SpeechSettings[K]) {setSettings(previous => ({...previous,[key]:value}))}
   function save(take:Take) {
     setTakes(current => current.some(row => row.id===take.id) ? current.map(row => row.id===take.id?take:row) : [take,...current])
-    saveTake(take).catch(() => setMessage('Browser storage is full or unavailable. Download this take to keep it.'))
+    saveTake(take,owner).catch(() => setStorageError('Browser storage is full or unavailable. Download this take to keep it.'))
   }
   const family=speechModels[settings.model].family
   const seed=family==='Seed'
@@ -99,6 +124,7 @@ export function SpeechStudio() {
     setMessage('')
   }
   async function generate() {
+    if(provider.preview)return
     if (!script.trim() || pending.current) return
     const controller=new AbortController()
     pending.current=controller;setBusy(true);setMessage('')
@@ -119,15 +145,34 @@ export function SpeechStudio() {
     finally {pending.current=null;if (!controller.signal.aborted) setBusy(false)}
   }
   function reuse(take:Take) {
+    if(take.job){
+      setRestore({...take.job})
+      if(mode!==take.job.mode)router.push('/audio?mode='+take.job.mode)
+      return
+    }
+    if(mode!=='speech'||model)router.push('/audio?mode=speech')
     setSettings(take.settings.model?take.settings:speechDefaults);setScript(take.date ? take.script : '');setNotes(take.notes);setFiles(take.references);textBox.current?.focus()
   }
-  return <main className="sp-studio">
-    <form className="sp-form" aria-label="Create speech" onSubmit={event => {event.preventDefault();void generate()}}>
-      <header><h1>Text to Speech</h1><a href="/audio?mode=voice">Voice Change</a><span title="Coming soon" aria-disabled="true">Translate</span></header>
+  const [width,resize]=useState(394)
+  const clamp=(w:number)=>resize(Math.min(520,Math.max(320,w)))
+  return <main className="sp-studio" data-mode={mode} style={{'--audio-width':width+'px'} as React.CSSProperties}>
+    <form className="sp-form" aria-label={mode==='speech'?'Create speech':modeNames[mode]} onSubmit={event => {event.preventDefault();if(mode==='speech')void generate()}}>
+      <header>{Object.entries(modeNames).map(([id,label])=>
+        id===mode?<h1 key={id}>{label}</h1>:<Link key={id} href={'/audio?mode='+id}>{label}</Link>
+      )}</header>
+      <span className="hf-resize" tabIndex={0} role="separator" aria-label="Resize audio panel" aria-orientation="vertical" aria-valuenow={width} aria-valuemin={320} aria-valuemax={520}
+        onDoubleClick={()=>resize(394)} onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)}
+        onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))clamp(e.clientX-e.currentTarget.parentElement!.getBoundingClientRect().left)}}
+        onKeyDown={e=>{if(['ArrowLeft','ArrowRight','Enter'].includes(e.key)){e.preventDefault();clamp(e.key==='Enter'?394:width+(e.key==='ArrowRight'?12:-12))}}}/>
+      <AudioTools owner={owner} storageError={storageError} mode={mode} takes={takes} restore={restore} save={take=>{save(take);setLatest(take.id)}}/>
+      {mode==='speech'&&<>
       <div className="sp-fields">
         <SpeechMedia model={settings.model} files={files} voiceIds={settings.voiceIds} takes={takes} add={addFiles} remove={i=>setFiles(files.filter((_,index)=>index!==i))} select={selectVoice}/>
         <label className="sp-text sp-script"><span>Script</span><textarea ref={textBox} value={script} maxLength={2000} onChange={e => setScript(e.target.value)} placeholder="Write exactly what the voice will read out loud." rows={4}/></label>
-        <ModelPicker model={settings.model} change={changeModel}/>
+        <ModelPicker model={settings.model} change={id=>{
+          changeModel(id)
+          if(model&&model!==id)router.replace('/audio?mode=speech',{scroll:false})
+        }}/>
         <div className="sp-batch"><strong>Batch size</strong><button type="button" aria-label="Fewer takes" disabled={batch===1} onClick={() => setBatch(batch-1)}>−</button><b>{batch}<small>/4</small></b><button type="button" aria-label="More takes" disabled={batch===4} onClick={() => setBatch(batch+1)}>+</button></div>
         {family!=='MiniMax' && <label className="sp-text sp-notes"><span>Voice details <small>Optional</small></span><textarea rows={2} placeholder="Describe the accent, tone and delivery…" maxLength={800} value={notes} onChange={e => setNotes(e.target.value)}/></label>}
         <details className="sp-advanced"><summary><VideoIcon name="filter"/>Advanced settings<VideoIcon name="arrow"/></summary><div>
@@ -141,8 +186,11 @@ export function SpeechStudio() {
           <label className="sp-remember">Save settings<input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)}/></label>
         </div></details>
       </div>
-      <footer>{message && <p role="status">{message}</p>}<button disabled={!ready || !script.trim() || busy}><VideoIcon name="audio"/>{busy?'Generating…':'Generate'}</button></footer>
+      <footer>{(message||storageError) && <p role="status">{message||storageError}</p>}
+        {provider.picker({busy})}
+        {provider.preview ? provider.simulate('speech-simulation') : <button disabled={!ready || !script.trim() || busy}><VideoIcon name="audio"/>{busy?'Generating…':'Generate'}</button>}</footer>
+      </>}
     </form>
-    <SpeechHistory key={latest} takes={takes} change={save} reuse={reuse}/>
+    <SpeechHistory key={mode+latest} mode={mode} takes={takes} change={save} reuse={reuse}/>
   </main>
 }

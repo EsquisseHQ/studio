@@ -20,7 +20,7 @@ type SpeechWindow = Window & {
   webkitSpeechRecognition?:new()=>Recognition
 }
 
-export function VoiceInput({append}:{append:(text:string)=>void}) {
+export function VoiceInput({append,compact=false}:{append:(text:string)=>void;compact?:boolean}) {
   const session = useRef<Recognition|null>(null)
   const [listening,setListening] = useState(false)
   const [notice,setNotice] = useState('')
@@ -33,7 +33,7 @@ export function VoiceInput({append}:{append:(text:string)=>void}) {
     if (!Recognizer) { setNotice('Voice input is unavailable in this browser.'); return }
     const current=new Recognizer()
     current.lang=navigator.language
-    current.continuous=true
+    current.continuous=!compact
     current.interimResults=false
     current.onresult=event=>{
       if (session.current!==current) return
@@ -62,10 +62,16 @@ export function VoiceInput({append}:{append:(text:string)=>void}) {
     try { current.start(); setListening(true) }
     catch { session.current=null; setNotice('Could not start voice input. Check microphone access.') }
   }
+  const label=listening?'Stop dictation':compact?'Dictate':'Voice input'
   return <>
-    <button className="regie-voice" type="button" aria-label={listening?'Stop dictation':'Voice input'}
-      aria-pressed={listening} title={listening?'Stop dictation':'Voice input'} onClick={toggle}>
-      <VideoIcon name="audio"/>
+    <button className={compact?'pg-send pg-dictate':'regie-voice'} type="button" aria-label={label}
+      aria-pressed={listening} title={label} onClick={toggle}>
+      {compact?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        {listening?<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>:<>
+          <rect x="9" y="2.5" width="6" height="12" rx="3"/>
+          <path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5m-3 0h6"/>
+        </>}
+      </svg>:<VideoIcon name="audio"/>}
     </button>
     {notice && <small className="regie-voice-notice" role="status">{notice}</small>}
   </>

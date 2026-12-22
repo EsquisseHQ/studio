@@ -2,21 +2,53 @@
 
 import { useId, useRef } from 'react'
 import { catalogModels } from '../../lib/language-models'
+import type { Contender } from './battle-provider'
 
 const columns = [['input', 'Input'], ['output', 'Output'], ['cacheRead', 'Cache read']] as const
 const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:6})
 const autoPreview = {input:2.50, output:10, cacheRead:0.25}
 export const rateUnit = 'USD / 1M tokens'
 
-export function RateValues({modelId}:{modelId:string}) {
-  const rates = modelId === 'auto' ? autoPreview : catalogModels.find(model=>model.id===modelId)
-  return <>{columns.map(([key,label])=>{
+function prices(modelId:string,live?:Contender['rates']) {
+  const rates = live??(modelId === 'auto' ? autoPreview : catalogModels.find(model=>model.id===modelId))
+  return columns.map(([key,label])=>{
     const value = rates?.[key]
-    return <span key={key}>{label} <b>{value == null ? '—' : currency.format(value)}</b></span>
-  })}</>
+    return {key,label,amount:value == null ? '—' : currency.format(value)}
+  })
 }
 
-export function ModelPriceHint({model}:{model:{id:string; name:string}}) {
+export function RateValues({modelId,live}:{modelId:string;live?:Contender['rates']}) {
+  return <>{prices(modelId,live).map(({key,label,amount})=><span key={key}>{label} <b>{amount}</b></span>)}</>
+}
+
+export function ComposerRates({models}:{models:{id:string;name:string}[]}) {
+  const estimate=models.some(m=>m.id==='auto')
+  const hint=rateUnit+(estimate?' · Automatic pricing is estimated':'')
+  if(models.length===1)return <div id="pg-send-rates" className="pg-send-rates pg-prices pg-inline-prices" role="group" aria-label={hint} title={hint}>
+    {prices(models[0].id).map(({key,label,amount})=><span key={key} title={label+' · '+amount+' per 1M tokens'}>
+      {key==='cacheRead'?'Cache':label} <b>{amount}</b>
+    </span>)}
+    <small>/ 1M{estimate?' est.':''}</small>
+  </div>
+  return <div id="pg-send-rates" className="pg-send-rates pg-prices" title={hint}>
+    <table aria-label={rateUnit}>
+      <tbody><tr>
+        <th scope="col" className="pg-rate-unit">
+          <span>{estimate?'Est. ':''}USD</span> / 1M <span className="pg-token-label">tokens</span>
+        </th>
+        {columns.map(([key,label])=><th key={key} scope="col" aria-label={label}>
+          {key==='cacheRead'?'Cache':label}
+        </th>)}
+      </tr>
+      {models.map(model=><tr className="pg-rate-row" key={model.id}>
+        <th scope="row" className="pg-rate-model" title={model.name}>{model.name}</th>
+        {prices(model.id).map(({key,label,amount})=><td key={key} title={label+' · '+amount+' per 1M tokens'}>{amount}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </div>
+}
+
+export function ModelPriceHint({model}:{model:Contender}) {
   const id = useId()
   const tip = useRef<HTMLDivElement>(null)
   const anchor = '--price-' + id.replace(/[^\w-]/g, '')
@@ -33,7 +65,7 @@ export function ModelPriceHint({model}:{model:{id:string; name:string}}) {
       </svg>
     </button>
     <div ref={tip} id={id} role="tooltip" popover="auto" className="pg-price-tip" style={{positionAnchor:anchor}}>
-      <div>{rateUnit}</div><RateValues modelId={model.id}/>
+      <div>{rateUnit}</div><RateValues modelId={model.id} live={model.rates}/>
     </div>
   </div>
 }

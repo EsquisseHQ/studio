@@ -2,19 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import { GalleryDateFilter, periodLabel, type Period } from '../image/gallery-date-filter'
 import { VideoIcon } from './video-media'
 import { videoModels } from './video-models'
+import {sampleLabel} from './shot-details'
 
 export type HistoryFilters = {models?:string[];period?:Period;liked?:boolean;downloaded?:boolean;hideFailed?:boolean}
 export type HistoryLayout = 'list'|'grid'|'masonry'
 export const cardSizes = ['Small','Medium','Large','Extra large','Full width']
-const modelNames = [...videoModels.map(model => model.name),'Motion Studies']
+const modelNames = [...videoModels.map(model => model.name),sampleLabel]
 
 type Props = {
+  models?:string[]
   filters:HistoryFilters; change:(value:HistoryFilters)=>void
   layout:HistoryLayout; setLayout:(value:HistoryLayout)=>void
   size:number; setSize:(value:number)=>void
 }
 
-export function HistoryControls({filters,change,layout,setLayout,size,setSize}: Props) {
+export function HistoryControls({filters,change,layout,setLayout,size,setSize,models=modelNames}: Props) {
   const [menu,setMenu] = useState<'Filter'|'View'>()
   const [pane,setPane] = useState<'models'|'dates'>()
   const [query,setQuery] = useState('')
@@ -34,7 +36,7 @@ export function HistoryControls({filters,change,layout,setLayout,size,setSize}: 
     setPane(undefined)
     requestAnimationFrame(() => parentButton.current?.focus())
   }
-  const matches = modelNames.filter(name => name.toLowerCase().includes(query.trim().toLowerCase()))
+  const matches = models.filter(name => name.toLowerCase().includes(query.trim().toLowerCase()))
   return <div ref={root} className="gallery-controls vc-history-controls" onBlur={event => {
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(undefined)
   }} onKeyDown={event => {

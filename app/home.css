@@ -28,6 +28,8 @@
 }
 .hero-copy h1 { font-size: clamp(54px,6.4vw,104px); line-height: .96; letter-spacing: -.07em; font-weight: 520; color: #faf9fb }
 .hero-copy h1 span { color: #d4cfd9 }
+.home:lang(ja) h1,.home:lang(ko) h1,.home:lang(zh) h1 { line-height:1.15; letter-spacing:-.04em; word-break:keep-all }
+.home:not(:lang(en)) h1 { font-size:clamp(30px,6.1vw,92px); overflow-wrap:anywhere; text-wrap:balance }
 .hero-copy p { margin: 22px auto; font-size: clamp(14px,1.2vw,18px); color: #c1bbc6; text-wrap: balance }
 .hero-open {
   display: inline-flex; align-items: center; gap: 16px; padding: 12px 21px;

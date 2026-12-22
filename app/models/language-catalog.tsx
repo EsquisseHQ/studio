@@ -1,111 +1,146 @@
 'use client'
 
-import { useState } from 'react'
-import { benchmarkRelease, catalogModels, playgroundUrl } from '../../lib/language-models'
+import { useEffect, useState } from 'react'
+import { catalogModels, playgroundUrl } from '../../lib/language-models'
+import snapshot from '../../lib/aa-benchmarks.json'
+import { ProviderMark } from './provider-mark'
 import './language-catalog.css'
 
-const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 7})
-type SortColumn = 'score' | 'price'
-type SortDirection = 'ascending' | 'descending'
+type Metric = keyof (typeof snapshot.models)[keyof typeof snapshot.models]
+type Column = Metric | 'name'
+type Direction = 'ascending' | 'descending'
+const benchmarks: Record<string, Record<Metric, number | null>> = snapshot.models
+const date = new Date(snapshot.date).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'})
+const columns: {key:Column; label:string; unit:string; detail:string; high?:boolean}[] = [
+  {key:'name', label:'Model', unit:'Provider · Effort', detail:'Select two models to compare them in Playground. The effort shown is the configuration tested by Artificial Analysis.'},
+  {key:'score', label:'Intelligence', unit:'AA Index', high:true, detail:'Artificial Analysis Intelligence Index v' + snapshot.version + '. A composite score across knowledge, coding, science and professional tasks. Higher is better.'},
+  {key:'agentic', label:'Agentic', unit:'Briefcase Elo', high:true, detail:'AA-Briefcase v1.1 measures agentic knowledge work. The overall Elo combines task requirements, analysis and presentation. Higher is better.'},
+  {key:'hallucination', label:'Hallucination', unit:'Rate · %', detail:'AA-Omniscience v1.1 measures the share of incorrect answers among incorrect, partial and unattempted answers. Correct answers are excluded. Lower is better.'},
+  {key:'cost', label:'Cost / task', unit:'USD', detail:'Weighted average cost of one Intelligence Index task at AA reference rates. This figure is independent of Esquisse pricing. Lower is better.'},
+  {key:'minutes', label:'Time / task', unit:'Minutes', detail:'AA estimates average time per Intelligence Index task from output tokens and measured throughput. Lower is faster.'},
+  {key:'tokens', label:'Output / task', unit:'Tokens', detail:'Weighted average output tokens per Intelligence Index task, including reasoning and the final answer.'},
+  {key:'speed', label:'Speed', unit:'Tokens / sec', high:true, detail:'AA averages output speed over five days per endpoint. It reports the reference endpoint or the median across providers. Speed in Playground may vary.'}
+]
+const models = catalogModels.map(model => ({...model, values:benchmarks[model.id]}))
+const maxima = new Map(columns.map(({key}) => [
+  key, key === 'name' ? 0 : Math.max(0,...models.map(m => m.values?.[key] ?? 0))
+]))
 
-const headingIcons = {
-  model: 'm12 3 8 4.5-8 4.5-8-4.5L12 3Zm-8 9 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5',
-  index: 'M4 20h16M6 16v-4m5 4V8m5 8V4',
-  input: 'M3 7h18v11H3zM6 11h1m3 0h1m3 0h1m3 0h.1M7 15h10',
-  output: 'M4 5h16v12H9l-5 3V5Zm4 4h8m-8 4h5',
-  cost: 'M3 6h16v13H3zM3 6l12-3v3m5 5h-5v4h5z',
-  playground: 'M4 5h16v14H4zM4 9h16m-12 5h6'
+function format(metric:Metric, n:number) {
+  switch (metric) {
+    case 'agentic': return Math.round(n).toLocaleString('en-US')
+    case 'hallucination': return n.toFixed(1)+'%'
+    case 'cost': return '$'+n.toFixed(n < 0.1 ? 3 : 2)
+    case 'minutes': return <>{n.toFixed(1)}<small> min</small></>
+    case 'speed': return <>{n.toFixed(1)}<small> t/s</small></>
+    case 'tokens': return (n/1000).toFixed(1)+'k'
+    default: return n.toFixed(1)
+  }
 }
 
-function ColumnLabel({icon, children}: {icon: keyof typeof headingIcons; children: string}) {
-  return <span className="llm-column-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={headingIcons[icon]}/></svg>{children}</span>
-}
-
-function validCount(text: string) {
-  return text !== '' && Number.isSafeInteger(Number(text)) && Number(text) >= 0
+function SortHeading({column, direction, sort}:{
+  column:typeof columns[number]; direction?:Direction; sort:(direction:Direction)=>void
+}) {
+  const [tip, setTip] = useState<{x:number;y:number} | null>(null)
+  useEffect(() => {
+    if (!tip) return
+    const hide = () => setTip(null)
+    const dismiss = (event:KeyboardEvent) => { if (event.key === 'Escape') hide() }
+    window.addEventListener('keydown',dismiss)
+    window.addEventListener('scroll',hide,true)
+    window.addEventListener('resize',hide)
+    return () => {
+      window.removeEventListener('keydown',dismiss)
+      window.removeEventListener('scroll',hide,true)
+      window.removeEventListener('resize',hide)
+    }
+  },[tip])
+  function show(button:HTMLButtonElement) {
+    const rect = button.getBoundingClientRect()
+    setTip({x:Math.max(12, Math.min(window.innerWidth-268, rect.left+rect.width/2-128)), y:rect.bottom+10})
+  }
+  const next = direction ? direction === 'ascending' ? 'descending' : 'ascending' : column.high ? 'descending' : 'ascending'
+  return <th scope="col" aria-sort={direction ?? 'none'}>
+    <button type="button" aria-label={column.label} aria-description={column.unit+'. '+column.detail} onClick={() => {sort(next);setTip(null)}}
+      onMouseEnter={e => show(e.currentTarget)} onMouseLeave={() => setTip(null)}
+      onFocus={e => show(e.currentTarget)} onBlur={() => setTip(null)}>
+      <span>{column.label}<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d={direction ? 'M8 2v12m-5-5 5 5 5-5' : 'm5 5 3-3 3 3m-6 6 3 3 3-3'}/>
+      </svg></span>
+    </button>
+    {tip && <span className="llm-tip" role="tooltip" style={{left:tip.x,top:tip.y}}><strong>{column.unit}</strong>{column.detail}</span>}
+  </th>
 }
 
 export function LanguageCatalog() {
-  const [input, setInput] = useState('10000')
-  const [output, setOutput] = useState('2000')
   const [query, setQuery] = useState('')
-  const [sort, setSort] = useState<{column: SortColumn; direction: SortDirection}>({column: 'score', direction: 'descending'})
+  const [sort, setSort] = useState<{column:Column; direction:Direction}>({column:'score',direction:'descending'})
   const [selection, setSelection] = useState<string[]>([])
-
-  const tokensValid = validCount(input) && validCount(output)
   const needle = query.trim().toLowerCase()
-  const rows = catalogModels.map(model => {
-    const inputCost = validCount(input) && model.input !== null ? Number(input) * model.input / 1_000_000 : null
-    const outputCost = validCount(output) && model.output !== null ? Number(output) * model.output / 1_000_000 : null
-    const cost = inputCost !== null && outputCost !== null ? inputCost + outputCost : null
-    return {model, inputCost, outputCost, cost}
-  }).filter(({model}) =>
-    (model.name + ' ' + model.provider + ' ' + model.effort).toLowerCase().includes(needle)
-  ).sort((a, b) => {
-    if (sort.column === 'price' && (a.cost === null || b.cost === null)) {
-      return Number(a.cost === null) - Number(b.cost === null) || b.model.score - a.model.score
-    }
-    const difference = sort.column === 'score' ? a.model.score - b.model.score : Number(a.cost) - Number(b.cost)
-    return (sort.direction === 'ascending' ? difference : -difference) || b.model.score - a.model.score
-  })
+  const rows = models.filter(m => [m.name,m.provider,m.effort].join(' ').toLowerCase().includes(needle))
+    .sort((a,b) => {
+      const key = sort.column
+      const sign = sort.direction === 'ascending' ? 1 : -1
+      if (key === 'name') return sign * a.name.localeCompare(b.name,'en')
+      const x = a.values?.[key], y = b.values?.[key]
+      if (x == null || y == null) return Number(x == null) - Number(y == null)
+      return sign * (x-y)
+    })
 
-  function nextDirection(column: SortColumn): SortDirection {
-    if (sort.column === column) return sort.direction === 'ascending' ? 'descending' : 'ascending'
-    return column === 'price' ? 'ascending' : 'descending'
-  }
-
-  function sortHeading(column: SortColumn, label: string) {
-    const direction = nextDirection(column)
-    return <th scope="col" aria-sort={sort.column === column ? sort.direction : 'none'}>
-      <button type="button" title={`Sort by ${label}, ${direction}`} onClick={() => setSort({column, direction})}>
-        <ColumnLabel icon={column === 'score' ? 'index' : 'cost'}>{label}</ColumnLabel>
-      </button>
-    </th>
-  }
-
-  function toggle(id: string) {
-    setSelection(ids => ids.includes(id) ? ids.filter(item => item !== id) : ids.length < 2 ? [...ids, id] : ids)
+  function toggle(id:string) {
+    setSelection(ids => ids.includes(id) ? ids.filter(item => item !== id) : ids.length < 2 ? [...ids,id] : ids)
   }
 
   return <section className="llm-catalog" aria-label="Language model catalog">
-    <div className="llm-toolbar">
-      <label className="llm-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.7 4.7"/></svg>
-        <input type="search" aria-label="Find a model" placeholder="Search models or providers…" value={query} onChange={e => setQuery(e.target.value)}/>
+    <header className="llm-toolbar">
+      <div>
+        <div className="llm-title"><h1>Model <span>Catalog</span></h1>
+          <span role="status">{needle ? rows.length+' of ' : ''}{models.length} models</span>
+        </div>
+        <p>All benchmarks by <a href={snapshot.source} target="_blank" rel="noreferrer">Artificial Analysis ↗</a>
+          <span>Index v{snapshot.version} · <time dateTime={snapshot.date}>{date}</time></span>
+        </p>
+      </div>
+      <label className="llm-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.7 4.7"/></svg>
+        <input type="search" aria-label="Find a model" placeholder="Search models or providers" value={query} onChange={e => setQuery(e.target.value)}/>
       </label>
-      <span className="llm-count" role="status">{query ? rows.length + ' of ' : ''}{catalogModels.length} models</span>
-    </div>
-    {!tokensValid && <p role="status">Enter a whole number of zero or more for each token count.</p>}
-    <div className="llm-sheet" role="region" aria-label="Model prices" tabIndex={0}><table aria-label="Language models">
-      <thead><tr><th scope="col"><ColumnLabel icon="model">Model</ColumnLabel></th>
-        {sortHeading('score', 'AA Intelligence Index')}
-        <th scope="col"><label className="llm-token-count"><ColumnLabel icon="input">Input tokens</ColumnLabel><input type="number" min="0" step="1" value={input} aria-invalid={!validCount(input)} onChange={e => setInput(e.target.value)}/></label></th>
-        <th scope="col"><label className="llm-token-count"><ColumnLabel icon="output">Output tokens</ColumnLabel><input type="number" min="0" step="1" value={output} aria-invalid={!validCount(output)} onChange={e => setOutput(e.target.value)}/></label></th>
-        {sortHeading('price', 'Est. cost')}
-        <th scope="col"><ColumnLabel icon="playground">Playground</ColumnLabel></th></tr></thead>
-      <tbody>{rows.map(({model, cost, inputCost, outputCost}) => <tr key={model.id}>
-        <th scope="row"><label className="llm-identity"><input type="checkbox" checked={selection.includes(model.id)}
-          disabled={selection.length === 2 && !selection.includes(model.id)} aria-label={'Compare ' + model.name} onChange={() => toggle(model.id)}/>
-          <span className="llm-mark" data-provider={model.provider}><img src={'/model-creators/' + model.icon} alt="" width="24" height="24"/></span>
-          <span>{model.name}<small>{[model.provider, model.effort, model.slug === 'claude-opus-5-5' && 'Default fallback'].filter(Boolean).join(' · ')}</small></span></label></th>
-        <td><a className="llm-score" href={model.source} title={'Artificial Analysis Intelligence Index v' + benchmarkRelease.version}>{model.score} <small>pts</small></a></td>
-        <td className="llm-token-cost">{inputCost !== null ? currency.format(inputCost) : '—'}</td>
-        <td className="llm-token-cost">{outputCost !== null ? currency.format(outputCost) : '—'}</td>
-        <td><details><summary aria-label={'Price details for ' + model.name}>{cost !== null ? currency.format(cost) : '—'}</summary>
-          <div className="llm-price-note">
-            {model.input === null || model.output === null ? <span>Public pricing unavailable.</span> : <>
-              <span>Input · {currency.format(model.input)} / 1M</span><span>Output · {currency.format(model.output)} / 1M</span>
-            </>}
-            <span>Uncached tokens. Include reasoning in output.</span>
-            <span>Esquisse preview fee · $0.00</span>
-            <a href={model.source}>Source rates</a>
-          </div></details></td>
-        <td><a className="llm-try" href={playgroundUrl(model.id)} aria-label={'Try ' + model.name}>Try</a></td>
-      </tr>)}</tbody></table>
+    </header>
+    <div className="llm-sheet" role="region" aria-label="Artificial Analysis benchmarks" tabIndex={0}>
+      <table aria-label="Language models">
+        <thead><tr>{columns.map(column => <SortHeading key={column.key} column={column}
+          direction={sort.column===column.key ? sort.direction : undefined}
+          sort={direction => setSort({column:column.key,direction})}/>)}
+          <th scope="col" aria-label="Playground"/>
+        </tr></thead>
+        <tbody>{rows.map(model => <tr key={model.id}>
+          <th scope="row"><label className="llm-identity">
+            <input type="checkbox" checked={selection.includes(model.id)}
+              disabled={selection.length === 2 && !selection.includes(model.id)} aria-label={'Compare '+model.name} onChange={() => toggle(model.id)}/>
+            <ProviderMark icon={model.icon}/>
+            <span>{model.name}<small>{[model.provider,model.effort].filter(Boolean).join(' · ')}</small></span>
+          </label></th>
+          {columns.map(({key}) => {
+            if (key === 'name') return null
+            const value = model.values?.[key]
+            if (value == null) return <td key={key} className="llm-missing" title="Unavailable from Artificial Analysis">—</td>
+            const max = maxima.get(key)!
+            const label = format(key,value)
+            return <td key={key} data-value={value} data-active={key===sort.column}>
+              {key === 'score' ? <a href={model.source} target="_blank" rel="noreferrer" aria-label={model.name+' on Artificial Analysis, '+label}>{label}</a> : label}
+              {key === sort.column && <span className="llm-meter" aria-hidden="true"><i style={{width:(max ? 100*value/max : 0)+'%'}}/></span>}
+            </td>
+          })}
+          <td><a className="llm-try" href={playgroundUrl(model.id)} aria-label={'Try '+model.name} title="Open in Playground">
+            <span>Try</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg>
+          </a></td>
+        </tr>)}</tbody>
+      </table>
       {!rows.length && <div className="llm-empty"><strong>No matching models</strong><button onClick={() => setQuery('')}>Clear search</button></div>}
     </div>
+    {!selection.length && <p className="llm-note">Task costs are Artificial Analysis benchmark averages. A dash means no data for this variant.</p>}
     {selection.length > 0 && <div className="llm-compare" aria-label="Selected models">
-      {selection.map(id => {const model = catalogModels.find(m => m.id === id)!
-        return <button key={id} onClick={() => toggle(id)} aria-label={'Remove ' + model.name}>{model.name} ×</button>
+      {selection.map(id => {const model = models.find(m => m.id === id)!
+        return <button key={id} onClick={() => toggle(id)} aria-label={'Remove '+model.name}>{model.name} ×</button>
       })}
       {selection.length === 2 ? <a href={playgroundUrl(selection[0], selection[1])}>Compare in Playground</a> : <span>Select one more model to compare.</span>}
     </div>}

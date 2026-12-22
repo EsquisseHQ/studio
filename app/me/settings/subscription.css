@@ -1,0 +1,133 @@
+.ms-subscription { --sub-accent:var(--lavender,#dbb2ff);grid-template-columns:minmax(0,1fr) }
+.ms-subscription .ms-page-header h1 { font-size:25px }
+.ms-subscription .ms-surface { overflow-wrap:anywhere }
+.ms-subscription .sub-row { display:flex;align-items:center;justify-content:space-between;gap:14px }
+.ms-subscription .sub-row p { margin-top:3px;color:var(--caption);font-size:14px }
+.ms-subscription :is(button,a).sub-outline {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+  padding:7px 10px;color:inherit;background:transparent;border:1px solid #444247;
+  border-radius:8px;font-size:12px;font-weight:650;text-decoration:none;line-height:1.35;
+}
+.ms-subscription .sub-outline:hover { background:#312e37;border-color:#56515e }
+.sub-outline span { font-size:18px;line-height:1;font-weight:400 }
+.sub-plan { padding:16px }
+.sub-plan ul {
+  padding:16px 0 0;margin:16px 0 0;border-top:1px solid var(--line);display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;list-style:none;
+}
+.sub-plan li { display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600 }
+.sub-plan li .account-icon,.sub-methods .account-icon { color:var(--sub-accent);stroke-width:2.4 }
+.sub-credit,.sub-billing { padding:20px }
+.sub-numbers { display:flex;gap:16px;align-items:center }
+.sub-numbers>div+div { position:relative;padding-left:17px }
+.sub-numbers>div+div::before { content:'';position:absolute;left:0;top:24%;height:52%;border-left:1px solid #39373e }
+.sub-numbers strong,.sub-overview strong { display:block;font-weight:650;font-size:19px;letter-spacing:-.025em;font-variant-numeric:tabular-nums }
+.sub-numbers>div+div strong { color:var(--caption) }
+.ms-subscription small { font-size:12.5px;display:block;color:var(--caption) }
+.sub-numbers small { margin-bottom:2px }
+.sub-meter { height:4px;background:#35333a;border-radius:4px;margin-top:16px }
+.sub-meter div { background:var(--sub-accent);border-radius:inherit;height:100% }
+.sub-overview { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px }
+.sub-overview>div { display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:80px;padding:12px 16px }
+.sub-overview .ms-tile { width:28px;height:28px }
+.sub-overview>div:last-child strong { color:var(--sub-accent) }
+.sub-overview small { margin-top:3px }
+.sub-table,.sub-access,.sub-history { margin-top:4px }
+.sub-table th:first-child { width:40% }
+.sub-table th:last-child,.sub-invoices th:last-child { width:15% }
+.sub-table .ms-grid td a { display:flex;align-items:center;gap:12px;text-decoration:none;font-size:14px }
+.sub-table .ms-grid td a:hover { color:var(--sub-accent) }
+.sub-table img { border-radius:5px }
+.sub-table td:nth-child(3) { color:var(--caption);font-weight:450 }
+.sub-active { color:#80e188;background:#233b2b;border-radius:20px;font-size:12px;padding:5px 12px }
+.sub-access,.sub-history { padding:16px }
+.sub-invoices th:first-child { width:40% }
+.sub-invoices td { font-size:13px;font-weight:450;color:var(--caption);padding-block:18px }
+.sub-history .sub-row { padding-top:10px;font-size:13px }
+.sub-methods .sub-row { padding:12px 16px;justify-content:start;border-bottom:1px solid var(--line) }
+.sub-methods .sub-row>*:first-child { width:60%;display:flex;align-items:center;gap:8px }
+.sub-methods button { width:100%;text-align:left;background:transparent;font-size:13px;padding:13px 16px }
+.sub-methods button:hover { color:var(--sub-accent) }
+.ms-subscription .sub-billing .sub-outline { padding:10px 13px;font-size:14px }
+.sub-billing>section { margin-top:20px }
+.sub-billing .bill-address { margin-top:12px }
+.sub-arrows { display:flex;gap:6px;margin-left:auto }
+.sub-arrows button { padding:0;width:26px;height:26px;line-height:1;font-size:18px }
+.ms-subscription .sub-rewind {
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-color:#514b5d transparent;scrollbar-width:thin;padding:4px;
+}
+.ms-subscription .sub-rewind>a {
+  --tone:#35d8ef;position:relative;isolation:isolate;overflow:hidden;
+  flex:0 0 min(282px,94%);aspect-ratio:9/14;scroll-snap-align:start;
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  padding:16px;background:linear-gradient(#08080b,#073538);border:1px solid #ffffff0f;
+  border-radius:22px;text-decoration:none;
+}
+.ms-subscription .sub-rewind>a:nth-child(2) { --tone:#be87ff;background:linear-gradient(#08080b,#301b44) }
+.ms-subscription .sub-rewind>a:nth-child(3) { background:linear-gradient(#08080b,#092942) }
+.sub-rewind strong { font-size:19px;line-height:1.23;letter-spacing:-.02em;overflow-wrap:anywhere }
+.sub-rewind strong b { color:var(--tone) }
+.ms-subscription .sub-rewind small { color:#ffffffa8;font-weight:650 }
+.sub-fan,.sub-stills,.sub-ranking { position:relative;flex:1;min-height:0 }
+.sub-fan img,.sub-stills img {
+  position:absolute;bottom:0;left:2%;width:61%;height:74%;object-fit:cover;
+  border-radius:15px;box-shadow:0 6px 24px #0005;transition:transform .25s;
+}
+.sub-fan img:first-child { transform:translate(58%,-28%) rotate(21deg) }
+.sub-fan img:nth-child(2) { transform:translate(36%,-17%) rotate(10deg) }
+.sub-fan img:nth-child(3) { transform:translate(17%,-7%) rotate(4deg) }
+.sub-fan img:last-child { transform:translate(-12%,5%) rotate(-7deg) }
+.sub-fan img:only-child,.sub-stills img { width:80%;height:93%;left:10%;bottom:3%;transform:rotate(-5deg) }
+.sub-stills img:nth-child(2) { transform:rotate(5deg) }
+.sub-stills img:last-child { transform:none }
+.sub-rewind a:hover .sub-stills img:last-child { transform:translateY(-5px) }
+.sub-ranking { display:flex;align-items:end;gap:6px }
+.sub-ranking>div { flex:1;min-width:0;text-align:center;overflow-wrap:anywhere }
+.sub-ranking b { display:block;background:#135267;border-radius:10px 10px 0 0;margin-top:6px;padding:3px }
+.sub-cover { width:100%;min-height:0;object-fit:cover;border-radius:16px }
+.sub-tools { padding:16px }
+.sub-tools .sub-row { padding:12px;gap:12px;background:#1a191e;border-radius:15px;margin-top:8px }
+.sub-tools .sub-row:first-child { margin-top:0 }
+.sub-tools .sub-row>div { flex:1 }
+.sub-tools .ms-tile { width:40px;height:40px;border-radius:12px }
+.sub-tools .ms-tile svg { width:20px;height:20px;color:#dedbe1 }
+.sub-tools h3 { font-weight:550;font-size:14px;color:var(--caption);margin:22px 4px 10px }
+.ms-subscription .sub-tools :is(a,button) {
+  padding:8px 14px;min-width:70px;text-align:center;background:#403e45;
+  border-radius:9px;font-size:12px;font-weight:650;text-decoration:none;flex:none;
+}
+.sub-tools a:hover { filter:brightness(1.16) }
+.ms-subscription .sub-up { justify-self:center;font-size:12px;background:transparent;color:var(--caption) }
+@media(max-width:980px) and (min-width:761px),(max-width:660px) {
+  .sub-overview .ms-tile { display:none }
+  .sub-overview>div { padding:12px }
+  .sub-table th:first-child { width:34% }
+  .sub-table th:last-child { width:18% }
+  .sub-table .ms-grid td a { gap:6px }
+  .sub-table .ms-grid td { font-size:12px }
+}
+@media(max-width:560px) {
+  .ms-subscription { gap:16px }
+  .sub-plan ul { grid-template-columns:1fr }
+  .ms-subscription :is(.sub-credit,.sub-access,.sub-billing,.sub-settings) .sub-row,
+  .ms-subscription :is(.sub-access,.sub-settings) { flex-wrap:wrap }
+  .sub-credit,.sub-billing,.sub-tools { padding:14px }
+  .sub-overview>div { padding:10px 8px;align-items:start }
+  .sub-overview strong { font-size:16px }
+  .sub-overview small { font-size:11.5px }
+  .sub-table thead { display:none }
+  .sub-table tr { display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:14px }
+  .sub-table .ms-grid tr td { padding:0;grid-column:1 }
+  .sub-table td[data-label]::before { content:attr(data-label) ' ';color:var(--caption) }
+  .sub-table .ms-grid tr td:last-child { grid-column:2;grid-row:1 }
+  .sub-table .ms-grid td a { font-size:13px }
+  .sub-invoices .ms-grid th { width:25%;padding:10px 5px;font-size:11px }
+  .sub-invoices .ms-grid th:first-child { width:32%;padding-left:12px }
+  .sub-tools .ms-tile { display:none }
+  .sub-tools .sub-row { padding:10px;gap:8px }
+  .sub-tools .sub-row h2 { font-size:14px }
+  .sub-tools .sub-row p { font-size:12px }
+  .ms-subscription .sub-tools :is(a,button) { min-width:0;padding:8px 10px }
+  .sub-billing .bill-address fieldset { grid-template-columns:1fr }
+}

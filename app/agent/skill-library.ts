@@ -5,6 +5,7 @@ export type Skill = {
   name:string
   instruction:string
   categories:string[]
+  employee?:boolean
   image?:string
   guide?:[string,string][]
   examples?:string[]
@@ -58,12 +59,12 @@ export function readPersonalSkills():Skill[] {
     const saved:unknown=JSON.parse(localStorage.getItem(personalKey) || '[]')
     if(!Array.isArray(saved)) return []
     return saved.filter(item=>item && typeof item.id==='string' && typeof item.name==='string' && typeof item.instruction==='string')
-      .map(({id,name,instruction})=>({id,name,instruction,categories:['Personal']}))
+      .map(({id,name,instruction,employee})=>({id,name,instruction,employee:employee===true,categories:['Personal']}))
   } catch { return [] }
 }
 
 export function storePersonalSkills(skills:Skill[]) {
-  try { localStorage.setItem(personalKey,JSON.stringify(skills)) } catch {}
+  try { localStorage.setItem(personalKey,JSON.stringify(skills)); return true } catch { return false }
 }
 
 const usageKey='esquisse.regie.skill-uses'

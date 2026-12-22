@@ -16,8 +16,8 @@ function AppIcon({item}:{item:Connector}) {
 }
 
 const branches=[
-  ['Discord Bot','LinkedIn','TikTok'],['GitHub','Notion','Linear'],
-  ['WhatsApp Business','YouTube Data','Slack'],['Dropbox','Vimeo','Google Drive']
+  ['Discord Bot','LinkedIn','TikTok','OpenAI Whisper'],['Supabase','GitHub','Dropbox'],
+  ['WhatsApp Business','Google Drive','YouTube Data','Slack'],['Notion','Telegram','Linear']
 ]
 function Network() {
   return <div className="cn-network" aria-hidden="true">
@@ -25,10 +25,36 @@ function Network() {
       <path d="M25 14 Q135 138 300 140 Q470 136 575 14 M25 266 Q135 142 300 140 Q470 144 575 266"/>
     </svg>
     {branches.map((names,branch)=>names.map((name,i)=>{
-      const left=[6,17,31][i],top=[8,27,42][i]
+      const left=[4,14,25,37][i],top=[5,24,39,47][i]
       return <span key={name} style={{left:(branch<2?left:100-left)+'%',top:(branch%2?100-top:top)+'%'}}><AppIcon item={allApps.find(app=>app.name===name)!}/></span>
     }))}
     <div className="cn-hub"><img src="/esquisse-logo.png" alt=""/><strong>Connectors</strong></div>
+  </div>
+}
+
+function WorkflowArt({app}:{app:string}) {
+  return <div className="cn-art" data-app={app} aria-hidden="true">
+    {app==='Meta Ads' && <>
+      {['/atelier.webp','/studies/chrome.webp','/studies/coupe.webp','/studies/iris.webp','/studies/concrete.webp','/studies/portrait.webp']
+        .map(src=><img key={src} src={src} alt=""/>)}
+      <img className="cn-meta" src="/connector-icons/meta-icon.svg" alt=""/>
+    </>}
+    {app==='Telegram' && <div className="cn-phone">
+      <b><img src="/esquisse-logo.png" alt=""/>Régie</b>
+      <span>Try a softer palette for the campaign.</span>
+      <div><img src="/studies/portrait.webp" alt=""/>Here’s a new direction.</div>
+    </div>}
+    {app==='TikTok' && <>
+      <img src="/motion/groove.webp" alt=""/><span>♪ &nbsp; TikTok draft</span>
+      <div className="cn-draft">Cut to the beat. Keep the last frame for the release date.<b>Régie <VideoIcon name="arrow"/></b></div>
+    </>}
+    {app==='Slack' && <div className="cn-channel">
+      <b># &nbsp; creative-team</b>
+      <span><img src="/esquisse-logo.png" alt=""/>Régie &nbsp; · &nbsp; 10:34</span>
+      First cut is ready for review.
+      <div><img src="/studies/concrete.webp" alt=""/><img src="/studies/wave.webp" alt=""/></div>
+      <small>▶ &nbsp; campaign_v02.mp4</small>
+    </div>}
   </div>
 }
 
@@ -77,6 +103,7 @@ export function Connectors({mine,changeTab}:{mine:boolean;changeTab:(mine:boolea
   const [accountNotice,setAccountNotice]=useState('')
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('')
+  const [categoryQuery,setCategoryQuery]=useState('')
   const [dialog,setDialog]=useState<Dialog|null>(null)
   const [name,setName]=useState('')
   const [url,setUrl]=useState('')
@@ -134,6 +161,7 @@ export function Connectors({mine,changeTab}:{mine:boolean;changeTab:(mine:boolea
   const needle=query.trim().toLowerCase()
   function matches(item:Connector) {return (item.name+' '+item.detail).toLowerCase().includes(needle)}
   const listedGroups=mine?[...connectorGroups,{title:'Custom MCP',icon:'workflow' as const,apps:library.filter(app=>app.endpoint)}]:connectorGroups
+  const categories=['All categories',...listedGroups.map(group=>group.title)].filter(title=>title.toLowerCase().includes(categoryQuery.trim().toLowerCase()))
   const groups=listedGroups.filter(group=>!category || category===group.title)
     .map(group=>({...group,apps:group.apps.filter(item=>matches(item) && (!mine || accounts.includes(item.name) || library.some(app=>app.name===item.name)))}))
     .filter(group=>group.apps.length)
@@ -149,20 +177,26 @@ export function Connectors({mine,changeTab}:{mine:boolean;changeTab:(mine:boolea
       <div className="sk-tabs" role="group" aria-label="Connector collection">{['Explore','My connectors'].map((tab,i)=>
         <button key={tab} aria-pressed={mine===Boolean(i)} onClick={()=>{setQuery('');setCategory('');changeTab(Boolean(i))}}>{tab}</button>)}</div>
       <div className="sk-filters"><ToolSearch label="Search connectors" value={query} change={setQuery}/>
-        <div className="sk-selects"><ToolMenu title="Connector category" label={category || 'Category'} variant="category" icon="grid">{close=>
-          ['',...listedGroups.map(group=>group.title)].map(value=><button key={value} aria-pressed={value===category} onClick={()=>{setCategory(value);close()}}>{value || 'All categories'}{value===category && <VideoIcon name="check"/>}</button>)}</ToolMenu></div>
+        <div className="sk-selects"><ToolMenu title="Connector category" label={category || 'Category'} variant="category" icon="grid" onOpen={()=>setCategoryQuery('')}>{close=><>
+          <ToolSearch label="Search categories" value={categoryQuery} change={setCategoryQuery}/>
+          {categories.map(title=>{
+            const value=title==='All categories'?'':title
+            return <button key={title} aria-pressed={value===category} onClick={()=>{setCategory(value);close()}}>{title}{value===category && <VideoIcon name="check"/>}</button>
+          })}
+          {!categories.length && <p className="regie-tool-empty" role="status">No matching categories</p>}
+        </>}</ToolMenu></div>
         {stuck && addButton}
       </div>
     </div>
     <div className="sk-body cn-body">
       {accountNotice && <p role="status">{accountNotice}</p>}
       {!mine && !needle && !category && <section><h2><VideoIcon name="auto"/>Best connector workflows</h2>
-        <div className="cn-workflows">{workflows.map((flow,i)=><button key={flow.name} onClick={()=>open({kind:'workflow',item:flow})}>
-          <div className={'cn-art cn-art-'+i}><img src={flow.image} alt=""/><AppIcon item={allApps.find(app=>app.name===flow.app)!}/></div>
-          <strong>{flow.name}</strong><small>{flow.app} + {flow.tool}</small></button>)}</div></section>}
+        <div className="cn-workflows">{workflows.map(flow=><button key={flow.name} onClick={()=>open({kind:'workflow',item:flow})}>
+          <WorkflowArt app={flow.app}/>
+          <strong><AppIcon item={allApps.find(app=>app.name===flow.app)!}/>{flow.name}</strong></button>)}</div></section>}
       {groups.map(group=><section key={group.title}><h2><VideoIcon name={group.icon}/>{group.title}</h2><div className="cn-grid">
         {group.apps.map(item=><button className="cn-card" key={item.name} onClick={()=>open({kind:'app',item})}><AppIcon item={item}/>
-          <span><strong>{item.name} {accounts.includes(item.name)?<em>Connected</em>:library.some(app=>app.name===item.name) && <em>Saved</em>}</strong><small>{item.endpoint || item.detail}</small></span><i><VideoIcon name={accounts.includes(item.name)?'check':mine?'arrow':'plus'}/></i></button>)}
+          <span><strong>{item.name} {accounts.includes(item.name)?<em>Connected</em>:library.some(app=>app.name===item.name)?<em>Saved</em>:!item.endpoint && !connectorProfiles[item.name]?.slug && <em>Planned</em>}</strong><small>{item.endpoint || item.detail}</small></span><i><VideoIcon name={accounts.includes(item.name)?'check':mine?'arrow':'plus'}/></i></button>)}
       </div></section>)}
       {!groups.length && <div className="cn-empty" role="status"><span>No connectors found</span>
         {(needle || category) && <button className="sd-button" onClick={()=>{setQuery('');setCategory('')}}>Clear filters</button>}</div>}

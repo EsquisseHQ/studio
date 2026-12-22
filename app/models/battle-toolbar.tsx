@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { VideoIcon } from '../video/video-media'
+import type { Effort } from '../../lib/reasoning'
 
 const tasks = [
   ['Web Search', 'Search the web with both models', 'web'], ['Code', 'Generate websites and apps', 'code'],
@@ -47,9 +48,27 @@ export function BattleMenus({task,onTask,mode,onMode,onUpload,disabled}:{task:Ba
       <span><strong>Add files</strong><small>Up to {attachmentLimitMB} MB per file</small></span><VideoIcon name="paperclip"/></button>}</Menu>
     <Menu label="Change mode" trigger={<><VideoIcon name={mode==='agent'?'agent':'chatBubble'}/>{mode==='agent'?'Agent':'Chat'}</>} disabled={disabled}>{close=>modes.map(([id,name,detail])=><button type="button" key={id} aria-pressed={id===mode} onClick={()=>{close();onMode(id)}}>
       <VideoIcon name={id==='agent'?'agent':'chatBubble'}/><span><strong>{name}</strong><small>{detail}</small></span></button>)}</Menu>
-    <Menu label={'Task type: '+task} trigger={<><VideoIcon name={icon}/><span>{task}</span></>} disabled={disabled}>{close=>tasks.map(([name,detail,symbol])=><button type="button" key={name} aria-pressed={task===name} onClick={()=>{close();onTask(name)}}>
+    <Menu label={'Task type: '+task} trigger={<><VideoIcon name={icon}/><span>{task==='Auto'?'Task':task}</span></>} disabled={disabled}>{close=>tasks.map(([name,detail,symbol])=><button type="button" key={name} aria-pressed={task===name} onClick={()=>{close();onTask(name)}}>
       <VideoIcon name={symbol}/><span><strong>{name}</strong><small>{detail}</small></span></button>)}</Menu>
   </>
+}
+
+export function BattleEffort({levels,value,change,disabled}:{
+  levels:Effort[];value?:Effort;change:(level?:Effort)=>void;disabled:boolean
+}){
+  return <Menu label={'Reasoning effort: '+(value??'Auto')} disabled={disabled} trigger={<>
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+      {[4,7,10,13].map((h,i)=><rect key={h} x={1+i*3.8} y={14.5-h} rx="1" width="2.3" height={h}
+        opacity={!value||value!=='Off'&&i<=Math.round(levels.indexOf(value)*3/(levels.length-1))?1:.28}/>)}
+    </svg>{value??'Auto'}<i className="bt-caret"/>
+  </>}>{close=><>
+    <p className="bt-effort-title">Reasoning effort</p>
+    <button type="button" aria-pressed={!value} onClick={()=>{change();close()}}>
+      <span><strong>Auto</strong><small>Use each model’s default</small></span>
+    </button>
+    {levels.map(level=><button type="button" key={level} aria-pressed={value===level} onClick={()=>{change(level);close()}}>{level}</button>)}
+    {!levels.length&&<p className="bt-effort-title">No shared settings available for this pair.</p>}
+  </>}</Menu>
 }
 
 export const agentChallenges = {

@@ -10,6 +10,7 @@ export type VideoModel = {
 
 // Draft controls mirror the studio selector. Edit durations follow the source clip.
 export const videoModels: VideoModel[] = [
+  {name:'Happy Wan', series:'Wan', qualities:['480p','720p','1080p'], seconds:[5,45], ratios:['Auto','21:9','16:9','4:3','1:1','3:4','9:16']},
   {name:'Seedance 2.5', series:'Seedance', qualities:['480p','720p','1080p','4K'], seconds:[4,30]},
   {name:'Seedance 2.5 Flash', series:'Seedance', qualities:['480p','720p'], seconds:[4,30]},
   {name:'Seedance 2.5 Draft', series:'Seedance', qualities:['480p'], seconds:[4,30]},

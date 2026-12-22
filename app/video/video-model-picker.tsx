@@ -30,7 +30,7 @@ export function VideoModelPicker({model,change}: {model:VideoModel;change:(model
     const panel = dialog.current!
     const rect = trigger.current!.getBoundingClientRect()
     panel.style.setProperty('--picker-left',Math.round(rect.right + 14)+'px')
-    panel.style.setProperty('--picker-bottom',Math.max(12,Math.round(window.innerHeight - rect.bottom))+'px')
+    panel.style.setProperty('--picker-top',Math.max(12,Math.min(rect.top,innerHeight-Math.min(475,innerHeight*.6)-62))+'px')
     setSeries(null)
     setQuery('')
     panel.showModal()
@@ -46,8 +46,14 @@ export function VideoModelPicker({model,change}: {model:VideoModel;change:(model
     </button>
   }
   return <>
-    <button ref={trigger} type="button" className="vc-setting vc-model-trigger" aria-haspopup="dialog" aria-expanded={open}
-      aria-label={'Model: '+model.name} onClick={show}><small>Model</small><strong>{model.name}<SeriesMark series={model.series}/></strong><VideoIcon name="arrow"/></button>
+    <button ref={trigger} type="button" className="vc-model-trigger" aria-haspopup="dialog" aria-expanded={open}
+      aria-label={'Model: '+model.name} onClick={show}>
+      <span className="vc-banner" data-series={model.series}>
+        <strong>{model.name}</strong>
+        <small>{model.seconds?'Video with sound · Up to '+model.seconds[1]+' seconds':'Edit a video using a prompt'}</small>
+      </span>
+      <span className="vc-model-info"><SeriesMark series={model.series}/><span><small>Model</small><strong>{model.name}</strong></span><VideoIcon name="arrow"/></span>
+    </button>
     <dialog ref={dialog} className="vc-picker" aria-label="Video models" data-series={!!series}
       onClose={() => {setOpen(false);trigger.current?.focus()}}
       onClick={event => {if(event.target === event.currentTarget) {
@@ -56,12 +62,16 @@ export function VideoModelPicker({model,change}: {model:VideoModel;change:(model
       }}}>
       <header><SearchIcon/><input type="search" aria-label="Search video models" placeholder="Search models" value={query}
         onChange={event => {setQuery(event.target.value);setSeries(null)}} onKeyDown={event => {
-          if (event.key === 'Enter') {event.preventDefault();if (words.length && results.length) {change(results[0]);dialog.current?.close()}}
+          if(event.key==='Escape'){event.preventDefault();dialog.current?.close()}
+          if (event.key === 'Enter') {
+            event.preventDefault()
+            if (words.length && results.length) {change(results[0]);dialog.current?.close()}
+          }
         }}/><button type="button" onClick={() => dialog.current?.close()} aria-label="Close model picker"><VideoIcon name="close"/></button></header>
       <div className="vc-picker-columns"><div className="vc-picker-index">
         <h3>{words.length ? 'Search results' : 'Featured models'}</h3>
         {results.map(option)}
-        {!results.length && <p role="status">No models found.</p>}
+        {!results.length&&<p role="status">No models found.</p>}
         {!words.length && <section aria-label="All models"><h3>All models</h3>
           {videoSeries.map(family => <button key={family} type="button" className="vc-model-row" aria-expanded={series === family}
             onPointerEnter={event => {if (event.pointerType === 'mouse' && window.matchMedia('(min-width:941px)').matches) setSeries(family)}} onClick={() => setSeries(family)}>

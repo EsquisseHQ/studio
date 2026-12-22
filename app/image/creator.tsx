@@ -1,4 +1,5 @@
 'use client'
+import { useStudioProvider } from '../studio-provider'
 
 import { useEffect, useRef, useState } from 'react'
 import { authClient } from '../../lib/auth-client'
@@ -18,6 +19,7 @@ import { filterChips, filterGallery, GalleryFilterMenu, type GalleryFilters } fr
 import { matchesPeriod } from './gallery-date-filter'
 import { defaultView, GalleryViewMenu, groupGallery, readGalleryView, type GalleryView } from './gallery-view'
 import { loadLibrary, type LibraryImage } from './reference-library'
+import { historyPrefix, readGuestRenders } from './render-history'
 
 type StudioQuote = Quote & { missingKey?: boolean; unavailable?: string; publicDemo?: boolean }
 type Saved = { quoteId: string; prompt: string; format: Format; fileFormat?: FileFormat; model?: ImageModelId; references?: ReferenceInfo[]; settings?: ImageSettings }
@@ -33,7 +35,6 @@ async function post<T>(action: string, data: unknown): Promise<T> {
   }
   return body
 }
-const historyPrefix = 'esquisse.gallery.v1.'
 function attemptMessage(attempt: AttemptStatus) {
   if (attempt.state === 'pending') return 'Generating your image…'
   if (attempt.state === 'review') return 'Delivery is unconfirmed. Check this attempt before generating again.'
@@ -61,7 +62,31 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
   const [references, setReferences] = useState<ReferenceInfo[]>([])
   const [preparing, setPreparing] = useState(false)
   async function refreshLibrary() { setImages(await loadLibrary(userId)) }
-  useEffect(() => { refreshLibrary().catch(() => setError('The image reference library is unavailable.')) }, [])
+  useEffect(() => {
+    let active=true
+    const fromCanvas=new URLSearchParams(location.hash.slice(1)).has('board')
+    if(fromCanvas)setPreparing(true)
+    async function prepare(){
+      const library=await loadLibrary(userId)
+      if(!active)return
+      setImages(library)
+      if(!fromCanvas||(userId?sessionStorage:localStorage).getItem(storageKey))return
+      const {canvasFiles}=await import('../canvas/draft')
+      const {importImage,saveImages}=await import('./reference-library')
+      const files=await canvasFiles(userId,'image')
+      const refs=await Promise.all(files.map(file=>importImage(file,file.name)))
+      if(!active||!refs.length)return
+      const unique=refs.filter((ref,i)=>refs.findIndex(r=>r.digest===ref.digest)===i)
+      const selected=unique.map(ref=>library.find(i=>i.digest===ref.digest&&i.kind==='Image')??ref)
+      await saveImages(selected,userId)
+      if(!active)return
+      setImages([...selected.filter(i=>!library.includes(i)),...library])
+      setReferences(selected.map(({id,name,kind,digest})=>({id,name,kind,digest})))
+    }
+    void prepare().catch(()=>{if(active)setError('The image reference library is unavailable.')})
+      .finally(()=>{if(active&&fromCanvas)setPreparing(false)})
+    return ()=>{active=false}
+  }, [])
   const attachments = references.map(ref => images.find(i => i.id === ref.id && i.digest === ref.digest))
   const [preferredFormat, setFormat] = useState<Format>('1:1')
   const [preferredFile, setFileFormat] = useState<FileFormat>('png')
@@ -76,6 +101,7 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
   const fileFormat = seedream && (preferredSettings.background === 'Transparent' || preferredFile === 'webp') ? 'png' : preferredFile
   const settings = compatibleSettings(model, fileFormat, preferredSettings)
   const {quality, resolution, background, count, effort} = settings
+  const provider=useStudioProvider('image',count)
   function changeSetting<K extends keyof ImageSettings>(key: K, value: ImageSettings[K]) {
     setSettings({...settings, [key]:value})
   }
@@ -141,7 +167,17 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
     const batch = [result, ...(result.variations ?? [])]
     const ids = new Set(batch.map(item => item.id))
     setHistory(items => [...batch, ...items.filter(r => !ids.has(r.id))].sort(recentFirst))
-    if (userId) return
+    if (userId) {
+      try {
+        if (localStorage.getItem('esquisse.account.'+userId+'.auto-publish')==='true') {
+          const key='esquisse.portfolio.'+userId
+          const portfolio=JSON.parse(localStorage.getItem(key) ?? '{}')
+          portfolio.shots=Array.from(new Set([...(portfolio.shots ?? []), ...ids]))
+          localStorage.setItem(key,JSON.stringify(portfolio))
+        }
+      } catch { setError('Your render was saved, but could not be added to your profile.') }
+      return
+    }
     try { for (const item of batch) localStorage.setItem(historyPrefix + item.id, JSON.stringify(item)) }
     catch { setError('Browser storage is full. Download the image to keep this render.') }
   }
@@ -159,15 +195,7 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
       return () => controller.abort()
     }
     function sync() {
-      const items: Receipt[] = []
-      for (const key of Object.keys(localStorage)) {
-        if (!key.startsWith(historyPrefix)) continue
-        try {
-          const r = JSON.parse(localStorage.getItem(key) || 'null')
-          if (r?.id && r.quote && typeof r.prompt === 'string' && typeof r.createdAt === 'string') items.push(displayReceipt(r))
-        } catch { continue }
-      }
-      setHistory(items.sort(recentFirst))
+      setHistory(readGuestRenders().sort(recentFirst))
     }
     function onStorage(e: StorageEvent) { if (!e.key || e.key.startsWith(historyPrefix)) sync() }
     try { sync() } catch { setError('Local history is unavailable.') }
@@ -238,6 +266,7 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
   }, [format, model, fileFormat, references, reload, ready, quality, resolution, background, count, effort])
 
   async function run() {
+    if(provider.preview)return
     if (lock.current || tracked || preparing || attachments.includes(undefined) || !price || price.missingKey || !prompt.trim()) return
     lock.current = true
     setBusy(true)
@@ -356,10 +385,11 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
           </span>
           <button type="button" disabled={running || !ready || count === caps.maxCount} aria-label="More images" onClick={() => changeSetting('count', count + 1)}>+</button>
         </div>}
+        {provider.picker({busy:running||preparing,price:!live?'Free demo':price?(price.estimated?'From ':'')+formatted(price.providerCents):undefined})}
       </div>
-      <button className="generate" disabled={!price || price.missingKey || preparing || attachments.includes(undefined) || running || !prompt.trim()}>
+      {provider.preview ? provider.simulate('generate') : <button className="generate" disabled={!price || price.missingKey || preparing || attachments.includes(undefined) || running || !prompt.trim()}>
         <span>{running ? 'Generating…' : count > 1 ? 'Generate ' + count : 'Generate'}</span><b>{live ? (price ? (price.estimated ? 'From ' : '') + formatted(price.providerCents) : '…') : 'Free demo'}</b>
-      </button>
+      </button>}
       {error && <p className="notice" role="alert">{error} <button type="button" onClick={() => { setError(''); setQuote(undefined); setReload(n => n + 1) }}>Refresh price</button></p>}
       {progress && <p className="notice" role="status">{progress}</p>}
       {references.length > 1 && (model === 'demo' || model === 'flux') && <p className="notice">Your references are combined into one image in the order shown.</p>}

@@ -1,46 +1,61 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { VideoIcon } from '../video/video-media'
 import { ChatDialog } from '../models/playground-dialogs'
-import { ToolMenu, ToolSearch } from './tool-menu'
+import { GalleryControls } from './gallery-controls'
+import { ToolMenu } from './tool-menu'
 import { employees, preinstalled, studioSkills, type Skill } from './skill-library'
 import { EmployeeDetails, PreinstalledDetails } from './skill-details'
 import { SkillShowcase, type SkillLaunch } from './skill-showcase'
 import { skillDemos } from './skill-demos'
+import type { Creation } from './skill-creator'
 import './skills.css'
 
-export function SkillEditor({personal,save,close}:{
-  personal:Skill[]; save:(skill:Skill)=>void; close:()=>void
-}) {
-  const [name,setName]=useState('')
-  const [instruction,setInstruction]=useState('')
-  const duplicate=personal.some(skill=>skill.name.toLowerCase()===name.trim().toLowerCase())
-  const valid=name.trim() && instruction.trim() && !duplicate
-  return <ChatDialog title="Create new skill" close={close}><form className="regie-tool-editor" onSubmit={event=>{
-    event.preventDefault()
-    if(valid) save({id:crypto.randomUUID(),name:name.trim(),instruction:instruction.trim(),categories:['Personal']})
-  }}>
-    <label htmlFor="skill-name">Skill name</label>
-    <input id="skill-name" className="pg-search" autoFocus maxLength={80} value={name} onChange={event=>setName(event.target.value)} />
-    <label htmlFor="skill-instructions">Instructions</label>
-    <textarea id="skill-instructions" className="pg-search" aria-label="Skill instructions" value={instruction} onChange={event=>setInstruction(event.target.value)}/>
-    {duplicate && <small role="status">A skill with this name already exists.</small>}
-    <button className="pg-solid" disabled={!valid}>Create skill</button>
-  </form></ChatDialog>
-}
-
-const featured=[studioSkills.find(skill=>skill.id==='product-ugc')!,studioSkills.find(skill=>skill.id==='short-drama')!,studioSkills[0]]
-const categories=[...new Set(studioSkills.flatMap(skill=>skill.categories))]
+const actions=[
+  ['employee','agent','Employee','Combine a role, instructions and skills'],
+  ['skill','auto','Skill','Save a reusable prompt or workflow'],
+  ['upload','upload','Upload a skill','Import a .zip, .skill or SKILL.md file']
+] as const
+const featured=['product-ugc','short-drama','cinema']
+const templates:Skill[]=[
+  {id:'storyboard',name:'Storyboard artist',categories:['Film'],instruction:'Break my idea into six storyboard panels. For each panel, specify the subject, camera angle, lighting, and the movement that leads into the next panel.'},
+  {id:'light-study',name:'Lighting study',categories:['Production'],instruction:'Design three lighting setups for the same subject. Include the key light position, diffusion, background and exposure cues for each look.'},
+  {id:'motion-language',name:'Camera movement',categories:['Film'],instruction:'Translate my shot description into precise camera directions. Give the opening frame, lens, movement, speed and end frame.'},
+  {id:'sound-design',name:'Sound designer',categories:['Production'],instruction:'Map the action in my scene to a timed sound cue sheet. Separate the room tone, foley, music and silence.'},
+  {id:'launch-copy',name:'Campaign copy',categories:['Marketing','Social'],instruction:'Write three launch captions for my audience. Give each a distinct opening, a concrete product detail and a short call to action.'}
+]
+const collection=[employees[0],templates[0],employees[1],preinstalled[0],templates[1],employees[2],preinstalled[1],templates[4],templates[2],preinstalled[2],preinstalled[3],templates[3]]
+const categories=[...new Set([...studioSkills,...collection].flatMap(skill=>skill.categories))]
+const categoryIcons={'E-commerce':'box',Marketing:'trend',Social:'chatBubble',Film:'film',Production:'sliders'} as const
 const sortIcons={Relevance:'grid',Trending:'trend',Popular:'auto',Newest:'clock'} as const
 
+function MiniSkill({skill,uses,open}:{skill:Skill;uses:number;open:()=>void}) {
+  const personal=skill.categories.includes('Personal')
+  const employee=skill.guide || skill.employee
+  return <button className="sk-mini" data-persona={employee?skill.id:undefined} onClick={open}>
+    <span className="sk-mini-icon" aria-hidden="true">{employee ?
+      <svg viewBox="0 0 64 58" fill="currentColor">
+        <path d="M22 18C18 6 26 1 34 1s14 6 13 14l3 6-4 1c0 5-2 7-7 6l1 5 10 5 6 18H5l4-16 15-8 2-6z"/>
+        <path opacity=".36" fill="#070610" d="M23 18 21 9l8-7 11 1 6 7-7-2-2 7-6-2 1 10-6 4zm2 12 13 10-1 16-14-2-7-18zm16 3 6 7-5 13-2-13z"/>
+        <path opacity=".8" fill="#fff" d="m24 32 12 8-5 6zm17 1 4 3-4 9-2-5z"/>
+        <path fill="#221d32" d="m36 51 9-16h18l-9 18H36z"/>
+      </svg> : <VideoIcon name={personal?'prompt':'auto'}/>}</span>
+    <strong>{skill.name}</strong>
+    <span className="sk-summary">{skill.instruction}</span>
+    <span className="sk-foot"><span>{employee?'AI Employee':'Skill'}</span>
+      <span title="Uses on this device"><VideoIcon name="trend"/>{uses} {uses===1?'use':'uses'}</span>
+      <span>{personal?'You':skill.categories[0]}</span>
+    </span>
+  </button>
+}
+
 export function SkillGallery({personal,mine,changeTab,create,useSkill,usage}:{
-  personal:Skill[]; mine:boolean; changeTab:(mine:boolean)=>void; create:()=>void; useSkill:(skill:Skill,options?:SkillLaunch)=>void; usage:Record<string,number[]>
+  personal:Skill[]; mine:boolean; changeTab:(mine:boolean)=>void; create:(kind:Creation)=>void; useSkill:(skill:Skill,options?:SkillLaunch)=>void; usage:Record<string,number[]>
 }) {
-  const [index,setIndex]=useState(0)
+  const [showAll,setShowAll]=useState(false)
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('')
-  const [categoryQuery,setCategoryQuery]=useState('')
   const [sort,setSort]=useState('Relevance')
   const [detail,setDetail]=useState<Skill|null>(null)
   useEffect(()=>{
@@ -62,100 +77,69 @@ export function SkillGallery({personal,mine,changeTab,create,useSkill,usage}:{
     closeDetail()
     useSkill(example?{...detail,instruction:[detail.instruction,example].join('\n\n')}:detail)
   }
-  const [scrolled,setScrolled]=useState(false)
-  const hero=useRef<HTMLElement>(null)
-  const slide=featured[index]
   const needle=query.trim().toLowerCase()
-  const categoryOptions=['All categories',...categories].filter(name=>name.toLowerCase().includes(categoryQuery.trim().toLowerCase()))
   function matches(skill:Skill) {
     return [skill.name,skill.instruction,...skill.categories].join(' ').toLowerCase().includes(needle)
   }
-  const filtered=studioSkills.filter(skill=>matches(skill) && (!category || skill.categories.includes(category)))
   function score(skill:Skill) {
     const uses=usage[skill.id] || []
     if(sort==='Trending') return uses.filter(time=>time>Date.now()-7*86400000).length
     if(sort==='Popular') return uses.length
     return 0
   }
-  filtered.sort((a,b)=>sort==='Newest' ? studioSkills.indexOf(b)-studioSkills.indexOf(a) : score(b)-score(a))
+  function results(items:Skill[]) {
+    const visible=items.filter(skill=>matches(skill) && (mine || !category || skill.categories.includes(category)))
+    return sort==='Newest' ? visible.reverse() : visible.sort((a,b)=>score(b)-score(a))
+  }
+  const browsing=!needle && !category && sort==='Relevance'
+  const filtered=results(studioSkills)
+  const cards=browsing && !showAll ? featured.map(id=>studioSkills.find(skill=>skill.id===id)!) : filtered
+  const community=results(collection)
+  function mini(skill:Skill) {
+    return <MiniSkill key={skill.id} skill={skill} uses={usage[skill.id]?.length ?? 0} open={()=>setDetail(skill)}/>
+  }
   const groups=[{title:'Created by you',items:personal},{title:'Employees',items:employees},{title:'Preinstalled',items:preinstalled}]
-  const createButton=<button className="sk-create" onClick={create}><VideoIcon name="plus"/>Create new</button>
-  return <div className="skill-gallery" onScroll={event=>setScrolled(event.currentTarget.scrollTop >= (hero.current?.offsetHeight ?? Infinity))}>
-    <section className="sk-hero" ref={hero} aria-label="Featured skills" style={{backgroundImage:`url("${slide.image}")`}}>
-      <div className="sk-intro"><h1>Explore skills</h1>
-        <p><VideoIcon name="auto"/>Start a brief with a ready-made workflow.</p>
-        <p><VideoIcon name="prompt"/>Save your own instructions for the next project.</p>
-        {createButton}
-      </div>
-      <div className="sk-feature">
-        <div className="sk-dots">{featured.map((item,i)=><button key={item.id} aria-label={'Feature '+item.name} aria-pressed={i===index} onClick={()=>setIndex(i)}/>)}</div>
-        <div className="sk-arrows">{[-1,1].map(step=><button key={step} aria-label={step<0?'Previous skill':'Next skill'} onClick={()=>setIndex((index+step+featured.length)%featured.length)}><VideoIcon name="arrow"/></button>)}</div>
-        <div className="sk-feature-info" aria-live="polite"><strong>{slide.name}</strong><p>{slide.instruction}</p>
-          <button onClick={()=>setDetail(slide)}>Open <VideoIcon name="arrow"/></button>
-        </div>
-      </div>
-    </section>
-    <div className="sk-controls" data-stuck={scrolled}>
-      <div className="sk-tabs" role="group" aria-label="Skill collection">{['Explore','My skills'].map((tab,i)=>
-        <button key={tab} aria-pressed={mine===Boolean(i)} onClick={()=>{setQuery('');changeTab(Boolean(i))}}>{tab}</button>)}</div>
-      <div className="sk-filters"><ToolSearch label="Search skills" value={query} change={setQuery}/>
-        {!mine && <div className="sk-selects" onKeyDown={event=>{
-          const panel=event.target instanceof HTMLElement && event.target.closest('[popover]')
-          if(!panel || !['ArrowDown','ArrowUp'].includes(event.key)) return
-          const options=Array.from(panel.querySelectorAll<HTMLButtonElement>('button'))
-          if(!options.length) return
-          event.preventDefault()
-          const current=options.indexOf(document.activeElement as HTMLButtonElement)
-          const next=event.key==='ArrowDown'?current+1:(current<0?0:current)-1
-          options[(next+options.length)%options.length].focus()
-        }}>
-          <ToolMenu title="Category" label={category || 'Category'} icon="grid" variant="category" onOpen={()=>setCategoryQuery('')}>{close=><>
-            <ToolSearch label="Search categories" value={categoryQuery} change={setCategoryQuery}/>
-            {categoryOptions.map(name=>{
-              const value=name==='All categories'?'':name
-              return <button key={name} type="button" aria-pressed={category===value} onClick={()=>{setCategory(value);close()}}>
-                {name}{category===value && <VideoIcon name="check"/>}
-              </button>
-            })}
-            {!categoryOptions.length && <p className="regie-tool-empty" role="status">No matching categories</p>}
-          </>}</ToolMenu>
-          <ToolMenu title="Sort skills" label={sort} icon="filter" variant="sort">{close=><>
-            {Object.entries(sortIcons).map(([name,icon])=><button key={name} type="button" aria-pressed={sort===name} onClick={()=>{setSort(name);close()}}>
-              <VideoIcon name={icon}/>{name}{sort===name && <VideoIcon name="check"/>}
-            </button>)}
-          </>}</ToolMenu>
-        </div>}
-        {scrolled && createButton}
-      </div>
-    </div>
+  return <div className="skill-gallery">
+    <h1 className="sr-only">Skills</h1>
+    <GalleryControls kind="skills" mine={mine} changeTab={changeTab} categories={categories}
+      category={category} setCategory={setCategory} sortIcons={sortIcons} sort={sort} setSort={setSort} query={query} setQuery={setQuery}>
+      <ToolMenu title="Create new" label="Create new" icon="plus" variant="create">{close=>
+        actions.map(([kind,icon,label,description])=><button type="button" key={kind} aria-label={label} onClick={()=>{close();create(kind)}}>
+          <i><VideoIcon name={icon}/></i><span><strong>{label}</strong><small>{description}</small></span>
+        </button>)
+      }</ToolMenu>
+    </GalleryControls>
     <div className="sk-body">
       {mine ? <>
         {groups.map(({title,items})=>{
           const visible=items.filter(matches)
           if(!visible.length) return null
-          return <section key={title}><h2>{title}</h2><div className="sk-grid">{visible.map(skill=>
-            <button key={skill.id} className="sk-mini" onClick={()=>setDetail(skill)}><span className="sk-mini-icon"><VideoIcon name={title==='Employees'?'agent':'auto'}/></span>
-              <strong>{skill.name}</strong><p>{skill.instruction}</p></button>)}</div></section>
+          return <section key={title}><h2>{title}</h2><div className="sk-grid">{visible.map(mini)}</div></section>
         })}
         {!groups.some(group=>group.items.some(matches)) && <p role="status">No matching skills.</p>}
       </> : <>
-        <section><h2><VideoIcon name="auto"/>Skills by Esquisse</h2>
-          <div className="sk-grid">{filtered.map(skill=><button className="sk-card" key={skill.id} onClick={()=>setDetail(skill)}>
-            <img src={skill.image} alt="" loading="lazy"/><strong>{skill.name}</strong><p>{skill.instruction}</p>
-            <span className="sk-tags">{skill.categories.map(label=><span key={label}>{label}</span>)}</span>
+        {cards.length>0 && <section>
+          <div className="sk-heading"><h2><VideoIcon name="auto"/>Skills by Esquisse</h2>
+            {browsing && <button aria-expanded={showAll} onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'See all'}<VideoIcon name="arrow"/></button>}
+          </div>
+          <div className="sk-showcase">{cards.map(skill=><button className="sk-card" key={skill.id} onClick={()=>setDetail(skill)}>
+            <img src={skill.image} alt="" loading="lazy"/><strong>{skill.name}</strong><span className="sk-summary">{skill.instruction}</span>
+            <span className="sk-tags"><span><b>/</b>{skill.id}</span>{skill.categories.map(label=><span key={label}>
+              <VideoIcon name={categoryIcons[label as keyof typeof categoryIcons] ?? 'grid'}/>{label}</span>)}</span>
           </button>)}</div>
-          {!filtered.length && <p role="status">No matching skills.</p>}
-        </section>
-        {!needle && !category && <section><h2><VideoIcon name="web"/>Made by community</h2>
-          <div className="sk-community"><p>No community skills in this catalog yet.</p>
-          </div></section>}
+        </section>}
+        {community.length>0 && <section>
+          <div className="sk-heading"><h2><VideoIcon name="web"/>Made by community <small title="Sample collection by Esquisse">Preview</small></h2></div>
+          <div className="sk-grid">{community.map(mini)}</div>
+        </section>}
+        {!cards.length && !community.length && <p role="status">No matching skills.</p>}
       </>}
     </div>
     {detail && (detail.guide ? <EmployeeDetails key={detail.id} skill={detail} uses={usage[detail.id]?.length ?? 0} close={closeDetail} start={startDetail}/> :
       detail.examples ? <PreinstalledDetails key={detail.id} skill={detail} close={closeDetail} start={startDetail}/> :
       detail.image && skillDemos[detail.id] ? <SkillShowcase key={detail.id} skill={detail} demo={skillDemos[detail.id]} close={closeDetail} launch={(skill,options)=>{closeDetail();useSkill(skill,options)}}/> : <ChatDialog title={detail.name} close={closeDetail}>
       {detail.image && <img className="sk-detail-art" src={detail.image} alt=""/>}
-      <p>{detail.instruction}</p><button className="pg-solid" onClick={()=>{setDetail(null);useSkill(detail)}}>Use in chat</button>
+      <p className="sk-instructions">{detail.instruction}</p><button className="pg-solid" onClick={()=>{setDetail(null);useSkill(detail)}}>Use in chat</button>
     </ChatDialog>)}
   </div>
 }

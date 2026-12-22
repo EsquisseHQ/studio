@@ -6,6 +6,19 @@ const originalFetch = global.fetch
 const requests = new Map()
 global.fetch = async function mockProvider(input, init) {
   const url = new URL(input.url || input)
+  if (['api.wavespeed.ai','api.fal.ai','openrouter.ai'].includes(url.hostname) &&
+      ['/api/v3/balance','/v1/account/billing','/api/v1/key','/api/v1/credits'].includes(url.pathname)) {
+    const auth = new Headers(init?.headers || input.headers).get('authorization')
+    if (url.pathname==='/api/v3/balance' && auth==='Bearer wavespeed-fixture')
+      return Response.json({code:200,data:{balance:12.34}})
+    if (url.pathname==='/v1/account/billing' && url.search==='?expand=credits' && auth==='Key fal:fixture')
+      return Response.json({credits:{current_balance:0,currency:'USD'}})
+    if (url.pathname==='/api/v1/credits' && auth==='Bearer sk-or-full-fixture')
+      return Response.json({data:{total_credits:100,total_usage:24.25}})
+    if (url.pathname==='/api/v1/key' && auth==='Bearer sk-or-limited-fixture')
+      return Response.json({data:{limit_remaining:4}})
+    return Response.json({error:'Invalid test key '+auth},{status:403})
+  }
   if (url.hostname === 'api.rendergrid.io') {
     const headers = new Headers(init?.headers || input.headers)
     if (headers.get('x-goog-api-key') !== 'test-grid') return Response.json({}, {status:401})

@@ -1,4 +1,46 @@
 import { expect, test } from '@playwright/test'
+import {videoModels} from '../app/video/video-models'
+
+test('Video menu opens each model in Create Video',async({page})=>{
+  await page.setViewportSize({width:1016,height:900})
+  await page.goto('/video')
+  const menu=page.getByRole('region',{name:'Video menu'})
+  const models=menu.getByRole('region',{name:'Models'})
+  for(const model of videoModels){
+    await page.getByRole('button',{name:'Video',exact:true}).click()
+    const more=models.getByRole('button',{name:'More',exact:true})
+    if(await more.isVisible())await more.click()
+    const link=models.getByRole('link',{name:model.name,exact:true})
+    await expect(link.locator('.vc-series-mark')).toBeVisible()
+    await link.click()
+    await expect(page).toHaveURL(url=>url.searchParams.get('model')===model.name)
+    await expect(page.getByRole('button',{name:'Model: '+model.name,exact:true})).toBeVisible()
+  }
+  await page.getByRole('button',{name:/^Model:/}).click()
+  await page.getByRole('dialog',{name:'Video models'}).getByRole('button',{name:/^Happy Wan/}).click()
+  await expect(page).toHaveURL(url=>url.searchParams.get('model')==='Happy Wan')
+  await page.getByRole('button',{name:'Video',exact:true}).click()
+  await models.getByRole('link',{name:'Gemini Omni Flash 1.2 Edit',exact:true}).click()
+  await expect(page.getByRole('button',{name:'Model: Gemini Omni Flash 1.2 Edit'})).toBeVisible()
+})
+
+test('Less keeps the hover-opened Video menu open after the pointer falls outside',async({page})=>{
+  await page.setViewportSize({width:1280,height:960})
+  await page.goto('/video')
+  const trigger=page.getByRole('button',{name:'Video',exact:true})
+  const menu=page.getByRole('region',{name:'Video menu'})
+  await trigger.hover()
+  const column=menu.getByRole('region',{name:'Models'})
+  await column.getByRole('button',{name:'More',exact:true}).click()
+  const less=column.getByRole('button',{name:'Less',exact:true})
+  const pos=(await less.boundingBox())!
+  await less.click()
+  await page.mouse.move(pos.x+2,pos.y+2)
+  await expect(menu.getByRole('button',{name:'More',exact:true})).toHaveCount(1)
+  await expect(menu.getByRole('link',{name:'Canvas'})).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeHidden()
+})
 
 for (const width of [390,1280]) {
   test('video input modes keep the prompt in place at '+width+'px', async ({page}) => {
@@ -23,7 +65,7 @@ for (const width of [390,1280]) {
 
   test('video model series, search and edit drafts at '+width+'px', async ({page}) => {
     await page.setViewportSize({width,height:820})
-    await page.goto('/video')
+    await page.goto('/video?model=MAGI-2')
     const form = page.getByRole('form',{name:'Create a video'})
     const trigger = form.getByRole('button',{name:/^Model:/})
     await expect(trigger.locator('.vc-series-mark svg')).toBeVisible()
