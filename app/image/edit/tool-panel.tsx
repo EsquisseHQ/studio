@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useRef,useState,type PointerEvent,type ReactNode} from 'react'
 import {Icon} from './icons'
 import {tools,type Adjustment} from './effects'
@@ -30,7 +31,7 @@ function Toggle({name,on,change}:{name:string;on:boolean;change:()=>void}){
   return <button className="lp-switch" aria-label={name} role="switch" aria-checked={on} onClick={change}><i/></button>
 }
 function Guide({art,children}:{art:string;children:ReactNode}){
-  return <div className="lp-guide"><h4>ⓘ　How it works</h4>
+  return <div className="lp-guide"><h4><Label text="ⓘ　How it works"/></h4>
     <div><img src={'/studies/'+art+'.webp'} alt=""/>{art==='wave'&&<b>TIDE</b>}</div>
     <p>{children}</p></div>
 }
@@ -72,11 +73,11 @@ function Orbit({a,set,doc}:Controls&{doc:Project}){
     set(camera?{turn:Math.round(u*7)*45,tilt:60-Math.round(v*3)*30}:{position:{x:u,y:v},back:false})
   }
   return <>
-    {!camera&&<><small>Quick select</small><div className="lp-quick">{Object.entries(lightPositions).map(([name,[x,y]])=>
+    {!camera&&<><small><Label text="Quick select"/></small><div className="lp-quick">{Object.entries(lightPositions).map(([name,[x,y]])=>
       <button key={name} aria-pressed={a.back?name==='Back':name!=='Back'&&x===a.position.x&&y===a.position.y}
         onClick={()=>set({position:{x,y},back:name==='Back'})}>{name}</button>)}</div></>}
     <div className="lp-orbit">
-      <p>Hold and drag to change<br/>{camera?'camera angle':'light direction'}</p>
+      <p><Label text="Hold and drag to change"/><br/>{camera?'camera angle':'light direction'}</p>
       <div className="lp-sphere" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);move(e)}}
         onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))move(e)}}>
         <Picture data={doc.thumbnail}/>
@@ -92,10 +93,10 @@ function Orbit({a,set,doc}:Controls&{doc:Project}){
     {camera?<><Range name="Rotation" value={a.turn} max={315} step={45} unit="°" set={turn=>set({turn})}/>
       <Range name="Tilt" value={a.tilt} min={-30} max={60} step={30} unit="°" set={tilt=>set({tilt})}/>
       <Range name="Zoom" value={a.zoom} max={10} step={5} set={zoom=>set({zoom})}/></>:
-      <><small>Light settings</small>
+      <><small><Label text="Light settings"/></small>
         <Tabs name="Light settings" options={['Soft','Hard']} value={a.hard?'Hard':'Soft'} select={s=>set({hard:s==='Hard'})}/>
         <Range name="Brightness" value={a.level} min={10} step={10} unit="%" set={level=>set({level})}/>
-        <label className="lp-pair">Color<input type="color" value={a.color} onChange={e=>set({color:e.target.value})}/>{a.color.toUpperCase()}</label>
+        <label className="lp-pair"><Label text="Color"/><input type="color" value={a.color} onChange={e=>set({color:e.target.value})}/>{a.color.toUpperCase()}</label>
       </>}
   </>
 }
@@ -105,21 +106,21 @@ function Upscale({a,set,base}:Controls&{base:HTMLCanvasElement}){
   const [expanded,expand]=useState(true)
   const scales=[1,2,4,8,16]
   return <>
-    <h4>Model</h4>
+    <h4><Label text="Model"/></h4>
     <label className="lp-select"><select aria-label="Upscale profile" value={a.engine} onChange={e=>set({engine:e.target.value})}>
       {['ByteDance Upscale','Topaz','Topaz Generative'].map(x=><option key={x}>{x}</option>)}</select>
-      <small>Local approximation · {a.engine==='Topaz'?'General purpose':a.engine==='Topaz Generative'?'Stronger texture':'Smooth enlargement'}</small></label>
-    <small>Scale factor</small>
+      <small><Label text="Local approximation ·"/> {a.engine==='Topaz'?'General purpose':a.engine==='Topaz Generative'?'Stronger texture':'Smooth enlargement'}</small></label>
+    <small><Label text="Scale factor"/></small>
     <Tabs name="Scale factor" options={scales.map(n=>'x'+n)} value={'x'+a.scale} select={s=>set({scale:+s.slice(1)})}
       unavailable={scales.filter(n=>Math.max(base.width,base.height)*n>4096).map(n=>'x'+n)}/>
-    <button className="lp-pair" aria-expanded={expanded} onClick={()=>expand(!expanded)}>Advanced settings<Icon name={expanded?'up':'down'}/></button>
+    <button className="lp-pair" aria-expanded={expanded} onClick={()=>expand(!expanded)}><Label text="Advanced settings"/><Icon name={expanded?'up':'down'}/></button>
     {expanded&&<>
-      <small>Preset</small>
+      <small><Label text="Preset"/></small>
       <select aria-label="Preset" value={a.preset} onChange={e=>{const preset=e.target.value,[sharp,denoise]=profiles[preset];set({preset,sharp,denoise})}}>
         {Object.keys(profiles).map(p=><option key={p}>{p}</option>)}</select>
       <Range name="Sharpness" value={a.sharp} set={sharp=>set({sharp})}/>
       <Range name="Denoise" value={a.denoise} set={denoise=>set({denoise})}/>
-      <div className="lp-pair">Face enhancement<Toggle name="Face enhancement" on={a.face} change={()=>set({face:!a.face})}/></div>
+      <div className="lp-pair"><Label text="Face enhancement"/><Toggle name="Face enhancement" on={a.face} change={()=>set({face:!a.face})}/></div>
       {a.face&&<><Range name="Creativity" unit="%" value={a.creativity} set={creativity=>set({creativity})}/>
         <Range name="Strength" unit="%" value={a.strength} set={strength=>set({strength})}/></>}
     </>}
@@ -132,15 +133,15 @@ function Grading({a,set,doc}:Controls&{doc:Project}){
   const [presets,show]=useState(true)
   const [error,warn]=useState('')
   return <>
-    <small>Match reference</small>
+    <small><Label text="Match reference"/></small>
     <label className="lp-reference"><Icon name="gallery"/>{a.extra[0]?'Replace reference':'Choose a reference image'}
       <input type="file" accept="image/*" onChange={async e=>{
         const file=e.target.files?.[0]
         if(file)try{set({extra:[await openImage(file)]});warn('')}catch{warn('Choose a valid image.')}
       }}/></label>
     {error&&<p role="alert">{error}</p>}
-    {a.extra.length>0&&<button onClick={()=>set({extra:[]})}>Clear reference</button>}
-    <button className="lp-pair" aria-expanded={presets} onClick={()=>show(!presets)}>Presets<Icon name={presets?'up':'down'}/></button>
+    {a.extra.length>0&&<button onClick={()=>set({extra:[]})}><Label text="Clear reference"/></button>}
+    <button className="lp-pair" aria-expanded={presets} onClick={()=>show(!presets)}><Label text="Presets"/><Icon name={presets?'up':'down'}/></button>
     {presets&&<div className="lp-presets">{Object.keys(looks).map((name,i)=>
       <button key={name} aria-pressed={a.preset===name} onClick={()=>set({preset:name,grade:looks[name],grain:name==='16mm Film'?2:1,blend:'Screen'})}>
         <span style={{filter:['none','saturate(1.12)','grayscale(1)','sepia(.4)','brightness(1.18)','saturate(1.6)','contrast(1.4) hue-rotate(-20deg)','sepia(.35) contrast(1.3)','sepia(.85)'][i]}}>
@@ -203,31 +204,31 @@ export function ToolPanel({a,set,base,image,doc,reset,back,close,apply,original,
     <div className="lp-body">
       {tool==='layers'&&<>
         <div className="lp-settings">
-          <strong>Settings</strong>
-          <h4>Resolution</h4>
+          <strong><Label text="Settings"/></strong>
+          <h4><Label text="Resolution"/></h4>
           <Tabs name="Resolution" options={['1K','1.5K','2K']} value={a.size/1024+'K'} select={s=>set({size:parseFloat(s)*1024})}/>
-          <h4>Mode</h4>
+          <h4><Label text="Mode"/></h4>
           <Tabs name="Mode" options={['Standard','Fast']} value={a.fast?'Fast':'Standard'} select={s=>set({fast:s==='Fast'})}/>
-          <h4>Layers</h4>
+          <h4><Label text="Layers"/></h4>
           <Range name="Layers" min={3} max={16} value={a.count} set={count=>set({count})}/>
         </div>
-        <p>Separate by {a.fast?'brightness':'color'} on this device. Each group becomes an independent layer.</p>
+        <p><Label text="Separate by"/> {a.fast?'brightness':'color'} <Label text="on this device. Each group becomes an independent layer."/></p>
       </>}
       {tool==='text'&&<>
-        {!a.lines?.length?<Guide art="wave">Detect the words in your image and edit individual lines. Local replacement works best on plain backgrounds.</Guide>:
-          <><div className="lp-pair">Detected lines<button onClick={()=>{set({lines:[]});report('')}}>Clear</button></div>
+        {!a.lines?.length?<Guide art="wave"><Label text="Detect the words in your image and edit individual lines. Local replacement works best on plain backgrounds."/></Guide>:
+          <><div className="lp-pair"><Label text="Detected lines"/><button onClick={()=>{set({lines:[]});report('')}}><Label text="Clear"/></button></div>
           {a.lines.map((l,i)=><label key={i}>{l.original}
             <input type="text" aria-label={'Line '+(i+1)} value={l.text} onChange={e=>set({lines:a.lines!.map((v,j)=>i===j?{...v,text:e.target.value}:v)})}/></label>)}</>}
         {notice&&<p role="status">{notice}</p>}
         {!a.lines?.length&&<>
-          <small>Add a text layer · Tap the image to position</small>
+          <small><Label text="Add a text layer · Tap the image to position"/></small>
           <input type="text" placeholder="Type your text" aria-label="Text" value={a.text} onChange={e=>set({text:e.target.value})}/>
           <Range name="Text size" value={a.level} min={10} max={200} set={level=>set({level})}/>
-          <label className="lp-pair">Text color<input aria-label="Text color" type="color" value={a.color} onChange={e=>set({color:e.target.value})}/>{a.color.toUpperCase()}</label>
+          <label className="lp-pair"><Label text="Text color"/><input aria-label="Text color" type="color" value={a.color} onChange={e=>set({color:e.target.value})}/>{a.color.toUpperCase()}</label>
         </>}
       </>}
       {tool==='crop'&&<>
-        <Guide art="concrete">Drag an edge or corner to crop or extend the frame. New space stays transparent until you fill it.</Guide>
+        <Guide art="concrete"><Label text="Drag an edge or corner to crop or extend the frame. New space stays transparent until you fill it."/></Guide>
         <div className="lp-quick">{['Original','1:1','4:5','3:2','9:16','16:9'].map(label=>
           <button key={label} onClick={()=>{
             const [u,v]=label.split(':').map(Number),ratio=label==='Original'?1:u/v*base.height/base.width
@@ -239,13 +240,13 @@ export function ToolPanel({a,set,base,image,doc,reset,back,close,apply,original,
         }}/>
       </>}
       {tool==='cut'&&<>
-        <Guide art="portrait">Pick a background color on the canvas. Adjust the tolerance until the checkerboard surrounds your subject.</Guide>
+        <Guide art="portrait"><Label text="Pick a background color on the canvas. Adjust the tolerance until the checkerboard surrounds your subject."/></Guide>
         <Range name="Color tolerance" value={a.level} max={440} set={level=>set({level})}/>
       </>}
       {tool==='upscale'&&<Upscale a={a} set={set} base={base}/>}
       {tool==='grade'&&<Grading a={a} set={set} doc={doc}/>}
       {tool==='enhance'&&<>
-        <small>Select enhance type</small>
+        <small><Label text="Select enhance type"/></small>
         <div className="lp-skins">{['Soft skin','Realistic skin','Imperfect skin'].map(name=>
           <button key={name} aria-pressed={a.preset===name} onClick={()=>set({preset:name})}>
             <img src="/studies/portrait.webp" alt=""/><span>{name}</span>
@@ -258,16 +259,16 @@ export function ToolPanel({a,set,base,image,doc,reset,back,close,apply,original,
       {tool==='layers'&&<div className="lp-pair">
         <Picture data={doc.layers.find(l=>l.id===a.target)?.data??doc.thumbnail}/>
         <select aria-label="Change layer" value={a.target??''} onChange={e=>set({target:e.target.value||undefined})}>
-          <option value="">Visible image</option>{doc.layers.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}
+          <option value=""><Label text="Visible image"/></option>{doc.layers.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}
         </select>
         <button aria-label="Clear layer selection" onClick={()=>set({target:undefined})}><Icon name="close"/></button>
       </div>}
-      <div className="lp-pair"><small>{tool==='layers'?a.size/1024+'K':image&&image.width+' × '+image.height} · Local {tool==='angles'?'2D preview':'preview'}</small>
-        <button onClick={()=>{reset();report('')}}>Reset</button>
-        {saved?<a role="status" href="/assets?section=enhanced">Saved to My renders</a>:<button aria-label="Save to My renders" title="Save to My renders" disabled={original} onClick={library}><Icon name="gallery"/></button>}
+      <div className="lp-pair"><small>{tool==='layers'?a.size/1024+'K':image&&image.width+' × '+image.height} <Label text="· Local"/> {tool==='angles'?'2D preview':'preview'}</small>
+        <button onClick={()=>{reset();report('')}}><Label text="Reset"/></button>
+        {saved?<a role="status" href="/assets?section=enhanced"><Label text="Saved to My renders"/></a>:<button aria-label="Save to My renders" title="Save to My renders" disabled={original} onClick={library}><Icon name="gallery"/></button>}
         <button aria-label="Download PNG" title="Download PNG" disabled={original} onClick={save}><Icon name="download"/></button>
       </div>
-      {request&&<button className="lp-ai" disabled={!!doc.pending||original} onClick={()=>prepare(request)}>Prepare AI edit<Icon name="next"/></button>}
+      {request&&<button className="lp-ai" disabled={!!doc.pending||original} onClick={()=>prepare(request)}><Label text="Prepare AI edit"/><Icon name="next"/></button>}
       {tool==='text'&&!a.lines?.length&&!a.text&&<button className="ly-primary" disabled={scanning} onClick={()=>void detect()}><Icon name="enhance"/>{scanning?'Detecting…':'Detect text'}</button>}
       {(tool!=='text'||a.text||a.lines?.length)&&<button aria-label="Apply" className="ly-primary" disabled={!image||original||scanning||(tool==='text'&&!modified&&!a.text.trim())}
         onClick={apply}><Icon name={tool}/>{action}</button>}

@@ -1,3 +1,4 @@
+import { useCopy } from './i18n'
 import { useRef, useState } from 'react'
 import { catalogModels, playgroundUrl } from '../lib/language-models'
 import { translator, useLanguage } from './language'
@@ -7,24 +8,25 @@ import { ProviderMark } from './models/provider-mark'
 const previewCount = 5
 
 export function ModelsMenu() {
+  const ui=useCopy()
   const [expanded, setExpanded] = useState(false)
   const firstExtra = useRef<HTMLAnchorElement>(null)
   const t = translator(useLanguage())
   const models = expanded ? catalogModels : catalogModels.slice(0, previewCount)
   return <>
     <div className="image-modes">
-      <a href="/models/playground"><img src="/studies/iris.webp" alt="" /><strong>Playground</strong></a>
-      <a href="/models"><img src="/studies/chrome.webp" alt="" /><strong>Model Catalog</strong></a>
+      <a href="/models/playground"><img src="/studies/iris.webp" alt="" /><strong>{ui("Playground")}</strong></a>
+      <a href="/models"><img src="/studies/chrome.webp" alt="" /><strong>{ui("Model Catalog")}</strong></a>
     </div>
     <div className="image-menu-columns">
       <section aria-labelledby="model-discovery-title">
-        <h2 id="model-discovery-title">Explore</h2>
+        <h2 id="model-discovery-title">{ui("Explore")}</h2>
         <div className="image-features">
-          <a href="/models/playground?mode=battle"><BattleIcon/><span>Battle</span></a>
+          <a href="/models/playground?mode=battle"><BattleIcon/><span>{ui("Battle")}</span></a>
         </div>
       </section>
       <section aria-labelledby="language-models-title">
-        <h2 id="language-models-title">Models</h2>
+        <h2 id="language-models-title">{ui("Models")}</h2>
         <ul id="language-model-shortcuts" className="image-features image-shortcuts">
           {models.map((model,index) => <li key={model.id}>
             <a href={playgroundUrl(model.id)} ref={index === previewCount ? firstExtra : undefined}>

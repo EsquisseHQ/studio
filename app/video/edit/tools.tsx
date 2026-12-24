@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import type {ReactNode} from 'react'
 import {toolNames,type Tool} from '../../../lib/video-edit'
 import {VideoIcon} from '../video-media'
@@ -15,7 +16,7 @@ export const tools=[
 
 export function ToolList({open}:{open:(id:Tool)=>void}){
   return <>
-    <div className="ve-banner"><strong>EDITING TOOLS</strong><span>Modify, restyle, change angles, transform</span></div>
+    <div className="ve-banner"><strong><Label text="EDITING TOOLS"/></strong><span><Label text="Modify, restyle, change angles, transform"/></span></div>
     <div className="ve-tools">{tools.map(([id,hint,path],i)=>
       <button key={id} aria-label={toolNames[id]} onClick={()=>open(id)} title={hint}>
         <span><svg width="20" height="20" viewBox="0 0 24 24" fill={i===1?'currentColor':'none'} stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg>

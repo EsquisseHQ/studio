@@ -1,11 +1,12 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ComposerRates } from './model-rates'
-import { useStudioProvider } from '../studio-provider'
-import { RoutingMenu, useRouting } from '../agent/auto-routing'
+import { GenerationPreview, useStudioProvider } from '../studio-provider'
 import type { Decision, Priority } from '../../lib/regie-routing'
+import { recordComparison } from '../../lib/routing-history'
 import { VideoIcon } from '../video/video-media'
 import { AttachmentPicker, modelById, modelOptions, type ChatAsset } from './playground-dialogs'
 import './playground.css'
@@ -70,16 +71,29 @@ function PlaygroundMark() {
   </svg>
 }
 
-function SendButton({primary, second, disabled, voice}:{primary:string; second:string; disabled:boolean; voice?:React.ReactNode}) {
+function SendButton({primary, second, disabled, voice, provider}:{
+  primary:string; second:string; disabled:boolean; voice?:React.ReactNode; provider:ReturnType<typeof useStudioProvider>
+}) {
+  const ui=useCopy()
+  const {multiple,route,priority,editProviders}=provider
   const models = [primary, second].filter(Boolean).map(id => ({
     id, name:modelById(id).name
   }))
-  return <>
-    <ComposerRates models={models}/>
-    {disabled ? voice : <button className="pg-send" type="submit" title="Send" aria-label="Send" aria-describedby="pg-send-rates">
+  const rates=<ComposerRates models={models} compact/>
+  const action=disabled ? voice : <button className="pg-send" type="submit" title={ui("Send")} aria-label={ui("Send")} aria-describedby={multiple?'pg-route-summary pg-send-rates':'pg-send-rates'}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
-    </button>}
-  </>
+    </button>
+  const send=multiple ? <div className="pg-route-action">
+    <div id="pg-route-summary">
+      {route?.provider ? <GenerationPreview route={route} priority={priority} count={models.length}
+        busy={false} edit={editProviders} chatRates={<ComposerRates models={models}/>}/> :
+        <button type="button" className="pg-route-price" title={route?.detail} aria-haspopup="dialog"
+          onClick={editProviders}>{route?.detail==='Checking providers…'?ui("Checking…"):ui("View routing")}</button>}
+    </div>
+    {action}
+  </div> : action
+  if(models.length>1)return <>{send}{rates}</>
+  return <div className="pg-send-group">{rates}{send}</div>
 }
 const modeNames = {agent:'Agent chat',classic:'Classic chat',battle:'Battle'}
 const titleOf = (c:Chat) => c.title || c.battle.rounds[0]?.prompt || c.turns[0]?.text || c.draft
@@ -91,6 +105,7 @@ function transcript(c:Chat) {
 const suggestions = ['Help me shape a creative brief.', 'Suggest three directions for a short film.', 'Help me plan a photo shoot.']
 
 export function Playground({initialModel, initialCompare, initialMode, regie=false, view, myCollection=false, create}: {initialModel?:string; initialCompare?:string; initialMode:Mode; regie?:boolean; view?:Directory; myCollection?:boolean; create?:Creation}) {
+  const ui=useCopy()
   const router = useRouter()
   const projectsView=view==='projects'
   const [personal,setPersonal]=useState<Skill[]>([])
@@ -168,17 +183,18 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
   const prompt = useRef<HTMLTextAreaElement>(null)
   // Keep text entered while the server-rendered composer was becoming interactive.
   useEffect(()=>{
-    const draft=prompt.current?.value
+    const draft=prompt.current?.value||(regie?new URLSearchParams(location.hash.slice(1)).get('prompt')?.slice(0,2000):'')
     if(draft)setChats(items=>items.map(c=>c.id==='first'&&!c.draft&&!c.turns.length?{...c,draft}:c))
   },[])
   const thread = useRef<HTMLDivElement>(null)
   const chat=chats.find(c=>c.id===active)!
-  const provider=useStudioProvider('chat',chat.second?2:1)
-  const routing=useRouting(regie && !provider.preview,preferences.routing,chat.primary)
-  const route=routing.decide(chat.draft)
-  function setRouting(priority:Priority) {
-    provider.reset()
-    const updated={...preferences,routing:priority}
+  const provider=useStudioProvider('chat',chat.second?2:1,{
+    regie:regie?{priority:preferences.routing,providers:preferences.providers,change:setRouting}:undefined,
+    prompt:chat.draft,primary:chat.primary,second:chat.second
+  })
+  const route=provider.route
+  function setRouting(priority:Priority,providers:string[]) {
+    const updated={...preferences,routing:priority,providers}
     if(!saveSettings(updated)) setPreferences(updated)
   }
   const reasoning=reasoningFor(chat.primary,chat.second,chat.effort)
@@ -259,7 +275,8 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
     else update({mode})
   }
   function makeTurn(text:string,assets:ChatAsset[]):Turn {
-    const route=routing.decide(text)
+    const route=provider.decide(text)
+    if(route && provider.multiple)recordComparison(route,provider.owner)
     return {text,route,models:[route?.modelId || chat.primary,chat.second].filter(Boolean),assets,options:agent?undefined:chat.options,project:chat.project,effort:agent?reasoning?.value:undefined,approval:agent?approval:undefined}
   }
   function send() {
@@ -299,7 +316,7 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
     }
   }
   return <main className="pg pg-playground" data-collapsed={compact} data-drawer={drawer}>
-    {mobile && drawer && <button className="pg-scrim" aria-label="Dismiss sidebar" tabIndex={-1} onClick={()=>setDrawer(false)}/>}
+    {mobile && drawer && <button className="pg-scrim" aria-label={ui("Dismiss sidebar")} tabIndex={-1} onClick={()=>setDrawer(false)}/>}
     <aside className={regie?'pg-rail regie-rail':'pg-rail'} aria-label={brand+' navigation'} onKeyDown={e=>{if(e.key==='Escape' && drawer && !e.currentTarget.querySelector(':popover-open')){setDrawer(false);e.currentTarget.querySelector<HTMLButtonElement>('.pg-sidebar-toggle')?.focus()}}}>
       <div className="pg-brand">
         {regie && <button className="regie-home" aria-label="Régie" title="Régie" aria-current={!view?'page':undefined} onClick={()=>{showChat();prompt.current?.focus()}}>
@@ -313,7 +330,7 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
           {compact && <span className="pg-toggle-hint" aria-hidden="true">{toggleLabel}</span>}
         </button>
       </div>
-      <button title="Search chats" aria-label="Search chats" onClick={searchChats}><VideoIcon name="search"/><span>Search chats</span></button>
+      <button title={ui("Search chats")} aria-label={ui("Search chats")} onClick={searchChats}><VideoIcon name="search"/><span>{ui("Search chats")}</span></button>
       {regie ? <RegieSidebar compact={compact} projects={projects} sampleProject={sampleProjects[0]} active={view || create?'':active} view={view}
         settings={()=>{setDrawer(false);setPanel('settings')}}
         actions={{pinned,saved:savedProjects,chatAction,act:(name,action)=>{
@@ -338,10 +355,10 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
         discussions={chats.filter(c=>titleOf(c).trim()).map(c=>({id:c.id,title:titleOf(c),folderId:c.folderId}))} active={active}
         open={id=>{setActive(id);setDrawer(false)}}
         move={(id,folderId)=>setChats(items=>items.map(c=>c.id===id?{...c,folderId}:c))}/></div>
-      <a className="pg-catalog-link" href="/models" aria-label="Model catalog" title="Model catalog"><VideoIcon name="grid"/><span>Model catalog</span></a>
+      <a className="pg-catalog-link" href="/models" aria-label={ui("Model catalog")} title={ui("Model catalog")}><VideoIcon name="grid"/><span>{ui("Model catalog")}</span></a>
       </>}
     </aside>
-    <section className="pg-canvas" inert={mobile && drawer} data-mode={chat.mode} data-empty={!hasTurns} data-directory={Boolean(view)} aria-label={view==='memory'?'Memory':projectsView?'Projects':view==='skills'?'Skills':view==='plugins'?'Plugins':view==='connectors'?'Connectors':modeNames[chat.mode]}>
+    <section className="pg-canvas" inert={mobile && drawer} data-mode={chat.mode} data-empty={!hasTurns} data-directory={Boolean(view)} aria-label={view==='memory'?ui("Memory"):projectsView?ui("Projects"):view==='skills'?ui("Skills"):view==='plugins'?ui("Plugins"):view==='connectors'?ui("Connectors"):modeNames[chat.mode]}>
       {view==='memory' && <Memory useInChat={text=>{
         update({draft:[chat.draft.trimEnd(),text].filter(Boolean).join('\n\n')})
         showChat()
@@ -354,7 +371,7 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
         create={createSkill} useSkill={insertSkill}/>}
       {projectsView && <Projects projects={projects} create={()=>setCreatingProject('new')} open={openProject}/>}
       {!regie && <header className="pg-bar">
-        <button className="pg-switch" onClick={()=>switchMode(otherMode)}><VideoIcon name={agent?'chatBubble':'agent'}/>Use {modeNames[otherMode].toLowerCase()}</button>
+        <button className="pg-switch" onClick={()=>switchMode(otherMode)}><VideoIcon name={agent?'chatBubble':'agent'}/>{ui("Use")} {modeNames[otherMode].toLowerCase()}</button>
       </header>}
       {create ? <SkillCreator key={create} kind={create} personal={personal} cancel={showChat} save={skill=>{
         const saved=[skill,...readPersonalSkills()]
@@ -364,61 +381,57 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
         return true
       }}/> : battle ? <Battle key={active} state={chat.battle} draft={chat.draft} setDraft={draft=>update({draft})}
         update={change=>setChats(items=>items.map(c=>c.id===active?{...c,battle:change(c.battle)}:c))}
-        connection={connection} setConnection={setConnection}/> : <>{hasTurns && <div ref={thread} className="pg-thread" role="region" aria-label="Conversation">
+        connection={connection} setConnection={setConnection}/> : <>{hasTurns && <div ref={thread} className="pg-thread" role="region" aria-label={ui("Conversation")}>
         {chat.turns.map((t,i)=><article key={i}>
-          <div className="pg-user"><small>You</small><p>{t.text}</p>{t.assets.map(a=><span className="pg-file" key={a.id}>{a.name}</span>)}</div>
+          <div className="pg-user"><small>{ui("You")}</small><p>{t.text}</p>{t.assets.map(a=><span className="pg-file" key={a.id}>{a.name}</span>)}</div>
           {t.exampleReply ? <div className="regie-example-reply"><small>Régie · Example</small><p>{t.exampleReply}</p></div> :
-          <div className="pg-previews" role="region" aria-label="Request preview">
-            {t.route && <div className="pg-route-info"><strong>{t.route.provider || 'No route'}</strong> · {t.route.detail} · Preview only</div>}
-            {t.models.map(id=><details key={id}><summary><span className="pg-dot"/><strong>{modelById(id).name}</strong><small>Request preview</small></summary>
+          <div className="pg-previews" role="region" aria-label={ui("Request preview")}>
+            {t.route && <div className="pg-route-info"><strong>{t.route.provider || 'No route'}</strong> · {t.route.detail} {ui("· Preview only")}</div>}
+            {t.models.map(id=><details key={id}><summary><span className="pg-dot"/><strong>{modelById(id).name}</strong><small>{ui("Request preview")}</small></summary>
               <p>{t.text}</p>
-              {t.project && <p>Project · {t.project}</p>}
-              {t.effort && <p>Reasoning effort · {t.effort}</p>}
-              {t.approval && <p>Action approval · {t.approval}</p>}
-              {t.options && <p>Web search {t.options.web?'on':'off'} · URL extraction {t.options.extractUrls?'on':'off'}</p>}
-              {i>0 && <p>Earlier messages included · {i}</p>}
-              {t.assets.length>0 && <p>Attachments · {t.assets.map(a=>a.name).join(', ')}</p>}
+              {t.project && <p>{ui("Project ·")} {t.project}</p>}
+              {t.effort && <p>{ui("Reasoning effort ·")} {t.effort}</p>}
+              {t.approval && <p>{ui("Action approval ·")} {t.approval}</p>}
+              {t.options && <p>{ui("Web search")} {t.options.web?'on':'off'} {ui("· URL extraction")} {t.options.extractUrls?'on':'off'}</p>}
+              {i>0 && <p>{ui("Earlier messages included ·")} {i}</p>}
+              {t.assets.length>0 && <p>{ui("Attachments ·")} {t.assets.map(a=>a.name).join(', ')}</p>}
             </details>)}
           </div>}
         </article>)}
       </div>}
       <div className="pg-center"><div className="pg-compose-wrap">
-        {!hasTurns && <div className="pg-welcome"><Mark/><h1>{regie ? 'What are we creating today?' : agent ? 'What would you like to explore?' : 'Start a conversation'}</h1></div>}
+        {!hasTurns && <div className="pg-welcome"><Mark/><h1>{regie ? ui("What are we creating today?") : agent ? ui("What would you like to explore?") : ui("Start a conversation")}</h1></div>}
         <form className="pg-composer" onSubmit={e=>{e.preventDefault();send()}}>
           {chat.assets.length>0 && <div className="pg-attached">{chat.assets.map(a=><button key={a.id} type="button" aria-label={'Remove '+a.name} onClick={()=>update({assets:chat.assets.filter(item=>item.id!==a.id)})}>{a.name}<VideoIcon name="close"/></button>)}</div>}
-          <div className="pg-provider-line"><textarea ref={prompt} aria-label="Prompt" rows={2} placeholder={agent?'Describe what you’d like to explore…':'Write a message…'} value={chat.draft} onChange={e=>update({draft:e.target.value})}
+          <div className="pg-provider-line"><textarea ref={prompt} aria-label={ui("Prompt")} rows={2} placeholder={agent?ui("Describe what you’d like to explore…"):ui("Write a message…")} value={chat.draft} onChange={e=>update({draft:e.target.value})}
           onKeyDown={e=>{if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing && (!regie || preferences.enterToSend || e.ctrlKey || e.metaKey)){e.preventDefault();send()}}}/>
-            {provider.picker({price:'Local draft',automatic:route && (route.provider || 'Auto'),
-              manual:route?()=>setRouting('manual'):undefined,
-              routing:regie && <RoutingMenu priority={preferences.routing} change={setRouting} route={route} task={routing.task} setTask={routing.setTask}/>})}
+            {provider.picker({price:'Local draft'})}
           </div>
-          {route && <div className="pg-route-info" role="status"><strong>{route.provider || 'Auto'}</strong> · {route.detail} · Preview only</div>}
-          <div className={agent?'pg-controls regie-controls':'pg-controls'}>
+          <div className={agent?'pg-controls regie-controls':'pg-controls'} data-routed={provider.multiple}>
             <div className={agent?'regie-pickers':'pg-pickers'}>
-            <button type="button" title="Add to chat" aria-label="Add to chat" onClick={()=>setPanel('attachments')}><VideoIcon name={agent?'paperclip':'plus'}/></button>
+            <button type="button" title={ui("Add to chat")} aria-label={ui("Add to chat")} onClick={()=>setPanel('attachments')}><VideoIcon name={agent?'paperclip':'plus'}/></button>
             {!agent && <ClassicSettings options={chat.options} change={options=>update({options})}/>}
-            <AgentModelMenu agent={agent} selected={chat.primary} comparing={Boolean(chat.second)} choose={id=>update({primary:id,second:id===chat.second?'':chat.second})}/>
+            <AgentModelMenu routing={provider.models} agent={agent} selected={chat.primary} comparing={Boolean(chat.second)} choose={id=>update({primary:id,second:id===chat.second?'':chat.second})}/>
             {agent && <div className="regie-policies">
               {reasoning&&<EffortPicker {...reasoning} model={[chat.primary,chat.second].filter(Boolean).map(id=>modelById(id).name).join(' + ')} change={level=>update({effort:level})}/>}
               <ApprovalPicker value={approval} change={mode=>update({approval:mode})}/>
             </div>}
             </div>
-            {!provider.preview && <SendButton primary={route?.modelId || chat.primary} second={chat.second} disabled={!chat.draft.trim()}
+            <SendButton primary={route?.modelId || chat.primary} second={chat.second} disabled={!chat.draft.trim()} provider={provider}
               voice={!view && <VoiceInput compact key={active+':'+chat.mode+':'+chat.turns.length} append={text=>{
                 setChats(items=>items.map(c=>c.id===active && c.turns.length===chat.turns.length
                   ? {...c,draft:c.draft.trim()?c.draft:text} : c))
                 prompt.current?.focus()
-              }}/>}/>}
+              }}/>}/>
           </div>
-          {provider.preview && provider.simulate('chat-simulation')}
         </form>
         {regie && <RegieTools project={chat.project || ''} projects={projects}
           createProject={()=>setCreatingProject('current')} chooseProject={project=>update({project})}
           personal={personal} createSkill={()=>createSkill('skill')} insertSkill={insertSkill}/>}
         {!regie && !hasTurns && agent && <div className="pg-suggestions">
-          <button onClick={()=>{update({draft:suggestions[0]});prompt.current?.focus()}}><VideoIcon name="prompt"/>Write a brief</button>
-          <a href="/image"><VideoIcon name="photo"/>Create an image</a><a href="/video"><VideoIcon name="camera"/>Make a video</a>
-          <button onClick={()=>{update({draft:suggestions[(suggestions.indexOf(chat.draft)+1)%suggestions.length]});prompt.current?.focus()}}><VideoIcon name="frames"/>Inspire me</button>
+          <button onClick={()=>{update({draft:suggestions[0]});prompt.current?.focus()}}><VideoIcon name="prompt"/>{ui("Write a brief")}</button>
+          <a href="/image"><VideoIcon name="photo"/>{ui("Create an image")}</a><a href="/video"><VideoIcon name="camera"/>{ui("Make a video")}</a>
+          <button onClick={()=>{update({draft:suggestions[(suggestions.indexOf(chat.draft)+1)%suggestions.length]});prompt.current?.focus()}}><VideoIcon name="frames"/>{ui("Inspire me")}</button>
         </div>}
         {!hasTurns && !agent && <div className="pg-suggestions">
           {([['prompt','Draft a message','Help me draft a message about '],['text','Summarize text','Summarize the following text: '],['chatBubble','Explain an idea','Explain the following idea in simple terms: ']] as const).map(([icon,label,draft])=>
@@ -427,7 +440,7 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
       </div></div>
       </>}
     </section>
-    {copied && <div className="rg-chat-notice" role="status">Chat copied</div>}
+    {copied && <div className="rg-chat-notice" role="status">{ui("Chat copied")}</div>}
     {selectedChat && chatModal && <ChatActionDialog action={chatModal.action} title={titleOf(selectedChat)}
       text={chatModal.action==='share'?transcript(selectedChat):''} close={()=>setChatModal(null)} confirm={name=>{
         const id=selectedChat.id
@@ -439,7 +452,7 @@ export function Playground({initialModel, initialCompare, initialMode, regie=fal
         }
         setChatModal(null)
       }}/>}
-    {pinError && <div className="rg-pin-error" role="alert">Couldn’t save pinned projects. <button onClick={()=>setPinError(false)}>Dismiss</button></div>}
+    {pinError && <div className="rg-pin-error" role="alert">{ui("Couldn’t save pinned projects.")} <button onClick={()=>setPinError(false)}>{ui("Dismiss")}</button></div>}
     {panel==='settings' && <RegieSettings value={preferences} save={next=>saveSettings({...next,projects:readPreferences().projects})} close={()=>setPanel(null)}/>}
     {projectDialog && <ProjectSettings target={projectDialog} projects={projects} sample={!savedProjects.includes(projectDialog.name)}
       model={preferences.projects.find(item=>item.name===projectDialog.name)?.model || ''}

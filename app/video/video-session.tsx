@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import Link from 'next/link'
 import {createContext,useContext,useLayoutEffect,useState,type ReactNode} from 'react'
@@ -14,8 +15,9 @@ type Tab=typeof tabs[number][0]
 const Session=createContext<Map<string,unknown>|null>(null)
 
 export function GenerationsButton({selected,show}:{selected:boolean;show:()=>void}){
+  const ui=useCopy()
   return <button type="button" className="video-generations" aria-pressed={selected} onClick={show}>
-    <VideoIcon name="folder"/>My generations
+    <VideoIcon name="folder"/>{ui("My generations")}
   </button>
 }
 
@@ -41,14 +43,15 @@ export function useVideoState<T>(key:string,initial:T|(()=>T)){
 }
 
 export function VideoTabs({active,busy=false}:{active:Tab;busy?:boolean}){
+  const ui=useCopy()
   const values=useContext(Session)!
   const editTool=active==='edit'?undefined:values.get('edit.tool')
-  return <nav className="video-tabs" aria-label="Video tools" inert={busy}>
+  return <nav className="video-tabs" aria-label={ui("Video tools")} inert={busy}>
     {tabs.map(([id,label,href])=>{
       const current=id===active
       const target=id==='edit'&&typeof editTool==='string'?href+'?tool='+encodeURIComponent(editTool):href
       return <Link key={id} prefetch href={target} aria-current={current?'page':undefined}
-        onClick={e=>{if(current&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)e.preventDefault()}}>{label}</Link>
+        onClick={e=>{if(current&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)e.preventDefault()}}>{ui(label)}</Link>
     })}
   </nav>
 }

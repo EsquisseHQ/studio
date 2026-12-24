@@ -1,0 +1,40 @@
+.tu-page {max-width:1160px;margin:auto;padding:20px var(--gutter) 64px;font-variant-numeric:tabular-nums}
+.tu-hero {position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,4vw,48px);background:linear-gradient(115deg,#161119 25%,#251832 74%,#40214f);border:1px solid #443050;border-radius:22px;color:#faf6ff}
+.tu-hero::before {content:"";position:absolute;inset:0;z-index:-1;background:url('/esquisse-glass.webp') right -70px center / max(56%,410px) auto no-repeat;mask-image:linear-gradient(90deg,transparent 36%,black 75%)}
+.tu-hero small,.tu-heading,.tu-info>* {display:flex;align-items:center;gap:10px}
+.tu-hero small {font-size:14px;color:#dfbaff;font-weight:600}
+.tu-hero h1 {margin:16px 0 12px;font-size:clamp(34px,4.7vw,62px);letter-spacing:-.06em;line-height:1.04;font-weight:600}
+.tu-hero p {color:#dcd2e2;max-width:45ch;line-height:1.5;margin:0;text-wrap:pretty}
+.tu-heading {margin:34px 0 6px;justify-content:space-between;flex-wrap:wrap}
+.tu-heading h2 {margin:0;letter-spacing:-.04em;font-size:clamp(22px,2.4vw,28px)}
+.tu-heading a {color:var(--lavender);font-size:14px}
+.tu-grid,.tu-info {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 14px}
+.tu-grid article,.tu-custom {display:grid;gap:20px;min-width:0;background:linear-gradient(145deg,color-mix(in srgb,var(--panel),var(--text) 4%),var(--panel) 70%);padding:clamp(16px,1.8vw,25px);border:1px solid var(--edge);border-radius:17px;transition:border-color .18s,box-shadow .18s}
+.tu-grid article:is(:hover,:focus-within),.tu-custom:focus-within {border-color:var(--lavender);box-shadow:0 6px 26px color-mix(in srgb,var(--brand-violet) 13%,transparent)}
+.tu-grid h3 {margin:0;font-size:clamp(35px,3vw,44px);font-weight:550;letter-spacing:-.055em;line-height:1.1}
+.tu-grid article:nth-child(3) {background:linear-gradient(140deg,color-mix(in srgb,var(--panel),var(--brand-violet) 21%),var(--panel));border-color:color-mix(in srgb,var(--brand-violet),var(--edge))}
+.tu-equivalent {color:var(--lavender);font-size:14px;font-weight:550;margin-bottom:8px}
+.tu-grid .tu-equivalent {margin:-10px 0 0}
+.tu-estimates {display:grid;gap:10px}
+.tu-estimates>div {display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px}
+.tu-estimates .model-mark,.tu-estimates .creator-glyph {display:block;width:17px;height:17px;flex-shrink:0}
+.tu-estimates .creator-glyph {mask-size:contain;mask-repeat:no-repeat;mask-position:center;background:var(--text)}
+.tu-estimates b {margin-left:auto;color:var(--text);font-weight:600;font-size:14px}
+.tu-buy {border-radius:10px;background:var(--control);font-size:14px;padding:13px 10px;font-weight:600}
+.tu-grid article:nth-child(3) button,.tu-buy:enabled:hover,.tu-buy:focus-visible {color:var(--brand-ink);background:var(--brand-violet)}
+.tu-buy:disabled {opacity:.45;cursor:default}
+.tu-custom {grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:8%}
+.tu-custom label,.tu-note {font-size:13px;color:var(--muted);line-height:1.55}
+.tu-custom span:has(input) {display:flex;gap:9px;align-items:center;padding:8px 12px;margin-top:5px;border:1px solid var(--edge);background:var(--bg);border-radius:10px;font-size:19px}
+.tu-custom span:focus-within {border-color:var(--lavender)}
+.tu-custom input {min-width:0;width:100%;font:inherit;background:transparent;border:0;outline:0;color:var(--text)}
+.tu-custom p {font-size:13px}
+.tu-info {grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 14px}
+.tu-info>* {font-size:14px;padding:15px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);text-align:left}
+.tu-info>*:hover {color:var(--lavender)}
+.tu-info span {margin-left:auto;color:var(--muted)}
+.tu-info .account-icon {color:var(--lavender)}
+.tu-note {margin:4px 0}
+@media(max-width:980px){.tu-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.tu-custom {gap:24px}}
+@media(max-width:720px){.tu-hero::before{opacity:.42}.tu-custom,.tu-info{grid-template-columns:minmax(0,1fr);gap:14px}.tu-info{gap:0}.tu-info a{border-top:0}.tu-grid{gap:10px}.tu-grid article{padding:14px;gap:14px}.tu-estimates>div {font-size:12px}}
+@media(max-width:510px){.tu-grid {grid-template-columns:minmax(0,1fr)}.tu-grid article{grid-template-columns:1fr 1fr;align-items:center}.tu-grid .tu-estimates{grid-column:1/-1;grid-row:2}.tu-hero {padding:24px 20px}.tu-grid h3 {font-size:29px}.tu-buy{padding:11px}}

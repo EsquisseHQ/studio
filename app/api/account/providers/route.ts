@@ -5,7 +5,7 @@ import { activeKey, apiBalance } from '../../../../lib/api-store'
 import { apiError, json, readJson } from '../../../../lib/api-http'
 import { checkBalance, credentialStore, provider } from '../../../../lib/provider-accounts'
 import { db, StudioError } from '../../../../lib/server'
-import { regieOffers } from '../../../../lib/regie-offers'
+import { studioOffers } from '../../../../lib/regie-offers'
 
 export const runtime = 'nodejs'
 const action = z.discriminatedUnion('action',[
@@ -26,7 +26,9 @@ function account(owner:string) {
 export async function GET(request:Request) {
   try {
     const owner=await requireAccount(request)
-    if(new URL(request.url).searchParams.get('view')==='regie') return json({options:await regieOffers(db(),owner)})
+    const view=new URL(request.url).searchParams.get('view')
+    if(view==='regie'||view==='models'||view==='image'||view==='video'||view==='audio')
+      return json({options:await studioOffers(db(),owner,view==='regie'?'models':view)})
     return account(owner)
   }
   catch (error) { return apiError(error) }

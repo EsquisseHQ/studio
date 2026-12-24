@@ -5,10 +5,10 @@ for(const width of [1280,360])test('Image model shortcuts expand, collapse and o
   await page.setViewportSize({width,height:760})
   if(width===360)await page.addInitScript(()=>localStorage.setItem('esquisse.profile.language','fr'))
   await page.goto('/image/face-swap')
-  const image=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Image',exact:true})
+  const image=page.getByRole('navigation',{name:width===360?'Navigation principale':'Main navigation'}).getByRole('link',{name:'Image',exact:true})
   if(width===360)await image.press('ArrowDown')
   else await image.hover()
-  const models=page.getByRole('region',{name:'Image menu'}).getByRole('region',{name:'Models'})
+  const models=page.getByRole('region',{name:width===360?'Menu Image':'Image menu'}).getByRole('region',{name:width===360?'Modèles':'Models'})
   const links=models.getByRole('link')
   const more=models.getByRole('button',{name:width===360?'Plus':'More',exact:true})
   const less=models.getByRole('button',{name:width===360?'Moins':'Less',exact:true})
@@ -23,7 +23,7 @@ for(const width of [1280,360])test('Image model shortcuts expand, collapse and o
   await more.press('Enter')
   await expect(links.nth(5)).toBeFocused()
   await models.getByRole('link',{name:'Nano Banana 2 Lite',exact:true}).click()
-  await expect(page.getByRole('button',{name:'Model: Nano Banana 2 Lite'})).toBeVisible()
+  await expect(page.getByRole('button',{name:width===360?'Modèle: Nano Banana 2 Lite':'Model: Nano Banana 2 Lite'})).toBeVisible()
 })
 
 test('only the two swap modes appear above the form',async({page})=>{

@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {AudioIcon} from './marks'
 import { useStudioProvider } from '../studio-provider'
 import {useEffect,useRef,useState} from 'react'
@@ -12,7 +13,7 @@ import {MediaPicker,accepted} from './media-picker'
 
 type Props={owner:string|null;storageError:string;mode:AudioMode;takes:Take[];restore?:AudioJob;save:(take:Take)=>void}
 export function AudioTools({mode,takes,restore,save,owner,storageError}:Props){
-  const provider=useStudioProvider('audio')
+  const provider=useStudioProvider('audio',1,{operation:mode})
   const [voice,setVoice]=useState(()=>({...panel('voice'),voice:''}))
   const [reference,setReference]=useState<File>()
   const [voices,setVoices]=useState<File[]>([])
@@ -119,19 +120,19 @@ export function AudioTools({mode,takes,restore,save,owner,storageError}:Props){
     </div>
     <footer>{(error||storageError)&&<p role="alert">{error||storageError}</p>}
       {provider.picker({busy,price:'via fal'})}
-      {provider.preview ? provider.simulate('audio-simulation') : <button type="button" disabled={busy||!job||sfx&&!sound.effects&&!sound.music||mode==='voice'&&!voice.voice} onClick={()=>{
+      {provider.preview ? provider.simulate('audio-simulation',{blocked:busy||!job||sfx&&!sound.effects&&!sound.music||mode==='voice'&&!voice.voice}) : <button type="button" disabled={busy||!job||sfx&&!sound.effects&&!sound.music||mode==='voice'&&!voice.voice} onClick={()=>{
         if(translate&&model==='Seed Audio 1.5'&&!file?.type.startsWith('video/'))return warn('Seed Audio 1.5 requires a video.')
         setSync(false);dialog.current?.showModal()
       }}><AudioIcon name="generate"/>{busy?'Generating…':'Generate'}</button>}
     </footer>
     <dialog ref={dialog} className="sp-review" aria-label="Review audio request">
       <h2>{modeNames[mode]}</h2><p>{engine} · {source?.name}</p><p>{description}</p>
-      {sfx&&<><p>{sound.effects} SFX · {sound.music} music · {mixes[sound.mix][0]}</p>
-        <p>Each variation is billed separately. {sound.mix==='effects'&&'Mirelo returns separate soundtrack variations. '}{!!sound.music&&'Sonilo generates the music. '}The video is uploaded to fal storage.</p></>}
-      {translate&&model==='Seed Audio 1.5'&&<p>Use a 4–360 second MP4 or MOV with English or Chinese speech.</p>}
-      {translate&&file?.type.startsWith('video/')&&<label className="sp-remember">Lip sync · additional paid step<input type="checkbox" checked={sync} onChange={e=>setSync(e.target.checked)}/></label>}
+      {sfx&&<><p>{sound.effects} <Label text="SFX ·"/> {sound.music} <Label text="music ·"/> {mixes[sound.mix][0]}</p>
+        <p><Label text="Each variation is billed separately."/> {sound.mix==='effects'&&'Mirelo returns separate soundtrack variations. '}{!!sound.music&&'Sonilo generates the music. '}<Label text="The video is uploaded to fal storage."/></p></>}
+      {translate&&model==='Seed Audio 1.5'&&<p><Label text="Use a 4–360 second MP4 or MOV with English or Chinese speech."/></p>}
+      {translate&&file?.type.startsWith('video/')&&<label className="sp-remember"><Label text="Lip sync · additional paid step"/><input type="checkbox" checked={sync} onChange={e=>setSync(e.target.checked)}/></label>}
       <p>{lipSync?'Two paid requests to fal for dubbing and lip sync.':'The connected fal account will be billed at the provider’s rate.'}</p>
-      <div><button type="button" onClick={()=>dialog.current?.close()}>Cancel</button>
+      <div><button type="button" onClick={()=>dialog.current?.close()}><Label text="Cancel"/></button>
       <button type="button" onClick={()=>{dialog.current?.close();if(job)void render(job)}}>{lipSync?'Send 2 paid requests':sfx?'Send paid project':'Send paid request'}</button></div>
     </dialog>
   </>

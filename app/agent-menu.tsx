@@ -1,3 +1,4 @@
+import { useCopy } from './i18n'
 import Link from 'next/link'
 import { catalogModels } from '../lib/language-models'
 import { RegieMark } from './agent/regie-mark'
@@ -19,6 +20,7 @@ const shortcuts = [
 })
 
 export function AgentMenu() {
+  const ui=useCopy()
   return <>
     <div className="image-modes agent-mode">
       <Link href="/agent" scroll={false}>
@@ -27,16 +29,16 @@ export function AgentMenu() {
     </div>
     <div className="image-menu-columns">
       <section aria-labelledby="agent-features-title">
-        <h2 id="agent-features-title">Features</h2>
+        <h2 id="agent-features-title">{ui("Features")}</h2>
         <div className="image-features">
           {features.map(([view, label, icon]) => <Link key={view} href={'/agent?view='+view} scroll={false}>
             <span className="agent-glyph" data-feature={view}><VideoIcon name={icon}/></span>
-            {label}
+            {ui(label)}
           </Link>)}
         </div>
       </section>
       <section aria-labelledby="agent-models-title">
-        <h2 id="agent-models-title">Models</h2>
+        <h2 id="agent-models-title">{ui("Models")}</h2>
         <div className="image-features">
           {shortcuts.map(model => <Link key={model.id} href={'/agent?model='+model.id} title={model.name} scroll={false}>
             <span className="agent-glyph"><img src={'/model-creators/'+model.icon} width="19" height="19" alt=""/></span>

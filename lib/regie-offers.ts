@@ -4,25 +4,39 @@ import benchmarks from './aa-benchmarks.json'
 import type { RouteOption } from './regie-routing'
 import type { DatabaseSync } from 'node:sqlite'
 
-export async function regieOffers(store:DatabaseSync,owner:string) {
-  const rows = await loadImageMarket()
+export async function studioOffers(store:DatabaseSync,owner:string,kind:RouteOption['kind']) {
+  const rows = kind==='models'?[]:comparisonRows('api',0,await loadImageMarket()).filter(row=>row.category===kind)
   const accounts = store.prepare('SELECT provider,balance,checked FROM api_providers WHERE owner=? AND stale=0 AND balance>0').all(owner)
   const options:RouteOption[]=[]
+  // A single published Studio reference per variant, independent of BYOK accounts.
+  // This is a comparison unit, never an authorization to charge the account.
+  if(kind==='image') {
+    const checked=Date.now()
+    for(const row of comparisonRows('studio',0).filter(row=>row.category===kind)) {
+      const source=row.suppliers[0]
+      if(source?.cents==null || source.cents<=0 || source.estimated || row.fee==null || !row.variant)continue
+      options.push({provider:'Esquisse',supplier:source.name,kind,checked,expires:checked+86400000,balance:null,
+        model:row.name,id:row.id,unit:row.unit,price:(source.cents+row.fee)/100,
+        quality:parseFloat(row.variant)*(row.variant.endsWith('K')?1024:1)})
+    }
+  }
   for(const account of accounts) {
     const checked=Date.parse(String(account.checked))
     const base={checked,balance:Number(account.balance),expires:checked+86400000}
     if(account.provider==='openrouter') {
+      if(kind!=='models') continue
       for(const model of tokenComparisonRows()) {
         const rate=model.platforms.find(p=>p.name==='OpenRouter')
         if(!rate || rate.rates[0]===null || rate.rates[1]===null) continue
+        const benchmark=benchmarks.models[model.id as keyof typeof benchmarks.models]
         options.push({...base,provider:'OpenRouter',kind:'models',model:model.name,id:model.id,
           unit:'1K in + 1K out · '+rate.checked,price:(rate.rates[0]+rate.rates[1])/1000,
-          quality:benchmarks.models[model.id as keyof typeof benchmarks.models]?.score??null})
+          quality:benchmark?.score??null,agentic:benchmark?.agentic??null})
       }
       continue
     }
     const provider=account.provider==='fal'?'fal':'WaveSpeed'
-    for(const row of comparisonRows('api',0,rows)) {
+    for(const row of rows) {
       const offer=row.offers.find(o=>o.name===provider)
       const speech=row.category==='audio' && row.suppliers[0]?.name===provider
       const cents=speech?row.suppliers[0].cents:offer?.cents

@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useEffect,useRef,useState,type RefObject} from 'react'
 import {FilePreview,VideoIcon} from '../video-media'
 import {sampleLabel,sampleTags,ShotDetails} from '../shot-details'
@@ -47,8 +48,8 @@ export function ClipCard({clip,source,active,s,player,onMeta,use,edit,disabled,a
   },[active,s?.tool])
   const sample=item.engine===sampleLabel
   const prompt=item.recipe?.settings?.prompt||item.description
-  const selectSource=useFrame?<button disabled={disabled} onClick={()=>{if(ref.current)useFrame(ref.current)}}><VideoIcon name="photo"/>Use frame</button>:(!active||s)&&<button disabled={disabled} onClick={active?edit:use}><VideoIcon name="prompt"/>{active?(standalone?'Replace video':'Change tool'):'Use source'}</button>
-  const rerun=<button disabled={disabled} onClick={()=>actions.run('regenerate')}><VideoIcon name="rerun"/>Rerun</button>
+  const selectSource=useFrame?<button disabled={disabled} onClick={()=>{if(ref.current)useFrame(ref.current)}}><VideoIcon name="photo"/><Label text="Use frame"/></button>:(!active||s)&&<button disabled={disabled} onClick={active?edit:use}><VideoIcon name="prompt"/>{active?(standalone?'Replace video':'Change tool'):'Use source'}</button>
+  const rerun=<button disabled={disabled} onClick={()=>actions.run('regenerate')}><VideoIcon name="rerun"/><Label text="Rerun"/></button>
   return <article className={standalone?'vc-review':'ve-review'} data-details={details} data-checked={actions.checked} data-playing={playing}
     style={{[standalone?'--shot-ratio':'--clip-ratio']:meta?.height?meta.width/meta.height:16/9} as React.CSSProperties} aria-label={clip.name}>
     <div className={standalone?'vc-stage ve-player':'ve-player'}>
@@ -74,7 +75,7 @@ export function ClipCard({clip,source,active,s,player,onMeta,use,edit,disabled,a
       {crop&&meta&&<div className="ve-crop" style={{aspectRatio:meta.width+'/'+meta.height,width:'min(100%, '+100*meta.width/meta.height+'cqh)'}}>
         <div style={{width:cropWidth+'%',height:cropHeight+'%',left:(100-cropWidth)*s.x/100+'%',top:(100-cropHeight)*s.y/100+'%'}}/>
       </div>}
-      {failed?<p>Preview unavailable in this browser. Download the file to play it.</p>:
+      {failed?<p><Label text="Preview unavailable in this browser. Download the file to play it."/></p>:
         !standalone&&!playing&&<button className="ve-play" aria-label={'Play clip '+item.name} onClick={()=>void ref.current?.play().catch(()=>fail(true))}>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.7Q5 2 7.5 3.5L20 10.7q2 1.3 0 2.6L7.5 20.5Q5 22 5 19.3Z"/></svg>
         </button>}

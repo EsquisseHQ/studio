@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import { useState } from 'react'
 
 export const periods = { today:'Today', week:'Last 7 days', month:'Last 30 days' } as const
@@ -42,7 +43,7 @@ export function GalleryDateFilter({period,change}: {period?:Period; change:(peri
   }
   return <>
     <div className="filter-surface">
-      <h3>Date</h3>
+      <h3><Label text="Date"/></h3>
       {([undefined,'today','week','month'] as const).map(value => <button key={value ?? 'all'} autoFocus={value === undefined} aria-pressed={!start && value === period}
         onClick={() => { setStart(undefined); change(value) }}>{value ? periods[value] : 'All time'}</button>)}
     </div>

@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {AudioIcon} from './marks'
 import {useEffect,useRef,useState} from 'react'
 import {VideoIcon} from '../video/video-media'
@@ -53,7 +54,7 @@ export function MediaPicker({mode,uploads,file,takes,choose}:{mode:AudioMode;upl
       if(sfx&&innerWidth>760){box.style.top='min(134px,16vh)';box.style.left=Math.min(77,innerWidth-box.offsetWidth-12)+'px'}
     }} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();select(e.dataTransfer.files[0])}}>
       <i className="vc-orb"><AudioIcon name={mode==='voice'?'media':sfx?'clip':'dub'}/></i>
-      <strong>{title}</strong><span>Up to 10 minutes</span>
+      <strong>{title}</strong><span><Label text="Up to 10 minutes"/></span>
     </button>:<div className="hf-preview" title={file.name}>
       {url&&(video?<video muted playsInline src={url} preload="metadata"/>:<audio src={url} controls/>)}
       {video&&<button type="button" aria-label="Preview" onClick={()=>preview.current?.showModal()}><AudioIcon name="play"/></button>}
@@ -66,13 +67,13 @@ export function MediaPicker({mode,uploads,file,takes,choose}:{mode:AudioMode;upl
     <div className="sp-fly hf-assets" ref={panel} popover="auto" role="dialog" aria-label="Select media">
       <nav>{tabs.map(t=><button type="button" key={t} aria-pressed={tab===t} onClick={()=>{setTab(t);toggle(false)}}>{t}</button>)}
         <button type="button" aria-label="Close assets picker" onClick={()=>panel.current?.hidePopover()}><VideoIcon name="close"/></button></nav>
-      <section><header>{tab}<button type="button" aria-expanded={filter} onClick={()=>toggle(!filter)}><AudioIcon name="filter"/>Filter</button>
-        {filter&&<div className="hf-options hf-filter"><small>Sort by</small>{sorting.map(t=><button type="button" key={t} aria-pressed={sort===t} onClick={()=>{setSort(t);toggle(false)}}>{t}{sort===t&&<b>✓</b>}</button>)}</div>}
+      <section><header>{tab}<button type="button" aria-expanded={filter} onClick={()=>toggle(!filter)}><AudioIcon name="filter"/><Label text="Filter"/></button>
+        {filter&&<div className="hf-options hf-filter"><small><Label text="Sort by"/></small>{sorting.map(t=><button type="button" key={t} aria-pressed={sort===t} onClick={()=>{setSort(t);toggle(false)}}>{t}{sort===t&&<b>✓</b>}</button>)}</div>}
       </header>
       <div className="hf-thumbs">
-        {tab==='Uploads'&&<button type="button" onClick={()=>input.current?.click()}><i className="vc-orb"><AudioIcon name="upload"/></i>Upload file</button>}
+        {tab==='Uploads'&&<button type="button" onClick={()=>input.current?.click()}><i className="vc-orb"><AudioIcon name="upload"/></i><Label text="Upload file"/></button>}
         {files.map((f,i)=><Thumbnail file={f} key={i} select={()=>select(f)}/>)}
-        {tab!=='Uploads'&&!files.length&&<p>No {tab==='Liked'?'liked videos':'videos'} yet</p>}
+        {tab!=='Uploads'&&!files.length&&<p><Label text="No"/> {tab==='Liked'?'liked videos':'videos'} <Label text="yet"/></p>}
       </div></section>
     </div>
   </div>

@@ -9,7 +9,6 @@ export type NanoRoute = keyof typeof nanoRoutes
 export function isNanoRoute(value: unknown): value is NanoRoute {
   return typeof value === 'string' && Object.hasOwn(nanoRoutes, value)
 }
-export const nanoFeeCents = 0
 export function nanoPrice(route: NanoRoute, resolution: string) {
   return resolution === '4K' ? nanoRoutes[route].fourKCents : nanoRoutes[route].standardCents
 }

@@ -1,4 +1,6 @@
 'use client'
+import { useCopy } from '../../i18n'
+import { Money, useDisplay } from '../../display-currency'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { authClient } from '../../../lib/auth-client'
 import { money } from '../../../lib/types'
@@ -18,6 +20,8 @@ const endpoint='/api/account/billing'
 const usd=(cents:number)=>money(cents,'USD')
 
 function Amount({cents}:{cents?:number}) {
+  const fx=useDisplay()
+  if(fx.converted&&cents!==undefined)return <strong className="bill-amount">{fx.cents(cents)}</strong>
   if (cents===undefined) return <strong className="bill-amount">—</strong>
   const [whole,fraction]=usd(cents).split('.')
   return <strong className="bill-amount">{whole}<span>.{fraction}</span></strong>
@@ -36,6 +40,7 @@ const frenchFields:Record<keyof Address,string> = {
 export function BillingAddress({address,name,email,enabled,fr=false,onSaved}:{
   address:Address;name:string;email:string;enabled:boolean;fr?:boolean;onSaved?:(value:Address)=>void
 }) {
+  const ui=useCopy()
   const [notice,setNotice]=useState('')
   const [busy,setBusy]=useState(false)
   async function submit(event:FormEvent<HTMLFormElement>) {
@@ -44,22 +49,23 @@ export function BillingAddress({address,name,email,enabled,fr=false,onSaved}:{
     setBusy(true);setNotice('')
     try {
       const value=Object.fromEntries(form.entries()) as Address
-      await save({address:value});onSaved?.(value);setNotice(fr?'Adresse enregistrée.':'Billing address saved.')
+      await save({address:value});onSaved?.(value);setNotice(ui('Billing address saved.','Adresse enregistrée.'))
     }
-    catch {setNotice(fr?'Enregistrement impossible. Réessaie.':'Could not save this address. Try again.')}
+    catch {setNotice(ui('Could not save this address. Try again.','Enregistrement impossible. Réessaie.'))}
     finally {setBusy(false)}
   }
-  return <section><h2>{fr?'Adresse de facturation':'Billing address'}</h2><form className="bill-address" onSubmit={submit} onChange={()=>setNotice('')}>
+  return <section><h2>{ui('Billing address','Adresse de facturation')}</h2><form className="bill-address" onSubmit={submit} onChange={()=>setNotice('')}>
     <fieldset disabled={!enabled || busy}>
-      {(Object.keys(fields) as (keyof typeof fields)[]).map(key=><label key={key}>{fr?frenchFields[key]:fields[key]}
+      {(Object.keys(fields) as (keyof typeof fields)[]).map(key=><label key={key}>{ui(fields[key],frenchFields[key])}
         <input name={key} type={key==='email'?'email':'text'} maxLength={key==='email'?254:200}
           defaultValue={address[key] ?? (key==='name'?name:key==='email'?email:'')}/></label>)}
     </fieldset>
-    <footer><span role="status">{notice}</span><button className="ua-button" disabled={!enabled || busy}>{busy?(fr?'Enregistrement…':'Saving…'):(fr?'Enregistrer':'Save')}</button></footer>
+    <footer><span role="status">{notice}</span><button className="ua-button" disabled={!enabled || busy}>{busy?(ui('Saving…','Enregistrement…')):(ui('Save','Enregistrer'))}</button></footer>
   </form></section>
 }
 
 function Transactions({signedIn,today}:{signedIn:boolean;today:string}) {
+  const ui=useCopy()
   const [period,setPeriod]=useState<Period|null>(null)
   const [type,setType]=useState('')
   const [status,setStatus]=useState('')
@@ -83,28 +89,29 @@ function Transactions({signedIn,today}:{signedIn:boolean;today:string}) {
   },[signedIn,key,query])
   const data=response?.key===key?response:undefined
   const filtered=!!(period || type || status)
-  return <section><div className="bill-toolbar"><h2>Transaction history</h2><div className="ua-actions">
-    {period && <button className="ua-button" onClick={()=>{setPeriod(null);setPage(0)}}>All time</button>}
+  return <section><div className="bill-toolbar"><h2>{ui("Transaction history")}</h2><div className="ua-actions">
+    {period && <button className="ua-button" onClick={()=>{setPeriod(null);setPage(0)}}>{ui("All time")}</button>}
     <DatePicker today={today} period={period ?? {start:today.slice(0,8)+'01',end:today}}
       presetLabel={period?period.start+' – '+period.end:'All time'} apply={p=>{setPeriod(p);setPage(0)}}/>
-    <details className="bill-filter"><summary className="ua-button"><Icon name="filter"/>Filter{(type || status)?' •':''}</summary>
-      <div><label>Type<select value={type} onChange={e=>{setType(e.target.value);setPage(0)}}>
-        <option value="">All types</option><option value="credit">Credit grant</option><option value="usage">Usage</option></select></label>
-      <label>Status<select value={status} onChange={e=>{setStatus(e.target.value);setPage(0)}}>
-        <option value="">All statuses</option>{['Completed','Reserved','Failed'].map(s=><option key={s}>{s}</option>)}</select></label></div>
+    <details className="bill-filter"><summary className="ua-button"><Icon name="filter"/>{ui("Filter")}{(type || status)?' •':''}</summary>
+      <div><label>{ui("Type")}<select value={type} onChange={e=>{setType(e.target.value);setPage(0)}}>
+        <option value="">{ui("All types")}</option><option value="credit">{ui("Credit grant")}</option><option value="usage">{ui("Usage")}</option></select></label>
+      <label>{ui("Status")}<select value={status} onChange={e=>{setStatus(e.target.value);setPage(0)}}>
+        <option value="">{ui("All statuses")}</option>{['Completed','Reserved','Failed'].map(s=><option key={s}>{s}</option>)}</select></label></div>
     </details></div></div>
-    {data?.entries.length ? <div className="bill-table"><table><thead><tr><th>Date (UTC)</th><th>Transaction</th><th>Status</th><th>Amount</th></tr></thead>
-      <tbody>{data.entries.map((entry,i)=><tr key={i}><td>{entry.date===null?'Date unavailable':dateLabel(new Date(entry.date).toISOString())}</td>
-        <td>{entry.type==='credit'?'Credit grant':'API usage'}</td><td>{entry.status}</td><td>{entry.amount>0?'+':''}{usd(entry.amount)}</td></tr>)}</tbody></table>
-      {(page>0 || data.more) && <footer><button disabled={page===0} onClick={()=>setPage(page-1)}>Previous</button><span>Page {page+1}</span><button disabled={!data.more} onClick={()=>setPage(page+1)}>Next</button></footer>}</div> :
+    {data?.entries.length ? <div className="bill-table"><table><thead><tr><th>{ui("Date (UTC)")}</th><th>{ui("Transaction")}</th><th>{ui("Status")}</th><th>{ui("Amount")}</th></tr></thead>
+      <tbody>{data.entries.map((entry,i)=><tr key={i}><td>{entry.date===null?ui("Date unavailable"):dateLabel(new Date(entry.date).toISOString())}</td>
+        <td>{entry.type==='credit'?ui("Credit grant"):'API usage'}</td><td>{entry.status}</td><td>{entry.amount>0?'+':''}<Money cents={entry.amount}/></td></tr>)}</tbody></table>
+      {(page>0 || data.more) && <footer><button disabled={page===0} onClick={()=>setPage(page-1)}>{ui("Previous")}</button><span>{ui("Page")} {page+1}</span><button disabled={!data.more} onClick={()=>setPage(page+1)}>{ui("Next")}</button></footer>}</div> :
       <div className="bill-empty" role="status"><Icon name="docs"/>
-        <strong>{data?.error?'Could not load transactions':signedIn && !data?'Loading transactions…':filtered?'No matching transactions':'No transaction history'}</strong>
-        {!filtered && !data?.error && <p>Your API usage and credit grants appear here.</p>}
-        {data?.error && <button className="ua-button" onClick={()=>setRetry(retry+1)}>Retry</button>}</div>}
+        <strong>{data?.error?ui("Could not load transactions"):signedIn && !data?ui("Loading transactions…"):filtered?ui("No matching transactions"):ui("No transaction history")}</strong>
+        {!filtered && !data?.error && <p>{ui("Your API usage and credit grants appear here.")}</p>}
+        {data?.error && <button className="ua-button" onClick={()=>setRetry(retry+1)}>{ui("Retry")}</button>}</div>}
   </section>
 }
 
 function BillingAccount({user,pending,today}:{user?:{id:string;name:string;email:string};pending:boolean;today:string}) {
+  const ui=useCopy()
   const [summary,setSummary]=useState<BillingSummary>()
   const [revision,setRevision]=useState(0)
   const [error,setError]=useState(false)
@@ -122,20 +129,20 @@ function BillingAccount({user,pending,today}:{user?:{id:string;name:string;email
     return ()=>controller.abort()
   },[owner,revision])
   function showCard() {setModal(owner?'card':'auth')}
-  return <section className="bill"><h1>Billing</h1>
-    <header className="bill-balance"><h2>Balance</h2><Amount cents={summary?.balance}/>
-      <div className="ua-actions ua-funding"><button className="ua-button" onClick={()=>setModal('funds')}><Icon name="wallet"/>Add funds</button>
-      <button className="ua-button" onClick={()=>setModal('auto')}><Icon name="repeat"/>Auto top-up <span>Off</span></button></div>
-      {!pending && !owner && <button className="bill-link" onClick={()=>setModal('auth')}>Sign in to see your balance</button>}
-      {error && <button className="bill-link" onClick={()=>setRevision(revision+1)}>Could not load billing. Retry</button>}</header>
-    <section><h2>Billing overview</h2><div className="bill-cards">
-      <article><Amount cents={summary?0:undefined}/><h3>Current invoice due</h3><p>API usage is prepaid.</p></article>
-      <article><Amount cents={summary?.monthlySpend}/><h3>Monthly spend</h3><p>{dateLabel(today,{month:'long',year:'numeric'})} · UTC</p></article>
-      <article><Amount cents={summary?0:undefined}/><h3>Monthly commitment</h3><p>Pay as you go</p></article></div></section>
-    <section><div className="bill-toolbar"><h2>Payment methods</h2>{!summary?.demoCard && <button className="ua-button" disabled={pending || (!!owner && !summary)} onClick={showCard}>+ Add card</button>}</div>
-      <div className="bill-empty"><Icon name="card"/><strong>{summary?.demoCard?'Test card •••• 4242':owner && !summary?'Payment methods unavailable':'No payment methods'}</strong>
-      <p>{summary?.demoCard?'Demo payment method':'Try adding a test card in the pilot.'}</p>
-      <button className="ua-button" disabled={pending || (!!owner && !summary)} onClick={showCard}>{summary?.demoCard?'Remove test card':'+ Add card'}</button></div></section>
+  return <section className="bill"><h1>{ui("Billing")}</h1>
+    <header className="bill-balance"><h2>{ui("Balance")}</h2><Amount cents={summary?.balance}/>
+      <div className="ua-actions ua-funding"><button className="ua-button" onClick={()=>setModal('funds')}><Icon name="wallet"/>{ui("Add funds")}</button>
+      <button className="ua-button" onClick={()=>setModal('auto')}><Icon name="repeat"/>{ui("Auto top-up")} <span>{ui("Off")}</span></button></div>
+      {!pending && !owner && <button className="bill-link" onClick={()=>setModal('auth')}>{ui("Sign in to see your balance")}</button>}
+      {error && <button className="bill-link" onClick={()=>setRevision(revision+1)}>{ui("Could not load billing. Retry")}</button>}</header>
+    <section><h2>{ui("Billing overview")}</h2><div className="bill-cards">
+      <article><Amount cents={summary?0:undefined}/><h3>{ui("Current invoice due")}</h3><p>{ui("API usage is prepaid.")}</p></article>
+      <article><Amount cents={summary?.monthlySpend}/><h3>{ui("Monthly spend")}</h3><p>{dateLabel(today,{month:'long',year:'numeric'})} {ui("· UTC")}</p></article>
+      <article><Amount cents={summary?0:undefined}/><h3>{ui("Monthly commitment")}</h3><p>{ui("Pay as you go")}</p></article></div></section>
+    <section><div className="bill-toolbar"><h2>{ui("Payment methods")}</h2>{!summary?.demoCard && <button className="ua-button" disabled={pending || (!!owner && !summary)} onClick={showCard}>{ui("+ Add card")}</button>}</div>
+      <div className="bill-empty"><Icon name="card"/><strong>{summary?.demoCard?ui("Test card •••• 4242"):owner && !summary?ui("Payment methods unavailable"):ui("No payment methods")}</strong>
+      <p>{summary?.demoCard?ui("Demo payment method"):ui("Try adding a test card in the pilot.")}</p>
+      <button className="ua-button" disabled={pending || (!!owner && !summary)} onClick={showCard}>{summary?.demoCard?ui("Remove test card"):ui("+ Add card")}</button></div></section>
     <Transactions signedIn={!!owner} today={today}/>
     <BillingAddress key={summary?'loaded':'waiting'} enabled={!!summary} address={summary?.address ?? {}} name={user?.name ?? ''} email={user?.email ?? ''}/>
     {(modal==='auto' || modal==='funds') && <CreditPreview mode={modal} balance={summary?.balance ?? null} close={()=>setModal(null)}/>}
@@ -148,7 +155,7 @@ function BillingAccount({user,pending,today}:{user?:{id:string;name:string;email
 export function TestCardDialog({active,close,saved,fr=false}:{
   active:boolean;close:()=>void;saved:(active:boolean)=>void;fr?:boolean
 }) {
-  const t=(en:string,french:string)=>fr?french:en
+  const t=useCopy()
   const dialog=useRef<HTMLDialogElement>(null)
   const [saving,setSaving]=useState(false)
   const [error,setError]=useState(false)

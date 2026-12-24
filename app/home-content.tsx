@@ -1,5 +1,6 @@
 'use client'
 
+import { useDisplay } from './display-currency'
 import { translator, useLanguage } from './language'
 
 const studios = [
@@ -11,9 +12,9 @@ const studios = [
 export function HomeContent({provider,fee}:{provider:number,fee:number}) {
   const language = useLanguage()
   const t = translator(language)
-  const usd = new Intl.NumberFormat(language,{style:'currency',currency:'USD'})
-  const price = (cents:number)=>usd.format(cents/100)
-  return <main className="home" lang={language}>
+  const fx=useDisplay()
+  const price=fx.cents
+  return <><main className="home" lang={language}>
     <section className="home-hero" aria-labelledby="home-title">
       <div className="hero-copy">
         <h1 id="home-title">{t('Know the price')}<br /><span>{t('before you create.')}</span></h1>
@@ -39,10 +40,16 @@ export function HomeContent({provider,fee}:{provider:number,fee:number}) {
               <div><dt>{t('Simulated studio fee')}</dt><dd>{price(fee)}</dd></div>
               <div className="quote-total"><dt>{t('Estimated total before tax')}</dt><dd>{price(provider + fee)}</dd></div>
             </dl>
-            <div className="quote-foot"><small>{t('Esquisse collects {amount} in this prototype.').replace('{amount}',price(0))}</small><a href="/pricing">{t('Pricing')}</a></div>
+            <div className="quote-foot"><small>{t('Esquisse collects {amount} in this prototype.').replace('{amount}',fx.centsText(0))}</small><a href="/pricing">{t('Pricing')}</a></div>
           </section>}
         </article>
       )}</div>
     </section>
   </main>
+  <footer className="home-footer" lang={language}>
+    <strong><img src="/esquisse-logo.png" alt="" width="24" height="24"/>Esquisse</strong>
+    <a href="/community">{t('Community')}</a>
+    <a href="/more/github">GitHub</a>
+    <a href="/affiliate">{language==='en'?'Affiliate Program':t('Affiliate program')}</a>
+  </footer></>
 }

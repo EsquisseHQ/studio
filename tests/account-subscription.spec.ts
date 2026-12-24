@@ -1,7 +1,7 @@
 import { expect,test } from '@playwright/test'
 
 for(const width of [1440,320]){
-  test('subscription benefits, credits, billing and free plan settings at '+width+'px',async({page},testInfo)=>{
+  test('pay-as-you-go balance, credits and billing at '+width+'px',async({page},testInfo)=>{
     await page.setViewportSize({width,height:960})
     const user={id:'sub-preview',name:'Preview',createdAt:'2026-01-03T00:00:00Z',email:'preview@example.test'}
     const billing={balance:750,monthlySpend:250,demoCard:false,address:{}}
@@ -27,12 +27,12 @@ for(const width of [1440,320]){
     await page.goto('/me/settings?view=subscription')
     const button=(name:string)=>page.getByRole('button',{name,exact:true})
     const fits=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
-    await expect(page.getByText('Free Plan',{exact:true})).toBeVisible()
+    await expect(page.getByText('Pay as you go',{exact:true})).toBeVisible()
     await expect(page.getByText('$7.50',{exact:true})).toBeVisible()
     await expect(page.getByText(width===320?'No top-ups recorded.':'+$10.00',{exact:true})).toBeVisible()
     await expect(page.getByText(width===320?'0 images':'1 image',{exact:true})).toBeVisible()
     await expect(page.getByRole('meter')).toHaveAttribute('aria-valuenow','75')
-    await expect(page.getByRole('link',{name:'View plans'})).toHaveAttribute('href','/upgrade')
+    await expect(page.getByRole('link',{name:'Top-up options'})).toHaveAttribute('href','/top-up')
     await fits()
     await page.screenshot({path:testInfo.outputPath('subscription.png'),fullPage:true})
     await button('Next card').click()
@@ -59,14 +59,15 @@ for(const width of [1440,320]){
     await button('Manage').click()
     await expect(page.getByLabel('City',{exact:true})).toHaveValue('Lyon')
     await button('Show').click()
-    await expect(page.getByText(/no paid subscription to cancel/)).toBeVisible()
+    await expect(page.getByText(/12.5% service fee/)).toBeVisible()
     await fits()
     await button('Hide').click()
     await button('↑ Scroll up').click()
     await page.getByRole('link',{name:'Personal profile'}).click()
-    await page.getByLabel('Application language').selectOption('fr')
-    await page.getByRole('link',{name:'Abonnement',exact:true}).click()
-    await expect(page.getByText('Offre gratuite',{exact:true})).toBeVisible()
+    await page.getByRole('button',{name:/^Application language/}).click()
+    await page.getByRole('menuitemradio',{name:'Français'}).click()
+    await page.getByRole('link',{name:'Solde et facturation',exact:true}).click()
+    await expect(page.getByText('Paiement à l’usage',{exact:true})).toBeVisible()
     await button('Gérer').click()
     await expect(page.getByLabel('Ville',{exact:true})).toHaveValue('Lyon')
     await fits()

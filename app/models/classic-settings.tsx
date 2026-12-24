@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useId } from 'react'
 import { VideoIcon } from '../video/video-media'
@@ -6,13 +7,14 @@ import { VideoIcon } from '../video/video-media'
 export type ClassicOptions = {web:boolean; extractUrls:boolean}
 
 export function ClassicSettings({options, change}:{options:ClassicOptions; change:(options:ClassicOptions)=>void}) {
+  const ui=useCopy()
   const id = useId()
   return <>
-    <button className="pg-settings-trigger" type="button" aria-label="Chat settings" title="Chat settings" popoverTarget={id}>
+    <button className="pg-settings-trigger" type="button" aria-label={ui("Chat settings")} title={ui("Chat settings")} popoverTarget={id}>
       <VideoIcon name="sliders"/>
     </button>
-    <div id={id} role="dialog" aria-label="Chat settings" popover="auto" className="pg-classic-settings">
-      <header><strong>Settings</strong><button type="button" aria-label="Close settings" popoverTarget={id} popoverTargetAction="hide"><VideoIcon name="close"/></button></header>
+    <div id={id} role="dialog" aria-label={ui("Chat settings")} popover="auto" className="pg-classic-settings">
+      <header><strong>{ui("Settings")}</strong><button type="button" aria-label={ui("Close settings")} popoverTarget={id} popoverTargetAction="hide"><VideoIcon name="close"/></button></header>
       {([
         ['web','web','Web search','Search the web for current information.'],
         ['extractUrls','link','URL extraction','Read the contents of links in your message.']

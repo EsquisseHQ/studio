@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useRef,useState} from 'react'
 import {FilePreview,VideoIcon} from '../video-media'
 import {motions} from '../motion/library'
@@ -54,17 +55,17 @@ export function EffectPicker({effect,choose}:{effect:Effect,choose:(name:Effect)
     <button className="fx-feature" aria-label="Preset" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>
       <div className="fx-current">
         <Preview key={effect} name={effect} hero/>
-        <span><small>Effects</small><strong>{effect}</strong></span>
+        <span><small><Label text="Effects"/></small><strong>{effect}</strong></span>
       </div>
       <div className="fx-browse">
         {names.filter(name=>name!==effect).slice(0,4).map(name=><img key={name} alt="" src={media(name).poster}/>)}
-        <span><b>+</b>More presets</span>
+        <span><b>+</b><Label text="More presets"/></span>
       </div>
     </button>
     <dialog ref={dialog} className="fx-modal" aria-label="Effect presets" onClose={reset}
       onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       <div>
-        <header><h2>Effects</h2><button aria-label="Close presets" onClick={()=>dialog.current?.close()}><VideoIcon name="close"/></button></header>
+        <header><h2><Label text="Effects"/></h2><button aria-label="Close presets" onClick={()=>dialog.current?.close()}><VideoIcon name="close"/></button></header>
         <div className="fx-tools">
           {tabs.map(t=><button key={t} aria-pressed={t===category} onClick={()=>filter(t)}>{t}</button>)}
           <input type="search" aria-label="Search presets" placeholder="Search presets" value={query} onChange={e=>search(e.target.value)}/>
@@ -76,8 +77,8 @@ export function EffectPicker({effect,choose}:{effect:Effect,choose:(name:Effect)
             {name===effect&&<i><VideoIcon name="check"/></i>}
           </button>)}
         </div>
-        {!visible.length&&<button className="fx-clear" onClick={reset}>No matches · Clear filters</button>}
-        <p>Sample footage for inspiration. The selected preset guides the motion and lighting of your generation.</p>
+        {!visible.length&&<button className="fx-clear" onClick={reset}><Label text="No matches · Clear filters"/></button>}
+        <p><Label text="Sample footage for inspiration. The selected preset guides the motion and lighting of your generation."/></p>
       </div>
     </dialog>
   </>

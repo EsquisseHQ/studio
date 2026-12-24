@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useState } from 'react'
 import { ChatDialog } from '../models/playground-dialogs'
@@ -35,19 +36,20 @@ export function changeProjectName(previous:string,next?:string) {
 export function ProjectEditor({projects,create,close}:{
   projects:string[]; create:(name:string)=>void; close:()=>void
 }) {
+  const ui=useCopy()
   const [name,setName] = useState('')
   const trimmed = name.trim()
   const duplicate = projects.some(project=>project.toLowerCase()===trimmed.toLowerCase())
-  return <ChatDialog title="New project" close={close}>
+  return <ChatDialog title={ui("New project")} close={close}>
     <form className="regie-tool-editor" onSubmit={event=>{
       event.preventDefault()
       if(trimmed && !duplicate) create(trimmed)
     }}>
-      <label htmlFor="regie-project-name">Project name</label>
-      <input id="regie-project-name" autoFocus className="pg-search" placeholder="Project name" maxLength={80}
+      <label htmlFor="regie-project-name">{ui("Project name")}</label>
+      <input id="regie-project-name" autoFocus className="pg-search" placeholder={ui("Project name")} maxLength={80}
         value={name} onChange={event=>setName(event.target.value)}/>
-      {duplicate && <small role="status">A project with this name already exists.</small>}
-      <button className="pg-solid" disabled={!trimmed || duplicate}>Create project</button>
+      {duplicate && <small role="status">{ui("A project with this name already exists.")}</small>}
+      <button className="pg-solid" disabled={!trimmed || duplicate}>{ui("Create project")}</button>
     </form>
   </ChatDialog>
 }
@@ -55,35 +57,36 @@ export function ProjectEditor({projects,create,close}:{
 export function Projects({projects,create,open}:{
   projects:string[]; create:()=>void; open:(project:string)=>void
 }) {
+  const ui=useCopy()
   const [filter,setFilter] = useState<typeof filters[number]>('All')
   const [query,setQuery] = useState('')
   const search = query.trim().toLowerCase()
   const matches = filter==='Shared' ? [] : projects.filter(name=>name.toLowerCase().includes(search))
   return <div className="regie-projects">
-    <header className="rp-header"><h1>Projects</h1>
-      <button className="rp-new" onClick={create}><VideoIcon name="plus"/>New project</button>
+    <header className="rp-header"><h1>{ui("Projects")}</h1>
+      <button className="rp-new" onClick={create}><VideoIcon name="plus"/>{ui("New project")}</button>
     </header>
     <div className="rp-toolbar">
-      <div className="rp-filters" role="group" aria-label="Project visibility">
+      <div className="rp-filters" role="group" aria-label={ui("Project visibility")}>
         {filters.map(item=><button key={item} aria-pressed={item===filter} onClick={()=>setFilter(item)}>
           <VideoIcon name={icons[item]}/>{item}
         </button>)}
       </div>
-      <label className="rp-search"><input type="search" aria-label="Search projects" placeholder="Search"
+      <label className="rp-search"><input type="search" aria-label={ui("Search projects")} placeholder={ui("Search")}
         value={query} onChange={event=>setQuery(event.target.value)}/></label>
     </div>
     <div className="rp-grid">
       {filter!=='Shared' && !search && <button className="rp-card rp-create" onClick={create}>
         <span className="rp-cover"><span className="rp-folder"><VideoIcon name="folderPlus"/></span></span>
-        <span className="rp-caption"><strong>Create new project</strong></span>
+        <span className="rp-caption"><strong>{ui("Create new project")}</strong></span>
       </button>}
       {matches.map(name=><button key={name} className="rp-card" onClick={()=>open(name)}>
         <span className="rp-cover rp-mosaic" aria-hidden="true"><i/><i/><i/></span>
-        <span className="rp-caption"><strong>{name}</strong><small><VideoIcon name="lock"/>Private</small></span>
+        <span className="rp-caption"><strong>{name}</strong><small><VideoIcon name="lock"/>{ui("Private")}</small></span>
       </button>)}
     </div>
     {!matches.length && (search || filter==='Shared') && <p className="rp-empty" role="status">
-      {search?'No matching projects':'No shared projects'}
+      {search?ui("No matching projects"):ui("No shared projects")}
     </p>}
   </div>
 }

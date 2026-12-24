@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState } from 'react'
 import { elementKinds, maxReferences, type ElementKind, type Receipt, type ReferenceInfo } from '../../lib/types'
@@ -14,6 +15,7 @@ type Props = {
 }
 
 export function ReferencePicker({userId, images, selected, history, disabled, select, refresh, preparing}: Props) {
+  const ui=useCopy()
   const [tab, setTab] = useState<Tab>()
   const [recent, setRecent] = useState(true)
   const [category, setCategory] = useState<ElementKind | 'All'>('All')
@@ -111,52 +113,52 @@ export function ReferencePicker({userId, images, selected, history, disabled, se
   const sources = images.filter(item => item.origin !== 'element')
   return <div className="reference-controls" ref={root}>
     {(['Imports', 'Elements'] as const).map((target, i) =>
-      <button key={target} type="button" disabled={disabled || working} title={i ? 'Elements' : 'References'}
-        aria-label={i ? 'Elements' : 'References'} aria-expanded={tab === target} aria-controls="reference-picker"
+      <button key={target} type="button" disabled={disabled || working} title={i ? ui("Elements") : ui("References")}
+        aria-label={i ? ui("Elements") : ui("References")} aria-expanded={tab === target} aria-controls="reference-picker"
         onClick={e => open(target, e.currentTarget)}>{i ? '@' : '+'}</button>)}
-    {tab && !disabled && <section id="reference-picker" className="reference-panel" aria-label="Reference library"
+    {tab && !disabled && <section id="reference-picker" className="reference-panel" aria-label={ui("Reference library")}
       onKeyDown={e => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') e.preventDefault() }}>
       <header>
         {(['Imports','Elements','Generations','Favorites'] as Tab[]).map(t => <button type="button" key={t} aria-pressed={tab === t}
           onClick={() => { setTab(t); setCreating(false); setError('') }}>{t}</button>)}
-        <button type="button" aria-label="Close reference library" onClick={() => { setTab(undefined); opener.current?.focus() }}>×</button>
+        <button type="button" aria-label={ui("Close reference library")} onClick={() => { setTab(undefined); opener.current?.focus() }}>×</button>
       </header>
       <div className="reference-inner">
         <div className="reference-subnav">{tab === 'Imports' ? <>{['Recent','All'].map((label,i) =>
           <button key={label} type="button" aria-pressed={recent === !i} onClick={() => setRecent(!i)}>{label}</button>)}</>
-          : <strong>{tab === 'Elements' ? 'My elements' : tab === 'Favorites' ? 'My favorites' : 'My renders'}</strong>}</div>
+          : <strong>{tab === 'Elements' ? ui("My elements") : tab === 'Favorites' ? ui("My favorites") : ui("My renders")}</strong>}</div>
         <div className="reference-content">
           {tab === 'Elements' && !creating && <div className="element-categories">{(['All',...elementKinds] as const).map(k =>
             <button key={k} type="button" aria-pressed={category === k} onClick={() => setCategory(k)}><ReferenceIcon name={k} />{k === 'All' ? k : k + 's'}</button>)}</div>}
           {creating ? <div className="element-editor">
-            <label>Name<input maxLength={100} value={name} onChange={e => setName(e.target.value)} autoFocus /></label>
-            <label>Category<select value={kind} onChange={e => setKind(e.target.value as ElementKind)}>{elementKinds.map(k => <option key={k}>{k}</option>)}</select></label>
-            <label>Reference image<select value={source} onChange={e => setSource(e.target.value)}><option value="">Choose an image</option>
+            <label>{ui("Name")}<input maxLength={100} value={name} onChange={e => setName(e.target.value)} autoFocus /></label>
+            <label>{ui("Category")}<select value={kind} onChange={e => setKind(e.target.value as ElementKind)}>{elementKinds.map(k => <option key={k}>{k}</option>)}</select></label>
+            <label>{ui("Reference image")}<select value={source} onChange={e => setSource(e.target.value)}><option value="">{ui("Choose an image")}</option>
               {sources.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-            <button type="button" disabled={working} onClick={() => elementFile.current?.click()}>Upload image</button>
-            <button type="button" onClick={() => setCreating(false)}>Cancel</button>
-            <button className="save-element" type="button" disabled={working || !source || !name.trim()} onClick={() => void perform(saveElement)}>Save element</button>
+            <button type="button" disabled={working} onClick={() => elementFile.current?.click()}>{ui("Upload image")}</button>
+            <button type="button" onClick={() => setCreating(false)}>{ui("Cancel")}</button>
+            <button className="save-element" type="button" disabled={working || !source || !name.trim()} onClick={() => void perform(saveElement)}>{ui("Save element")}</button>
           </div> : <div className="reference-grid">
             {(tab === 'Imports' || tab === 'Elements') && <button type="button" className="reference-add" disabled={working} onClick={() => {
               if (tab === 'Imports') upload.current?.click()
               else { setSource(selected.find(ref => sources.some(s => s.id === ref.id))?.id ?? ''); setName(''); setKind(category === 'All' ? 'Character' : category); setCreating(true) }
-            }}><span aria-hidden="true">{tab === 'Imports' ? '↑' : '+'}</span>{tab === 'Imports' ? 'Upload media' : 'New element'}</button>}
+            }}><span aria-hidden="true">{tab === 'Imports' ? '↑' : '+'}</span>{tab === 'Imports' ? ui("Upload media") : ui("New element")}</button>}
             {cards.map(card => <div className="reference-card" key={card.id}>
               <button type="button" className="reference-select" disabled={working} aria-pressed={selected.some(ref => ref.id === card.id)}
                 onClick={() => void perform(() => useCard(card, 'select'))}><img src={card.src} alt="" loading="lazy"/><small>{card.name}</small></button>
               <button type="button" className="reference-heart" disabled={working} aria-pressed={!!card.image?.favorite}
-                aria-label={'Favorite ' + card.name} title={card.image?.favorite ? 'Remove from Favorites' : 'Add to Favorites'}
+                aria-label={'Favorite ' + card.name} title={card.image?.favorite ? ui("Remove from Favorites") : ui("Add to Favorites")}
                 onClick={() => void perform(() => useCard(card, 'favorite'))}><ReferenceIcon name="Heart" filled={card.image?.favorite} /></button>
             </div>)}
-            {!cards.length && <p>{tab === 'Favorites' ? 'Use the heart on an image to save it here.' : tab === 'Imports' ? 'Import an image to use it as a reference.' :
-              tab === 'Elements' ? 'Save a character, location or prop to reuse it in your images.' : 'Your generated images will appear here.'}</p>}
+            {!cards.length && <p>{tab === 'Favorites' ? ui("Use the heart on an image to save it here.") : tab === 'Imports' ? ui("Import an image to use it as a reference.") :
+              tab === 'Elements' ? ui("Save a character, location or prop to reuse it in your images.") : ui("Your generated images will appear here.")}</p>}
           </div>}
         </div>
         {error && <p role="alert" className="reference-message">{error}</p>}
-        {working && <p role="status" className="reference-message">Preparing image…</p>}
+        {working && <p role="status" className="reference-message">{ui("Preparing image…")}</p>}
       </div>
     </section>}
-    <input type="file" hidden multiple accept="image/png,image/jpeg,image/webp" ref={upload} aria-label="Import reference images" onChange={e => pickFiles(e.currentTarget)} />
-    <input type="file" hidden accept="image/png,image/jpeg,image/webp" ref={elementFile} aria-label="Upload element image" onChange={e => pickFiles(e.currentTarget,true)} />
+    <input type="file" hidden multiple accept="image/png,image/jpeg,image/webp" ref={upload} aria-label={ui("Import reference images")} onChange={e => pickFiles(e.currentTarget)} />
+    <input type="file" hidden accept="image/png,image/jpeg,image/webp" ref={elementFile} aria-label={ui("Upload element image")} onChange={e => pickFiles(e.currentTarget,true)} />
   </div>
 }

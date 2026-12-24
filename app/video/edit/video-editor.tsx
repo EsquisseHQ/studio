@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../../i18n'
 
 import Link from 'next/link'
 import { useStudioProvider } from '../../studio-provider'
@@ -26,11 +27,12 @@ const samples:Clip[]=sampleShots.map(shot=>({
 
 type Standalone='upscale'|'effects'
 export function VideoEditor({standalone}:{standalone?:Standalone}){
+  const ui=useCopy()
   useAppearance()
   const session=authClient.useSession()
   const query=useSearchParams()
   if(session.isPending)return <main aria-busy="true"/>
-  if(session.error&&session.error.status!==503)return <main role="alert">Could not load your session.</main>
+  if(session.error&&session.error.status!==503)return <main role="alert">{ui("Could not load your session.")}</main>
   const owner=session.data?.user.id??null
   const tool=query.get('tool')
   const initial=tool&&Object.hasOwn(toolNames,tool)?tool as Tool:undefined
@@ -38,10 +40,11 @@ export function VideoEditor({standalone}:{standalone?:Standalone}){
 }
 
 function Workspace({owner,initial,standalone}:{owner:string|null,initial?:Tool,standalone?:Standalone}){
-  const provider=useStudioProvider('video')
+  const ui=useCopy()
   const scope=(standalone??'edit')+'.'
   const router=useRouter()
   const [tool,setTool]=useState(initial)
+  const provider=useStudioProvider('video',1,{operation:tool??'edit'})
   const [,rememberTool]=useVideoState<Tool|undefined>(scope+'tool',initial)
   const [savedDrafts]=useVideoState(scope+'drafts',()=>new Map<Tool,{s:Settings,images:File[]}>())
   const [s,update]=useState(()=>initial&&savedDrafts.get(initial)?.s||panel(initial??'edit'))
@@ -349,7 +352,7 @@ function Workspace({owner,initial,standalone}:{owner:string|null,initial?:Tool,s
     finally{lock(false);work.current=null}
   }
 
-  return <main className={standalone?'ve ve-single ve-'+standalone:'ve'} aria-label={standalone==='effects'?'Video Effects':standalone?'Video Upscale':'Edit Video'} data-drag={drag}
+  return <main className={standalone?'ve ve-single ve-'+standalone:'ve'} aria-label={standalone==='effects'?ui("Video Effects"):standalone?ui("Video Upscale"):ui("Edit Video")} data-drag={drag}
     onDragOver={e=>{e.preventDefault();if(!picker&&!busy)dragging(true)}}
     onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))dragging(false)}}
     onDrop={e=>{
@@ -371,53 +374,53 @@ function Workspace({owner,initial,standalone}:{owner:string|null,initial?:Tool,s
         </div>
         <footer>
           {error&&<p role="alert">{error}</p>}
-          {busy?<><progress aria-label="Rendering video"/><span role="status">{cloud?'Waiting for fal…':'Rendering locally…'}</span>
-            {!cloud&&<button onClick={()=>work.current?.abort()}>Cancel export</button>}</>:
+          {busy?<><progress aria-label={ui("Rendering video")}/><span role="status">{cloud?ui("Waiting for fal…"):ui("Rendering locally…")}</span>
+            {!cloud&&<button onClick={()=>work.current?.abort()}>{ui("Cancel export")}</button>}</>:
             <>{cloud&&provider.picker({price:'via fal'})}
-            {cloud&&provider.preview ? provider.simulate('ve-render') : <>
-              <small>{modelName(s)} · {cloud?'fal · Paid generation':'Local'}</small>
-              <button className="ve-render" onClick={()=>void render()}>{cloud?'Generate':'Export '+format}</button>
+            {cloud&&provider.preview ? provider.simulate('ve-render',{blocked:!selected}) : <>
+              <small>{modelName(s)} · {cloud?'fal · Paid generation':ui("Local")}</small>
+              <button className="ve-render" onClick={()=>void render()}>{cloud?ui("Generate"):'Export '+format}</button>
             </>}</>}
         </footer></>}
     </aside>
-    <section className="ve-work" aria-label="Video history">
+    <section className="ve-work" aria-label={ui("Video history")}>
       <header className="ve-bar">
         <GenerationsButton selected={!help} show={showFeed}/>
-        <button aria-pressed={help} onClick={()=>{player.current?.pause();setHelp(true)}}><VideoIcon name="book"/>How it works</button>
+        <button aria-pressed={help} onClick={()=>{player.current?.pause();setHelp(true)}}><VideoIcon name="book"/>{ui("How it works")}</button>
         {saved==='Settings restored'?<span role="status">{saved}</span>:saved&&<a href="/assets?section=enhanced" role="status">{saved}</a>}
-        {!standalone&&<button className="ve-upload" disabled={busy} onClick={()=>pick('video')}><VideoIcon name="upload"/>Upload</button>}
+        {!standalone&&<button className="ve-upload" disabled={busy} onClick={()=>pick('video')}><VideoIcon name="upload"/>{ui("Upload")}</button>}
         {!help&&gallery.controls}
       </header>
       {!help&&gallery.selection}
       {help?<div className="ve-guide">
         {standalone==='effects'?<>
-          <h2>Create a video effect</h2>
-          <p>Choose More presets to browse camera moves, motion and lighting. The clips show sample footage. Each preset adds instructions to your prompt.</p>
-          <p>Choose a character image or pause a video in My generations and select Use frame. Add a location and up to three products if you want to include them.</p>
-          <p>Choose your framing, duration, quality and sound. Review the preset and reference order before sending a paid request to fal. Rerun restores saved inputs for review.</p>
-          <p>For local color effects, choose FFmpeg and select a video instead.</p>
-          <button disabled={busy} onClick={()=>{showFeed();pick(effects?'Character':'video')}}>{effects?'Choose character':'Choose video'}<VideoIcon name="arrow"/></button>
+          <h2>{ui("Create a video effect")}</h2>
+          <p>{ui("Choose More presets to browse camera moves, motion and lighting. The clips show sample footage. Each preset adds instructions to your prompt.")}</p>
+          <p>{ui("Choose a character image or pause a video in My generations and select Use frame. Add a location and up to three products if you want to include them.")}</p>
+          <p>{ui("Choose your framing, duration, quality and sound. Review the preset and reference order before sending a paid request to fal. Rerun restores saved inputs for review.")}</p>
+          <p>{ui("For local color effects, choose FFmpeg and select a video instead.")}</p>
+          <button disabled={busy} onClick={()=>{showFeed();pick(effects?'Character':'video')}}>{effects?ui("Choose character"):ui("Choose video")}<VideoIcon name="arrow"/></button>
         </>:standalone?<>
-          <h2>Upscale a video</h2>
-          <p>Drop a video here, choose one from Assets or select Use source in My generations. Your original stays in the library.</p>
-          <p>Choose a resolution higher than the source. FLUX.3 accepts MP4 clips up to 20 seconds. Choose Precise for faithful detail or Creative to add texture. The prompt is optional.</p>
-          <p>Review the request before sending a clip to fal for paid processing. For a local MP4 export, choose FFmpeg. Use Before on a result to compare it with the original.</p>
-          <button disabled={busy} onClick={()=>{showFeed();pick('video')}}>Choose video<VideoIcon name="arrow"/></button>
+          <h2>{ui("Upscale a video")}</h2>
+          <p>{ui("Drop a video here, choose one from Assets or select Use source in My generations. Your original stays in the library.")}</p>
+          <p>{ui("Choose a resolution higher than the source. FLUX.3 accepts MP4 clips up to 20 seconds. Choose Precise for faithful detail or Creative to add texture. The prompt is optional.")}</p>
+          <p>{ui("Review the request before sending a clip to fal for paid processing. For a local MP4 export, choose FFmpeg. Use Before on a result to compare it with the original.")}</p>
+          <button disabled={busy} onClick={()=>{showFeed();pick('video')}}>{ui("Choose video")}<VideoIcon name="arrow"/></button>
         </>:<>
-        <h2>Choose a clip and an editing tool</h2>
-        <p>Drop a video anywhere, pick one from Assets with Upload, or start with a sample. Use the clip controls to play and scrub. Select Use source to work on another clip.</p>
-        <p>Local exports run on the Studio computer. Preview color and framing in the player, then export to see the final processing. Originals stay available. Select a result to edit it again.</p>
-        <p>Use the menu on a clip to translate dialogue, change the voice, adjust lighting or recolor the scene. Rerun restores saved inputs for review. Reuse starts from the result.</p>
-        <p>AI models require a connected fal pilot account. Review each paid request before sending footage.</p>
+        <h2>{ui("Choose a clip and an editing tool")}</h2>
+        <p>{ui("Drop a video anywhere, pick one from Assets with Upload, or start with a sample. Use the clip controls to play and scrub. Select Use source to work on another clip.")}</p>
+        <p>{ui("Local exports run on the Studio computer. Preview color and framing in the player, then export to see the final processing. Originals stay available. Select a result to edit it again.")}</p>
+        <p>{ui("Use the menu on a clip to translate dialogue, change the voice, adjust lighting or recolor the scene. Rerun restores saved inputs for review. Reuse starts from the result.")}</p>
+        <p>{ui("AI models require a connected fal pilot account. Review each paid request before sending footage.")}</p>
         {tools.map(([id,text])=><button key={id} disabled={busy} onClick={()=>open(id)}><strong>{toolNames[id]}</strong>{text}<VideoIcon name="arrow"/></button>)}
         </>}
       </div>:<div className={standalone?'vc-feed':'ve-feed'} ref={feed} data-layout={gallery.layout} style={standalone?shotSizes(gallery.size):gallery.style}>
         <div className={standalone?'vc-feed-cards':'ve-feed-cards'}>
-        {!gallery.visible.length&&<div className="ve-empty">No matching videos<button onClick={gallery.clear}>Clear filters</button><Link href="/assets?section=trash">Open trash</Link></div>}
+        {!gallery.visible.length&&<div className="ve-empty">{ui("No matching videos")}<button onClick={gallery.clear}>{ui("Clear filters")}</button><Link href="/assets?section=trash">{ui("Open trash")}</Link></div>}
         {gallery.visible.slice(0,pageSize).map(clip=><ClipCard standalone={standalone} useFrame={effects?useFrame:undefined} key={clip.id} clip={clip} actions={gallery.actions(clip)} active={tool?selected&&clip.id===current.id:clip.id===gallery.visible[0]?.id} disabled={busy}
           source={gallery.available.find(c=>c.id===clip.source)} player={player} s={clip.id===current.id&&tool&&selected?s:undefined}
           onMeta={info=>setMeta(old=>({...old,[clip.id]:info}))} use={()=>useClip(clip.id)} edit={()=>standalone?pick('video'):open()}/>)}
-        {gallery.visible.length>pageSize&&<button onClick={()=>setPageSize(n=>n+6)}>Load more</button>}
+        {gallery.visible.length>pageSize&&<button onClick={()=>setPageSize(n=>n+6)}>{ui("Load more")}</button>}
         </div>
       </div>}
     </section>
@@ -447,13 +450,13 @@ function Workspace({owner,initial,standalone}:{owner:string|null,initial?:Tool,s
           warn('');save('')
         }
       }}/>}
-    <dialog ref={dialog} className="ve-confirm" aria-label="Review generation">
-      <h2>{modelName(s)} · fal</h2><p>{effects?effect:current.name} · {tool&&toolNames[tool]}</p>
+    <dialog ref={dialog} className="ve-confirm" aria-label={ui("Review generation")}>
+      <h2>{modelName(s)} {ui("· fal")}</h2><p>{effects?effect:current.name} · {tool&&toolNames[tool]}</p>
       <p>{describe({...s,prompt})}{seed&&' · Audio '+(s.sound?'on':'off')}{effects&&' · '+s.ratio+' · '+s.extra+'s'}</p>
-      {s.engine==='byte'&&s.tier==='Pro'&&<p>Pro uses the premium processing tier. Review the provider price before confirming.</p>}
-      <p>Send {s.engine==='voice'?'only this clip’s audio track':effects?'the selected images':'this video'}{seed?' with your prompt and '+refs.length+' references':''} to fal? The connected account will be billed at the provider’s rate. The exact cost is unavailable.</p>
-      <p>Keep this page open until delivery. If interrupted, check fal history before trying again.</p>
-      <div><button onClick={()=>dialog.current?.close()}>Cancel</button><button className="ve-render" onClick={()=>{dialog.current?.close();void render(true)}}>Send paid request</button></div>
+      {s.engine==='byte'&&s.tier==='Pro'&&<p>{ui("Pro uses the premium processing tier. Review the provider price before confirming.")}</p>}
+      <p>{ui("Send")} {s.engine==='voice'?'only this clip’s audio track':effects?'the selected images':'this video'}{seed?' with your prompt and '+refs.length+' references':''} {ui("to fal? The connected account will be billed at the provider’s rate. The exact cost is unavailable.")}</p>
+      <p>{ui("Keep this page open until delivery. If interrupted, check fal history before trying again.")}</p>
+      <div><button onClick={()=>dialog.current?.close()}>{ui("Cancel")}</button><button className="ve-render" onClick={()=>{dialog.current?.close();void render(true)}}>{ui("Send paid request")}</button></div>
     </dialog>
   </main>
 }

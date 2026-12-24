@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { requireAccount } from '../../../../lib/account-request'
-import { apiBalance } from '../../../../lib/api-store'
+import { apiBalance, balanceProgress } from '../../../../lib/api-store'
 import { apiError, json, readJson } from '../../../../lib/api-http'
 import { db } from '../../../../lib/server'
 
@@ -15,6 +15,7 @@ export async function GET(request:Request) {
     const owner=await requireAccount(request)
     const sql=db()
     const query=new URL(request.url).searchParams
+    if (query.get('part')==='balance') return json(balanceProgress(sql,owner))
     if (query.get('part')==='total-spent') {
       const total=sql.prepare(`SELECT COALESCE(SUM(json_extract(j.receipt,'$.chargedCents')),0) AS cents
         FROM api_requests r JOIN jobs j ON j.id=r.quote_id WHERE r.owner=?`).get(owner)

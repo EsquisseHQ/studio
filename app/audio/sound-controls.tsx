@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useRef} from 'react'
 import {useRouter} from 'next/navigation'
 import {modelIds,speechModels} from '../../lib/speech-catalog'
@@ -22,7 +23,7 @@ export function SoundControls({sound,change}:{sound:SoundDraft;change:(s:SoundDr
   const router=useRouter()
   const panel=useRef<HTMLDivElement>(null)
   return <>
-    <label className="sp-text hf-prompt"><span>Prompt<small>Optional</small></span>
+    <label className="sp-text hf-prompt"><span><Label text="Prompt"/><small><Label text="Optional"/></small></span>
       <textarea aria-label="Prompt" maxLength={2000} value={sound.text} onChange={e=>change({...sound,text:e.target.value})}
         placeholder={'Name the sounds to focus on, e.g. “footsteps on gravel, wind in the trees”'}/></label>
     <div className="hf-pair">
@@ -47,7 +48,7 @@ export function SoundControls({sound,change}:{sound:SoundDraft;change:(s:SoundDr
         }
       }}><small>Speech &amp; SFX</small><strong>{mixes[sound.mix][2]}</strong><VideoIcon name="arrow"/></button>
       <div className="sp-fly hf-options hf-trackmenu" ref={panel} popover="auto" role="menu" aria-label="Speech & SFX">
-        <small>Create sound</small>
+        <small><Label text="Create sound"/></small>
         {(Object.keys(mixes) as Mix[]).map(key=><button type="button" role="menuitemradio" key={key} aria-checked={sound.mix===key} onClick={()=>{change({...sound,mix:key});panel.current?.hidePopover()}}>
           <span>{mixes[key][0]}<small>{mixes[key][1]}</small></span>{sound.mix===key&&<b>✓</b>}
         </button>)}

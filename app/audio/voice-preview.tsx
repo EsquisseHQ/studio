@@ -1,8 +1,10 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState } from 'react'
 
 export function SpeechPreview() {
+  const ui=useCopy()
   const [text, setText] = useState('')
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [voiceId, setVoiceId] = useState('')
@@ -32,18 +34,19 @@ export function SpeechPreview() {
     window.speechSynthesis.speak(speech)
   }
   return <section className="screen audio-preview">
-    <label>Script<textarea rows={4} value={text} onChange={e => setText(e.target.value)} placeholder="Write something to hear it aloud…" /></label>
-    <label>Device voice<select disabled={!voice} value={voice?.voiceURI || ''} onChange={e => setVoiceId(e.target.value)}>
-      {!voice && <option value="">No device voice available</option>}
+    <label>{ui("Script")}<textarea rows={4} value={text} onChange={e => setText(e.target.value)} placeholder={ui("Write something to hear it aloud…")} /></label>
+    <label>{ui("Device voice")}<select disabled={!voice} value={voice?.voiceURI || ''} onChange={e => setVoiceId(e.target.value)}>
+      {!voice && <option value="">{ui("No device voice available")}</option>}
       {voices.map(item => <option value={item.voiceURI} key={item.voiceURI}>{item.name} · {item.lang}</option>)}
     </select></label>
-    {speaking ? <button className="primary-light" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false) }}>Stop playback</button> :
-      <button className="primary-light" disabled={!voice || !text.trim()} onClick={play}>Read aloud</button>}
+    {speaking ? <button className="primary-light" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false) }}>{ui("Stop playback")}</button> :
+      <button className="primary-light" disabled={!voice || !text.trim()} onClick={play}>{ui("Read aloud")}</button>}
     {message && <p role="status">{message}</p>}
   </section>
 }
 
 export function VoicePreview() {
+  const ui=useCopy()
   const [url, setUrl] = useState('')
   const [rate, setRate] = useState(1)
   const [error, setError] = useState(false)
@@ -57,12 +60,12 @@ export function VoicePreview() {
     player.playbackRate = rate
   }, [rate, url])
   return <section className="screen audio-preview">
-    <label>Voice recording<input type="file" accept="audio/*" onChange={e => {
+    <label>{ui("Voice recording")}<input type="file" accept="audio/*" onChange={e => {
       const file = e.target.files?.[0]
       if (file) { setError(false); setUrl(URL.createObjectURL(file)) }
     }} /></label>
-    <label>Pitch and speed · {rate.toFixed(2)}×<input type="range" min=".5" max="2" step=".05" value={rate} onChange={e => setRate(Number(e.target.value))} /></label>
+    <label>{ui("Pitch and speed ·")} {rate.toFixed(2)}×<input type="range" min=".5" max="2" step=".05" value={rate} onChange={e => setRate(Number(e.target.value))} /></label>
     {url && <audio ref={audio} src={url} controls onError={() => setError(true)} />}
-    {error && <p role="alert">This recording could not be played. Try a WAV or MP3 file.</p>}
+    {error && <p role="alert">{ui("This recording could not be played. Try a WAV or MP3 file.")}</p>}
   </section>
 }

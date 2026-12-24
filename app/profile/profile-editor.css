@@ -39,11 +39,6 @@
 .pe-bio {position:relative}
 .pe-bio textarea {display:block;height:144px;resize:none;padding-bottom:30px}
 .pe-bio small {position:absolute;bottom:9px;right:12px;pointer-events:none}
-.pe-socials label {display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--pe-field);border-radius:10px;color:var(--muted)}
-.pe-socials label + label {margin-top:8px}
-.pe-socials input:not([type=checkbox],[type=file]) {background:transparent;padding-inline:0}
-.pe-socials label:focus-within {outline:2px solid var(--brand-hover)}
-.pe-socials svg {flex:none}
 .pe-extra label {justify-content:space-between;min-height:36px;color:var(--text)}
 .pe-extra small {color:var(--muted);font-size:12px}
 .pe-socials input:focus-visible {outline:none}
@@ -53,3 +48,29 @@
 .profile-editor footer [role=alert] {margin-right:auto;font-size:12px;color:var(--lavender)}
 .cp-headline {margin-top:8px;font-size:14px;overflow-wrap:anywhere}
 @media(max-height:600px){.profile-editor {max-height:calc(100dvh - 16px)}}
+.profile-editor.pe-links-only {width:min(505px,calc(100vw - 24px));border-radius:20px;background:var(--panel)}
+.pe-links-only header {padding:17px 20px 4px;border:0;background:radial-gradient(ellipse at 10% 0%,#a757ff20,transparent 70%)}
+.pe-links-only header h2 {font-size:21px;letter-spacing:-.04em}
+.pe-links-only .pe-body {padding:6px 20px 16px;gap:12px}
+.pe-socials legend,.pe-note {font-size:13px;font-weight:450;color:var(--muted)}
+.pe-socials legend {margin-bottom:18px}
+.pe-social-row+.pe-social-row {margin-top:7px}
+.pe-social-field {display:flex;align-items:center;padding:0 6px 0 12px;border:1px solid var(--edge);background:var(--control);border-radius:11px}
+.pe-social-field label {flex:none;display:flex;align-items:center;gap:10px;width:114px;border-right:1px solid var(--edge)}
+.pe-social-field label svg {width:18px;height:18px;color:var(--lavender)}
+.pe-social-field:focus-within {border-color:var(--brand-hover);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-violet) 12%,transparent)}
+.pe-social-field input:not([type=checkbox],[type=file]) {background:transparent;height:44px;font-size:13px;padding:8px 10px}
+.pe-social-field input:focus-visible {outline:none}
+.pe-social-field :is(a,button) {flex:none;display:grid;place-items:center;width:28px;height:30px;border-radius:7px;font-size:17px;color:var(--muted)}
+.pe-social-field :is(a,button):hover {color:var(--text);background:var(--edge);text-decoration:none}
+.pe-social-field[data-invalid=true] {border-color:#ea8296}
+.pe-social-row small {color:#ffa5b4;display:block;margin:4px 8px}
+.pe-note {font-size:12px}
+.profile-editor footer {padding:12px 16px}
+.profile-editor footer .pe-save {background:var(--lavender);color:var(--brand-ink);padding-inline:20px}
+@media(max-width:450px){
+  .pe-links-only .pe-body {padding-inline:12px}
+  .pe-social-field {flex-wrap:wrap;padding:9px 5px 0 10px}
+  .pe-social-field label {width:100%;border:0;gap:6px}
+  .pe-social-field input:not([type=checkbox],[type=file]) {flex:1 1 0;padding:0 3px;min-height:34px;height:34px}
+}

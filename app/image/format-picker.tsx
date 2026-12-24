@@ -1,5 +1,6 @@
 'use client'
 
+import { useCopy } from '../i18n'
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { formatSize, formats, type Format, type ImageModelId } from '../../lib/image-formats'
 import { isNanoRoute } from '../../lib/nano-routes'
@@ -62,6 +63,7 @@ export function SettingPicker<T extends string>({label, options, value, onChange
   label: SettingLabel; options: readonly T[]; value: T; onChange: (value: T) => void; disabled: boolean
   display?: (value: T) => string; icon?: (value: T) => ReactNode; detail?: (value: T) => string | undefined
 }) {
+  const ui=useCopy()
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -95,21 +97,21 @@ export function SettingPicker<T extends string>({label, options, value, onChange
     if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
   }}>
     <button ref={trigger} type="button" className="model-trigger format-trigger" disabled={disabled}
-      aria-label={label + ': ' + (display?.(value) ?? value)} title={label} aria-haspopup="menu" aria-expanded={open}
+      aria-label={ui(label) + ': ' + ui(display?.(value) ?? value)} title={ui(label)} aria-haspopup="menu" aria-expanded={open}
       onClick={() => setOpen(!open)} onKeyDown={e => {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true) }
       }}>
       {icon ? icon(value) : <SettingIcon label={label} value={value}/>}
-      {display?.(value) ?? value}
+      {ui(display?.(value) ?? value)}
     </button>
-    {open && <div className={'format-panel' + (icon ? '' : ' setting-panel')} role="menu" aria-label={label} onKeyDown={navigate}>
-      <div aria-hidden="true" className="format-heading">{label}</div>
+    {open && <div className={'format-panel' + (icon ? '' : ' setting-panel')} role="menu" aria-label={ui(label)} onKeyDown={navigate}>
+      <div aria-hidden="true" className="format-heading">{ui(label)}</div>
       {options.map(format => {
-        const name = display?.(format) ?? format
+        const name = ui(display?.(format) ?? format)
         return <button type="button" role="menuitemradio" aria-label={name} aria-checked={format === value}
           key={format} tabIndex={format === value ? 0 : -1} onClick={() => { onChange(format); close() }}>
           <span className="format-shape">{icon ? icon(format) : <SettingIcon label={label} value={format}/>}</span><strong>{name}</strong>
-          {detail?.(format) && <small>{detail(format)}</small>}
+          {detail?.(format) && <small>{ui(detail(format)??'')}</small>}
           <span className="format-check" aria-hidden="true">{format === value && '✓'}</span>
         </button>
       })}

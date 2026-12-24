@@ -1,5 +1,7 @@
 'use client'
+import { useCopy } from '../i18n'
 
+import { Money, DisplayUnit } from '../display-currency'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useState, type MouseEvent } from 'react'
@@ -15,7 +17,7 @@ import './comparison.css'
 import './price-tools.css'
 
 const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:6})
-const usd = (n:number|null)=>n===null ? '—' : currency.format(n)
+const usd = (n:number|null)=>n===null ? '—' : <Money cents={n*100} original={currency.format(n)}/>
 const sources = {esquisse:'Esquisse price', market:'Market average', catalog:'Model Catalog'}
 const titles = {image:'Image',video:'Video',audio:'Audio',models:'Models'}
 type Changes = Record<string,string|null>
@@ -31,6 +33,7 @@ function Supplier({row}:{row:Rate}) {
 }
 
 export function PriceTools({rates,channel}:{rates:Rate[];channel:Channel}) {
+  const ui=useCopy()
   const params = useSearchParams()
   const view = params.get('view')==='cheapest' ? 'cheapest' : 'compare'
   const category = pricingCategories.find(c=>c.id===params.get('category'))?.id ?? 'image'
@@ -81,24 +84,24 @@ export function PriceTools({rates,channel}:{rates:Rate[];channel:Channel}) {
   const best = pair.find(r=>r[source]===low)
   const all = '/pricing?view=all'+(channel==='api'?'&channel=api':'')
   return <div className="pt-layout">
-    <nav className="pt-nav" aria-label="Pricing tools">
-      <Link href={all}><CategoryIcon category="all"/>All Model Prices</Link>
+    <nav className="pt-nav" aria-label={ui("Pricing tools")}>
+      <Link href={all}><CategoryIcon category="all"/>{ui("All Model Prices")}</Link>
       {priceTools.map(t=><a key={t.id} href={href({view:t.id})} aria-current={view===t.id?'page':undefined} onClick={navigate}>
         <PriceToolIcon view={t.id}/>{t.name}
       </a>)}
     </nav>
     <div className="pc pt-main">
       <div className="pc-toolbar">
-        <div><div className="pc-title"><h1>{view==='compare'?'Compare Models':'Cheapest Models'}</h1></div>
-          <p>USD before tax <span>{tokens?'Per million tokens':'Per configuration'}</span></p>
+        <div><div className="pc-title"><h1>{view==='compare'?ui("Compare Models"):ui("Cheapest Models")}</h1></div>
+          <p><DisplayUnit/> {ui("before tax")} <span>{tokens?ui("Per million tokens"):ui("Per configuration")}</span></p>
         </div>
-        {!tokens && <nav aria-label="Pricing channel" className="pc-switch">
+        {!tokens && <nav aria-label={ui("Pricing channel")} className="pc-switch">
           {(['studio','api'] as const).map(mode=><Link key={mode} scroll={false} aria-current={mode===channel?'page':undefined}
-            href={href({channel:mode})} onClick={()=>setQuery('')}>{mode==='studio'?'Studio':'API'}</Link>)}
+            href={href({channel:mode})} onClick={()=>setQuery('')}>{mode==='studio'?ui("Studio"):'API'}</Link>)}
         </nav>}
       </div>
       <div className="pc-controls">
-        <nav className="pc-switch pc-categories" aria-label="Pricing category">
+        <nav className="pc-switch pc-categories" aria-label={ui("Pricing category")}>
           {pricingCategories.map(c=><a key={c.id} aria-current={category===c.id?'page':undefined}
             href={href({category:c.id,unit:null,source:null,a:null,b:null})} onClick={navigate}>
             <CategoryIcon category={c.id}/>{c.name}
@@ -106,17 +109,17 @@ export function PriceTools({rates,channel}:{rates:Rate[];channel:Channel}) {
         </nav>
       </div>
       <div className="pt-controls">
-        <label>Configuration<select value={unit} onChange={e=>change({unit:e.target.value,a:null,b:null})}>
+        <label>{ui("Configuration")}<select value={unit} onChange={e=>change({unit:e.target.value,a:null,b:null})}>
           {units.map(u=><option key={u}>{u}</option>)}
         </select></label>
-        <label>Price source<select value={source} onChange={e=>change({source:e.target.value})}>
+        <label>{ui("Price source")}<select value={source} onChange={e=>change({source:e.target.value})}>
           {choices.map(s=><option key={s} value={s}>{sources[s]}</option>)}
         </select></label>
-        {view==='compare' ? <label>Quantity<input type="number" min="1" max="1000000" step="1" value={volume} aria-invalid={!valid}
+        {view==='compare' ? <label>{ui("Quantity")}<input type="number" min="1" max="1000000" step="1" value={volume} aria-invalid={!valid}
           onChange={e=>setVolume(e.target.value)}/></label>
-          : <label>Search<input type="search" placeholder="Model or supplier" value={query} onChange={e=>setQuery(e.target.value)}/></label>}
+          : <label>{ui("Search")}<input type="search" placeholder={ui("Model or supplier")} value={query} onChange={e=>setQuery(e.target.value)}/></label>}
       </div>
-      {view==='compare' && !valid && <p role="alert">Enter a whole number from 1 to 1,000,000.</p>}
+      {view==='compare' && !valid && <p role="alert">{ui("Enter a whole number from 1 to 1,000,000.")}</p>}
       {view==='compare' && pair.length===2 ? <>
         <div className="pt-pair">
           {pair.map((row,i)=>{
@@ -128,27 +131,27 @@ export function PriceTools({rates,channel}:{rates:Rate[];channel:Channel}) {
                   {options.map(r=><option value={r.id} key={r.id} disabled={pair[1-i]===r}>{r.name}{r[source]===null?' · No rate':''}</option>)}
                 </select>
               </label>
-              <div className="pt-total">{price===null?'No rate':usd(total)}</div>
-              <div className="pt-unit">{price===null?'No published price for this configuration':usd(price)+' × '+(valid?count.toLocaleString('en-US'):'—')}</div>
+              <div className="pt-total">{price===null?ui("No rate"):usd(total)}</div>
+              <div className="pt-unit">{price===null?ui("No published price for this configuration"):<>{usd(price)} × {valid?count.toLocaleString('en-US'):'—'}</>}</div>
               <div className="pt-bar"><i style={{width:(high && price!==null ? price/high*100 : 0)+'%'}}/></div>
             </div>
           })}
         </div>
-        <div className="pt-difference" role="status">{!comparable ? (ranked.length<2 ? 'Fewer than two rates are available for this configuration.' : 'Select two models with published rates to compare costs.') :
-          high===low ? 'Both models cost the same.' : <><b>{best?.name}</b> costs {((high-low)/high*100).toLocaleString('en-US',{maximumFractionDigits:2})}% less{valid && <> · Save <b>{usd((high-low)*count)}</b></>}</>}</div>
-        <table className="pt-table pt-details" aria-label="Model cost comparison">
-          <thead><tr><th>Per unit</th>{pair.map(r=><th key={r.id}>{r.name}</th>)}</tr></thead>
+        <div className="pt-difference" role="status">{!comparable ? (ranked.length<2 ? ui("Fewer than two rates are available for this configuration.") : ui("Select two models with published rates to compare costs.")) :
+          high===low ? ui("Both models cost the same.") : <><b>{best?.name}</b> {ui("costs")} {((high-low)/high*100).toLocaleString('en-US',{maximumFractionDigits:2})}{ui("% less")}{valid && <> {ui("· Save")} <b>{usd((high-low)*count)}</b></>}</>}</div>
+        <table className="pt-table pt-details" aria-label={ui("Model cost comparison")}>
+          <thead><tr><th>{ui("Per unit")}</th>{pair.map(r=><th key={r.id}>{r.name}</th>)}</tr></thead>
           <tbody>
             <tr><th scope="row">{sources[alternate]}</th>{pair.map(r=><td key={r.id}>{usd(r[alternate])}</td>)}</tr>
-            <tr><th scope="row">Market average</th>{pair.map(r=><td key={r.id}>{usd(r.market)}</td>)}</tr>
-            <tr><th scope="row">Market prices</th>{pair.map(r=><td key={r.id}>{r.platforms}</td>)}</tr>
-            <tr><th scope="row">{tokens?'Provider':'Supplier'}</th>{pair.map(r=><td key={r.id}><Supplier row={r}/></td>)}</tr>
+            <tr><th scope="row">{ui("Market average")}</th>{pair.map(r=><td key={r.id}>{usd(r.market)}</td>)}</tr>
+            <tr><th scope="row">{ui("Market prices")}</th>{pair.map(r=><td key={r.id}>{r.platforms}</td>)}</tr>
+            <tr><th scope="row">{tokens?ui("Provider"):ui("Supplier")}</th>{pair.map(r=><td key={r.id}><Supplier row={r}/></td>)}</tr>
           </tbody>
         </table>
-      </> : view==='compare' ? <div className="pt-empty">{left && <p>{left.name} · {usd(left[source])}</p>}Choose a configuration with at least two models.</div>
+      </> : view==='compare' ? <div className="pt-empty">{left && <p>{left.name} · {usd(left[source])}</p>}{ui("Choose a configuration with at least two models.")}</div>
         : ranked.length ? <>
-          <table className="pt-table pt-ranking" aria-label="Cheapest models">
-            <thead><tr><th>#</th><th>Model</th><th>Unit price</th><th>Compare</th></tr></thead>
+          <table className="pt-table pt-ranking" aria-label={ui("Cheapest models")}>
+            <thead><tr><th>#</th><th>{ui("Model")}</th><th>{ui("Unit price")}</th><th>{ui("Compare")}</th></tr></thead>
             <tbody>{visible.map(({row,price,rank})=>{
               const other = ranked[0].row===row ? ranked[1]?.row : ranked[0].row
               return <tr key={row.id} data-lowest={rank===1}>
@@ -158,21 +161,21 @@ export function PriceTools({rates,channel}:{rates:Rate[];channel:Channel}) {
                 </div></div></th>
                 <td><div className="pt-cost"><div className="pt-bar"><i style={{width:(max ? price/max*100 : 0)+'%'}}/></div>{usd(price)}</div></td>
                 <td>{other && <Link className="pt-vs" aria-label={'Compare '+row.name+' with '+other.name}
-                  href={href({view:'compare',a:row.id,b:other.id})} onClick={()=>setQuery('')}>Compare</Link>}</td>
+                  href={href({view:'compare',a:row.id,b:other.id})} onClick={()=>setQuery('')}>{ui("Compare")}</Link>}</td>
               </tr>
             })}</tbody>
           </table>
-          {!visible.length && <div className="pt-empty">No matches. <button onClick={()=>setQuery('')}>Clear search</button></div>}
-          <p className="pt-note">{ranked.length} of {rows.length} models have a published rate. Rankings exclude missing prices.</p>
+          {!visible.length && <div className="pt-empty">{ui("No matches.")} <button onClick={()=>setQuery('')}>{ui("Clear search")}</button></div>}
+          <p className="pt-note">{ranked.length} {ui("of")} {rows.length} {ui("models have a published rate. Rankings exclude missing prices.")}</p>
         </> : <div className="pt-empty">
-          <p>No published rates for this configuration.</p>
-          <Link href={'/pricing?category='+category+(channel==='api'?'&channel=api':'')}>View all {titles[category]} prices</Link>
+          <p>{ui("No published rates for this configuration.")}</p>
+          <Link href={'/pricing?category='+category+(channel==='api'?'&channel=api':'')}>{ui("View all")} {titles[category]} {ui("prices")}</Link>
         </div>}
-      {missing && <p className="pt-note">Live generation rates for this category are pending.</p>}
-      <p className="pt-note">{source==='market' ? tokens ? 'OpenRouter rates · 6 Dec 2026' :
-        'Average of available pay-per-use quotes. Subscription estimates are excluded.' :
-        tokens ? 'Model Catalog snapshot · '+benchmarkRelease.date : 'Esquisse uses the listed supplier for each model.'} A dash means no rate is available.</p>
-      {category==='audio' && <p className="pt-note">Free local option · <a href="/audio">Sound Studies</a></p>}
+      {missing && <p className="pt-note">{ui("Live generation rates for this category are pending.")}</p>}
+      <p className="pt-note">{source==='market' ? tokens ? ui("OpenRouter rates · 6 Dec 2026") :
+        ui("Average of available pay-per-use quotes. Subscription estimates are excluded.") :
+        tokens ? 'Model Catalog snapshot · '+benchmarkRelease.date : ui("Esquisse uses the listed supplier for each model.")} {ui("A dash means no rate is available.")}</p>
+      {category==='audio' && <p className="pt-note">{ui("Free local option ·")} <a href="/audio">{ui("Sound Studies")}</a></p>}
     </div>
   </div>
 }

@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useState } from 'react'
 
@@ -87,13 +88,14 @@ export function FilePreview({file, large = false}: {file:File; large?:boolean}) 
 export function UploadTile({label, accept, multiple = false, add, small = false,hint}: {
   label:string; accept:string; multiple?:boolean; add:(files:File[])=>void; small?:boolean;hint?:string
 }) {
+  const ui=useCopy()
   return <label className={'vc-upload' + (small ? ' small' : '')}>
-    <input type="file" aria-label={label} accept={accept} multiple={multiple} onChange={event => {
+    <input type="file" aria-label={ui(label)} accept={accept} multiple={multiple} onChange={event => {
       add(Array.from(event.target.files ?? []))
       event.target.value = ''
     }}/>
     {multiple && !small ? <span className="vc-upload-icons" aria-hidden="true"><i><VideoIcon name="photo"/></i><i><VideoIcon name="camera"/></i><i><VideoIcon name="audio"/></i></span> : <VideoIcon name={small ? 'plus' : accept === 'video/*' ? 'camera' : 'photo'}/>}
-    {!small && <strong>{label}</strong>}
+    {!small && <strong>{ui(label)}</strong>}
     {multiple && !small && <small>{hint??'Images, video & audio'}</small>}
   </label>
 }

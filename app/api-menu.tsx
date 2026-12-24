@@ -1,3 +1,4 @@
+import { useCopy } from './i18n'
 import { Icon } from './more/api/api-icon'
 import './api-menu.css'
 
@@ -11,15 +12,16 @@ const shortcuts = [
 ] as const
 
 export function ApiMenu() {
+  const ui=useCopy()
   return <div className="api-links">
-    <h2>Build with <img src="/esquisse-logo.png" width="20" height="20" alt=""/> Esquisse API</h2>
+    <h2>{ui("Build with")} <img src="/esquisse-logo.png" width="20" height="20" alt=""/> Esquisse API</h2>
     <div className="api-menu-cards">
       <a href="/more/api?view=explore">
         <span className="api-art api-art-grid" aria-hidden="true">
           {['openai','google','bytedance','flux','alibaba','gemini-color'].map(icon=>
             <span key={icon}><i style={{maskImage:'url(/model-creators/'+icon+'.svg)'}}/></span>)}
         </span>
-        Explore models
+        {ui("Explore models")}
       </a>
       <a href="/more/api?view=docs">
         <span className="api-art api-art-request" aria-hidden="true">
@@ -28,7 +30,7 @@ export function ApiMenu() {
           <code>model: <strong>"esquisse-demo"</strong></code>
           <code>prompt: <strong>"Amber glass"</strong></code>
         </span>
-        Quick start
+        {ui("Quick start")}
       </a>
       <a href="/docs" target="_blank" rel="noopener">
         <span className="api-art api-art-docs" aria-hidden="true">
@@ -37,14 +39,14 @@ export function ApiMenu() {
             <i/><i/><i/><i/>
           </span>
         </span>
-        Documentation
+        {ui("Documentation")}
       </a>
     </div>
     <div className="api-menu-actions">
-      {shortcuts.map(([icon,label,href])=><a key={href} href={href}><Icon name={icon}/>{label}</a>)}
+      {shortcuts.map(([icon,label,href])=><a key={href} href={href}><Icon name={icon}/>{ui(label)}</a>)}
     </div>
     <a className="api-menu-mcp" href="/mcp">
-      <b>MCP</b><span>Use Esquisse in Claude, ChatGPT and Codex</span><strong>Connect</strong>
+      <b>MCP</b><span>{ui("Use Esquisse in Claude, ChatGPT and Codex")}</span><strong>{ui("Connect")}</strong>
     </a>
   </div>
 }

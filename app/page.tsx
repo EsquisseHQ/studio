@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { Navigation } from './navigation'
-import { fluxProviderCents, trialFeeCents } from '../lib/catalog'
+import { managedFee } from '../lib/usage-pricing'
+import { fluxProviderCents } from '../lib/catalog'
 import { HomeContent } from './home-content'
 import './home.css'
 
@@ -13,5 +14,5 @@ export default async function Home({searchParams}: {searchParams: Promise<{model
   const {model} = await searchParams
   if (model === 'demo' || model === 'flux') redirect('/image?model=' + model)
 
-  return <><Navigation /><HomeContent provider={fluxProviderCents} fee={trialFeeCents}/></>
+  return <><Navigation /><HomeContent provider={fluxProviderCents} fee={managedFee(fluxProviderCents)}/></>
 }

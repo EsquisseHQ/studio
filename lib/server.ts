@@ -1,3 +1,4 @@
+import { managedFee } from './usage-pricing'
 import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
@@ -9,7 +10,7 @@ import { pollFlux, submitFlux } from './bfl'
 import { nanoUnavailable, nanoTimeout, submitNano } from './nano-provider'
 import { falModels, falPrice, isFalModel, type FalModelId } from './fal-models'
 import { falUnavailable, submitFal } from './fal-provider'
-import { isNanoRoute, nanoRoutes, nanoPrice, nanoFeeCents, supplierVersion, type NanoRoute } from './nano-routes'
+import { isNanoRoute, nanoRoutes, nanoPrice, supplierVersion, type NanoRoute } from './nano-routes'
 import { seedSuppliers } from './supplier-registry'
 import { formatSize, type ImageModelId } from './image-formats'
 import { compatibleSettings, defaults, outputSize, type ImageSettings } from './image-settings'
@@ -60,7 +61,8 @@ export function quoteFor(format: Format, model: ImageModelId = 'demo', fileForma
   const unitCents = isFalModel(model) ? falPrice(model,settings.resolution,format,references?.length) : null
   const providerCents = isFalModel(model) ? (unitCents === null ? null : unitCents * settings.count) :
     api && model === 'demo' ? 0 : isNanoRoute(model) ? nanoPrice(model, settings.resolution) : (live ? fluxProviderCents : demoCents) * settings.count
-  const studioCents = isFalModel(model) ? 0 : api ? (nano ? apiMarkupCents() : 0) : nano ? nanoFeeCents : trialFeeCents * settings.count
+  const studioCents = model==='demo' ? (api ? 0 : trialFeeCents * settings.count)
+    : providerCents===null ? 0 : managedFee(providerCents,api ? apiMarkupCents() : undefined)
   const quote: Quote = { id: randomUUID(), format, modelId: model, ...(api ? {api: true} : {}), ...(nano ? {supplier: nano.supplier, estimated: nano.estimated} : {}), rate: nano ? model + '-' + supplierVersion : live ? fluxRate : 'demo-v1', currency: live || api ? 'USD' : 'EUR', providerCents,
     ...(isFalModel(model) ? {supplier:'fal', rate:'fal-' + model + '-v1'} : {}),
     settings:allowed, studioCents, fileFormat, ...(references?.length ? {references} : {}), taxCents: 0, totalCents: providerCents === null ? null : providerCents + studioCents, expiresAt: new Date(Date.now() + 900_000).toISOString() }

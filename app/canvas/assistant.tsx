@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useEffect,useRef,useState} from 'react'
 import {connectTextModels,requestText,type Connection} from '../models/battle-provider'
 import type {Card} from './board'
@@ -39,10 +40,10 @@ export function Assistant({node,context,change}:Props){
   return <div className="cn-tool cn-assistant">
     <header>
       {connection?<><select aria-label="Assistant model" value={model?.id??''} disabled={busy} onChange={e=>change({model:e.target.value})}>
-        <option value="" disabled>Choose a model</option>
+        <option value="" disabled><Label text="Choose a model"/></option>
         {connection.models.map(m=><option key={m.id} value={m.id}>{m.name} · {m.id.split('/')[0]}</option>)}
       </select>
-      <button disabled={busy} onClick={()=>{setConnection(undefined);warn('')}}>Disconnect</button></>:<>
+      <button disabled={busy} onClick={()=>{setConnection(undefined);warn('')}}><Label text="Disconnect"/></button></>:<>
         <input ref={key} type="password" autoComplete="off" disabled={busy} aria-label="OpenRouter key" placeholder="OpenRouter key · not saved"/>
         <button disabled={busy} onClick={connect}>{busy?'Connecting…':'Connect'}</button>
       </>}
@@ -50,7 +51,7 @@ export function Assistant({node,context,change}:Props){
     {context&&<div className="cn-context" title={context}>{context}</div>}
     <textarea aria-label="Assistant instructions" placeholder="What should the assistant do?" disabled={busy} value={node.text}
       onChange={e=>change({text:e.target.value},node.id)}/>
-    <footer><span>Run sends the instructions and linked text to OpenRouter. Charges may apply.</span>
+    <footer><span><Label text="Run sends the instructions and linked text to OpenRouter. Charges may apply."/></span>
       <button disabled={busy||!model||!prompt} onClick={run}>{busy&&connection?'Running…':'Run'}</button></footer>
     {error&&<span role="alert">{error}</span>}
     <textarea aria-label="Assistant response" placeholder="Response · edit or paste text to use downstream" value={node.answer??''} disabled={busy}

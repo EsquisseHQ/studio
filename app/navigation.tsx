@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from './i18n'
 
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
@@ -36,6 +37,7 @@ const menus = {
 } as const
 
 export function Navigation() {
+  const ui=useCopy()
   const path = usePathname()
   const activeSection = path === '/upscale' ? '/image' :
     path === '/studios' || path.startsWith('/studios/') ? '/more' :
@@ -90,7 +92,7 @@ export function Navigation() {
       aria-label={t('Navigation')} onClick={()=>{setSidebar(!sidebar&&!searching); setMenu('')}}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
     </button>
-    <nav aria-label="Main navigation" id="site-nav" ref={nav}>
+    <nav aria-label={ui("Main navigation")} id="site-nav" ref={nav}>
       <div className={'nav-item home-item' + (path === '/' ? ' selected' : '')}>
         <a href="/" aria-current={path === '/' ? 'page' : undefined}><AccountIcon name="home"/>{t('Home')}</a>
       </div>
@@ -137,7 +139,7 @@ export function Navigation() {
                 // A disclosure can shrink the menu out from under the pointer.
                 else if(target.closest('button[aria-expanded]'))hoverOpened.current=false
               }}
-              className="image-menu" aria-label={label + ' menu'}>
+              className="image-menu" aria-label={ui('{name} menu').replace('{name}',t(label))}>
               <Menu />
             </section>
           </div>

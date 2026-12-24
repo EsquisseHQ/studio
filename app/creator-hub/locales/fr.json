@@ -1,0 +1,1005 @@
+{
+  "what-is-esquisse": {
+    "title": "Qu’est-ce qu’Esquisse ?",
+    "summary": "Prépare un plan, teste une image et conserve le résultat avec ses réglages.",
+    "sections": [
+      [
+        "Commence par le type de fichier dont tu as besoin",
+        "Ouvre Image pour une image fixe, Vidéo pour un plan ou Audio pour une voix, une bande-son ou un effet sonore. Si tu as déjà des images filmées, commence par Modifier une vidéo. Tu peux tester un style sur un court extrait avant de l’appliquer à toute la vidéo."
+      ],
+      [
+        "Teste gratuitement toutes les étapes",
+        "Dans Créer une image, choisis Esquisse Demo. Le simulateur génère un exemple au format PNG pour te permettre de vérifier le cadrage, le téléchargement et le reçu. Profites-en pour tester ta méthode de travail. Un modèle réel interprétera le même prompt différemment."
+      ],
+      [
+        "Lis le libellé de l’action avant de la lancer",
+        "Aperçu du brouillon enregistre tes réglages pour que tu puisses les vérifier. La comparaison des fournisseurs te montre comment ta demande serait acheminée. Une demande de génération d’image en mode réel peut débiter ton solde. À chaque changement de mode, vérifie le modèle, le nombre de résultats et le montant total indiqué."
+      ],
+      [
+        "Conserve tes créations",
+        "Télécharge le résultat et son reçu ensemble. Dans Mes créations, tu peux organiser tes fichiers enregistrés par projet. Garde une copie indépendante de tes fichiers importants sur un deuxième appareil."
+      ]
+    ],
+    "action": "Explorer le Studio"
+  },
+  "choose-a-tool": {
+    "title": "Quel outil Esquisse choisir ?",
+    "summary": "Choisis ton espace de travail en fonction de ce que tu as et de ce que tu veux créer.",
+    "sections": [
+      [
+        "Tu as une description",
+        "Utilise Créer une image pour une image fixe. Pour une séquence, commence par définir ce qui se passe dans un seul plan. Créer une vidéo te permet de préparer l’action et les images de référence. Si tu veux explorer quelques idées avant d’ouvrir l’un de ces outils, rédige plusieurs variantes de ta description dans le Bac à sable."
+      ],
+      [
+        "Tu as une photo ou une vidéo",
+        "Utilise Modifier une image pour retoucher une image existante. Choisis Agrandir si la composition te convient et que tu veux une image plus grande. Dans Modifier une vidéo, essaie Recadrer pour changer la composition ou choisis un style dans la rubrique Style pour comparer les rendus colorimétriques."
+      ],
+      [
+        "Tu veux ajouter du son",
+        "Choisis Synthèse vocale pour donner vie à une phrase écrite. Utilise Changer de voix pour partir d’un enregistrement ou Traduire pour passer à une autre langue. Pour synchroniser un claquement de porte ou des bruits de pas avec une vidéo, ouvre Effets sonores et ajoute la vidéo."
+      ],
+      [
+        "Tu veux réutiliser un résultat",
+        "Ouvre un plan dans Découvrir et choisis Recréer. Vérifie la référence et le prompt dans l’outil qui s’ouvre avant de lancer quoi que ce soit."
+      ]
+    ],
+    "action": "Découvrir les outils d’image"
+  },
+  "first-generation": {
+    "title": "Comment générer ma première image ?",
+    "summary": "Crée une image test au format portrait, télécharge le PNG et réutilise les réglages.",
+    "sections": [
+      [
+        "Configure l’image",
+        "Ouvre la démo gratuite ci-dessous. Dans Créer une image, vérifie qu’Esquisse Demo est sélectionné. Ouvre Format et choisis 4:5 pour une image au format portrait. Pour une miniature carrée, choisis plutôt 1:1."
+      ],
+      [
+        "Rédige une courte description",
+        "Dans Description, précise le décor et la source de lumière qui éclaire ton sujet. Cet exemple laisse de la place au-dessus du sujet pour un titre.",
+        "Une bouteille en verre ambré sur une table blanche. La lumière du matin entre par une fenêtre à gauche. La bouteille occupe la moitié inférieure du cadre vertical."
+      ],
+      [
+        "Génère l’image et vérifie le fichier",
+        "Vérifie que le bouton Générer affiche la mention Démo gratuite. Clique une seule fois dessus et attends que Télécharger le PNG apparaisse. Ouvre le fichier enregistré pour vérifier le cadrage. Le simulateur sert à tester les étapes de création : l’image obtenue peut donc différer de la scène que tu as décrite."
+      ],
+      [
+        "Crée une deuxième version",
+        "Ouvre le résultat et enregistre le reçu au format JSON. Choisis Réutiliser les réglages, modifie uniquement le format de l’image et relance la génération. Conserve les deux reçus pour voir ce qui a changé entre les deux essais."
+      ]
+    ],
+    "action": "Essayer Esquisse Demo"
+  },
+  "video-draft": {
+    "title": "Comment créer un brouillon vidéo ?",
+    "summary": "Prépare un plan à l’aide d’un prompt, d’images de référence et d’un mouvement de caméra.",
+    "sections": [
+      [
+        "Décris un seul plan sans coupure",
+        "Ouvre Créer une vidéo et choisis un modèle. Décris ce que le spectateur voit en premier, ce qui bouge et où se trouve la caméra à la fin du plan. Si ton idée nécessite une coupe, prévois deux brouillons.",
+        "Plan large sur un quai désert. Un train jaune arrive par la gauche. La caméra reste fixe jusqu’à l’ouverture des portes, puis avance lentement vers la porte la plus proche."
+      ],
+      [
+        "Ajoute l’image de départ",
+        "Si ton modèle accepte une image de départ, choisis-en une qui laisse assez de place au mouvement. Vérifie le cadrage après avoir choisi le format. Si tu peux ajouter une image de fin, choisis-en une où le sujet occupe une position qu’il pourrait atteindre pendant la durée du plan."
+      ],
+      [
+        "Vérifie le déroulement du plan",
+        "Règle la durée et vérifie les options audio disponibles pour ton modèle. Choisis Aperçu du brouillon et passe tes réglages en revue. Le brouillon sert à préparer ton plan. Si tu comptes y revenir plus tard, conserve le prompt et les images sources séparément."
+      ],
+      [
+        "Si le prix d’un fournisseur s’affiche",
+        "Lorsque tu sélectionnes plusieurs fournisseurs, l’éditeur passe en mode comparaison. Clique sur le prix pour consulter la vidéo de référence et le montant total du lot. Repasse en mode Auto et ne garde qu’Esquisse sélectionné pour retrouver les options habituelles du brouillon."
+      ]
+    ],
+    "action": "Créer un brouillon vidéo"
+  },
+  "usage-history": {
+    "title": "Où consulter ma consommation ?",
+    "summary": "Identifie les dépenses liées à chaque modèle ou action et vérifie les dates couvertes par le rapport.",
+    "sections": [
+      [
+        "Choisis une période",
+        "Connecte-toi et ouvre Gérer le compte → Consommation. Choisis une période dans le menu 7 derniers jours. Chaque période prédéfinie indique les dates couvertes par le rapport. Pour un projet précis, choisis Période personnalisée et définis les dates de début et de fin. Le rapport utilise le fuseau horaire UTC."
+      ],
+      [
+        "Compare les totaux",
+        "Le coût total couvre la période sélectionnée. Le solde API indique le crédit disponible. Une génération peut être comptabilisée dans le nombre total de générations même si son coût est nul. Consulte la répartition par modèle pour savoir quels outils sont à l’origine des dépenses."
+      ],
+      [
+        "Retrouve une opération précise",
+        "Utilise Toutes les fonctionnalités pour limiter la liste à un modèle et Toutes les actions pour isoler un type d’activité. Si aucun résultat ne correspond, efface les deux filtres et élargis la période. Actualise la page pour inclure les activités récentes."
+      ]
+    ],
+    "action": "Consulter ma consommation"
+  },
+  "image-request": {
+    "title": "Comment un agent peut-il générer une image ?",
+    "summary": "Envoie une demande gratuite de génération d’image depuis un serveur et vérifie le reçu renvoyé.",
+    "sections": [
+      [
+        "Prépare l’environnement",
+        "Définis ESQUISSE_URL sur l’URL d’origine de ton Studio, sans barre oblique finale. Renseigne ESQUISSE_API_KEY dans les variables d’environnement du serveur. Attribue un identifiant unique à cette tâche et conserve-le avec la requête. L’exemple utilise un identifiant fixe pour que chaque nouvelle exécution retrouve la même tâche."
+      ],
+      [
+        "Envoie une requête de démonstration",
+        "Exécute cet exemple dans un terminal avec curl. Le modèle de démonstration accepte un prompt court et génère par défaut un PNG carré. Si tu changes de prompt, choisis aussi un nouvel identifiant de tâche."
+      ],
+      [
+        "Vérifie le résultat",
+        "Si la requête aboutit, enregistre id, image_url et receipt. Vérifie que receipt.chargedCents vaut zéro pour cette démo. Si tu reçois le code 202, attends un peu et renvoie la même requête avec l’identifiant d’origine. Télécharge l’image avec une clé active du même compte."
+      ]
+    ],
+    "action": "Consulter la documentation de référence sur la génération"
+  },
+  "find-renders": {
+    "title": "Où retrouver mes rendus enregistrés ?",
+    "summary": "Retrouve une image, une vidéo ou un enregistrement et télécharge-en une copie.",
+    "sections": [
+      [
+        "Commence par la bibliothèque complète",
+        "Ouvre Mes créations dans le navigateur que tu as utilisé pour enregistrer ta création. Sélectionne la bibliothèque générale dans la barre latérale. Un projet, une catégorie de médias ou les Favoris peuvent n’afficher qu’une partie de ta collection."
+      ],
+      [
+        "Recherche le fichier par son nom",
+        "Appuie sur / pour placer le curseur dans le champ Rechercher des fichiers. Essaie un mot distinctif du nom du fichier. Si le fichier provient de ton ordinateur, ouvre Filtrer → Tous les modèles et coche Importation. Si rien ne s’affiche, efface ta recherche et tous les filtres actifs."
+      ],
+      [
+        "Vérifie qu’il s’agit du bon fichier",
+        "Ouvre l’aperçu et vérifie le contenu. Utilise Télécharger pour conserver une copie séparée. Si le fichier est introuvable, regarde dans la Corbeille. Si l’outil propose Enregistrer dans Mes créations, retourne dans les résultats de cet outil et vérifie que l’enregistrement a bien abouti."
+      ]
+    ],
+    "action": "Ouvrir Mes créations"
+  },
+  "manage-sessions": {
+    "title": "Comment me déconnecter des autres appareils ?",
+    "summary": "Repère la session que tu utilises et ferme une ou plusieurs autres sessions.",
+    "sections": [
+      [
+        "Repère ta session actuelle",
+        "Ouvre Gérer le compte → Toutes les sessions. La mention Cet appareil indique la session du navigateur que tu utilises. Compare le navigateur, l’appareil et l’heure de la dernière activité avant de fermer une session. Deux navigateurs utilisés sur le même ordinateur portable peuvent apparaître séparément."
+      ],
+      [
+        "Choisis les sessions à fermer",
+        "Utilise Révoquer pour une seule session. Pour fermer toutes les autres sessions à la fois, choisis Tout révoquer et laisse décochée l’option qui inclut la session actuelle. Lis le message de confirmation, puis actualise la liste."
+      ],
+      [
+        "Si tu dois te reconnecter",
+        "Si ta session est ancienne, tu devras peut-être te reconnecter pour accéder à la liste complète des appareils. Choisis Se reconnecter, puis rouvre Toutes les sessions. Si une intégration a toujours accès à ton compte, vérifie aussi les clés API du compte."
+      ]
+    ],
+    "action": "Vérifier mes sessions"
+  },
+  "write-a-prompt": {
+    "title": "Comment rédiger un prompt d’image efficace ?",
+    "summary": "Rédige une description que tu pourras retravailler sans perdre ce qui fonctionne.",
+    "sections": [
+      [
+        "Choisis d’abord le cadrage",
+        "Détermine où l’image sera utilisée. Une couverture au format portrait nécessite de la place au-dessus du sujet. Une bannière au format paysage demande souvent de l’espace sur un côté. Choisis le format dans les réglages pour qu’il corresponde aux consignes de cadrage de ton prompt."
+      ],
+      [
+        "Décris une seule scène",
+        "Commence par décrire le sujet, sa position et la façon dont la lumière l’éclaire. Remplace les adjectifs vagues par des détails visibles. Une finition mate, un reflet ou une ombre portée sont autant d’éléments que tu peux vérifier dans le résultat.",
+        "Une théière rouge mat sur la droite d’un plan de travail en chêne clair. Un éclairage latéral projette une longue ombre vers la gauche. Vue à hauteur des yeux, mur uni couleur crème."
+      ],
+      [
+        "Modifie un seul détail par essai",
+        "Garde le même modèle et le même format. Remplace « vue à hauteur des yeux » par « vue à la verticale, depuis le dessus » et compare les deux compositions. Si la couleur compte plus que la composition, joins une image de référence et précise quel détail conserver."
+      ]
+    ],
+    "action": "Ouvrir Créer une image"
+  },
+  "demo-or-live": {
+    "title": "Cette action va-t-elle débiter mon solde ?",
+    "summary": "Apprends à distinguer le simulateur, les aperçus locaux et les requêtes réelles avant de cliquer.",
+    "sections": [
+      [
+        "Regarde le dernier bouton",
+        "Dans Image, Démo gratuite génère un exemple dont le coût enregistré est nul. Le montant affiché dans un comparatif de modèles est une estimation. Après avoir sélectionné un modèle, modifié un prompt ou ouvert un plan avec Recréer, tu peux encore vérifier tes réglages."
+      ],
+      [
+        "Vérifie le fournisseur sélectionné",
+        "Lorsque tu compares plusieurs fournisseurs, clique sur le prix pour afficher les détails de l’acheminement. L’aperçu t’indique quelle option serait retenue. Pour retrouver les commandes habituelles, choisis Auto et ne garde qu’Esquisse sélectionné."
+      ],
+      [
+        "Vérifie les détails d’une génération réelle",
+        "Avant d’envoyer une demande réelle, vérifie la taille du lot et le montant total correspondant à tes réglages. Une fois la tâche terminée, compare le reçu aux données de la rubrique Consommation. Si la tâche indique toujours En attente, conserve les détails de la requête initiale et vérifie son état avant de réessayer."
+      ]
+    ],
+    "action": "Essayer le simulateur gratuit"
+  },
+  "audio-modes": {
+    "title": "Quel mode audio choisir pour mon enregistrement ?",
+    "summary": "Choisis entre narration, traduction, changement de voix et effets sonores.",
+    "sections": [
+      [
+        "Tu pars d’un texte",
+        "Choisis Synthèse vocale. Saisis une courte phrase contenant les noms ou les mots inhabituels de ton texte. Choisis une voix et vérifie la langue et le modèle avant de tester le passage entier. La ponctuation te permet d’ajuster rapidement les pauses."
+      ],
+      [
+        "Tu pars d’un enregistrement",
+        "Choisis Traduire pour changer la langue parlée. Dans Changer de voix, ajoute un enregistrement source et sélectionne séparément la voix cible. Écoute un extrait de la voix avant de la choisir. N’utilise que des enregistrements et des voix que tu as l’autorisation d’utiliser."
+      ],
+      [
+        "Ajoute du son à un plan muet",
+        "Ouvre Effets sonores et ajoute la vidéo. Décris l’action à sonoriser. Essaie « Une seule tasse en céramique se pose sur une table en bois. Un bref écho résonne ensuite dans la pièce. » Vérifie que le son est synchronisé avec l’image."
+      ],
+      [
+        "Vérifie le résultat",
+        "Vérifie les éventuelles demandes de confirmation du fournisseur et le nombre de prises demandées. Une fois le résultat disponible, détermine si tu as besoin de la piste audio ou de la vidéo avec le son, puis choisis le téléchargement correspondant."
+      ]
+    ],
+    "action": "Ouvrir Synthèse vocale"
+  },
+  "edit-video": {
+    "title": "Comment exporter un court montage vidéo ?",
+    "summary": "Teste un style noir et blanc sur un extrait et compare le résultat à l’original.",
+    "sections": [
+      [
+        "Choisis une source",
+        "Dans Modifier une vidéo, sélectionne l’outil de montage et utilise la vidéo d’exemple pour un premier essai. Choisis Utiliser la source. Si tu utilises ta propre vidéo, vérifie la première image et la durée pour pouvoir reconnaître l’original après l’export."
+      ],
+      [
+        "Apporte une seule modification visible",
+        "Ouvre Modèle et sélectionne l’option FFmpeg pour cet exercice. Dans Style, choisis Noir. Déplace le repère Début juste avant le début de l’action. Limite la durée du premier export pour vérifier rapidement la coupe."
+      ],
+      [
+        "Exporte et compare",
+        "Sélectionne Exporter en MP4. Attends que la mention Enregistré dans Mes créations apparaisse, puis alterne entre Avant et Après. Vérifie la première et la dernière image pour repérer une éventuelle coupure brutale. Si tu dois ajuster les points de coupe, utilise Relancer pour retrouver les réglages précédents."
+      ],
+      [
+        "Quand tu changes d’outil",
+        "Certains outils utilisent un autre modèle et nécessitent un traitement à distance. Vérifie le modèle sélectionné et les éventuelles demandes de confirmation avant d’envoyer tes propres vidéos."
+      ]
+    ],
+    "action": "Ouvrir Modifier une vidéo"
+  },
+  "current-plan": {
+    "title": "Comment recharger mon solde ?",
+    "summary": "Simule une recharge ponctuelle et découvre le crédit dont tu disposerais ensuite.",
+    "sections": [
+      [
+        "Ouvre le menu du compte",
+        "Sélectionne ton avatar, puis Recharger le solde. La fenêtre affiche ton solde actuel à gauche et le solde prévisionnel à droite. Avec 70 $ disponibles, une recharge simulée de 25 $ devrait porter le solde prévisionnel à 95 $."
+      ],
+      [
+        "Choisis un montant",
+        "Utilise un raccourci, fais glisser le curseur ou saisis un montant précis. En dollars américains (USD), les montants vont de 5 $ à 10 000 $. Si tu utilises une autre devise, vérifie l’équivalent en dollars. Les nombres d’images affichés en dessous illustrent différentes façons d’utiliser une même recharge."
+      ],
+      [
+        "Vérifie le total",
+        "Sélectionne Continuer. Le récapitulatif distingue le montant qui serait ajouté au solde des taxes estimées. Le bouton Modifier te permet de découvrir les modes de paiement. Ferme le récapitulatif pour ajuster le montant."
+      ],
+      [
+        "Que se passe-t-il après la confirmation ?",
+        "Le paiement est actuellement simulé. Le bouton Confirmer l’achat test affiche un reçu de test. Aucun argent n’est débité et le solde du compte reste inchangé. Pendant la phase pilote, c’est un opérateur qui crédite réellement les comptes."
+      ]
+    ],
+    "action": "Simuler différents montants de recharge"
+  },
+  "pay-as-you-go": {
+    "title": "Ai-je besoin d’un abonnement ?",
+    "summary": "Découvre le paiement à l’usage, les démos gratuites et le solde affiché sur ton compte.",
+    "sections": [
+      [
+        "Comment fonctionne l’accès au Studio ?",
+        "Esquisse fonctionne à l’usage. Tu peux explorer les outils, préparer des brouillons et utiliser le simulateur d’images gratuit sans souscrire de forfait mensuel. Il est normal que le solde d’un nouveau compte API soit nul."
+      ],
+      [
+        "Quand faut-il du crédit ?",
+        "Pour lancer une tâche payante, tu dois disposer d’un crédit suffisant pour couvrir le montant annoncé. Compare les montants totaux selon tes réglages avant d’envoyer ta demande. Le crédit acheté n’a pas de date d’expiration. La période sélectionnée dans Consommation modifie uniquement le rapport affiché."
+      ],
+      [
+        "Vérifie ton compte",
+        "Ouvre Gérer le compte → Solde et facturation. Compare le montant disponible aux recharges enregistrées et à l’historique des dépenses. Pendant la phase pilote, l’interface simule le futur parcours de paiement sans modifier le crédit disponible."
+      ]
+    ],
+    "action": "Consulter Solde et facturation"
+  },
+  "auto-top-up": {
+    "title": "Puis-je configurer des recharges automatiques ?",
+    "summary": "Teste une règle de recharge en cas de solde faible et découvre à quoi correspondent le seuil et le montant.",
+    "sections": [
+      [
+        "Ouvre l’aperçu de la règle",
+        "Dans Solde et facturation, repère la rubrique Recharge automatique et choisis Configurer. Active Aperçu de la règle pour modifier les champs. Les deux montants sont exprimés en USD, même si le reste de l’interface affiche une autre devise."
+      ],
+      [
+        "Choisis deux montants différents",
+        "Le seuil de solde correspond au niveau qui déclencherait une recharge. Le montant de la recharge correspond à la somme qui serait ajoutée. Avec un seuil de 10 $ et une recharge de 20 $, la simulation ajoute 20 $ au solde restant. Elle ne fixe pas le solde à 20 $."
+      ],
+      [
+        "Anticipe tes besoins pendant la phase pilote",
+        "Lis la phrase sous les champs, puis ferme l’aperçu. Les paiements automatiques ne sont pas disponibles pendant cette phase pilote. Vérifie toi-même le crédit disponible avant de lancer un lot."
+      ]
+    ],
+    "action": "Prévisualiser la règle"
+  },
+  "estimate-output": {
+    "title": "Combien d’images puis-je générer avec une recharge ?",
+    "summary": "Interprète les deux estimations du nombre d’images et prévois le budget d’un lot selon tes réglages.",
+    "sections": [
+      [
+        "Consulte l’estimation de chaque modèle séparément",
+        "Clique sur ton avatar, ouvre Recharger le solde et choisis un montant. Chacune des deux lignes estime le nombre d’images en résolution 1K que tu pourrais générer en consacrant toute la somme à un seul modèle. Choisis une seule ligne pour ton estimation. Additionner les deux nombres reviendrait à dépenser deux fois le même crédit."
+      ],
+      [
+        "Utilise les réglages que tu as prévus",
+        "Ouvre Image et sélectionne le modèle, la résolution et le nombre d’images que tu comptes utiliser. Vérifie le montant total annoncé. Si tu disposes déjà de crédit, utilise le solde prévisionnel pour calculer combien de lots complets tu pourrais financer."
+      ],
+      [
+        "Arrondis au nombre inférieur de lots complets",
+        "Par exemple, si un lot de quatre images coûte 1,20 $, un solde de 10 $ couvre huit lots complets, soit 32 images, et il te reste 0,40 $. Remplace le prix de l’exemple par le montant annoncé pour tes réglages avant de planifier une génération."
+      ]
+    ],
+    "action": "Comparer des exemples de montants"
+  },
+  "balance-ring": {
+    "title": "Que signifie l’anneau autour de mon avatar ?",
+    "summary": "Découvre pourquoi l’anneau change quand tu dépenses de l’argent ou que ton compte est crédité.",
+    "sections": [
+      [
+        "Trouver le montant de référence",
+        "Ouvre le menu de ton compte. Survole l’icône d’information à côté de « Solde » ou appuie dessus sur ton téléphone. « Après recharge » indique le solde juste après le dernier crédit, y compris les fonds déjà présents sur ton compte."
+      ],
+      [
+        "Lire le pourcentage",
+        "Si ta dernière recharge a porté ton solde à 100 $ et qu’il te reste 70 $, l’anneau est rempli à 70 %. Les points sous « Solde » utilisent la même référence. Changer la devise d’affichage ne modifie pas ce pourcentage."
+      ],
+      [
+        "Quand l’anneau se remplit à nouveau",
+        "Imagine que tu reçoives 20 $ de plus alors qu’il te reste 70 $. Le nouveau montant de référence passe à 90 $ et l’anneau est à nouveau plein. Un paiement simulé ne modifie aucun des deux montants. Un nouveau compte qui n’a jamais été crédité n’a pas encore de montant de référence."
+      ]
+    ],
+    "action": "Vérifier mon compte"
+  },
+  "display-currency": {
+    "title": "Puis-je afficher les prix en euros ou en cryptomonnaies ?",
+    "summary": "Change la devise dans tout le Studio et consulte le montant d’origine en USD.",
+    "sections": [
+      [
+        "Choisir une devise d’affichage",
+        "Ouvre le menu de ton avatar et sélectionne « Devise d’affichage ». Choisis USD, EUR, BTC, ETH, SOL, KAS, XMR ou USDT. Ta préférence est enregistrée dans ce navigateur et partagée avec tes autres onglets Esquisse."
+      ],
+      [
+        "Vérifier la conversion",
+        "Le symbole ≈ à côté d’un prix indique une estimation. Survole un prix converti pour voir sa valeur en USD. Utilise l’icône d’information à côté de « Devise d’affichage » pour vérifier la date du taux de change. Si la mise à jour échoue, l’interface peut afficher un taux plus ancien avec sa date."
+      ],
+      [
+        "Comparer tes dépenses passées",
+        "Le solde de ton portefeuille est en USD. Les montants de l’historique sont convertis au taux d’affichage actuel. Une ancienne dépense peut donc avoir une valeur différente en euros aujourd’hui. Choisis USD pour la comparer à un reçu. Choisir XMR modifie l’affichage des prix sans créer de portefeuille Monero."
+      ]
+    ],
+    "action": "Ouvrir le Studio"
+  },
+  "reserved-funds": {
+    "title": "Pourquoi une partie de mon solde est-elle réservée ?",
+    "summary": "Suis une requête payante depuis la réservation initiale du montant jusqu’à son débit définitif ou à sa libération.",
+    "sections": [
+      [
+        "Retrouver la requête",
+        "Ouvre API → Facturation et cherche l’opération qui correspond à l’heure d’envoi. Compare-la au devis et à l’entrée correspondante dans « Utilisation ». Pour une requête payante, le montant du devis peut être réservé en attendant le résultat."
+      ],
+      [
+        "Vérifier le résultat",
+        "Quand une requête aboutit, un débit est enregistré. Un rejet définitif libère le montant réservé. Si le service ne peut pas déterminer si le fournisseur a accepté la tâche, le montant peut rester réservé pour éviter de le dépenser deux fois."
+      ],
+      [
+        "Conserver les identifiants de la tâche d’origine",
+        "Pour une requête API, conserve le corps de la requête d’origine et la valeur de l’en-tête Idempotency-Key. Utilise-les ensemble pour vérifier cette même requête. Lancer une autre tâche avec un nouvel identifiant peut entraîner une deuxième réservation. Garde l’heure UTC et l’identifiant de la requête au cas où tu aurais besoin d’aide."
+      ]
+    ],
+    "action": "Consulter l’historique des transactions"
+  },
+  "read-a-receipt": {
+    "title": "Combien m’a coûté mon image ?",
+    "summary": "Compare le devis accepté au montant débité indiqué sur le reçu de ton image.",
+    "sections": [
+      [
+        "Enregistrer le reçu",
+        "Ouvre une image dont la génération est terminée dans « Créer une image » et sélectionne « Reçu JSON ». Télécharge aussi l’image. Donne le même nom aux deux fichiers pour retrouver le reçu même si tu déplaces ensuite l’image dans un autre projet."
+      ],
+      [
+        "Lire les deux montants",
+        "Repère les champs quote.totalCents et chargedCents. Le premier indique le montant du devis. Le second indique le montant réellement débité, en centimes. Une démo peut afficher une estimation de six centimes et un débit nul. Cet exemple abrégé présente les deux champs."
+      ],
+      [
+        "Retrouver le résultat dans ton historique",
+        "Ouvre Gérer mon compte → Utilisation et choisis une période qui inclut la génération. Pour comparer les montants à ceux d’un reçu en dollars, règle « Devise d’affichage » sur USD. Chaque reçu correspond à une seule génération. Une entrée de recharge indique les fonds ajoutés au compte."
+      ]
+    ],
+    "action": "Ouvrir l’outil Image"
+  },
+  "transaction-history": {
+    "title": "Où retrouver mes recharges et mes débits ?",
+    "summary": "Consulte l’historique de facturation pour les crédits et le registre de l’API pour le détail des transactions.",
+    "sections": [
+      [
+        "Retrouver un crédit",
+        "Dans Gérer mon compte → Solde et facturation, descends jusqu’à « Historique de facturation ». Cherche la date et le montant du crédit. Un achat simulé n’ajoute jamais de crédit à l’historique. Si tu utilises un autre compte, reviens au bon compte avant de chercher une transaction manquante."
+      ],
+      [
+        "Retrouver un débit",
+        "Ouvre API → Facturation et consulte « Historique des transactions ». Réduis la période et filtre les transactions par type ou par statut. « Attribution de crédit » indique un ajout de fonds. « Utilisation de l’API » désigne une requête imputée à ton solde."
+      ],
+      [
+        "Si la liste semble vide",
+        "Sélectionne à nouveau « Toutes les dates » et efface les autres filtres. Vérifie la date en UTC, surtout pour les tâches envoyées vers minuit. Utilise « Précédent » et « Suivant » si les résultats s’étendent sur plusieurs pages."
+      ]
+    ],
+    "action": "Ouvrir la facturation de l’API"
+  },
+  "test-checkout": {
+    "title": "Pourquoi le total du paiement simulé dépasse-t-il le montant de ma recharge ?",
+    "summary": "Distingue le crédit simulé, la TVA estimée et l’équivalent du montant à payer.",
+    "sections": [
+      [
+        "Lire la première ligne",
+        "« Recharge du solde » correspond au montant que tu as choisi pour ton portefeuille. L’aperçu calcule la TVA estimée séparément. Vérifie la région et le taux indiqués dans le récapitulatif avant de comparer le montant de la recharge au total."
+      ],
+      [
+        "Prendre l’exemple d’une recharge de 50 $",
+        "Avec le taux de 20 % utilisé actuellement dans la simulation pour la France métropolitaine, une recharge de 50 $ affiche une TVA estimée à 10 $ et un total de 60 $. Le solde prévisionnel augmente de 50 $. L’aperçu ne détermine pas la taxe qui s’appliquerait là où tu résides."
+      ],
+      [
+        "Comparer les devises",
+        "L’équivalent estimé exprime le total dans une autre unité. C’est le même montant présenté autrement. « Confirmer l’achat test » génère uniquement un reçu simulé. Aucune carte n’est débitée et aucun transfert de cryptomonnaie n’a lieu."
+      ]
+    ],
+    "action": "Simuler un paiement"
+  },
+  "billing-details": {
+    "title": "Comment mettre à jour mes informations de facturation ?",
+    "summary": "Modifie ton adresse de facturation ou ajoute et supprime la carte de test de la version pilote.",
+    "sections": [
+      [
+        "Ouvrir le bon compte",
+        "Connecte-toi, vérifie ton nom d’utilisateur sous ton avatar et ouvre Gérer mon compte → Solde et facturation. Repère la section « Adresse de facturation ». Le lieu indiqué sur ton profil de créateur est un champ distinct."
+      ],
+      [
+        "Enregistrer l’adresse",
+        "Choisis « Gérer », modifie les champs et sélectionne « Enregistrer ». Attends la confirmation avant de quitter la page. Rouvre le formulaire pour vérifier les données enregistrées. Si une erreur s’affiche, corrige le champ signalé et réessaie."
+      ],
+      [
+        "Tester le moyen de paiement",
+        "Dans « Moyens de paiement », choisis « Ajouter un moyen de paiement », puis « Ajouter une carte de test ». Le numéro de la carte de démonstration se termine par 4242. Pour la retirer, sélectionne « Supprimer la carte de test » et confirme. Utilise la carte de test fournie pour cette simulation."
+      ]
+    ],
+    "action": "Modifier mes informations de facturation"
+  },
+  "projects": {
+    "title": "Comment regrouper mes rendus dans un projet ?",
+    "summary": "Garde tes fichiers sources, tes essais et tes versions finales au même endroit.",
+    "sections": [
+      [
+        "Ajouter les fichiers sources",
+        "Choisis « Importer des médias » pour ajouter des fichiers depuis ton appareil. Vérifie chaque aperçu avant de classer les fichiers. Pour un court métrage, tu peux commencer par une image de référence, un essai vidéo et un enregistrement audio provisoire."
+      ],
+      [
+        "Regrouper les fichiers",
+        "Sélectionne les rendus qui t’intéressent, puis choisis « Ajouter au projet ». Sélectionne un projet existant ou saisis un nom et choisis « Créer et ajouter ». Ouvre « Projets » dans la barre latérale et sélectionne le nouveau projet pour vérifier son contenu."
+      ],
+      [
+        "Garder une sélection",
+        "Utilise « Ajouter aux favoris » sur la meilleure version de chaque plan. « Favoris » te donne un aperçu rapide de ta sélection, tous projets confondus. Pour retirer un fichier d’un projet sans le supprimer de la bibliothèque, utilise « Retirer du projet »."
+      ]
+    ],
+    "action": "Organiser mes rendus"
+  },
+  "filters-and-layout": {
+    "title": "Comment comparer plusieurs versions d’un rendu ?",
+    "summary": "Filtre les fichiers de ta bibliothèque par date, modèle et type de média, puis compare les cadrages.",
+    "sections": [
+      [
+        "Faire une première sélection",
+        "Ouvre « Filtrer » et choisis le modèle, la période et le type de média. Par exemple, combine « Importation » et « Audio » pour passer en revue les enregistrements que tu as importés. Les filtres actifs se cumulent. Ajoute « J’aime » pour affiner encore la sélection."
+      ],
+      [
+        "Comparer la composition",
+        "Ouvre « Affichage ». Choisis « Carré » pour obtenir une grille régulière ou « Ajuster les aperçus » pour voir les bords d’un portrait ou d’un plan large. « Remplir les aperçus » peut rogner les miniatures. Ouvre le fichier en entier avant de conclure qu’il manque un détail."
+      ],
+      [
+        "Regrouper les rendus d’une longue session",
+        "Active « Séparer par date » et ajuste la taille des miniatures. Essaie « Mosaïque » pour voir côte à côte des images de proportions différentes. Si « Aucun résultat » s’affiche, commence par retirer le dernier filtre ajouté, puis vide le champ de recherche."
+      ]
+    ],
+    "action": "Ajuster l’affichage de la bibliothèque"
+  },
+  "restore-render": {
+    "title": "Puis-je récupérer un rendu depuis la corbeille ?",
+    "summary": "Restaure un fichier supprimé et vérifie les autres endroits où il pourrait se trouver.",
+    "sections": [
+      [
+        "Consulter la corbeille",
+        "Ouvre « Mes créations » et choisis « Corbeille » dans la barre latérale. Vide le champ « Rechercher des ressources » pour éviter qu’une ancienne recherche ne masque le fichier. Vérifie son nom et son aperçu avant de le restaurer, surtout si plusieurs versions se ressemblent."
+      ],
+      [
+        "Restaurer et vérifier",
+        "Choisis « Restaurer » sur le fichier. Retourne dans « Mes créations » et recherche son nom. S’il manque dans un projet, sélectionne-le dans la bibliothèque et ajoute-le à nouveau au projet."
+      ],
+      [
+        "Si la corbeille est vide",
+        "Vérifie le profil de navigateur et le compte utilisés à l’origine, ainsi que le dossier « Téléchargements ». Un fichier retiré d’un projet peut encore se trouver dans la bibliothèque complète. Les données du navigateur déjà effacées peuvent être irrécupérables. Sauvegarde tes fichiers importants en dehors du navigateur avant d’en effacer les données."
+      ]
+    ],
+    "action": "Trouver la corbeille dans Mes créations"
+  },
+  "choose-a-model": {
+    "title": "Comment choisir un modèle ?",
+    "summary": "Choisis un modèle adapté à tes éléments de départ, au format de sortie souhaité et à ton budget.",
+    "sections": [
+      [
+        "Noter les critères indispensables",
+        "Pars du résultat attendu. Pour un visuel de couverture de produit, il te faudra peut-être une photo de référence, un cadrage 4:5 et un emballage dont le texte reste lisible. Pour une vidéo, tu auras peut-être besoin d’une durée précise et d’une image de départ. Écarte les modèles qui n’acceptent pas tes éléments de départ indispensables."
+      ],
+      [
+        "Vérifier les réglages disponibles",
+        "Ouvre l’outil et sélectionne l’un des modèles envisagés. Vérifie les rapports d’aspect disponibles, le nombre d’emplacements pour les références et la résolution. Un modèle du catalogue peut n’être proposé qu’en aperçu dans certains espaces de travail. Vérifie le libellé du bouton d’action final et le fournisseur sélectionné."
+      ],
+      [
+        "Comparer quelques essais",
+        "Utilise le même brief et les mêmes réglages pour les deux modèles. Pour un visuel de couverture de produit, vérifie d’abord la fidélité de l’étiquette et le cadrage, puis juge le style général. Compare le coût du nombre de résultats exploitables dont tu as besoin, en tenant compte des essais supplémentaires probables."
+      ]
+    ],
+    "action": "Parcourir les modèles"
+  },
+  "compare-prices": {
+    "title": "Comment comparer les prix des modèles pour un lot ?",
+    "summary": "Compare deux modèles avec la même quantité et la même configuration.",
+    "sections": [
+      [
+        "Choisir une unité commune",
+        "Ouvre Tarifs → Comparer les modèles. Choisis les deux modèles et une configuration compatible avec les deux. Vérifie l’unité affichée. Un prix par image, par extrait vidéo de référence ou par million de tokens ne correspond pas à la même quantité de travail."
+      ],
+      [
+        "Saisir la quantité",
+        "Dans « Quantité », indique le nombre de résultats dont tu as réellement besoin. Si tu veux douze images finales et que tu testes généralement trois versions de chacune, compare les prix pour 36 images. Vérifie la source des tarifs avant de tenir compte de l’écart dans ton budget."
+      ],
+      [
+        "Lire le classement",
+        "Ouvre « Modèles les moins chers » pour élargir la comparaison. Si un tarif manque, c’est qu’aucun prix n’a été publié pour cette combinaison. Vérifie le total final dans l’outil que tu comptes utiliser, avec tes propres réglages."
+      ]
+    ],
+    "action": "Comparer les modèles"
+  },
+  "provider-routing": {
+    "title": "Comment fonctionne la sélection du fournisseur ?",
+    "summary": "Compare les offres disponibles et découvre les options « Le moins cher », « Le plus rapide » et « Qualité ».",
+    "sections": [
+      [
+        "Comparer à conditions égales",
+        "Choisis un modèle précis pour comparer ses fournisseurs. Ouvre « Fournisseur » et coche au moins deux sources. Si l’option « Essayer la démo » est disponible, tu peux tester des exemples d’offres. Pour retrouver les réglages habituels, garde uniquement Esquisse et choisis « Auto »."
+      ],
+      [
+        "Choisir une priorité",
+        "« Le moins cher » privilégie le tarif le plus bas parmi les offres compatibles. « Le plus rapide » nécessite des données sur les délais. Si elles manquent, le prix peut tout de même s’afficher à titre indicatif. « Qualité » s’appuie sur le classement de qualité disponible. Les offres externes exigent aussi une configuration compatible et un solde suffisant vérifié récemment."
+      ],
+      [
+        "Examiner l’estimation",
+        "Clique sur le prix à côté du bouton d’action pour voir l’offre retenue et les autres possibilités. Vérifie la taille du lot et l’unité de comparaison. L’aperçu utilise des quantités de référence, par exemple un extrait type pour la vidéo ou 1 000 caractères par prise de voix."
+      ],
+      [
+        "Si la sélection change",
+        "Un devis expiré ou un solde annoncé à la baisse peut rendre une offre indisponible. Vérifie les sources restantes et le modèle sélectionné. Comparer les options de routage ne lance pas de deuxième tâche."
+      ]
+    ],
+    "action": "Examiner les fournisseurs"
+  },
+  "token-prices": {
+    "title": "Que signifient I, O et C dans le Playground ?",
+    "summary": "Apprends à lire les tarifs des tokens et à distinguer une estimation de référence de ta consommation réelle.",
+    "sections": [
+      [
+        "Lire les tarifs",
+        "Survole les tarifs près du bouton « Envoyer ». I désigne les tokens d’entrée, O les tokens de sortie et C les tokens lus dans le cache. Chaque tarif est indiqué par million de tokens. Un tiret signifie que le tarif est indisponible. Le mode « Auto » peut afficher des estimations avant que tu choisisses un modèle."
+      ],
+      [
+        "Estimer le coût d’un échange court",
+        "Pour 2 000 tokens d’entrée standard et 500 tokens de sortie, multiplie le tarif d’entrée par 0,002 et le tarif de sortie par 0,0005. Additionne les deux montants. Par exemple, avec des tarifs de 2 $ et 8 $ par million de tokens, le total serait de 0,008 $."
+      ],
+      [
+        "Vérifier l’aperçu du routage",
+        "La comparaison des options de routage se base sur 1 000 tokens d’entrée et 1 000 tokens de sortie par modèle. Si tu compares deux modèles, le calcul tient compte des deux. Utilise cette référence pour comparer les offres sur la même base. La longueur réelle de ton prompt et de la réponse peut varier."
+      ]
+    ],
+    "action": "Ouvrir le Playground"
+  },
+  "language": {
+    "title": "Comment changer la langue de l’application ?",
+    "summary": "Choisis une langue depuis le menu de ton avatar ou tes paramètres personnels et garde tes onglets synchronisés.",
+    "sections": [
+      [
+        "Changer de langue",
+        "Ouvre le menu de ton avatar et sélectionne « Langue ». Tu peux aussi ouvrir Gérer mon compte → Profil personnel et utiliser « Langue de l’application ». Une coche indique la langue sélectionnée. Le nom de chaque langue est écrit dans cette langue."
+      ],
+      [
+        "Utiliser le clavier",
+        "Place le focus sur le bouton de langue et appuie sur la flèche vers le bas. Parcours la liste avec les flèches, appuie sur Entrée pour sélectionner une langue ou sur Échap pour fermer la liste sans rien modifier. Les onglets ouverts dans ce navigateur partagent cette préférence."
+      ],
+      [
+        "Si le changement semble incomplet",
+        "Ta préférence est enregistrée dans ce navigateur. Si tu utilises un autre profil de navigateur ou un autre appareil, choisis à nouveau ta langue. Certains libellés d’outils et articles du centre d’aide sont encore en anglais. La devise d’affichage se règle séparément dans le menu de ton avatar."
+      ]
+    ],
+    "action": "Ouvrir mes paramètres personnels"
+  },
+  "social-links": {
+    "title": "Comment ajouter des liens vers mes réseaux sociaux sur mon profil ?",
+    "summary": "Prévisualise ton profil de créateur, corrige une adresse invalide ou supprime un seul lien.",
+    "sections": [
+      [
+        "Ajouter un profil",
+        "Dans le menu de ton compte, ouvre « Voir mon profil » et choisis « Ajouter des liens vers les réseaux sociaux ». Colle l’URL d’un profil dans le champ correspondant. Par exemple, saisis l’adresse de ta chaîne YouTube dans « YouTube » et le nom de domaine de ton portfolio dans « Site web ». Le champ « Discord » accepte un nom d’utilisateur."
+      ],
+      [
+        "Vérifier chaque destination",
+        "Utilise le lien d’aperçu à côté de chaque champ rempli pour vérifier sa destination. Si le bouton « Enregistrer » est désactivé, cherche un champ contenant un nom de domaine invalide ou une adresse incomplète. Laisse les champs inutilisés vides plutôt que d’y saisir du texte provisoire."
+      ],
+      [
+        "Vérifier ton profil",
+        "Enregistre les modifications et sélectionne « Prévisualiser mon profil ». Vérifie le site web, le lieu et les icônes des réseaux sociaux. Pour retirer un seul réseau, retourne dans « Modifier les liens vers les réseaux sociaux », sélectionne « Supprimer » à côté du champ concerné et enregistre à nouveau. « Annuler » abandonne les modifications."
+      ]
+    ],
+    "action": "Modifier mon profil"
+  },
+  "appearance": {
+    "title": "Comment changer l’apparence d’Esquisse ?",
+    "summary": "Essaie une couleur d’accentuation et un arrière-plan, puis annule tes modifications ou rétablis l’apparence par défaut.",
+    "sections": [
+      [
+        "Commencer par un style prédéfini",
+        "Choisis « Personnaliser l’interface » dans le menu de ton compte. Essaie un style prédéfini et observe un bouton d’action principale, un élément de menu sélectionné et une commande inactive. Ces éléments te permettent de voir si la couleur d’accentuation se distingue facilement."
+      ],
+      [
+        "Vérifier ton écran de travail",
+        "Règle séparément la couleur de fond et la couleur d’accentuation. Retourne dans l’espace de travail que tu utilises le plus et vérifie la lisibilité du texte sur les panneaux sombres comme sur les aperçus d’images. Tes préférences d’apparence sont enregistrées dans ce navigateur."
+      ],
+      [
+        "Retrouver une apparence précédente",
+        "Utilise « Annuler » pour revenir sur la dernière modification ou « Réinitialiser » pour rétablir l’apparence par défaut. Si tu testes plusieurs versions, enregistre ton style sous un nom distinctif avant d’essayer une autre combinaison."
+      ]
+    ],
+    "action": "Personnaliser l’interface"
+  },
+  "api-keys": {
+    "title": "Comment créer une clé API ?",
+    "summary": "Attribue à ton application une clé qui lui est propre, donne-lui un nom et teste-la avec le simulateur gratuit.",
+    "sections": [
+      [
+        "Nommer l’intégration",
+        "Connecte-toi et ouvre « Clés API » dans le menu de ton compte. Choisis « Créer une clé API ». Dans « Nom de la clé », saisis un nom facile à reconnaître, par exemple « Serveur de prévisualisation des campagnes ». Avec une clé distincte par application, tu peux facilement en remplacer une sans interrompre le fonctionnement des autres."
+      ],
+      [
+        "Définir la durée de validité",
+        "Active « Définir une date d’expiration » si l’intégration est temporaire. Vérifie la date affichée, puis choisis « Créer une clé ». Copie la valeur complète avant de fermer la fenêtre. Ensuite, la liste des clés n’affichera plus que les informations permettant de les identifier."
+      ],
+      [
+        "Faire un test gratuit",
+        "Enregistre la valeur dans la variable d’environnement ESQUISSE_API_KEY de ton serveur. Envoie-la dans l’en-tête Authorization avec le schéma Bearer. Essaie le modèle esquisse-demo et vérifie que tu obtiens un reçu indiquant que la requête est terminée et que chargedCents vaut zéro."
+      ],
+      [
+        "Si tu n’as pas copié la clé secrète",
+        "Révoque la clé inutilisée et crées-en une nouvelle. Ne fais jamais figurer la clé secrète complète dans tes prompts, tes captures d’écran, tes dépôts publics ou le code exécuté dans le navigateur."
+      ]
+    ],
+    "action": "Gérer les clés API"
+  },
+  "replace-key": {
+    "title": "Comment remplacer ou révoquer une clé ?",
+    "summary": "Désactive une ancienne intégration, remplace une clé expirée ou réagis à une fuite de clé.",
+    "sections": [
+      [
+        "Identifier l’intégration",
+        "Ouvre « Clés API » et repère la clé utilisée par l’application grâce à son nom et à sa date d’expiration. Si la clé secrète complète a été rendue publique, révoque-la immédiatement. Considère toute copie figurant dans une capture d’écran ou un journal public comme compromise."
+      ],
+      [
+        "Changer la clé d’une application en service",
+        "Pour un remplacement planifié, crée une clé et mets à jour la configuration de l’application côté serveur. Redémarre l’application si elle ne lit ses variables d’environnement qu’au démarrage. Vérifie l’accès avec une requête de démonstration gratuite avant de révoquer l’ancienne clé."
+      ],
+      [
+        "Révoquer l’ancienne clé",
+        "Sélectionne « Révoquer » à côté de l’ancienne clé et confirme. Vérifie à nouveau le fonctionnement de l’application. Une erreur 401 après le changement peut indiquer qu’un processus en cours utilise encore l’ancienne valeur. Fermer une session dans le navigateur est une opération distincte."
+      ]
+    ],
+    "action": "Consulter les clés API"
+  },
+  "connect-provider": {
+    "title": "Puis-je utiliser ma propre clé fournisseur ?",
+    "summary": "Connecte un fournisseur compatible, consulte ton crédit disponible et prévisualise le routage.",
+    "sections": [
+      [
+        "Choisir le fournisseur",
+        "Connecte-toi et ouvre API → Fournisseurs. Sélectionne la connexion à WaveSpeed, fal ou OpenRouter. Utilise une clé délivrée par ce fournisseur. Une clé API Esquisse correspond à un autre service."
+      ],
+      [
+        "Vérifier les données accessibles via la connexion",
+        "Actualise le montant du crédit affiché. Pour fal, la clé doit autoriser la lecture des données de consommation facturée. Pour certaines clés OpenRouter, le montant indiqué correspond au crédit alloué à la clé. Le solde chez le fournisseur reste distinct de ton portefeuille Esquisse."
+      ],
+      [
+        "Prévisualiser le routage",
+        "Dans un outil compatible, sélectionne le fournisseur en plus d’Esquisse et clique sur le prix. Vérifie quelles offres sont éligibles. Dans la version pilote, une préférence de routage te permet de prévisualiser la sélection. Le simple fait de connecter un compte fournisseur et d’afficher son solde ne lui transfère pas ta prochaine tâche payante."
+      ],
+      [
+        "Déconnecter le fournisseur une fois terminé",
+        "« Déconnecter » supprime la connexion enregistrée dans Esquisse et ses préférences. Révoque aussi la clé secrète d’origine auprès du fournisseur si tu veux empêcher son utilisation ailleurs."
+      ]
+    ],
+    "action": "Ouvrir les fournisseurs"
+  },
+  "mcp-setup": {
+    "title": "Comment débuter avec MCP ?",
+    "summary": "Trouve la configuration adaptée à ton client et teste le transfert d’un brouillon modifiable vers le Studio d’images.",
+    "sections": [
+      [
+        "Choisir ton client",
+        "Ouvre MCP depuis la navigation principale. Choisis l’application que tu utilises, comme Codex ou Claude Code. La commande de configuration, l’exemple de brief et le mode de transfert disponible dépendent de ce choix. Sélectionne « Autre » si tu veux examiner directement le point de terminaison."
+      ],
+      [
+        "Vérifier la destination",
+        "Consulte l’adresse du serveur dans le guide sélectionné. Une adresse locale correspond à la machine sur laquelle fonctionne le Studio. Si ton client ne peut pas y accéder, utilise le transfert manuel proposé dans le guide pour tester le brief."
+      ],
+      [
+        "Tester un brouillon",
+        "Saisis une courte description dans « Prompt du brouillon d’image » et choisis « Ouvrir dans le Studio ». Vérifie que le texte apparaît dans « Description ». Tu testes ainsi le transfert sans générer d’image. Vérifie ensuite le modèle et le devis séparément avant de lancer une requête réelle."
+      ]
+    ],
+    "action": "Ouvrir les guides MCP"
+  },
+  "read-guides": {
+    "title": "Comment les agents peuvent-ils consulter le centre d’aide ?",
+    "summary": "Trouve l’index public des articles et récupère un guide au format Markdown brut.",
+    "sections": [
+      [
+        "Découvrir les guides disponibles",
+        "Demande l’index public à l’URL d’origine du Studio. Il regroupe les articles par thème et fournit pour chacun un court résumé et une URL absolue vers la version Markdown. L’index et le texte des articles sont accessibles sans clé API."
+      ],
+      [
+        "Consulter une source",
+        "Choisis le guide dont le résumé correspond à la tâche. Récupère le contenu de l’URL Markdown indiquée. Le document comprend les sections de l’article, des exemples et un lien vers l’écran concerné. Si l’article est introuvable, la réponse renvoie le code 404. Actualise l’index avant d’essayer de deviner une autre URL."
+      ],
+      [
+        "Partager un article avec quelqu’un",
+        "Utilise le lien « Source » à la fin du document pour ouvrir l’article mis en forme. Dans le navigateur, « Copier la page » copie le contenu Markdown. Le menu adjacent propose « Copier le lien » et « Afficher le Markdown »."
+      ]
+    ],
+    "action": "Ouvrir l’index destiné aux agents"
+  },
+  "download-image": {
+    "title": "Comment télécharger une image générée via l’API ?",
+    "summary": "Récupère un fichier image à partir d’une réponse terminée et identifie les problèmes d’accès à un lien privé.",
+    "sections": [
+      [
+        "Partir d’une requête terminée",
+        "Relève la valeur de image_url dans la réponse de génération et conserve le chemin exactement tel qu’il est renvoyé. Attribue ce chemin relatif à IMAGE_URL et l’URL d’origine du Studio utilisée pour la requête à ESQUISSE_URL. Tant que la requête est en attente, aucun fichier final n’est disponible."
+      ],
+      [
+        "Récupérer les octets",
+        "Utilise une clé Esquisse active du compte auquel appartient la génération. L’exemple enregistre le fichier PNG produit par défaut. Si tu as demandé un autre format, adapte l’extension du fichier au type de contenu renvoyé."
+      ],
+      [
+        "Si l’URL ne fonctionne pas",
+        "Si tu colles le lien dans un onglet du navigateur, l’en-tête Bearer peut manquer et provoquer une erreur 401. Pour une erreur 404, vérifie le chemin exact et le compte utilisé. Un autre compte ne peut pas récupérer le fichier. N’inclus pas la clé dans l’URL lorsque tu partages une copie téléchargée."
+      ]
+    ],
+    "action": "Consulter la documentation sur le téléchargement"
+  },
+  "reference-inputs": {
+    "title": "Comment envoyer des images de référence via l’API ?",
+    "summary": "Donne un nom à chaque image de référence et conserve leur ordre à chaque nouvelle tentative.",
+    "sections": [
+      [
+        "Commencer par une requête minimale",
+        "Commence par faire aboutir une requête avec esquisse-demo. Pour la tâche suivante, utilise une nouvelle valeur d’Idempotency-Key et ajoute un tableau references. Chaque entrée doit comporter un champ name et un champ data contenant les octets de l’image encodés en base64."
+      ],
+      [
+        "Vérifier les limites des données d’entrée",
+        "Utilise quatre références au maximum. Chaque champ name doit contenir entre 1 et 100 caractères et chaque chaîne data ne doit pas dépasser 2 000 000 de caractères. Envoie uniquement les données en base64. Supprime tout préfixe d’URL de données ainsi que les sauts de ligne intégrés."
+      ],
+      [
+        "Conserver les mêmes données d’entrée",
+        "Enregistre le corps de la requête et l’ordre des références avec l’identifiant de la tâche. Inverser deux images modifie la requête. Si tu dois redimensionner ou remplacer un fichier, vérifie d’abord le résultat de la tâche précédente, puis envoie les données corrigées dans une tâche distincte."
+      ]
+    ],
+    "action": "Consulter le schéma de la requête"
+  },
+  "pending-request": {
+    "title": "Ma requête API est en attente. Que faire ?",
+    "summary": "Retrouve la même tâche après une réponse 202 ou une perte de réponse et évite une double facturation.",
+    "sections": [
+      [
+        "Conserver la requête d’origine",
+        "Note le compte, la valeur d’Idempotency-Key, le corps JSON exact et l’heure en UTC. Le code 202 signifie que la tâche est en attente. Le délai d’attente du client peut aussi expirer après réception de la requête par le serveur. Consulte la page d’état si plusieurs requêtes restent bloquées."
+      ],
+      [
+        "Réessayer avec la même tâche",
+        "Attends un peu, puis renvoie la requête POST d’origine avec le même compte, le même identifiant et les mêmes données. Conserve les images de référence dans leur ordre initial. Si la tâche s’est terminée entre-temps, la réponse peut contenir le reçu et l’URL de l’image déjà générée."
+      ],
+      [
+        "Savoir quand arrêter les tentatives",
+        "Une erreur 409 signifie que l’identifiant a été associé à des paramètres différents. Retrouve les données d’origine avant de réessayer. Si le résultat reste incertain, vérifie le montant réservé dans « Facturation ». Un nouvel identifiant peut lancer une deuxième tâche payante."
+      ]
+    ],
+    "action": "Vérifier l’état du service"
+  },
+  "api-errors": {
+    "title": "Que signifient les erreurs API 400, 401, 402, 409 et 429 ?",
+    "summary": "Identifie les vérifications à faire selon l’erreur rencontrée avant de renvoyer ta requête de génération d’image.",
+    "sections": [
+      [
+        "400 · Vérifier la requête",
+        "Lis le message d’erreur. Indique un modèle, un prompt de 1 à 2 000 caractères et un en-tête Idempotency-Key. L’identifiant doit comporter de 1 à 128 caractères : lettres, chiffres, points, tirets bas, deux-points ou traits d’union. Supprime les champs non pris en charge."
+      ],
+      [
+        "401 ou 402 · Vérifier l’accès et le crédit",
+        "Pour une erreur 401, vérifie l’en-tête Bearer et la date d’expiration de la clé. Pour une erreur 402 sur une tâche payante, compare ton crédit Esquisse disponible au devis. Teste la connexion avec esquisse-demo en utilisant un autre identifiant."
+      ],
+      [
+        "409 · Vérifier l’identifiant de la tâche",
+        "Une tâche précédente a utilisé cet identifiant avec des paramètres différents. Utilise le corps de la requête d’origine pour retrouver cette tâche. Ne choisis un nouvel identifiant que si tu veux lancer une autre génération."
+      ],
+      [
+        "429 · Consulter la limite",
+        "Si le message indique « Daily pilot quota reached », le compte a atteint la limite de 100 nouvelles requêtes pour la journée en UTC. Attends le début du jour suivant en UTC pour en lancer d’autres. Changer de clé sur le même compte ne modifie pas ce décompte."
+      ]
+    ],
+    "action": "Ouvrir la documentation de l’API"
+  },
+  "no-offer": {
+    "title": "Pourquoi aucun fournisseur n’est-il éligible ?",
+    "summary": "Repère les paramètres incompatibles, les prix manquants et les soldes qui ne sont plus à jour.",
+    "sections": [
+      [
+        "Vérifier les paramètres imposés",
+        "Examine le modèle, l’opération, le type d’entrée et les dimensions de sortie sélectionnés. Un fournisseur peut proposer un modèle sans prendre en charge la configuration exacte que tu as choisie. Essaie « Auto » pour voir si un devis est disponible pour un autre modèle compatible."
+      ],
+      [
+        "Actualiser la connexion",
+        "Ouvre « Fournisseurs » et actualise le crédit indiqué pour chaque source sélectionnée. Un solde obsolète, un crédit insuffisant ou un tarif expiré peuvent rendre une offre indisponible. Vérifie le total pour l’ensemble du lot. La comparaison gratuite en mode démo utilise des données fictives."
+      ],
+      [
+        "Essayer les réglages par défaut",
+        "Retourne dans l’outil et ne garde qu’Esquisse avec le réglage « Auto ». Si tu veux simplement tester le Studio d’images, choisis « Esquisse Demo ». Si l’option « Le plus rapide » manque de données sur les délais, compare les prix sans en déduire que l’offre la moins chère est la plus rapide."
+      ]
+    ],
+    "action": "Vérifier les fournisseurs connectés"
+  },
+  "missing-top-up": {
+    "title": "Pourquoi mon solde n’a-t-il pas changé après la simulation de paiement ?",
+    "summary": "Fais la différence entre un reçu de test et un crédit ajouté à ton compte.",
+    "sections": [
+      [
+        "Consulter le dernier écran",
+        "Si tu as vu « Achat test terminé », tu as effectué une simulation. Le montant « Après recharge » affiché dans le sélecteur de montant était une projection. Quand tu fermes le reçu, tu retrouves ton solde initial. Répéter le test donnera le même résultat."
+      ],
+      [
+        "Vérifier le compte et la devise",
+        "Pour un crédit accordé dans le cadre du programme pilote, vérifie le compte sous ton avatar. Choisis USD dans « Devise d’affichage » et ouvre « Solde et facturation ». Cherche une entrée de crédit dans « Historique de facturation », puis consulte « Utilisation » pour repérer les dépenses effectuées depuis."
+      ],
+      [
+        "Si un crédit du programme pilote manque",
+        "Actualise l’écran et note le montant attendu, la date en UTC et la référence du crédit si tu l’as. Communique ces informations en privé à la personne qui t’a accordé le crédit pilote. Ne publie ni tes identifiants de connexion ni tes coordonnées de paiement dans les discussions publiques."
+      ]
+    ],
+    "action": "Consulter l’historique de facturation"
+  },
+  "ask-community": {
+    "title": "Où puis-je donner mon avis ?",
+    "summary": "Trouve la bonne discussion et donne assez de détails pour que les autres puissent reproduire le problème.",
+    "sections": [
+      [
+        "Trouver une communauté pertinente",
+        "Ouvre le forum et recherche la fonctionnalité ou le message d’erreur. Si quelqu’un a déjà décrit le problème, précise ce qui distingue ton cas. Pour les discussions sur le développement du projet, la page GitHub est accessible dans « Plus »."
+      ],
+      [
+        "Décrire un problème reproductible",
+        "Connecte-toi et ouvre la communauté avant de choisir « Nouvelle publication ». Indique l’outil et le problème dans le titre. Dans le texte, précise le navigateur utilisé, les étapes suivies, le résultat attendu et ce que tu as observé. Un court exemple permet à quelqu’un d’autre de refaire le test.",
+        "Studio d’images sur mobile · J’ai sélectionné le format 4:5, changé de modèle, puis repris le premier modèle. Je m’attendais à ce que le format 4:5 reste sélectionné. Le sélecteur affichait 1:1."
+      ],
+      [
+        "Vérifier l’exemple avant de publier",
+        "Remplace tes prompts privés par un exemple et recadre tes captures d’écran pour masquer les informations de ton compte. N’inclus jamais de clés API, de données de facturation ou de fichiers privés. Si le problème concerne ton compte, ne publie aucune information permettant de t’identifier dans le fil de discussion public."
+      ]
+    ],
+    "action": "Accéder au forum"
+  },
+  "recreate-shot": {
+    "title": "Comment recréer une création de la page Découverte ?",
+    "summary": "Ouvre une image ou une vidéo comme point de départ modifiable, sans lancer de génération.",
+    "sections": [
+      [
+        "Trouver un exemple",
+        "Ouvre « Découverte ». Recherche un sujet ou ouvre « Filtres » pour affiner le fil. Sélectionne une création pour consulter son prompt, son format et les autres détails disponibles. Cherche un exemple dont le cadrage correspond déjà à tes besoins."
+      ],
+      [
+        "Ouvrir le brouillon",
+        "Choisis « Recréer ». Une image s’ouvre dans l’éditeur d’images avec son prompt et sa référence si elle est disponible. Une vidéo s’ouvre dans « Créer une vidéo » avec le clip et les réglages disponibles. Ouvrir le brouillon ne lance pas de génération."
+      ],
+      [
+        "Personnaliser le résultat",
+        "Vérifie les médias joints, retire les références inutiles et modifie le sujet ou l’orientation de la caméra. Vérifie le fournisseur et le prix avant de continuer. Réutiliser les mêmes réglages peut donner un résultat différent."
+      ],
+      [
+        "Présenter ton travail",
+        "« Publier une création » ouvre la sélection de créations sur ton profil. Choisis le rendu que tu veux mettre en avant et affiche un aperçu de ton profil. Vérifie le fichier sélectionné et le contenu de l’aperçu avant de partager ton profil."
+      ]
+    ],
+    "action": "Explorer la page Découverte"
+  },
+  "forum-post": {
+    "title": "Comment créer une communauté ou publier un message ?",
+    "summary": "Trouve « Nouvelle publication » dans une communauté, participe à une discussion ou crée ton propre espace.",
+    "sections": [
+      [
+        "Choisir où publier",
+        "Tu peux lire les discussions publiques sans te connecter. Pour participer, connecte-toi et ouvre la communauté dans laquelle tu veux publier. Lis sa description et ses règles. Rejoins-la si l’interface te le demande. Le bouton « Nouvelle publication » apparaît dans la communauté."
+      ],
+      [
+        "Rédiger une publication utile",
+        "Sélectionne « Nouvelle publication » et vérifie le nom de la communauté au-dessus de la discussion. Saisis un titre et un texte, puis choisis « Publier ». Il est plus facile de répondre à une question comme « Comment garder le même cadrage sur trois versions ? » si tu précises le modèle et le format."
+      ],
+      [
+        "Créer ta propre communauté",
+        "Choisis « Lancer une communauté », saisis un nom et une description, puis sélectionne « Créer la communauté ». Si le nom est déjà pris, choisis-en un autre. En tant que propriétaire, utilise « Modifier » dans le panneau d’informations de la communauté pour ajouter des règles et enregistrer tes modifications."
+      ]
+    ],
+    "action": "Ouvrir le forum"
+  },
+  "community-packs": {
+    "title": "Comment utiliser un pack de la communauté ?",
+    "summary": "Essaie un prompt réutilisable, renseigne ses variables et ouvre un brouillon dans l’outil adapté.",
+    "sections": [
+      [
+        "Examiner le contenu",
+        "Ouvre « Packs de la communauté » et choisis un pack. Consulte le nom du créateur, les ressources et l’outil prévu. Les packs sont encore en développement. Tout le monde peut explorer le catalogue sans rejoindre le programme d’affiliation."
+      ],
+      [
+        "Utiliser une ressource",
+        "Si le pack propose « Importer le pack gratuit », connecte-toi pour terminer l’importation. Ouvre une ressource et renseigne les variables éventuelles. Par exemple, dans un modèle contenant {{planet}}, tu peux saisir « Saturne ». Relis le prompt obtenu avant de l’envoyer au Studio."
+      ],
+      [
+        "Vérifier le brouillon",
+        "Choisis « Ouvrir dans » pour la destination indiquée sur la ressource. Vérifie le prompt, ajoute les références manquantes et examine les réglages du modèle. Importer le pack et ouvrir un brouillon ne lance pas automatiquement de génération. Les générations réelles sont facturées séparément."
+      ]
+    ],
+    "action": "Explorer les packs de la communauté"
+  },
+  "affiliate-preview": {
+    "title": "Comment fonctionne l’aperçu du tableau de bord d’affiliation ?",
+    "summary": "Découvre les liens de parrainage, les exemples de gains et le classement facultatif.",
+    "sections": [
+      [
+        "Commencer par un exemple de parrainage",
+        "Ouvre « Gagner de l’argent avec Esquisse » dans le menu de ton compte et choisis « Aperçu du tableau de bord ». Le tableau de bord utilise des données fictives. Ouvre « Liens » pour voir comment un créateur pourrait distinguer les parrainages issus d’un tutoriel de ceux provenant d’un profil sur un réseau social."
+      ],
+      [
+        "Suivre les chiffres",
+        "Compare l’activité de parrainage aux gains enregistrés. Dans cet exemple, les commissions sont calculées sur le bénéfice éligible. Le montant dépensé par le client et la commission du partenaire sont donc différents. « Progression » montre comment les clients éligibles influent sur le palier atteint."
+      ],
+      [
+        "Explorer les options",
+        "Ouvre « Classement » pour consulter les positions et les options de visibilité. « Versements » affiche un exemple d’historique des paiements. L’aperçu ne t’inscrit pas au programme, ne déclenche aucun versement et ne crée aucun solde réel de parrainage."
+      ]
+    ],
+    "action": "Afficher un aperçu du tableau de bord"
+  },
+  "reference-library": {
+    "title": "Comment réutiliser une référence visuelle ?",
+    "summary": "Joins une photo ou enregistre un élément sous un nom pour ta prochaine image.",
+    "sections": [
+      [
+        "Importer un exemple clair",
+        "Ouvre « Références » dans « Créer une image » et importe une photo. Vérifie que la miniature sélectionnée apparaît dans la bibliothèque de références. Choisis « Ajouter aux favoris » pour retrouver le fichier plus facilement. Ferme la bibliothèque et vérifie quelles images sont jointes."
+      ],
+      [
+        "Enregistrer un élément sous un nom",
+        "Dans « Références », ouvre Éléments → Nouvel élément. Donne au sujet un nom que tu reconnaîtras, comme « Vase écarlate ». Choisis une catégorie, par exemple « Accessoire », puis sélectionne « Enregistrer l’élément ». Tu peux maintenant le retrouver dans « Accessoires »."
+      ],
+      [
+        "Préciser ce qu’il faut conserver",
+        "Décris le rôle de la référence dans le prompt. Précise la caractéristique à conserver et les parties qui peuvent changer. Si un modèle n’accepte pas ta référence, vérifie le modèle sélectionné et les emplacements disponibles avant de continuer.",
+        "Conserve le col étroit et la base ronde du vase rouge. Place-le sur une étagère noire devant un mur clair, avec une seule ombre à droite."
+      ]
+    ],
+    "action": "Ouvrir la bibliothèque de références dans Image"
+  }
+}

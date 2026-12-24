@@ -1,7 +1,8 @@
+import { Label, useCopy } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
 import { VideoIcon } from '../video/video-media'
 import { importImage } from '../image/reference-library'
-import { socials, SocialIcon, type SocialId } from './socials'
+import { SocialFields, normalizeLinks, type SocialId } from './socials'
 import './profile-editor.css'
 
 export type ProfileDetails = {
@@ -10,11 +11,11 @@ export type ProfileDetails = {
 } & Partial<Record<SocialId,string>>
 const portraits=['iris','wave','coupe','concrete','chrome','portrait'].map(id=>'/studies/'+id+'.webp')
 
-export function ProfileEditor({details,username,accountName,accountImage,fr,close,save}:{
-  details:ProfileDetails; username:string; accountName:string; accountImage?:string|null; fr:boolean
+export function ProfileEditor({socialsOnly,details,username,accountName,accountImage,fr,close,save}:{
+  socialsOnly:boolean; details:ProfileDetails; username:string; accountName:string; accountImage?:string|null; fr:boolean
   close:()=>void; save:(name:string,details:ProfileDetails)=>Promise<void>
 }) {
-  const t=(en:string,french:string)=>fr?french:en
+  const t=useCopy()
   const dialog=useRef<HTMLDialogElement>(null)
   const file=useRef<HTMLInputElement>(null)
   const initial={...details,username,showName:details.showName??false}
@@ -24,7 +25,8 @@ export function ProfileEditor({details,username,accountName,accountImage,fr,clos
   const [error,setError]=useState('')
   const image=draft.avatar??accountImage
   const dirty=name.trim()!==accountName || JSON.stringify(draft)!==JSON.stringify(initial)
-  const title=t('Edit profile','Modifier le profil')
+  const title=socialsOnly?t('Social links','Liens sociaux'):t('Edit profile','Modifier le profil')
+  const links=normalizeLinks(draft)
   useEffect(()=>{const el=dialog.current!;el.showModal();return ()=>el.close()},[])
   function update<K extends keyof ProfileDetails>(key:K,value:ProfileDetails[K]){
     setDraft(old=>({...old,[key]:value}))
@@ -36,17 +38,17 @@ export function ProfileEditor({details,username,accountName,accountImage,fr,clos
     catch{setError(t('Choose a readable PNG, JPEG or WebP image.','Choisis une image PNG, JPEG ou WebP lisible.'))}
     finally{setBusy(false)}
   }
-  return <dialog ref={dialog} className="profile-editor" aria-label={title} onCancel={e=>{if(busy)e.preventDefault();else close()}}>
+  return <dialog ref={dialog} className={socialsOnly?'profile-editor pe-links-only':'profile-editor'} aria-label={title} onCancel={e=>{if(busy)e.preventDefault();else close()}}>
     <header><h2>{title}</h2><button type="button" disabled={busy} aria-label={t('Close','Fermer')} onClick={close}><VideoIcon name="close"/></button></header>
     <form onSubmit={async e=>{
-      e.preventDefault();if(!dirty||busy)return
+      e.preventDefault();if(!dirty||busy||!links)return
       setBusy(true);setError('')
-      try{await save(name.trim(),draft);close()}
+      try{await save(socialsOnly?accountName:name.trim(),{...(socialsOnly?details:draft),...links});close()}
       catch{setError(t('Could not save your profile. Try again.','Impossible d’enregistrer le profil. Réessaie.'))}
       finally{setBusy(false)}
     }}>
       <div className="pe-body">
-        <fieldset><legend>{t('Profile picture','Photo de profil')}</legend>
+        {!socialsOnly&&<><fieldset><legend>{t('Profile picture','Photo de profil')}</legend>
           <div className="pe-pictures">
             <button type="button" className="pe-picture" disabled={busy} aria-label={t('Upload profile picture','Importer une photo de profil')} onClick={()=>file.current?.click()}>
               {image?<img alt="" src={image}/>:<span>{Array.from(name||username)[0]?.toUpperCase()}</span>}<b><VideoIcon name="plus"/></b>
@@ -66,23 +68,19 @@ export function ProfileEditor({details,username,accountName,accountImage,fr,clos
         <label>{t('Username','Nom d’utilisateur')}<input required maxLength={48} pattern="[a-zA-Z0-9_]+" title={t('Letters, numbers and underscores','Lettres, chiffres et tirets bas')} value={draft.username} onChange={e=>update('username',e.target.value)}/></label>
         <div className="pe-field"><label htmlFor="pe-headline">{t('Headline','Titre')}</label><input id="pe-headline" maxLength={120} placeholder={t('Type headline here','Saisis ton titre')} value={draft.headline??''} onChange={e=>update('headline',e.target.value)}/>
           <small>{t('Examples: Film Director, Film Creator','Exemples : réalisatrice, cinéaste')}</small></div>
-        <div className="pe-field"><label htmlFor="pe-bio">Bio</label><div className="pe-bio"><textarea id="pe-bio" maxLength={300} placeholder={t('Type bio text here','Écris ta bio')} value={draft.bio} onChange={e=>update('bio',e.target.value)}/><small>{draft.bio.length} / 300</small></div></div>
+        <div className="pe-field"><label htmlFor="pe-bio"><Label text="Bio"/></label><div className="pe-bio"><textarea id="pe-bio" maxLength={300} placeholder={t('Type bio text here','Écris ta bio')} value={draft.bio} onChange={e=>update('bio',e.target.value)}/><small>{draft.bio.length} / 300</small></div></div>
         <label>{t('Location','Lieu')}<input maxLength={80} placeholder={t('Where are you based?','Où es-tu basé ?')} value={draft.location} onChange={e=>update('location',e.target.value)}/></label>
-        <fieldset className="pe-socials"><legend>{t('Socials','Réseaux sociaux')}</legend>
-          {socials.map(network=><label key={network.id}><SocialIcon id={network.id}/><span>{network.prefix}</span>
-            <input aria-label={network.name} placeholder={network.id==='discord'?t('Discord username','Pseudo Discord'):undefined}
-              value={draft[network.id]??''} maxLength={network.limit} pattern={'pattern' in network?network.pattern:'[\\p{L}\\p{M}\\p{N}._\\-·]+'}
-              onChange={e=>update(network.id,e.target.value.replace(/^@/,''))}/></label>)}
-          <label><VideoIcon name="link"/><input type="url" pattern="https?://.+" aria-label={t('Website','Site web')} placeholder={t('Website URL','Adresse du site web')} value={draft.website} onChange={e=>update('website',e.target.value)}/></label>
-        </fieldset>
-        <fieldset className="pe-extra"><legend>{t('Additional settings','Réglages supplémentaires')}</legend>
+        </>}
+        {!socialsOnly&&<strong>{t('Social links','Liens sociaux')}</strong>}
+        <SocialFields details={draft} fr={fr} update={update}/>
+        {socialsOnly?<small className="pe-note">{t('Saved to your profile in this browser.','Enregistré sur ton profil dans ce navigateur.')}</small>:<fieldset className="pe-extra"><legend>{t('Additional settings','Réglages supplémentaires')}</legend>
           <label className="pe-visibility">{t('Show total spent on profile','Afficher le total dépensé sur le profil')}
             <input type="checkbox" role="switch" checked={draft.showSpend===true} onChange={e=>update('showSpend',e.target.checked)}/></label>
           <small>{t('Lifetime API usage billed in US dollars.','Total de l’utilisation API facturée en dollars US.')}</small>
-        </fieldset>
+        </fieldset>}
       </div>
       <footer>{error && <span role="alert">{error}</span>}<button type="button" disabled={busy} onClick={close}>{t('Cancel','Annuler')}</button>
-        <button className="pe-save" disabled={busy||!dirty||!name.trim()}>{t('Save','Enregistrer')}</button></footer>
+        <button className="pe-save" disabled={busy||!dirty||!links||!name.trim()}>{t('Save','Enregistrer')}</button></footer>
     </form>
   </dialog>
 }

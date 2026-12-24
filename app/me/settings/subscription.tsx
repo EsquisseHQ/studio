@@ -1,3 +1,6 @@
+import { useLanguage } from '../../language'
+import { useCopy } from '../../i18n'
+import { useDisplay } from '../../display-currency'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import type { Receipt } from '../../../lib/types'
@@ -28,9 +31,10 @@ function useAccountData<T>(path:string) {
 }
 
 export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>void}) {
-  const t=(en:string,french:string)=>fr?french:en
-  const locale=fr?'fr-FR':'en-US'
-  const money=(cents:number)=>(cents/100).toLocaleString(locale,{style:'currency',currency:'USD'})
+  const t=useCopy()
+  const locale=useLanguage()
+  const fx=useDisplay()
+  const money=fx.cents
   const [modal,setModal]=useState<'card'|'auto'|null>(null)
   const [edit,setEdit]=useState(false)
   const [manage,setManage]=useState(false)
@@ -59,13 +63,13 @@ export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>voi
   const retry=(fn:()=>void)=><button onClick={fn}>{t('Retry','Réessayer')}</button>
   return <div className="ms-subscription">
     <header className="ms-page-header">
-      <div><h1>{t('Subscription','Abonnement')}</h1><p>{t('Manage your plan, credits and included models','Gère ton offre, tes crédits et les modèles inclus')}</p></div>
+      <div><h1>{t('Balance & billing','Solde et facturation')}</h1><p>{t('Review your balance, top-ups and payment methods','Consulte ton solde, tes recharges et tes moyens de paiement')}</p></div>
     </header>
-    <Panel title={t('Subscription','Abonnement')} icon="diamond">
+    <Panel title={t('Balance & billing','Solde et facturation')} icon="diamond">
       <div className="ms-surface sub-plan">
         <div className="sub-row">
-          <div><h2>{t('Free Plan','Offre gratuite')}</h2><p>{t('No renewal or monthly fee','Sans renouvellement ni frais mensuels')}</p></div>
-          <Link className="sub-outline" href="/upgrade">{t('View plans','Voir les offres')}</Link>
+          <div><h2>{t('Pay as you go','Paiement à l’usage')}</h2><p>{t('No subscription. Purchased funds never expire.','Sans abonnement. Ton solde acheté n’expire pas.')}</p></div>
+          <Link className="sub-outline" href="/top-up">{t('Top-up options','Options de recharge')}</Link>
         </div>
         <ul>{benefits.map(benefit=><li key={benefit}><AccountIcon name="check"/>{benefit}</li>)}</ul>
       </div>
@@ -87,16 +91,16 @@ export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>voi
       </div>
     </Panel>
     <RefillPanel fr={fr} open={()=>setModal('auto')}/>
-    <Panel title={t('Included models','Modèles inclus')} icon="grid">
+    <Panel title={t('Free simulator','Simulateur gratuit')} icon="grid">
       <div className="sub-overview">
-        <div className="ms-surface"><div><strong>{t('1 model','1 modèle')}</strong><small>{t('Included in Free','Inclus dans l’offre')}</small></div><span className="ms-tile"><AccountIcon name="grid"/></span></div>
+        <div className="ms-surface"><div><strong>{t('1 model','1 modèle')}</strong><small>{t('Free to try','Démo gratuite')}</small></div><span className="ms-tile"><AccountIcon name="grid"/></span></div>
         <div className="ms-surface"><div><strong>{demos?.toLocaleString(locale)??'—'}</strong><small>{t('Demo generations','Créations démo')}</small></div><span className="ms-tile"><AccountIcon name="sparkle"/></span></div>
         <div className="ms-surface"><div><strong>{money(0)}</strong><small>{t('Cost per demo','Coût par démo')}</small></div><span className="ms-tile"><AccountIcon name="wallet"/></span></div>
       </div>
       <div className="ms-surface sub-table"><table className="ms-grid">
         <thead><tr><th>{t('Model name','Modèle')}</th><th>{t('Starts','Début')}</th><th>{t('Expires','Expiration')}</th><th>{t('Status','Statut')}</th></tr></thead>
         <tbody><tr>
-          <td><Link href="/image"><img src="/esquisse-logo.png" alt="" width="20" height="20"/><span>Esquisse Demo<small>{t('Included in plan','Inclus dans l’offre')}</small></span></Link></td>
+          <td><Link href="/image"><img src="/esquisse-logo.png" alt="" width="20" height="20"/><span>Esquisse Demo<small>{t('Free demo','Démo gratuite')}</small></span></Link></td>
           <td data-label={t('Starts','Début')}>{started}</td><td data-label={t('Expires','Expiration')}>{t('No expiry','Sans échéance')}</td>
           <td><span className="sub-active">{t('Active','Actif')}</span></td>
         </tr></tbody>
@@ -108,7 +112,7 @@ export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>voi
     <Panel title={t('Pending invoices','Factures en attente')} icon="receipt" action={<Link href="/more/api?view=billing">{t('View billing','Facturation')}</Link>}>
       <div className="ms-surface sub-invoices">
         <table className="ms-grid">
-          <thead><tr><th>Description</th><th>{t('Due on','Échéance')}</th><th>{t('Status','Statut')}</th><th>Total</th></tr></thead>
+          <thead><tr><th>{t("Description")}</th><th>{t('Due on','Échéance')}</th><th>{t('Status','Statut')}</th><th>{t("Total")}</th></tr></thead>
           <tbody><tr><td colSpan={4}>{t('No pending invoices. API usage is prepaid.','Aucune facture en attente. L’utilisation de l’API est prépayée.')}</td></tr></tbody>
         </table>
       </div>
@@ -145,20 +149,20 @@ export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>voi
       <Panel title={t('Your Rewind','Ta rétrospective')} icon="sparkle">
         {gallery.failed?<p role="alert">{t('Could not load renders.','Créations indisponibles.')} {retry(gallery.retry)}</p>:<p className="ms-empty">…</p>}
       </Panel>}
-    <Panel title={t('Your plan includes','Ton offre comprend')} icon="grid">
+    <Panel title={t('Studio tools','Outils du Studio')} icon="grid">
       <div className="ms-surface sub-tools">
         {tools.map(([icon,url,label,description])=><div key={url} className="sub-row">
           <span className="ms-tile"><AccountIcon name={icon}/></span>
           <div><h2>{label}</h2><p>{description}</p></div>
           <Link href={url} aria-label={t('Open ','Ouvrir ')+label}>{t('Open','Ouvrir')}</Link>
         </div>)}
-        <h3>{t('Plan settings','Paramètres de l’offre')}</h3>
+        <h3>{t('Pricing','Tarifs')}</h3>
         <div className="sub-row"><span className="ms-tile"><AccountIcon name="info"/></span>
-          <div><h2>{t('Manage subscription','Gérer l’abonnement')}</h2><p>{t('Subscription cancellation settings','Paramètres de résiliation')}</p></div>
+          <div><h2>{t('Using your own key','Ta clé personnelle')}</h2><p>{t('BYOK service fee','Frais de service BYOK')}</p></div>
           <button aria-expanded={manage} onClick={()=>setManage(!manage)}>{manage?t('Hide','Masquer'):t('Show','Afficher')}</button>
         </div>
-        {manage && <div className="sub-row sub-settings"><p>{t('You’re on the Free plan. There’s no paid subscription to cancel.','Tu utilises l’offre gratuite. Aucun abonnement payant à résilier.')}</p>
-          <Link href="/upgrade">{t('View plans','Voir les offres')}</Link></div>}
+        {manage && <div className="sub-row sub-settings"><p>{t('Your provider bills you directly. Esquisse charges a 12.5% service fee.','Ton fournisseur te facture directement. Esquisse prélève 12,5 % de frais de service.')}</p>
+          <Link href="/pricing">{t('View prices','Voir les prix')}</Link></div>}
       </div>
     </Panel>
     <button className="sub-up" onClick={()=>window.scrollTo({top:0})}>↑ {t('Scroll up','Haut de page')}</button>
@@ -168,7 +172,7 @@ export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>voi
 }
 
 function Rewind({items,owner,fr}:{items:Receipt[];owner:string;fr:boolean}) {
-  const t=(en:string,french:string)=>fr?french:en
+  const t=useCopy()
   const rail=useRef<HTMLDivElement>(null)
   const [edges,setEdges]=useState({first:true,last:false})
   function move(direction:number) {

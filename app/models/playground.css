@@ -454,11 +454,10 @@ body:has(.pg-playground)>.mast::before {height:calc(100dvh - 100%)}
 @container (max-width:570px) {
   .pg-playground .pg-controls:not(.regie-controls):not(.bt-controls):has(.pg-send) {grid-template-columns:auto auto minmax(0,1fr) auto}
   .pg-playground .pg-controls:not(.regie-controls) .pg-send {grid-column:4;grid-row:1}
-  .pg-playground .pg-controls:not(.regie-controls) .pg-send-rates {grid-column:1/-1;grid-row:2;margin:5px 0 0;justify-self:stretch;justify-content:flex-start}
+  .pg-playground .pg-controls:not(.regie-controls) > .pg-send-rates {grid-column:1/-1;grid-row:2;margin:5px 0 0;justify-self:stretch;justify-content:flex-start}
 }
 @container (max-width:660px) {
   .pg-playground .pg-controls.regie-controls:has(.pg-send) {grid-template-columns:minmax(0,1fr) 34px;grid-template-areas:"pickers send" "rates rates"}
-  .pg-playground .regie-controls .pg-inline-prices {justify-self:start;margin:0 0 2px 6px;justify-content:flex-start}
 }
 @container (max-width:390px) {
   .pg-playground .regie-pickers {grid-column:1;flex-wrap:wrap}
@@ -481,6 +480,85 @@ body:has(.pg-playground)>.mast::before {height:calc(100dvh - 100%)}
   .pg-playground .pg-suggestions>* {padding:6px 8px}
 }
 
+.pg-playground .pg-canvas .pg-controls:is([data-routed=true],:has(> .pg-send-group)) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px
+}
+.pg-controls:is([data-routed=true],:has(> .pg-send-group)) :is(.regie-pickers,.pg-pickers) {
+  display:flex;align-items:center;flex:1 1 255px;min-width:0;gap:2px
+}
+.pg-playground .pg-controls[data-routed=true] > .pg-send-rates {flex:0 0 100%;max-width:100%}
+.pg-send-group {display:flex;align-items:center;gap:11px;max-width:100%;margin-left:auto}
+.pg-playground .pg-send-group .pg-inline-prices {
+  justify-content:flex-end;flex-wrap:wrap;gap:3px 9px;margin:0;
+  anchor-name:--pg-token-rates;cursor:help;border-radius:4px;
+  font-size:12px;line-height:16px;font-weight:500;
+  color:color-mix(in srgb,var(--muted) 82%,var(--control))
+}
+.pg-send-group .pg-inline-prices abbr {text-decoration:none;font-weight:550}
+.pg-send-group .pg-inline-prices span {display:inline-flex;align-items:baseline;gap:3px}
+.pg-send-group .pg-inline-prices small {font:inherit}
+.pg-send-group .pg-inline-prices b {color:var(--text)}
+.pg-send-group .pg-inline-prices span:hover abbr {color:var(--lavender)}
+.pg-token-tip {
+  position:fixed;position-anchor:--pg-token-rates;inset:auto;bottom:anchor(top);
+  left:clamp(8px,calc(anchor(center) - 109px),calc(100vw - 226px));position-try-fallbacks:flip-block;
+  margin:0;padding:7px 0;width:218px;border:0;background:transparent;color:var(--text);overflow:visible;
+  font-size:12px;line-height:16px;text-align:left;cursor:default
+}
+.pg-token-card {
+  padding:6px;border-radius:13px;border:1px solid var(--edge);
+  background:color-mix(in srgb,var(--control) 70%,var(--panel));
+  box-shadow:0 10px 32px #0006,0 2px 6px #0003,inset 0 1px #ffffff08
+}
+.pg-token-unit,.pg-token-line {display:flex;align-items:center;gap:8px;padding:6px 8px}
+.pg-token-unit {justify-content:space-between;font-size:11px;font-weight:600;padding-bottom:8px}
+.pg-token-unit em {color:var(--muted);font:inherit;font-weight:450}
+.pg-token-line {border-radius:7px;color:var(--muted)}
+.pg-token-line strong {margin-left:auto;color:var(--text);font-weight:550;font-variant-numeric:tabular-nums}
+.pg-token-line[data-active=true] {background:color-mix(in srgb,var(--brand-violet) 15%,transparent);color:var(--lavender)}
+.pg-send-group > :is(.pg-send,.pg-route-action) {flex:none}
+@container (min-width:681px) {
+  .pg-composer:has(.pg-send-group .pg-route-action) .studio-provider .provider-trigger,
+  .pg-send-group .pg-route-action {min-width:154px}
+  .pg-send-group #pg-route-summary {flex:1}
+  .pg-send-group .pg-route-price:only-child:not(:has(.pg-route-quote)) {width:100%;align-items:center}
+}
+@container (max-width:680px) {
+  .pg-playground .pg-controls:has(.pg-send-group) :is(.regie-pickers>button,.regie-policies .regie-picker) {padding-inline:4px;gap:4px}
+  .pg-playground .pg-send-group .pg-inline-prices {column-gap:7px}
+  .pg-send-group .pg-route-action:has(.pg-route-quote) button.pg-route-price {padding-inline:7px 4px;font-size:11px}
+  .pg-send-group {gap:7px}
+}
+@container (max-width:390px) {
+  .pg-token-tip {top:anchor(bottom);bottom:auto}
+  .pg-send-group {width:100%;justify-content:space-between;flex-wrap:wrap}
+  .pg-playground .pg-send-group .pg-inline-prices {justify-content:flex-start;font-size:11px;line-height:14px;column-gap:6px}
+  .pg-send-group:has(.pg-route-action) .pg-inline-prices {display:grid;grid-template-columns:repeat(2,max-content);flex:none;font-size:10px}
+  .pg-send-group .pg-route-action button.pg-route-price {font-size:11px;padding-inline:7px 4px}
+  .pg-send-group .pg-route-quote {gap:4px}
+}
+@container (max-width:300px) {
+  .pg-send-group:has(.pg-route-quote) .pg-token-tip {top:auto;bottom:anchor(top)}
+}
+.pg-route-action {
+  margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:22px;
+  background:color-mix(in srgb,var(--brand-violet) 10%,var(--control));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand-violet) 22%,transparent)
+}
+.pg-route-action button.pg-route-price {
+  flex-direction:column;align-items:flex-start;padding:2px 9px 2px 11px;gap:2px;
+  border-radius:17px;font-size:12px;line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums
+}
+.pg-route-action button.pg-route-price:not(:has(.pg-route-quote)) {line-height:16px;font-weight:550}
+.pg-route-price:is(:hover,:focus-visible) {background:var(--pg-line)}
+.pg-route-quote {display:inline-flex;align-items:center;gap:7px}
+.pg-route-quote b {font-weight:650;color:var(--lavender)}
+.pg-route-price small {color:var(--muted);font-size:10px;font-weight:500;white-space:nowrap}
+.pg-preview-rates {border-top:1px solid var(--edge);margin-top:12px;padding-top:9px}
+.pg-preview-rates .pg-send-rates {margin:6px 0 0;padding:0;border:0;text-align:left;gap:4px}
+.pg-preview-rates .pg-inline-prices {display:flex;flex-wrap:wrap;gap:5px 9px;font-size:11px}
+.pg-preview-rates .pg-prices :is(th,td) {padding-inline:3px}
+.pg-preview-rates .pg-token-label {display:none}
 .pg-chat-search {
   width:min(576px,calc(100vw - 28px));height:min(456px,75dvh);margin:clamp(18px,7dvh,84px) auto auto;
   padding:0;border:1px solid var(--pg-line);border-radius:18px;background:var(--panel);color:var(--text);

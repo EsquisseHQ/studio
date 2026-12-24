@@ -82,3 +82,15 @@
   .studio-cover { height: auto; aspect-ratio: 1.85 }
   .sample-quote { padding: 15px }
 }
+
+.home-footer {
+  display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px;
+  max-width:1920px; margin:auto; padding:24px clamp(16px,1.8vw,36px) 36px;
+  border-top:1px solid var(--edge); color:var(--muted); font-size:14px;
+}
+.home-footer strong { display:flex; align-items:center; gap:8px; margin-right:auto; font-size:17px; letter-spacing:-.04em; color:var(--text) }
+.home-footer a:hover { color:var(--lavender) }
+@media(max-width:600px) {
+  .home-footer { gap:16px; font-size:13px }
+  .home-footer strong { width:100% }
+}

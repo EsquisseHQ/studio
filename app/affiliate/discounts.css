@@ -1,0 +1,10 @@
+.af-discounts {border-radius:18px;border:1px solid var(--edge);padding:clamp(18px,2.7cqw,32px);background:var(--panel)}
+.af-discounts button {color:var(--muted);font-size:13px;font-weight:600;padding:7px 14px;border-radius:20px}
+.af-discounts button[aria-pressed=true] {color:var(--text);background:var(--control)}
+.af-discounts h3 {font-size:23px;margin:18px 0;letter-spacing:-.035em;line-height:1.25}
+.af-plan {justify-content:space-between;border-top:1px solid var(--edge);padding:12px 0;font-size:14px}
+.af-plan s {color:var(--muted)}
+.af-plan strong {color:var(--lavender)}
+.af-discounts p {font-size:13px}
+.af-plan {display:flex;align-items:center;gap:8px}
+.af-discounts p {color:var(--muted);line-height:1.55}

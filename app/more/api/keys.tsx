@@ -1,8 +1,9 @@
 'use client'
+import { useCopy } from '../../i18n'
 
+import { Money } from '../../display-currency'
 import { useEffect, useRef, useState } from 'react'
 import { authClient } from '../../../lib/auth-client'
-import { money } from '../../../lib/types'
 import { AuthDialog } from '../../auth-dialog'
 import { Icon } from './api-icon'
 
@@ -14,6 +15,7 @@ const durationDays = ['7','30','90']
 const expiryFormat = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'shortOffset'})
 
 export function ApiKeys({initiallyOpen=false}:{initiallyOpen?:boolean}) {
+  const ui=useCopy()
   const {data,isPending} = authClient.useSession()
   const [creating,setCreating] = useState(initiallyOpen)
   const [revision,setRevision] = useState(0)
@@ -24,10 +26,10 @@ export function ApiKeys({initiallyOpen=false}:{initiallyOpen?:boolean}) {
     <header className="api-keys-intro">
       <span className="api-key-mark" aria-hidden="true"><Icon name="keys"/></span>
       <h1>API keys</h1>
-      <p>Connect your app to the Esquisse API.</p>
+      <p>{ui("Connect your app to the Esquisse API.")}</p>
       <div className="api-key-actions">
-        <button type="button" className="api-create" aria-haspopup="dialog" onClick={()=>setCreating(true)}><Icon name="keys"/>Create API key</button>
-        <a className="api-create api-see-pricing" href="/more/api?view=pricing"><Icon name="pricing"/>See pricing</a>
+        <button type="button" className="api-create" aria-haspopup="dialog" onClick={()=>setCreating(true)}><Icon name="keys"/>{ui("Create API key")}</button>
+        <a className="api-create api-see-pricing" href="/more/api?view=pricing"><Icon name="pricing"/>{ui("See pricing")}</a>
       </div>
     </header>
     {creating && <CreateKeyDialog signedIn={!!data?.user} pending={isPending} onCreated={()=>setRevision(n=>n+1)} close={()=>{
@@ -39,6 +41,7 @@ export function ApiKeys({initiallyOpen=false}:{initiallyOpen?:boolean}) {
 }
 
 function CreateKeyDialog({signedIn,pending,onCreated,close}:{signedIn:boolean;pending:boolean;onCreated:()=>void;close:()=>void}) {
+  const ui=useCopy()
   const dialog=useRef<HTMLDialogElement>(null)
   const nameInput=useRef<HTMLInputElement>(null)
   const [name,setName]=useState('')
@@ -89,35 +92,36 @@ function CreateKeyDialog({signedIn,pending,onCreated,close}:{signedIn:boolean;pe
     onCancel={event=>{event.preventDefault(); if(!busy) close()}}
     onClick={event=>{if(event.target===dialog.current && !busy) close()}}>
     <div className="api-key-sheet">
-      <header><h2 id="create-key-title">{secret?'API key created':'Create API key'}</h2>
-        <button type="button" aria-label="Close" disabled={busy} onClick={close}>×</button></header>
+      <header><h2 id="create-key-title">{secret?'API key created':ui("Create API key")}</h2>
+        <button type="button" aria-label={ui("Close")} disabled={busy} onClick={close}>×</button></header>
       {secret ? <div className="api-key-result">
-        <label>Copy this key now. It is shown once.<input autoFocus aria-label="New API key" readOnly value={secret} onFocus={e=>e.target.select()}/></label>
-        <footer><button type="button" className="api-create" onClick={close}>Done</button></footer>
+        <label>{ui("Copy this key now. It is shown once.")}<input autoFocus aria-label={ui("New API key")} readOnly value={secret} onFocus={e=>e.target.select()}/></label>
+        <footer><button type="button" className="api-create" onClick={close}>{ui("Done")}</button></footer>
       </div> : <form onSubmit={event=>{event.preventDefault(); void submit()}}>
-        <label className="api-key-name">API key name<input ref={nameInput} required maxLength={64} autoComplete="off" placeholder="Enter name" value={name} onChange={e=>setName(e.target.value)}/></label>
+        <label className="api-key-name">API key name<input ref={nameInput} required maxLength={64} autoComplete="off" placeholder={ui("Enter name")} value={name} onChange={e=>setName(e.target.value)}/></label>
         <div className="api-key-expiry-block">
-          <label className="api-key-expiry">Set expiration date<input type="checkbox" role="switch" checked={expiration}
+          <label className="api-key-expiry">{ui("Set expiration date")}<input type="checkbox" role="switch" checked={expiration}
             onChange={e=>{setExpiration(e.target.checked); setStartTime(Date.now())}}/></label>
           {expiration && <div className="api-key-expiry-options">
-            <select aria-label="Expiration period" value={duration} onChange={e=>{setDuration(e.target.value); setStartTime(Date.now())}}>
-              {durationDays.map(days=><option key={days} value={days}>{days} days</option>)}
-              <option value="custom">Custom date</option>
+            <select aria-label={ui("Expiration period")} value={duration} onChange={e=>{setDuration(e.target.value); setStartTime(Date.now())}}>
+              {durationDays.map(days=><option key={days} value={days}>{days} {ui("days")}</option>)}
+              <option value="custom">{ui("Custom date")}</option>
             </select>
-            {duration==='custom' && <label className="api-key-date">Valid through (UTC)<input type="date" required min={todayUTC()} value={date} onChange={e=>setDate(e.target.value)}/></label>}
-            {expiryTime!==null && <p aria-live="polite">This key will expire on <time dateTime={new Date(expiryTime).toISOString()}>{expiryFormat.format(expiryTime)}</time>.</p>}
+            {duration==='custom' && <label className="api-key-date">{ui("Valid through (UTC)")}<input type="date" required min={todayUTC()} value={date} onChange={e=>setDate(e.target.value)}/></label>}
+            {expiryTime!==null && <p aria-live="polite">{ui("This key will expire on")} <time dateTime={new Date(expiryTime).toISOString()}>{expiryFormat.format(expiryTime)}</time>.</p>}
           </div>}
         </div>
-        <div className="api-key-note"><strong>Keep your API key safe</strong><p>Copy it after creation and store it securely. You’ll only see it once.</p></div>
+        <div className="api-key-note"><strong>{ui("Keep your API key safe")}</strong><p>{ui("Copy it after creation and store it securely. You’ll only see it once.")}</p></div>
         {error && <p role="alert">{error}</p>}
-        <footer><button type="button" className="api-create api-see-pricing" disabled={busy} onClick={close}>Cancel</button>
-          <button type="submit" className="api-create" disabled={pending || busy || !name.trim() || (expiration && expiryTime===null)}>{busy?'Creating…':'Create key'}</button></footer>
+        <footer><button type="button" className="api-create api-see-pricing" disabled={busy} onClick={close}>{ui("Cancel")}</button>
+          <button type="submit" className="api-create" disabled={pending || busy || !name.trim() || (expiration && expiryTime===null)}>{busy?ui("Creating…"):ui("Create key")}</button></footer>
       </form>}
     </div>
   </dialog>{signIn && <AuthDialog close={()=>setSignIn(false)}/>}</>
 }
 
 function KeyList({revision}:{revision:number}) {
+  const ui=useCopy()
   const [account,setAccount] = useState<Account>()
   const [error,setError] = useState('')
   const [revoking,setRevoking] = useState('')
@@ -144,14 +148,14 @@ function KeyList({revision}:{revision:number}) {
     finally { setBusy(false) }
   }
   return <section className="developer-keys">
-    <h2>Your keys</h2>
-    {account && <p>Available API credit <strong>{money(account.available_usd_cents,'USD')}</strong></p>}
+    <h2>{ui("Your keys")}</h2>
+    {account && <p>{ui("Available API credit")} <strong><Money cents={account.available_usd_cents}/></strong></p>}
     {account?.keys.map(k=><div key={k.id}><strong>{k.label}</strong> <code>{k.prefix}…</code>
-      {k.expires_on && <small>{k.expires_on<todayUTC()?'Expired':'Valid through'} {k.expires_on} UTC</small>}
-      {k.expires_at && <small>{Date.parse(k.expires_at)<=Date.now()?'Expired':'Expires'} {expiryFormat.format(new Date(k.expires_at))}</small>}
-      {revoking===k.id ? <><button disabled={busy} onClick={()=>void revoke(k.id)}>Confirm revocation</button>
-        <button disabled={busy} onClick={()=>setRevoking('')}>Cancel</button></> :
-        <button onClick={()=>setRevoking(k.id)}>Revoke</button>}</div>)}
+      {k.expires_on && <small>{k.expires_on<todayUTC()?ui("Expired"):ui("Valid through")} {k.expires_on} UTC</small>}
+      {k.expires_at && <small>{Date.parse(k.expires_at)<=Date.now()?ui("Expired"):ui("Expires")} {expiryFormat.format(new Date(k.expires_at))}</small>}
+      {revoking===k.id ? <><button disabled={busy} onClick={()=>void revoke(k.id)}>{ui("Confirm revocation")}</button>
+        <button disabled={busy} onClick={()=>setRevoking('')}>{ui("Cancel")}</button></> :
+        <button onClick={()=>setRevoking(k.id)}>{ui("Revoke")}</button>}</div>)}
     {error && <p role="alert">{error}</p>}
   </section>
 }

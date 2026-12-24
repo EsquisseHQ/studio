@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react'
 import {libraryPreferences,type AssetState} from '../../assets/library-data'
 import {storeMedia} from '../../assets/media-store'
@@ -143,8 +144,8 @@ export function useGallery(owner:string|null,clips:Clip[],busy:boolean,launch:(c
   const controls=<HistoryControls filters={filters} models={[...new Set(available.map(c=>c.engine))].sort()}
     change={value=>{check([]);filter(value)}} layout={layout} setLayout={view} size={size} setSize={resize}/>
   const selection=chosen.length>0&&<div className="ve-selection" inert={busy||pending}>
-    <strong>{chosen.length} selected</strong>
-    <button onClick={()=>check(visible.map(c=>c.id))}>Select all</button>
+    <strong>{chosen.length} <Label text="selected"/></strong>
+    <button onClick={()=>check(visible.map(c=>c.id))}><Label text="Select all"/></button>
     {([['like','heart','Like'],['folder','folderPlus','Add to folder'],['download','download','Download'],['delete','trash','Delete']] as const).map(([action,icon,label])=>
       <button key={action} aria-label={label+' selected'} title={label} onClick={()=>void run(action,chosen)}><VideoIcon name={icon}/></button>)}
     <button aria-label="Clear selection" onClick={()=>check([])}><VideoIcon name="close"/></button>
@@ -162,7 +163,7 @@ export function useGallery(owner:string|null,clips:Clip[],busy:boolean,launch:(c
     })
   }
   const notice=message&&<div role="status" className="ve-notice">{message}
-    {undo.length>0&&<button onClick={()=>{update(undo,s=>({...s,trash:false}));setUndo([]);tell('Restored')}}>Undo</button>}
+    {undo.length>0&&<button onClick={()=>{update(undo,s=>({...s,trash:false}));setUndo([]);tell('Restored')}}><Label text="Undo"/></button>}
     <button aria-label="Dismiss" onClick={()=>{tell('');setUndo([])}}><VideoIcon name="close"/></button>
   </div>
   const dialogs=task&&c?<Modal close={()=>show(undefined)} title={{open:c.name,share:'Share',folder:'Add to folder',publish:publishedHere?'Unpublish':'Publish',delete:'Move to trash?'}[task.kind]}>
@@ -170,18 +171,18 @@ export function useGallery(owner:string|null,clips:Clip[],busy:boolean,launch:(c
     {task.kind==='open'&&<>
       <video src={c.url} controls autoPlay playsInline/>
       <p>{c.engine} · {c.description}</p>
-      <button onClick={()=>{show(undefined);void run('reuse',[c])}}>Reuse</button>
-      <button onClick={()=>void run('download',[c])}>Download</button>
+      <button onClick={()=>{show(undefined);void run('reuse',[c])}}><Label text="Reuse"/></button>
+      <button onClick={()=>void run('download',[c])}><Label text="Download"/></button>
     </>}
     {task.kind==='share'&&<>
-      <p>This link opens the clip in this browser and account. Share the file to send it to someone else.</p>
-      <button onClick={()=>void perform(async()=>{await navigator.clipboard.writeText(videoLink(c));show(undefined);tell('Local link copied')})}>Copy local link</button>
-      <button onClick={()=>{show(undefined);void run('copy',[c])}}>Copy prompt</button>
+      <p><Label text="This link opens the clip in this browser and account. Share the file to send it to someone else."/></p>
+      <button onClick={()=>void perform(async()=>{await navigator.clipboard.writeText(videoLink(c));show(undefined);tell('Local link copied')})}><Label text="Copy local link"/></button>
+      <button onClick={()=>{show(undefined);void run('copy',[c])}}><Label text="Copy prompt"/></button>
       <button onClick={()=>void perform(async()=>{
         const blob=await blobOf(c),files=[new File([blob],c.name,{type:blob.type})]
         if(!navigator.canShare?.({files})){show(undefined);saveAs(c.url,c.name);update([c.id],s=>({...s,downloaded:true}));tell('File sharing unavailable. Download started.');return}
         await navigator.share({files,title:c.name});show(undefined)
-      })}>Share file</button>
+      })}><Label text="Share file"/></button>
     </>}
     {task.kind==='folder'&&<>
       <form onSubmit={e=>{e.preventDefault();if(folder.trim())addToFolder()}}>
@@ -191,7 +192,7 @@ export function useGallery(owner:string|null,clips:Clip[],busy:boolean,launch:(c
       {prefs?.projects.map(p=><button key={p.id} onClick={()=>addToFolder(p.id)}><VideoIcon name="folder"/>{p.name}
         {ids.every(id=>prefs.states[id]?.projects?.includes(p.id))&&<VideoIcon name="check"/>}</button>)}
     </>}
-    {task.kind==='publish'&&(owner?<><p>{publishedHere?'Remove this video from':'Add this video to'} your profile’s Shots in this browser. No public upload.</p>
+    {task.kind==='publish'&&(owner?<><p>{publishedHere?'Remove this video from':'Add this video to'} <Label text="your profile’s Shots in this browser. No public upload."/></p>
       <button onClick={()=>void perform(async()=>{
         if(!publishedHere)await materialize([c])
         const portfolio=JSON.parse(localStorage.getItem(portfolioKey)??'{}')
@@ -199,12 +200,12 @@ export function useGallery(owner:string|null,clips:Clip[],busy:boolean,launch:(c
         if(publishedHere)shots.delete(c.id);else shots.add(c.id)
         localStorage.setItem(portfolioKey,JSON.stringify({...portfolio,shots:[...shots]}))
         refresh();show(undefined);tell(publishedHere?'Removed from Shots':'Published to profile Shots')
-      })}>{publishedHere?'Remove from Shots':'Publish to Shots'}</button></>:<><p>Sign in to publish to your profile. Guest videos stay in this browser’s guest library.</p><a href="/profile">Open profile</a></>)}
-    {task.kind==='delete'&&<><p>{ids.length===1?c.name:ids.length+' videos'} · Restore from My renders → Trash.</p>
+      })}>{publishedHere?'Remove from Shots':'Publish to Shots'}</button></>:<><p><Label text="Sign in to publish to your profile. Guest videos stay in this browser’s guest library."/></p><a href="/profile"><Label text="Open profile"/></a></>)}
+    {task.kind==='delete'&&<><p>{ids.length===1?c.name:ids.length+' videos'} <Label text="· Restore from My renders → Trash."/></p>
       <button className="ve-danger" onClick={()=>void perform(async()=>{
         await materialize(task.items)
         update(ids,s=>({...s,trash:true}));remove(ids);check([]);show(undefined);setUndo(ids);tell('Moved to trash')
-      })}>Move to trash</button></>}
+      })}><Label text="Move to trash"/></button></>}
     </div>{notice}
   </Modal>:notice
   return {actions,controls,selection,dialogs,clear,available,visible,layout,size,style:{
@@ -252,7 +253,7 @@ export function ClipActions({actions,clip,disabled,standalone,frameMode,details,
   function row(action:Action,label:string,icon:Icon,more=false){
     return <button role="menuitem" className={action==='delete'?'ve-danger':''} key={action}
       onClick={()=>{open(undefined);run(action)}}><VideoIcon name={icon}/>{label}
-      {(action==='palette'||action==='relight')&&<small aria-hidden="true">New</small>}{more&&<VideoIcon name="arrow"/>}</button>
+      {(action==='palette'||action==='relight')&&<small aria-hidden="true"><Label text="New"/></small>}{more&&<VideoIcon name="arrow"/>}</button>
   }
   const quickRows=(ids:QuickAction[])=>ids.map(id=>row(id,quickActions[id],quickIcons[id]))
   return <>

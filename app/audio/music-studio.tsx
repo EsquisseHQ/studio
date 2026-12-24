@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 import { useStudioProvider } from '../studio-provider'
 
 import {useEffect,useRef,useState} from 'react'
@@ -23,18 +24,20 @@ const models=[
 const clock=(s:number)=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 
 export function MusicStudio() {
+  const ui=useCopy()
   const {data,isPending,error}=authClient.useSession()
-  if(isPending)return <main aria-label="Music studio" aria-busy="true"/>
-  if(error&&error.status!==503)return <main role="alert">Could not load your session.</main>
+  if(isPending)return <main aria-label={ui("Music studio")} aria-busy="true"/>
+  if(error&&error.status!==503)return <main role="alert">{ui("Could not load your session.")}</main>
   const owner=data?.user.id??null
   return <Composer key={owner} owner={owner}/>
 }
 
 function Composer({owner}:{owner:string|null}) {
+  const ui=useCopy()
   const key='esquisse:music-draft.'+(owner??'guest')
   const [draft,setDraft]=useState(defaultMusic)
   const [batch,setBatch]=useState(1)
-  const provider=useStudioProvider('audio',batch)
+  const provider=useStudioProvider('audio',batch,{model:draft.model,operation:'music'})
   const [takes,setTakes]=useState<Take[]>([])
   const [ready,setReady]=useState(false)
   const [progress,setProgress]=useState('')
@@ -106,20 +109,20 @@ function Composer({owner}:{owner:string|null}) {
     }finally{pending.current=null;if(!signal.aborted)setProgress('')}
   }
   return <main className="sp-studio music-studio" data-mode="music">
-    <form className="sp-form" aria-label="Create music" onSubmit={e=>{
+    <form className="sp-form" aria-label={ui("Create music")} onSubmit={e=>{
       e.preventDefault()
       if(!provider.preview&&ready&&valid&&!pending.current)dialog.current?.showModal()
     }}>
-      <header><h1><AudioIcon name="Music"/>Music</h1></header>
+      <header><h1><AudioIcon name="Music"/>{ui("Music")}</h1></header>
       <div className="sp-fields">
-        <div className="music-mode" role="group" aria-label="Track type">
-          <button type="button" aria-pressed={instrumental} onClick={()=>update({instrumental:true})}><AudioIcon name="Music"/>Instrumental</button>
-          <button type="button" aria-pressed={!instrumental} onClick={()=>update({instrumental:false})}><AudioIcon name="mic"/>Vocals</button>
+        <div className="music-mode" role="group" aria-label={ui("Track type")}>
+          <button type="button" aria-pressed={instrumental} onClick={()=>update({instrumental:true})}><AudioIcon name="Music"/>{ui("Instrumental")}</button>
+          <button type="button" aria-pressed={!instrumental} onClick={()=>update({instrumental:false})}><AudioIcon name="mic"/>{ui("Vocals")}</button>
         </div>
         <div className="sp-text music-prompt">
-          <span><label htmlFor="music-prompt">Track description</label><small>{prompt.length} / 2000</small></span>
+          <span><label htmlFor="music-prompt">{ui("Track description")}</label><small>{prompt.length} / 2000</small></span>
           <textarea id="music-prompt" ref={textBox} maxLength={2000} rows={4} value={prompt}
-            placeholder="Describe the mood, instruments and tempo…" onChange={e=>update({prompt:e.target.value})}/>
+            placeholder={ui("Describe the mood, instruments and tempo…")} onChange={e=>update({prompt:e.target.value})}/>
           <div className="music-tags">{['Lo-fi','House','Jazz','Ambient','Pop','Cinematic'].map(tag=>{
             const parts=prompt.split(',').map(p=>p.trim()).filter(Boolean)
             const active=parts.includes(tag)
@@ -131,32 +134,32 @@ function Composer({owner}:{owner:string|null}) {
         </div>
         <AudioSelect label="Model" rows={models} value={model} change={name=>update({model:name===musicModels[0]?musicModels[0]:musicModels[1]})}/>
         {timed?<div className="music-duration">
-          <div><label htmlFor="music-duration">Duration</label><output htmlFor="music-duration">{clock(seconds)}</output></div>
+          <div><label htmlFor="music-duration">{ui("Duration")}</label><output htmlFor="music-duration">{clock(seconds)}</output></div>
           <input id="music-duration" type="range" min={3} max={600} value={seconds} aria-valuetext={seconds+' seconds'} onChange={e=>update({seconds:e.target.valueAsNumber})}/>
           <div>{[15,30,60,120,180].map(n=><button type="button" key={n} aria-pressed={seconds===n} onClick={()=>update({seconds:n})}>{n<60?n+'s':n/60+'m'}</button>)}</div>
         </div>:!instrumental&&<label className="sp-text">
-          <span>Lyrics <small>Optional</small></span>
-          <textarea rows={5} value={lyrics} maxLength={3500} placeholder="Write your lyrics or leave blank for automatic lyrics…" onChange={e=>update({lyrics:e.target.value})}/>
+          <span>{ui("Lyrics")} <small>{ui("Optional")}</small></span>
+          <textarea rows={5} value={lyrics} maxLength={3500} placeholder={ui("Write your lyrics or leave blank for automatic lyrics…")} onChange={e=>update({lyrics:e.target.value})}/>
         </label>}
-        <div className="sp-batch"><strong>Batch size</strong>
-          <button type="button" aria-label="Fewer tracks" disabled={batch===1} onClick={()=>setBatch(batch-1)}>−</button>
+        <div className="sp-batch"><strong>{ui("Batch size")}</strong>
+          <button type="button" aria-label={ui("Fewer tracks")} disabled={batch===1} onClick={()=>setBatch(batch-1)}>−</button>
           <span>{batch}<small> / 4</small></span>
-          <button type="button" aria-label="More tracks" disabled={batch===4} onClick={()=>setBatch(batch+1)}>+</button>
+          <button type="button" aria-label={ui("More tracks")} disabled={batch===4} onClick={()=>setBatch(batch+1)}>+</button>
         </div>
-        {!timed&&<small>MiniMax sets the track length automatically. Use at least 10 characters in your description.</small>}
+        {!timed&&<small>{ui("MiniMax sets the track length automatically. Use at least 10 characters in your description.")}</small>}
       </div>
       <footer>
         {(warning||storageError)&&<p role="alert">{warning||storageError}</p>}
         {provider.picker({busy:!!progress,price:'via fal'})}
-        {provider.preview ? provider.simulate('music-simulation') : <button disabled={!ready||!valid||!!progress}><AudioIcon name="generate"/>{progress||'Generate'}</button>}
+        {provider.preview ? provider.simulate('music-simulation',{blocked:!ready||!valid||!!progress}) : <button disabled={!ready||!valid||!!progress}><AudioIcon name="generate"/>{progress||ui('Generate')}</button>}
       </footer>
     </form>
-    <dialog ref={dialog} className="sp-review" aria-label="Review music generation">
-      <h2>Generate {batch===1?'a track':batch+' tracks'}?</h2>
-      <p>{model} · {instrumental?'Instrumental':'Vocals'} · {timed?clock(seconds):'Automatic length'}</p>
-      <p>Your description{!timed&&!instrumental&&lyrics.trim()?' and lyrics':''} will be sent to fal. Each track is billed separately to the connected account.</p>
-      <div><button onClick={()=>dialog.current?.close()}>Cancel</button>
-        <button disabled={!!progress} onClick={()=>{dialog.current?.close();void generate()}}>Send paid {batch===1?'request':'requests'}</button></div>
+    <dialog ref={dialog} className="sp-review" aria-label={ui("Review music generation")}>
+      <h2>{ui("Generate")} {batch===1?'a track':batch+' tracks'}?</h2>
+      <p>{model} · {instrumental?ui("Instrumental"):ui("Vocals")} · {timed?clock(seconds):ui("Automatic length")}</p>
+      <p>{ui("Your description")}{!timed&&!instrumental&&lyrics.trim()?' and lyrics':''} {ui("will be sent to fal. Each track is billed separately to the connected account.")}</p>
+      <div><button onClick={()=>dialog.current?.close()}>{ui("Cancel")}</button>
+        <button disabled={!!progress} onClick={()=>{dialog.current?.close();void generate()}}>{ui("Send paid")} {batch===1?'request':'requests'}</button></div>
     </dialog>
     <SpeechHistory key={latest} mode="music" takes={takes} change={save} reuse={take=>{if(take.music)reuse(take.music)}}>
       <MusicSamples choose={text=>{update({prompt:text});textBox.current?.focus()}}/>

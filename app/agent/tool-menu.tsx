@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useId, useLayoutEffect, useRef, type ReactNode, type ComponentProps } from 'react'
 import { VideoIcon } from '../video/video-media'
@@ -10,6 +11,7 @@ type Props = {
 }
 
 export function ToolMenu({title,label,icon,variant,children,onOpen}:Props) {
+  const ui=useCopy()
   const id=useId()
   const trigger=useRef<HTMLButtonElement>(null)
   const panel=useRef<HTMLDivElement>(null)
@@ -64,7 +66,7 @@ export function ToolMenu({title,label,icon,variant,children,onOpen}:Props) {
   return <>
     <button ref={trigger} className={library?'pg-library-tool':variant==='create'?'sk-create':'regie-tool-'+variant} type="button" title={title}
       aria-label={library?title:undefined} aria-haspopup={library?'menu':'dialog'} popoverTarget={id}>
-      <VideoIcon name={icon}/>{!library && <span>{label}</span>}
+      <VideoIcon name={icon}/>{!library && <span>{ui(label)}</span>}
       {filter && <VideoIcon name="arrow"/>}
     </button>
     <div id={id} ref={panel} role={library?'menu':'dialog'} aria-label={title} popover="auto"

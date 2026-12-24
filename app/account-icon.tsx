@@ -1,4 +1,7 @@
 const paths = {
+  packs:'m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
+  status:'M2 12h5l3-9 4 18 3-9h5',
+  enterprise:'M2 21h20M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M17 13h.2M17 17h.2',
   tree:'M8 3h8v6H8zM12 9v4M5 16v-3h14v3M2 16h6v5H2zm14 0h6v5h-6z',
   rename:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
   remove:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',

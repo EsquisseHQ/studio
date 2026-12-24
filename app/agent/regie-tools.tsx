@@ -1,4 +1,5 @@
 'use client'
+import { Label, useCopy } from '../i18n'
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -11,6 +12,7 @@ export function RegieTools({project, projects, chooseProject, createProject, per
   project:string; projects:string[]; chooseProject:(name:string)=>void; createProject:()=>void
   personal:Skill[]; createSkill:()=>void; insertSkill:(skill:Skill)=>void
 }) {
+  const ui=useCopy()
   const [skillQuery,setSkillQuery] = useState('')
   const [connectorQuery,setConnectorQuery] = useState('')
   const [accounts,setAccounts] = useState<string[]>([])
@@ -48,9 +50,9 @@ export function RegieTools({project, projects, chooseProject, createProject, per
       <ToolSearch label="Search skills" value={skillQuery} change={setSkillQuery}/>
       <div className="regie-skill-results">
         {official.length>0 && <section><h3><VideoIcon name="auto"/>Esquisse skills</h3>{official.map(row)}</section>}
-        {!official.length && !mine.length && <p className="regie-tool-empty">No matching skills</p>}
-        <section><h3><VideoIcon name="folder"/>My skills</h3>{mine.map(row)}
-          <button className="regie-skill-row" onClick={()=>{close();createSkill()}}><i><VideoIcon name="plus"/></i><strong>Create new skill</strong></button>
+        {!official.length && !mine.length && <p className="regie-tool-empty"><Label text="No matching skills"/></p>}
+        <section><h3><VideoIcon name="folder"/><Label text="My skills"/></h3>{mine.map(row)}
+          <button className="regie-skill-row" onClick={()=>{close();createSkill()}}><i><VideoIcon name="plus"/></i><strong><Label text="Create new skill"/></strong></button>
         </section>
       </div>
     </>
@@ -60,17 +62,17 @@ export function RegieTools({project, projects, chooseProject, createProject, per
   }
   return <>
     <div className="regie-tools" role="group" aria-label="Régie tools">
-      <ToolMenu title="Project" label={project || 'No project'} icon="folder" variant="project">{close=><>
+      <ToolMenu title={ui("Project")} label={project || 'No project'} icon="folder" variant="project">{close=><>
         <div className="regie-project-choices">{['',...projects].map(value=><button key={value} type="button" aria-pressed={project===value}
           onClick={()=>{selectProject(value);close()}}><VideoIcon name="folder"/><span>{value || 'No project'}</span></button>)}</div>
-        <button className="regie-tool-footer" onClick={()=>{close();createProject()}}><VideoIcon name="plus"/>New project</button>
+        <button className="regie-tool-footer" onClick={()=>{close();createProject()}}><VideoIcon name="plus"/>{ui("New project")}</button>
       </>}</ToolMenu>
-      <ToolMenu title="Skills" label="Skills" icon="auto" variant="skills" onOpen={()=>setSkillQuery('')}>{skillList}</ToolMenu>
-      <ToolMenu title="Connectors" label="Connectors" icon="workflow" variant="connectors" onOpen={refreshConnectors}>{close=><>
+      <ToolMenu title={ui("Skills")} label="Skills" icon="auto" variant="skills" onOpen={()=>setSkillQuery('')}>{skillList}</ToolMenu>
+      <ToolMenu title={ui("Connectors")} label="Connectors" icon="workflow" variant="connectors" onOpen={refreshConnectors}>{close=><>
         <ToolSearch label="Search connectors" value={connectorQuery} change={setConnectorQuery}/>
         {accountStatus || !matchingAccounts.length ? <p className="regie-tool-empty">{accountStatus || (connectorQuery.trim()?'No matching connected connectors':'No connected connectors')}</p> :
           matchingAccounts.map(name=><button key={name} onClick={()=>{close();router.push('/agent?view=connectors&tab=my',{scroll:false})}}><VideoIcon name="check"/>{name}</button>)}
-        <button className="regie-tool-footer" onClick={()=>{close();router.push('/agent?view=connectors',{scroll:false})}}><VideoIcon name="grid"/>Manage connectors</button>
+        <button className="regie-tool-footer" onClick={()=>{close();router.push('/agent?view=connectors',{scroll:false})}}><VideoIcon name="grid"/>{ui("Manage connectors")}</button>
       </>}</ToolMenu>
     </div>
   </>

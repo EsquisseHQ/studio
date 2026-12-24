@@ -1,8 +1,9 @@
+import { managedFee } from './usage-pricing'
 import { models } from './catalog'
 import { falEndpoint, falPrice, isFalModel } from './fal-models'
 import { imageCapabilities, resolutions } from './image-settings'
 import { catalogModels } from './language-models'
-import { isNanoRoute, nanoFeeCents, nanoPrice, nanoRoutes, type NanoRoute } from './nano-routes'
+import { isNanoRoute, nanoPrice, nanoRoutes, type NanoRoute } from './nano-routes'
 import { modelIds, speechModels, type SpeechModel } from './speech-catalog'
 import { videoModels, type VideoModel } from '../app/video/video-models'
 import videoResolutions from './video-price-configs.json'
@@ -87,7 +88,7 @@ export function comparisonRows(channel:Channel, apiFee:number, market:ImageMarke
   const rows:PriceRow[] = resolutions.map(size => {
     const routes:NanoRoute[] = channel === 'api' ? ['nano-rendergrid'] : ['nano-rendergrid','nano-getvibe','nano-google']
     return {id:'nano-pro-'+size,name:'Nano Banana Pro',mark:{image:'nano-banana-pro'},category:'image',variant:size,unit:'1 image · '+size+' · 1:1',
-      fee:channel === 'api' ? apiFee : nanoFeeCents, href:'/image?model=nano-rendergrid',
+      fee:managedFee(nanoPrice(routes[0],size),channel==='api'?apiFee:undefined), href:'/image?model=nano-rendergrid',
       suppliers:routes.map(id => ({name:nanoRoutes[id].supplier,cents:nanoPrice(id,size),estimated:nanoRoutes[id].estimated,source:nanoRoutes[id].source,href:'/image?model='+id})),
       offers:panelOffers(market,'nano-banana-pro',size,channel),note:channel === 'studio' ? 'The headline quote uses Rendergrid. Google Cloud also meters input and thinking tokens.' : 'Developer API quote for nano-banana-pro through Rendergrid.'}
   })
@@ -99,7 +100,7 @@ export function comparisonRows(channel:Channel, apiFee:number, market:ImageMarke
       const cents = fal ? falPrice(fal,size,'1:1') : 'providerUsdCents' in model ? model.providerUsdCents : null
       const free = model.price === 'Free'
       const offers = panelOffers(market,model.id,size,channel)
-      rows.push({id:model.id+'-'+size,category:model.medium,name:model.name,href:model.href,fee:channel === 'studio' ? 0 : null,variant:size || undefined,
+      rows.push({id:model.id+'-'+size,category:model.medium,name:model.name,href:model.href,fee:channel === 'studio' && cents!=null ? managedFee(cents) : free ? 0 : null,variant:size || undefined,
         mark:fal ? {image:fal} : {src:'/esquisse-logo.png'},
         suppliers:free && channel === 'api' ? [] : [{name:model.provider,cents:free ? 0 : cents ?? null,
           source:fal ? 'https://fal.ai/models/'+falEndpoint(fal,false) : undefined,href:model.href}],offers,

@@ -1,5 +1,7 @@
 'use client'
-import { useStudioProvider } from '../studio-provider'
+import { useCopy } from '../i18n'
+import { useDisplay } from '../display-currency'
+import { GenerationPreview, useRoutePrice, useStudioProvider } from '../studio-provider'
 
 import { useEffect, useRef, useState } from 'react'
 import { authClient } from '../../lib/auth-client'
@@ -48,14 +50,16 @@ function recentFirst(a: Receipt, b: Receipt) { return b.createdAt.localeCompare(
 
 type StudioProps = {fluxAvailable: boolean; nanoRoute: NanoRoute}
 export default function Studio(props: StudioProps) {
+  const ui=useCopy()
   const {data, isPending, error} = authClient.useSession()
-  if (isPending) return <><Navigation /><main aria-busy="true" aria-label="Image Studio" /></>
-  if (error && error.status !== 503) return <><Navigation /><main><p role="alert">Could not load your session. Refresh to try again.</p></main></>
+  if (isPending) return <><Navigation /><main aria-busy="true" aria-label={ui("Image Studio")} /></>
+  if (error && error.status !== 503) return <><Navigation /><main><p role="alert">{ui("Could not load your session. Refresh to try again.")}</p></main></>
   const userId = data?.user.id ?? null
   return <Workspace key={userId ?? 'guest'} userId={userId} {...props} />
 }
 
 function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:string | null}) {
+  const ui=useCopy()
   const storageKey = userId ? 'esquisse.account.attempt.' + userId : 'esquisse.attempt.v1'
   const [prompt, setPrompt] = useState('')
   const [images, setImages] = useState<LibraryImage[]>([])
@@ -64,16 +68,36 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
   async function refreshLibrary() { setImages(await loadLibrary(userId)) }
   useEffect(() => {
     let active=true
-    const fromCanvas=new URLSearchParams(location.hash.slice(1)).has('board')
-    if(fromCanvas)setPreparing(true)
+    const hash=new URLSearchParams(location.hash.slice(1))
+    const fromCanvas=hash.has('board')
+    const recreate=hash.get('recreate')
+    if(fromCanvas||recreate)setPreparing(true)
     async function prepare(){
       const library=await loadLibrary(userId)
       if(!active)return
       setImages(library)
-      if(!fromCanvas||(userId?sessionStorage:localStorage).getItem(storageKey))return
-      const {canvasFiles}=await import('../canvas/draft')
+      if(!fromCanvas&&!recreate)return
+      if((userId?sessionStorage:localStorage).getItem(storageKey)){
+        if(recreate)setError('Finish your pending image request before recreating a shot.')
+        return
+      }
       const {importImage,saveImages}=await import('./reference-library')
-      const files=await canvasFiles(userId,'image')
+      const draft=recreate?await (await import('../community/recreate')).shotDraft(recreate,userId,false):null
+      if(!active)return
+      if(draft){
+        const receipt=draft.shot.asset?.receipt
+        setPrompt(draft.prompt)
+        chooseModel(receipt?.quote.modelId??(receipt&&!receipt.simulated?'flux':'demo'))
+        if(receipt){
+          const q=receipt.quote
+          setFormat(q.format);setFileFormat(q.fileFormat??'png');setSettings(q.settings??defaults)
+          setReferences(q.references??[])
+          if(q.references?.some(ref=>!library.some(i=>i.id===ref.id&&i.digest===ref.digest)))
+            setError('Some original references are unavailable. Remove or replace them before generating.')
+          return
+        }
+      }
+      const files=draft?[draft.file]:await (await import('../canvas/draft')).canvasFiles(userId,'image')
       const refs=await Promise.all(files.map(file=>importImage(file,file.name)))
       if(!active||!refs.length)return
       const unique=refs.filter((ref,i)=>refs.findIndex(r=>r.digest===ref.digest)===i)
@@ -83,8 +107,8 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
       setImages([...selected.filter(i=>!library.includes(i)),...library])
       setReferences(selected.map(({id,name,kind,digest})=>({id,name,kind,digest})))
     }
-    void prepare().catch(()=>{if(active)setError('The image reference library is unavailable.')})
-      .finally(()=>{if(active&&fromCanvas)setPreparing(false)})
+    void prepare().catch(()=>{if(active)setError(recreate?'Could not load this shot. Check your profile and try again.':'The image reference library is unavailable.')})
+      .finally(()=>{if(active&&(fromCanvas||recreate))setPreparing(false)})
     return ()=>{active=false}
   }, [])
   const attachments = references.map(ref => images.find(i => i.id === ref.id && i.digest === ref.digest))
@@ -101,12 +125,26 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
   const fileFormat = seedream && (preferredSettings.background === 'Transparent' || preferredFile === 'webp') ? 'png' : preferredFile
   const settings = compatibleSettings(model, fileFormat, preferredSettings)
   const {quality, resolution, background, count, effort} = settings
-  const provider=useStudioProvider('image',count)
   function changeSetting<K extends keyof ImageSettings>(key: K, value: ImageSettings[K]) {
     setSettings({...settings, [key]:value})
   }
   const format = formatSize(model, preferredFormat) ? preferredFormat : '1:1'
   const [quote, setQuote] = useState<StudioQuote>()
+  const quotedRefs = quote?.references ?? []
+  const sameRefs = quotedRefs.length === references.length && references.every((ref,i) => ref.id === quotedRefs[i].id && ref.digest === quotedRefs[i].digest)
+  const sameSettings = quote?.settings?.quality === quality && quote.settings.resolution === resolution &&
+    quote.settings.background === background && quote.settings.count === count && quote.settings.effort === effort
+  const price = quote?.format === format && quote.fileFormat === fileFormat && quote.modelId === model && sameRefs && sameSettings ? quote : undefined
+  const modelName=live?studioImageModels.find(entry=>entry.id===publicId)?.name:undefined
+  const expires=price?Date.parse(price.expiresAt):0
+  const provider=useStudioProvider('image',count,{prompt,size:resolution,ratio:format,model:modelName,
+    // Preserve the exact Studio quote for a pinned variant, including its aspect ratio.
+    studioQuote:modelName && price && price.totalCents!==null && price.currency==='USD' && !price.estimated ? {
+      provider:'Esquisse',supplier:price.supplier,model:modelName,id:price.id,kind:'image',balance:null,
+      checked:Date.now(),expires,price:price.totalCents/(100*count),quality:parseFloat(resolution)*1024,
+      unit:'1 image · '+resolution+' · '+format
+    }:undefined
+  })
   const [history, setHistory] = useState<Receipt[]>([])
   const [filters, setFilters] = useState<GalleryFilters>({})
   const [downloads, setDownloads] = useState<Set<string>>(new Set())
@@ -191,14 +229,14 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
           const items = new Map([...saved, ...current].map(r => [r.id, r]))
           return Array.from(items.values()).sort(recentFirst)
         })
-      }).catch(() => { if (!controller.signal.aborted) setError('Your saved images could not be loaded. Refresh to try again.') })
+      }).catch(() => { if (!controller.signal.aborted) setError(ui("Your saved images could not be loaded. Refresh to try again.")) })
       return () => controller.abort()
     }
     function sync() {
       setHistory(readGuestRenders().sort(recentFirst))
     }
     function onStorage(e: StorageEvent) { if (!e.key || e.key.startsWith(historyPrefix)) sync() }
-    try { sync() } catch { setError('Local history is unavailable.') }
+    try { sync() } catch { setError(ui("Local history is unavailable.")) }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [])
@@ -207,18 +245,20 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
       const raw = (userId ? sessionStorage : localStorage).getItem(storageKey)
       if (raw) {
         const saved: Saved = JSON.parse(raw)
+        if (saved.model)provider.models.pick()
         if (isNanoRoute(saved.model)) setSelectedNanoRoute(saved.model)
         setModel(saved.model || 'demo'); setFormat(saved.format); setPrompt(saved.prompt); setTracked(saved.quoteId)
         setFileFormat(saved.fileFormat ?? 'png')
         setSettings(saved.settings ?? defaults)
         setReferences(saved.references ?? [])
       }
-    } catch { setError('Local storage is unavailable.') }
+    } catch { setError(ui("Local storage is unavailable.")) }
     const params = new URLSearchParams(window.location.search)
     const battlePrompt = new URLSearchParams(window.location.hash.slice(1)).get('prompt')
     if (battlePrompt) setPrompt(battlePrompt)
     if (params.get('view') === 'mine') setFilters({source:'mine'})
     const requested = params.get('model')
+    if(requested==='demo' || requested==='flux' || requested==='nano-banana-pro' || isNanoRoute(requested) || isFalModel(requested))provider.models.pick()
     if (requested === 'nano-banana-pro') {
       setModel(nanoRoute); setSelectedNanoRoute(nanoRoute)
     } else if (requested === 'demo' || requested === 'flux' || isNanoRoute(requested) || isFalModel(requested)) {
@@ -261,7 +301,7 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
     let active = true
     setQuote(undefined)
     post<StudioQuote>('quote', { userId, format, model, fileFormat, references, settings }).then(q => { if (active) setQuote(q) })
-      .catch(() => { if (active) setError('The price is unavailable. Try again to refresh it.') })
+      .catch(() => { if (active) setError(ui("The price is unavailable. Try again to refresh it.")) })
     return () => { active = false }
   }, [format, model, fileFormat, references, reload, ready, quality, resolution, background, count, effort])
 
@@ -288,14 +328,13 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
     } catch (err) { setError(err instanceof Error ? err.message : 'Generation interrupted.'); setRetryId(saved.quoteId) }
     finally { lock.current = false; setBusy(false) }
   }
-  const quotedRefs = quote?.references ?? []
-  const sameRefs = quotedRefs.length === references.length && references.every((ref,i) => ref.id === quotedRefs[i].id && ref.digest === quotedRefs[i].digest)
-  const sameSettings = quote?.settings?.quality === quality && quote.settings.resolution === resolution &&
-    quote.settings.background === background && quote.settings.count === count && quote.settings.effort === effort
-  const price = quote?.format === format && quote.fileFormat === fileFormat && quote.modelId === model && sameRefs && sameSettings ? quote : undefined
   const running = busy || Boolean(tracked)
-  const formatted = (cents: number | null) => cents === null ? 'Usage-based' : money(cents, price?.currency)
+  const fx=useDisplay()
+  const routePrice=useRoutePrice()
+  const formatted = (cents: number | null) => cents === null ? 'Usage-based' : fx.text(fx.price(cents,price?.currency),money(cents,price?.currency))
   function chooseModel(next: ImageModelId) {
+    if(next==='demo')provider.reset()
+    else provider.models.pick()
     if (isNanoRoute(next)) setSelectedNanoRoute(next)
     setSettings(compatibleSettings(next, fileFormat, settings))
     setFormat(formatSize(next, format) ? format : '1:1')
@@ -309,7 +348,7 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
     (!filters.models?.length || filters.models.includes(publicId)) && matchesPeriod(filters.period,new Date().toISOString(),new Date()) && !filters.favorites && !filters.downloaded
   return <>
     <Navigation />
-    <main className="image-workspace" aria-label="Image Studio">
+    <main className="image-workspace" aria-label={ui("Image Studio")}>
       <div className="creation-body">
       <div className="creation-toolbar" ref={toolbar} onBlur={e => {
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanel(null)
@@ -320,9 +359,9 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
           </button>)}</div>
         <div className="gallery-controls">
           <button aria-expanded={panel === 'filter'} aria-controls="creation-filters" onClick={() => setPanel(panel === 'filter' ? null : 'filter')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m4 0h6M3 17h4m4 0h10"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filter</button>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m4 0h6M3 17h4m4 0h10"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>{ui("Filter")}</button>
           <button aria-expanded={panel === 'view'} aria-controls="creation-view" onClick={() => setPanel(panel === 'view' ? null : 'view')}>
-            <i className="grid-icon" aria-hidden="true" /> View</button>
+            <i className="grid-icon" aria-hidden="true" /> {ui("View")}</button>
           {panel === 'filter' && <GalleryFilterMenu filters={filters} change={(next,keepOpen) => {
             setFilters(next)
             if (keepOpen) return
@@ -332,39 +371,39 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
           {panel === 'view' && <GalleryViewMenu view={view} change={changeView} />}
         </div>
       </div>
-      <section className="result-gallery" aria-label="Image gallery" data-size={view.size}>
+      <section className="result-gallery" aria-label={ui("Image gallery")} data-size={view.size}>
         {Array.from(groupGallery(cards,view.split,showQueue), ([key,group]) => <div key={key}>
           {group.title && <h2>{group.title}</h2>}
           <div className={'gallery gallery-' + view.layout}>
-            {group.queue && <div className="queue-tile" role="status"><i /><strong>Generating image</strong><span>{studioImageModels.find(entry => entry.id === publicId)?.name}</span></div>}
+            {group.queue && <div className="queue-tile" role="status"><i /><strong>{ui("Generating image")}</strong><span>{studioImageModels.find(entry => entry.id === publicId)?.name}</span></div>}
             {group.items.map(item => <GalleryCard key={item.id} item={item} open={() => setDetail(item)} onDownload={recordDownload} />)}
           </div>
         </div>)}
       </section>
       {!cards.length && !showQueue && filteredEmpty && <div className="creation-empty gallery-no-matches">
-        <p role="status">No images match these filters.</p>
-        <button onClick={() => setFilters({})}>Clear filters</button>
+        <p role="status">{ui("No images match these filters.")}</p>
+        <button onClick={() => setFilters({})}>{ui("Clear filters")}</button>
       </div>}
       {!cards.length && !showQueue && !filteredEmpty && <div className="creation-empty">
-        <div className="study-fan" aria-label="Example prompts">{inspiration.map(item =>
+        <div className="study-fan" aria-label={ui("Example prompts")}>{inspiration.map(item =>
           <button key={item.id} title={item.title} aria-label={'Explore ' + item.title} onClick={() => setDetail(item)}>
             <img src={item.image} alt="" />
           </button>)}</div>
-        <h1>Know the price<br />before you create.</h1>
+        <h1>{ui("Know the price")}<br />{ui("before you create.")}</h1>
       </div>}
       </div>
     </main>
-    <form className="dock creation-dock" aria-label="Create an image" onSubmit={e => { e.preventDefault(); void run() }}>
-      <div className="prompt-row">{Boolean(references.length) && <div className="attached-refs" aria-label="Attached references">{references.map((ref,i) =>
+    <form className="dock creation-dock" aria-label={ui("Create an image")} onSubmit={e => { e.preventDefault(); void run() }}>
+      <div className="prompt-row">{Boolean(references.length) && <div className="attached-refs" aria-label={ui("Attached references")}>{references.map((ref,i) =>
         <button type="button" key={ref.id} disabled={running || preparing} title={'Remove ' + ref.name} aria-label={'Remove ' + ref.name}
           onClick={() => setReferences(current => current.filter(r => r.id !== ref.id))}>
           {attachments[i] && <img src={attachments[i].data} alt="" />}<span>{ref.kind === 'Image' ? '' : '@'}{ref.name}</span> ×</button>)}</div>}
-        <textarea ref={input} id="prompt" aria-label="Description"
+        <textarea ref={input} id="prompt" aria-label={ui("Description")}
         value={prompt} maxLength={2000} disabled={running || !ready} onChange={e => setPrompt(e.target.value)}
-        placeholder={live ? 'Describe the image you want to create…' : references.length ? 'Describe the lighting or framing for your reference…' : 'Describe the lighting or framing for the demo perfume photo…'}/></div>
+        placeholder={live ? ui("Describe the image you want to create…") : references.length ? ui("Describe the lighting or framing for your reference…") : ui("Describe the lighting or framing for the demo perfume photo…")}/></div>
       <div className="dock-tools"><ReferencePicker userId={userId} images={images} selected={references} history={history} disabled={running || !ready}
         select={setReferences} refresh={refreshLibrary} preparing={setPreparing} />
-        <ModelPicker value={publicId} onChange={id => chooseModel(id === 'nano-banana-pro' ? selectedNanoRoute : id)} disabled={running || !ready} />
+        <ModelPicker routing={provider.models} value={publicId} onChange={id => chooseModel(id === 'nano-banana-pro' ? selectedNanoRoute : id)} disabled={running || !ready} />
         {caps.resolution.length > 1 && <SettingPicker label="Resolution" options={caps.resolution} value={resolution}
           onChange={v => changeSetting('resolution', v)} disabled={running || !ready}
           detail={live ? undefined : v => v === '1K' ? 'Default size for this aspect ratio' : v === '2K' ? '2048 px on the long edge' : '3840 px on the long edge'} />}
@@ -378,25 +417,30 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
         {caps.quality.length > 1 && <SettingPicker label="Quality" options={caps.quality} value={quality}
           onChange={v => changeSetting('quality', v)} disabled={running || !ready} detail={live ? undefined : v => qualityDetail[v]} />}
         {effort && <SettingPicker label="Reasoning effort" options={effortLevels} value={effort} onChange={v => changeSetting('effort',v)} disabled={running || !ready} />}
-        {caps.maxCount > 1 && <div className="image-count" role="group" aria-label="Number of images">
-          <button type="button" disabled={running || !ready || count === 1} aria-label="Fewer images" onClick={() => changeSetting('count', count - 1)}>−</button>
+        {caps.maxCount > 1 && <div className="image-count" role="group" aria-label={ui("Number of images")}>
+          <button type="button" disabled={running || !ready || count === 1} aria-label={ui("Fewer images")} onClick={() => changeSetting('count', count - 1)}>−</button>
           <span className="image-count-value" aria-live="polite" aria-atomic="true" title={`${count} of ${caps.maxCount} images`}>
             {count}<span>/{caps.maxCount}</span>
           </span>
-          <button type="button" disabled={running || !ready || count === caps.maxCount} aria-label="More images" onClick={() => changeSetting('count', count + 1)}>+</button>
+          <button type="button" disabled={running || !ready || count === caps.maxCount} aria-label={ui("More images")} onClick={() => changeSetting('count', count + 1)}>+</button>
         </div>}
-        {provider.picker({busy:running||preparing,price:!live?'Free demo':price?(price.estimated?'From ':'')+formatted(price.providerCents):undefined})}
+        {provider.picker({busy:running||preparing,price:!live?'Free demo':price?(price.estimated?'From ':'')+formatted(price.totalCents):undefined})}
       </div>
-      {provider.preview ? provider.simulate('generate') : <button className="generate" disabled={!price || price.missingKey || preparing || attachments.includes(undefined) || running || !prompt.trim()}>
-        <span>{running ? 'Generating…' : count > 1 ? 'Generate ' + count : 'Generate'}</span><b>{live ? (price ? (price.estimated ? 'From ' : '') + formatted(price.providerCents) : '…') : 'Free demo'}</b>
+      {provider.multiple && provider.route ? <GenerationPreview route={provider.route} priority={provider.priority} count={count}
+        busy={running||preparing} blocked={!ready||!prompt.trim()||attachments.includes(undefined)} edit={provider.editProviders}/> : <button className="generate"
+        title={provider.route && 'Preview only · '+provider.route.detail}
+        disabled={provider.preview || !price || price.missingKey || preparing || attachments.includes(undefined) || running || !prompt.trim()}>
+        <span>{running ? ui("Generating…") : count > 1 ? ui('Generate')+' '+count : ui("Generate")}</span>
+        <b title={provider.route?.estimate??(price?.totalCents!=null?money(price.totalCents,price.currency):undefined)}>{provider.route ? (provider.route.estimate ? '≈ '+routePrice(provider.route) : ui("Preview only"))
+          : live ? (price ? (price.estimated ? 'From ' : '') + formatted(price.totalCents) : '…') : ui("Free demo")}</b>
       </button>}
-      {error && <p className="notice" role="alert">{error} <button type="button" onClick={() => { setError(''); setQuote(undefined); setReload(n => n + 1) }}>Refresh price</button></p>}
+      {error && <p className="notice" role="alert">{error} <button type="button" onClick={() => { setError(''); setQuote(undefined); setReload(n => n + 1) }}>{ui("Refresh price")}</button></p>}
       {progress && <p className="notice" role="status">{progress}</p>}
-      {references.length > 1 && (model === 'demo' || model === 'flux') && <p className="notice">Your references are combined into one image in the order shown.</p>}
-      {attachments.includes(undefined) && <p className="notice">A saved reference is unavailable in this browser. Remove it to generate.</p>}
-      {retryId && !running && <button type="button" className="notice" onClick={() => { setError(''); setTracked(retryId); setRetryId('') }}>Check last attempt</button>}
-      {price?.publicDemo && <p className="notice">{live ? 'Choose Esquisse Demo to generate a free image.' : 'Download your image and receipt to keep them. Demo files are temporary.'}</p>}
-      {price?.missingKey && !price.publicDemo && price.unavailable?.startsWith('Sign in') && <p className="notice">{price.unavailable}</p>}
+      {references.length > 1 && (model === 'demo' || model === 'flux') && <p className="notice">{ui("Your references are combined into one image in the order shown.")}</p>}
+      {attachments.includes(undefined) && <p className="notice">{ui("A saved reference is unavailable in this browser. Remove it to generate.")}</p>}
+      {retryId && !running && <button type="button" className="notice" onClick={() => { setError(''); setTracked(retryId); setRetryId('') }}>{ui("Check last attempt")}</button>}
+      {!provider.preview && price?.publicDemo && <p className="notice">{live ? ui("Choose Esquisse Demo to generate a free image.") : ui("Download your image and receipt to keep them. Demo files are temporary.")}</p>}
+      {!provider.preview && price?.missingKey && !price.publicDemo && price.unavailable?.startsWith('Sign in') && <p className="notice">{price.unavailable}</p>}
     </form>
     {detail && <ImageDetails item={detail} close={() => setDetail(undefined)} running={running} onDownload={recordDownload} reuse={() => {
       const r = detail.receipt

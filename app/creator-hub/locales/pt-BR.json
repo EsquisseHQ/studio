@@ -1,0 +1,1005 @@
+{
+  "what-is-esquisse": {
+    "title": "O que é o Esquisse?",
+    "summary": "Prepare uma cena, teste uma imagem e guarde o resultado com as configurações usadas.",
+    "sections": [
+      [
+        "Comece pelo tipo de arquivo de que você precisa",
+        "Abra «Imagem» para criar uma imagem estática, «Vídeo» para preparar um plano ou «Áudio» para trabalhar com voz, trilha sonora ou efeito sonoro. Se você já tem material gravado, comece em «Editar vídeo». Você pode testar um estilo em um trecho curto antes de aplicá-lo ao clipe inteiro."
+      ],
+      [
+        "Teste o fluxo de trabalho de graça",
+        "Selecione «Esquisse Demo» em «Criar imagem». O simulador gera um PNG de exemplo para você testar o formato do quadro, o download e o comprovante. Use-o para conferir seu fluxo de trabalho. Um modelo real vai interpretar o mesmo prompt de outra forma."
+      ],
+      [
+        "Confira o que a ação faz antes de executá-la",
+        "«Prévia do rascunho» salva as configurações para você revisar. A comparação de provedores mostra para onde a solicitação seria enviada. Uma solicitação real de imagem pode consumir saldo da sua conta. Confira o modelo, a quantidade de resultados e o total estimado sempre que mudar de modo."
+      ],
+      [
+        "Guarde o que você criou",
+        "Baixe o resultado junto com o comprovante. Em «Minhas criações», você pode organizar os arquivos salvos por projeto. Guarde uma cópia separada do que você precisa em outro dispositivo."
+      ]
+    ],
+    "action": "Explore o Studio"
+  },
+  "choose-a-tool": {
+    "title": "Qual ferramenta do Esquisse devo usar?",
+    "summary": "Escolha um espaço de trabalho com base no que você já tem e no que quer criar.",
+    "sections": [
+      [
+        "Você tem uma descrição",
+        "Use «Criar imagem» para uma imagem estática. Se quiser criar uma sequência, decida primeiro o que acontece em um único plano. Em «Criar vídeo», você pode preparar a ação e os quadros de referência. Se precisar de ideias antes de abrir uma dessas ferramentas, escreva versões alternativas da descrição na «Área de testes»."
+      ],
+      [
+        "Você tem uma foto ou um clipe",
+        "Use «Editar imagem» para alterar uma imagem existente. Escolha «Aumentar resolução» se a composição já estiver boa e você precisar de uma imagem maior. Em «Editar vídeo», experimente «Reenquadrar» para mudar a composição ou selecione um «Estilo» para comparar tratamentos de cor."
+      ],
+      [
+        "Você precisa adicionar som",
+        "Escolha «Texto para voz» para dar voz a uma frase escrita. Use «Alterar voz» se já tiver uma gravação ou «Traduzir» para passá-la para outro idioma. Para sincronizar uma porta batendo ou alguns passos com um clipe, abra «Efeitos sonoros» e adicione o vídeo."
+      ],
+      [
+        "Você quer reutilizar um resultado",
+        "Abra um plano em «Descobrir» e escolha «Recriar». Confira a referência e o prompt na ferramenta que abrir antes de executar qualquer ação."
+      ]
+    ],
+    "action": "Explore as ferramentas de imagem"
+  },
+  "first-generation": {
+    "title": "Como faço minha primeira geração?",
+    "summary": "Gere uma amostra em formato vertical, baixe o PNG e reutilize as configurações.",
+    "sections": [
+      [
+        "Configure a imagem",
+        "Abra a demonstração gratuita abaixo. Em «Criar imagem», confirme que «Esquisse Demo» está selecionado. Abra «Proporção» e escolha 4:5 para uma imagem vertical. Para uma miniatura quadrada, escolha 1:1."
+      ],
+      [
+        "Escreva uma descrição curta",
+        "Em «Descrição», indique onde está o objeto principal e de onde vem a luz. Este exemplo deixa espaço acima do objeto para um título.",
+        "Uma garrafa de vidro âmbar sobre uma mesa branca. A luz da manhã entra por uma janela à esquerda. A garrafa fica na metade inferior de um quadro vertical."
+      ],
+      [
+        "Gere e confira o arquivo",
+        "Confira se o botão «Gerar» indica «Demonstração gratuita». Clique uma vez e aguarde a opção «Baixar PNG». Abra o arquivo salvo para conferir o enquadramento. O simulador serve para testar o fluxo de trabalho, então a amostra pode ser diferente da cena que você descreveu."
+      ],
+      [
+        "Faça uma segunda versão",
+        "Abra o resultado e salve o comprovante em JSON. Escolha «Reutilizar configurações», mude apenas a proporção e gere novamente. Guarde os dois comprovantes para ver o que mudou de uma geração para a outra."
+      ]
+    ],
+    "action": "Experimente o Esquisse Demo"
+  },
+  "video-draft": {
+    "title": "Como crio um rascunho de vídeo?",
+    "summary": "Planeje um plano com um prompt, quadros de referência e movimento de câmera.",
+    "sections": [
+      [
+        "Descreva um único plano contínuo",
+        "Abra «Criar vídeo» e escolha um modelo. Descreva o que aparece primeiro, o que se move e onde a câmera termina. Se a sua ideia precisar de um corte, planeje dois rascunhos.",
+        "Plano aberto de uma plataforma vazia. Um trem amarelo entra pela esquerda. A câmera fica parada até as portas se abrirem e então avança devagar em direção à porta mais próxima."
+      ],
+      [
+        "Adicione o quadro inicial",
+        "Se o modelo aceitar uma imagem inicial, use um quadro com espaço suficiente para o movimento. Confira o recorte depois de selecionar a proporção. Se houver a opção de indicar um quadro final, escolha um que mostre uma posição que o elemento principal possa alcançar durante o clipe."
+      ],
+      [
+        "Confira a duração e o som",
+        "Defina a duração e confira os controles de som disponíveis para o modelo. Selecione «Prévia do rascunho» e revise as configurações. O rascunho serve para planejar. Guarde o prompt e os quadros originais separadamente se precisar retomar o trabalho depois."
+      ],
+      [
+        "Se aparecer o preço de um provedor",
+        "Ao selecionar vários provedores, o editor entra no modo de comparação. Clique no preço para conferir o clipe de referência e o total do lote. Volte para «Automático» e deixe apenas o Esquisse selecionado para ver os controles padrão do rascunho."
+      ]
+    ],
+    "action": "Crie um rascunho de vídeo"
+  },
+  "usage-history": {
+    "title": "Onde posso consultar meu uso?",
+    "summary": "Veja a qual modelo ou ação cada gasto está associado e confira as datas cobertas pelo relatório.",
+    "sections": [
+      [
+        "Escolha um período",
+        "Entre na sua conta e abra «Gerenciar conta» → «Uso». Escolha um intervalo no menu «Últimos 7 dias». Cada opção mostra as datas cobertas pelo relatório. Para consultar um projeto específico, escolha «Personalizado» e defina as datas de início e fim. O relatório usa o horário UTC."
+      ],
+      [
+        "Compare os totais",
+        "«Custo total» cobre o período selecionado. «Saldo da API» mostra os créditos disponíveis. Uma geração pode entrar em «Total de gerações» mesmo que não tenha sido cobrada. Consulte o detalhamento por modelo para ver quais ferramentas geraram os gastos."
+      ],
+      [
+        "Encontre um registro específico",
+        "Use «Todos os recursos» para filtrar a lista por modelo e «Todas as ações» para selecionar um tipo de atividade. Se não encontrar o que procura, limpe os dois filtros e amplie o intervalo de datas. Atualize a página para incluir atividades recentes."
+      ]
+    ],
+    "action": "Consulte o uso"
+  },
+  "image-request": {
+    "title": "Como um agente pode gerar uma imagem?",
+    "summary": "Envie uma solicitação gratuita de imagem a partir de um servidor e confira o comprovante retornado.",
+    "sections": [
+      [
+        "Prepare o ambiente",
+        "Defina ESQUISSE_URL como a origem do seu Studio, sem a barra final. Forneça ESQUISSE_API_KEY como variável de ambiente do servidor. Atribua um identificador único à tarefa e salve-o com a solicitação. O exemplo usa um identificador fixo para recuperar a mesma tarefa se você repetir a solicitação."
+      ],
+      [
+        "Envie uma solicitação de demonstração",
+        "Execute este exemplo no terminal com curl. O modelo de demonstração aceita um prompt curto e gera um PNG quadrado por padrão. Se usar um novo prompt, escolha também um novo identificador para a tarefa."
+      ],
+      [
+        "Confira o resultado",
+        "Se a solicitação for bem-sucedida, salve id, image_url e receipt. Confirme que receipt.chargedCents é zero nesta demonstração. Se a resposta for 202, aguarde e repita a mesma solicitação com o identificador original. Baixe a imagem usando uma chave ativa da mesma conta."
+      ]
+    ],
+    "action": "Consulte a referência de geração"
+  },
+  "find-renders": {
+    "title": "Onde estão meus renders salvos?",
+    "summary": "Encontre uma imagem, um vídeo ou uma gravação e baixe uma cópia.",
+    "sections": [
+      [
+        "Comece pela biblioteca completa",
+        "Abra «Minhas criações» no navegador em que você salvou o trabalho. Na barra lateral, selecione a biblioteca geral. Um projeto, uma categoria de mídia ou a seção «Favoritos» pode mostrar só parte da sua coleção."
+      ],
+      [
+        "Busque pelo nome",
+        "Pressione / para ir ao campo «Buscar arquivos». Tente uma palavra fácil de identificar no nome do arquivo. Se ele veio do seu computador, abra «Filtrar» → «Todos os modelos» e marque «Importação». Se nada aparecer, limpe o termo de busca e os filtros ativos."
+      ],
+      [
+        "Confira o arquivo",
+        "Abra a prévia e confira o conteúdo. Use «Baixar» para guardar uma cópia separada. Se o item não aparecer, confira a «Lixeira». Se a ferramenta oferecer «Salvar em Minhas criações», volte aos resultados e confira se o arquivo foi salvo."
+      ]
+    ],
+    "action": "Abra «Minhas criações»"
+  },
+  "manage-sessions": {
+    "title": "Como saio da minha conta em outros dispositivos?",
+    "summary": "Identifique a sessão que você está usando e encerre uma ou mais das outras sessões.",
+    "sections": [
+      [
+        "Encontre a sessão atual",
+        "Abra «Gerenciar conta» → «Todas as sessões». O rótulo «Este dispositivo» identifica a sessão do navegador que você está usando. Compare o navegador, o dispositivo e o horário da atividade antes de encerrar uma sessão. Dois navegadores no mesmo notebook podem aparecer separadamente."
+      ],
+      [
+        "Escolha quais sessões encerrar",
+        "Use «Revogar» para encerrar uma sessão. Para encerrar todas as outras de uma vez, escolha «Revogar todas» e deixe desmarcada a opção de incluir a sessão atual. Leia a confirmação e atualize a lista em seguida."
+      ],
+      [
+        "Quando você precisa entrar de novo",
+        "Em sessões antigas, talvez você precise entrar de novo para ver a lista completa de dispositivos. Selecione «Entrar novamente» e reabra «Todas as sessões». Se uma integração ainda tiver acesso, revise também as chaves de API da conta."
+      ]
+    ],
+    "action": "Revise as sessões"
+  },
+  "write-a-prompt": {
+    "title": "Como escrevo um bom prompt de imagem?",
+    "summary": "Monte um briefing que você possa revisar sem perder o que já funciona.",
+    "sections": [
+      [
+        "Escolha primeiro o enquadramento",
+        "Decida onde a imagem vai aparecer. Uma capa vertical precisa de espaço acima do elemento principal. Um banner horizontal costuma precisar de espaço em um dos lados. Defina a proporção nos controles para que o formato da imagem combine com o enquadramento descrito."
+      ],
+      [
+        "Descreva uma única cena",
+        "Comece pelo elemento principal, diga onde ele está e descreva como a luz incide sobre ele. Troque adjetivos vagos por detalhes visíveis. Um acabamento fosco, um reflexo ou uma sombra projetada são características que você pode conferir no resultado.",
+        "Um bule vermelho fosco no lado direito de uma bancada de carvalho claro. A luz lateral projeta uma sombra longa para a esquerda. Vista na altura dos olhos, com uma parede lisa de cor creme."
+      ],
+      [
+        "Mude um detalhe por teste",
+        "Mantenha o modelo e o formato. Troque “vista na altura dos olhos” por “vista de cima, na vertical” e compare as duas composições. Se a cor for mais importante que a composição, anexe uma referência e explique qual detalhe deve ser mantido."
+      ]
+    ],
+    "action": "Abra «Criar imagem»"
+  },
+  "demo-or-live": {
+    "title": "Esta ação vai consumir meu saldo?",
+    "summary": "Saiba distinguir o simulador, as prévias locais e as solicitações reais antes de clicar.",
+    "sections": [
+      [
+        "Confira o botão da última etapa",
+        "Em «Imagem», a «Demonstração gratuita» gera uma amostra com cobrança registrada de zero. Um valor exibido na comparação de modelos é uma estimativa. Selecionar um modelo, editar um prompt ou abrir um plano com «Recriar» permite revisar as configurações antes de executar a solicitação."
+      ],
+      [
+        "Confira qual provedor está selecionado",
+        "Ao comparar vários provedores, clique no preço para ver os detalhes do encaminhamento. A prévia mostra qual opção seria escolhida. Para voltar aos controles habituais, selecione «Automático» e deixe apenas o Esquisse selecionado."
+      ],
+      [
+        "Confira uma execução real",
+        "Antes de enviar uma tarefa real, confira o tamanho do lote e o total para essas configurações. Quando a tarefa for concluída, compare o comprovante com os dados em «Uso». Se ela ainda estiver pendente, guarde os dados da solicitação original e confira o status antes de tentar de novo."
+      ]
+    ],
+    "action": "Experimente o simulador gratuito"
+  },
+  "audio-modes": {
+    "title": "Qual modo de áudio funciona melhor para minha gravação?",
+    "summary": "Escolha entre narração, tradução, alteração de voz e efeitos sonoros.",
+    "sections": [
+      [
+        "Comece pelo roteiro",
+        "Escolha «Texto para voz». Digite uma frase curta com os nomes ou palavras menos comuns do roteiro. Escolha uma voz e confira o idioma e o modelo antes de testar o trecho completo. Ajuste a pontuação para experimentar pausas diferentes."
+      ],
+      [
+        "Comece por uma gravação",
+        "Escolha «Traduzir» para mudar o idioma falado. Em «Alterar voz», envie a gravação original e selecione separadamente a voz que você quer usar. Ouça uma amostra da voz antes de escolher. Use apenas gravações e vozes para as quais você tem permissão."
+      ],
+      [
+        "Adicione som a um plano sem áudio",
+        "Abra «Efeitos sonoros» e adicione o clipe. Descreva a ação que precisa de um som. Experimente: “Uma única xícara de cerâmica pousa sobre uma mesa de madeira, seguida de um breve eco no ambiente.” Confira se o som está sincronizado com a imagem."
+      ],
+      [
+        "Confira o resultado",
+        "Confira se o provedor pede alguma confirmação e veja quantas versões foram solicitadas. Quando o resultado estiver disponível, decida se você precisa da faixa de áudio ou do vídeo com som e use a opção de download correspondente."
+      ]
+    ],
+    "action": "Abra «Texto para voz»"
+  },
+  "edit-video": {
+    "title": "Como exporto uma edição de vídeo curta?",
+    "summary": "Teste um estilo em preto e branco em um clipe de exemplo e compare com o original.",
+    "sections": [
+      [
+        "Escolha o vídeo de origem",
+        "Em «Editar vídeo», selecione a ferramenta de edição e use o clipe de exemplo para o primeiro teste. Escolha «Usar vídeo de origem». Se usar um clipe seu, confira o primeiro quadro e a duração para reconhecer o original depois da exportação."
+      ],
+      [
+        "Faça uma alteração visível",
+        "Abra «Modelo» e selecione a opção FFmpeg para este exercício. Em «Estilo», escolha «Noir». Mova o marcador «Início» para pouco antes de a ação começar. Mantenha a primeira exportação curta para conferir o corte rapidamente."
+      ],
+      [
+        "Exporte e compare",
+        "Selecione «Exportar MP4». Aguarde a mensagem «Salvo em Minhas criações» e alterne entre «Antes» e «Depois». Confira se o primeiro e o último quadro deixam o corte abrupto. Se precisar ajustar o recorte, use «Executar novamente» para recuperar as configurações anteriores."
+      ],
+      [
+        "Ao trocar de ferramenta",
+        "Algumas ferramentas usam outro modelo e exigem processamento remoto. Confira o modelo selecionado e leia qualquer mensagem de confirmação antes de enviar seu próprio material."
+      ]
+    ],
+    "action": "Abra «Editar vídeo»"
+  },
+  "current-plan": {
+    "title": "Como simulo uma recarga de saldo?",
+    "summary": "Simule uma recarga avulsa e veja quanto você teria disponível para gastar.",
+    "sections": [
+      [
+        "Abra o menu da conta",
+        "Selecione seu avatar e depois «Recarregar saldo». A janela mostra o saldo atual à esquerda e o saldo projetado à direita. Com $70 disponíveis, selecionar $25 deve levar a projeção a $95."
+      ],
+      [
+        "Escolha um valor",
+        "Use um dos valores sugeridos, arraste o controle deslizante ou digite o valor exato. O intervalo vai de $5 a $10,000 em USD. Se estiver usando outra moeda, confira o equivalente em dólares. As quantidades de imagens abaixo mostram maneiras diferentes de usar o mesmo valor da recarga."
+      ],
+      [
+        "Revise o total",
+        "Selecione «Continuar». A tela de revisão separa o valor que seria adicionado ao saldo do imposto estimado. Use «Alterar» para explorar as formas de pagamento. Feche a tela de revisão para ajustar o valor."
+      ],
+      [
+        "O que acontece depois da confirmação?",
+        "A tela de pagamento atual é uma simulação. «Confirmar compra de teste» leva a um comprovante de teste. Não há cobrança e o saldo da conta não muda. No piloto, um operador adiciona créditos reais à conta."
+      ]
+    ],
+    "action": "Explore os valores de recarga"
+  },
+  "pay-as-you-go": {
+    "title": "Preciso de uma assinatura?",
+    "summary": "Entenda como funcionam o pagamento por uso, as demonstrações gratuitas e o saldo exibido na sua conta.",
+    "sections": [
+      [
+        "Como funciona o acesso",
+        "No Esquisse, você paga conforme o uso. Você pode explorar as ferramentas, preparar rascunhos e usar o simulador gratuito de imagens sem escolher um plano mensal. É normal que uma conta de API nova tenha saldo zero."
+      ],
+      [
+        "Quando você precisa de saldo",
+        "Uma tarefa paga exige saldo disponível suficiente para cobrir o valor estimado. Compare o total das configurações escolhidas antes de enviar a tarefa. Os créditos adquiridos não expiram. O intervalo de datas em «Uso» só muda o relatório exibido."
+      ],
+      [
+        "Confira sua conta",
+        "Abra «Gerenciar conta» → «Saldo e faturamento». Compare o saldo disponível com as recargas registradas e o histórico de gastos. No piloto, a tela de pagamento demonstra como o processo funcionará no futuro, sem alterar o saldo disponível."
+      ]
+    ],
+    "action": "Consulte «Saldo e faturamento»"
+  },
+  "auto-top-up": {
+    "title": "Posso configurar recargas automáticas?",
+    "summary": "Simule uma regra de saldo baixo e entenda o que significam o limite e o valor da recarga.",
+    "sections": [
+      [
+        "Abra a prévia da regra",
+        "Em «Saldo e faturamento», encontre a seção de recarga automática e escolha «Configurar». Ative «Prévia da regra» para editar os campos. Os dois valores são em USD, mesmo se o restante da interface estiver em outra moeda."
+      ],
+      [
+        "Escolha dois valores diferentes",
+        "«Limite de saldo» é o valor que acionaria uma recarga. «Valor da recarga» é quanto seria adicionado ao saldo. Com limite de $10 e recarga de $20, o exemplo soma $20 ao saldo restante. Isso não significa que o saldo passaria a ser de $20."
+      ],
+      [
+        "Planeje seu uso durante o piloto",
+        "Leia a mensagem abaixo dos campos e feche a prévia. Os pagamentos automáticos não estão disponíveis neste piloto. Confira o saldo disponível antes de iniciar um lote."
+      ]
+    ],
+    "action": "Veja a prévia da regra"
+  },
+  "estimate-output": {
+    "title": "Quantas imagens uma recarga pode cobrir?",
+    "summary": "Confira as duas estimativas de imagens e calcule o custo do lote com as suas configurações.",
+    "sections": [
+      [
+        "Confira cada modelo separadamente",
+        "No menu do seu avatar, abra «Recarregar saldo» e escolha um valor. As duas linhas estimam quantas imagens em 1K esse valor cobriria se fosse usado por inteiro em um único modelo. Use apenas uma linha para sua estimativa. Somar as duas quantidades seria contar o mesmo saldo duas vezes."
+      ],
+      [
+        "Use as configurações que você pretende usar",
+        "Abra «Imagem» e ajuste o modelo, a resolução e a quantidade de resultados conforme o que você pretende gerar. Confira o valor total estimado. Se você já tiver saldo, use o saldo projetado para calcular quantos lotes completos ele cobre."
+      ],
+      [
+        "Arredonde para baixo contando só os lotes completos",
+        "Por exemplo, se um lote de quatro imagens custa $1.20, um saldo de $10 cobre oito lotes completos, ou 32 imagens, e ainda sobram $0.40. Substitua o preço do exemplo pelo valor estimado para suas configurações antes de planejar a geração."
+      ]
+    ],
+    "action": "Compare valores de exemplo"
+  },
+  "balance-ring": {
+    "title": "O que significa o anel em volta do meu avatar?",
+    "summary": "Veja por que o anel muda quando você usa o saldo ou recebe um novo crédito.",
+    "sections": [
+      [
+        "Encontre o valor de referência",
+        "Abra o menu da sua conta. Passe o cursor sobre o ícone de informações ao lado de «Saldo» ou toque nele no celular. «Após a recarga» mostra o saldo logo depois do último crédito, incluindo o valor que já estava na conta."
+      ],
+      [
+        "Entenda a porcentagem",
+        "Se a última recarga elevou seu saldo a $100 e agora restam $70, o anel fica 70% preenchido. Os pontos abaixo de «Saldo» usam a mesma referência. Alterar a moeda de exibição não muda essa porcentagem."
+      ],
+      [
+        "Quando o anel volta a ficar cheio",
+        "Se você ainda tem $70 e recebe mais $20, o valor de referência passa a ser $90 e o anel volta a ficar cheio. Uma simulação de pagamento não altera nenhum dos dois valores. Uma conta nova que ainda não recebeu crédito não tem valor de referência."
+      ]
+    ],
+    "action": "Confira sua conta"
+  },
+  "display-currency": {
+    "title": "Posso ver os preços em euros ou criptomoedas?",
+    "summary": "Mude a moeda em todo o Studio e consulte o valor original em USD.",
+    "sections": [
+      [
+        "Escolha a moeda de exibição",
+        "Abra o menu do seu avatar e selecione «Moeda de exibição». Escolha USD, EUR, BTC, ETH, SOL, KAS, XMR ou USDT. A preferência fica salva neste navegador e vale para as outras abas abertas do Esquisse."
+      ],
+      [
+        "Confira a conversão",
+        "O símbolo ≈ ao lado de um preço indica que ele é aproximado. Passe o cursor sobre o preço convertido para ver o valor em USD. Use o ícone de informações ao lado de «Moeda de exibição» para consultar a data da cotação. Se a atualização falhar, a interface pode mostrar uma cotação anterior com a data correspondente."
+      ],
+      [
+        "Compare gastos anteriores",
+        "O saldo da carteira é mantido em USD. Os valores do histórico são convertidos pela cotação atual, então um gasto antigo pode aparecer hoje com outro valor em euros. Selecione USD para comparar o valor com um comprovante. Escolher XMR só muda a exibição dos preços, sem criar uma carteira Monero."
+      ]
+    ],
+    "action": "Abra o Studio"
+  },
+  "reserved-funds": {
+    "title": "Por que parte do meu saldo está reservada?",
+    "summary": "Acompanhe uma solicitação paga desde a reserva inicial até a cobrança ou a liberação do valor.",
+    "sections": [
+      [
+        "Encontre a solicitação",
+        "Abra «API» → «Faturamento» e procure o registro no horário do envio. Compare-o com a cotação e o registro correspondente em «Uso». Uma solicitação paga pode reservar o valor cotado enquanto o resultado ainda não foi confirmado."
+      ],
+      [
+        "Confira o resultado",
+        "Quando uma solicitação é concluída, a cobrança é registrada. Se ela for rejeitada em definitivo, o valor reservado é liberado. Quando o serviço não consegue confirmar se o provedor aceitou a tarefa, o valor pode continuar reservado para evitar que seja gasto duas vezes."
+      ],
+      [
+        "Guarde os dados originais da tarefa",
+        "Em uma solicitação de API, guarde o corpo original e o cabeçalho Idempotency-Key. Use os dois juntos para consultar a mesma solicitação. Iniciar outra tarefa com um novo identificador pode criar uma segunda reserva. Guarde também o horário em UTC e o ID da solicitação caso precise de ajuda."
+      ]
+    ],
+    "action": "Consulte o histórico de transações"
+  },
+  "read-a-receipt": {
+    "title": "Quanto custou minha imagem?",
+    "summary": "Compare a cotação aceita com o valor cobrado no comprovante da imagem.",
+    "sections": [
+      [
+        "Salve o comprovante",
+        "Abra uma imagem concluída em «Criar imagem» e selecione «Comprovante JSON». Baixe também a imagem. Use o mesmo nome nos dois arquivos para encontrar o comprovante mesmo que você mova a imagem para outro projeto mais tarde."
+      ],
+      [
+        "Confira os dois valores",
+        "Procure quote.totalCents e chargedCents. O primeiro mostra a cotação. O segundo registra o valor efetivamente cobrado, em centavos. Uma demonstração pode mostrar uma estimativa de seis centavos e uma cobrança de zero. Este exemplo abreviado mostra os dois campos."
+      ],
+      [
+        "Compare o resultado com seu histórico",
+        "Abra «Gerenciar conta» → «Uso» e selecione um período que inclua a geração. Escolha USD em «Moeda de exibição» ao comparar um comprovante em dólares. Cada comprovante corresponde a uma geração. Já um registro de recarga indica um valor adicionado à conta."
+      ]
+    ],
+    "action": "Abra «Imagem»"
+  },
+  "transaction-history": {
+    "title": "Onde encontro minhas recargas e cobranças?",
+    "summary": "Consulte o histórico de faturamento para ver os créditos e o registro de transações da API para ver cada movimentação.",
+    "sections": [
+      [
+        "Encontre um crédito",
+        "Em «Gerenciar conta» → «Saldo e faturamento», role até «Histórico de faturamento». Procure a data e o valor creditado. Uma compra simulada nunca gera um registro de crédito. Se você estiver em outra conta, volte à conta certa antes de investigar uma transação que não aparece."
+      ],
+      [
+        "Encontre uma cobrança",
+        "Abra «API» → «Faturamento» e consulte «Histórico de transações». Reduza o intervalo de datas e filtre por tipo ou status da transação. «Concessão de crédito» registra entradas de saldo. «Uso da API» identifica uma solicitação feita com o saldo da conta."
+      ],
+      [
+        "Se a lista parecer vazia",
+        "Volte a selecionar «Todo o período» no filtro de datas e limpe os demais filtros. Confira a data em UTC, principalmente para tarefas enviadas perto da meia-noite. Use «Anterior» e «Próximo» se os resultados ocuparem mais de uma página."
+      ]
+    ],
+    "action": "Abra o faturamento da API"
+  },
+  "test-checkout": {
+    "title": "Por que o total na simulação de pagamento é maior que o valor da recarga?",
+    "summary": "Entenda a diferença entre o crédito simulado, o IVA estimado e o valor equivalente em outra moeda.",
+    "sections": [
+      [
+        "Confira a primeira linha",
+        "«Recarga de saldo» mostra o valor que você selecionou para a carteira. A prévia calcula o IVA estimado separadamente. Confira a região e a alíquota exibidas no resumo antes de comparar o valor da recarga com o total."
+      ],
+      [
+        "Veja um exemplo de $50",
+        "Na simulação atual, que usa a alíquota de 20% da França continental como exemplo, uma recarga de $50 mostra $10 de IVA estimado e um total de $60. O saldo projetado aumenta em $50. A prévia não determina o imposto que se aplicaria à sua localização."
+      ],
+      [
+        "Compare moedas",
+        "O valor equivalente estimado é o mesmo total expresso em outra unidade. A opção «Confirmar compra de teste» gera apenas um comprovante simulado. Nenhum cartão é cobrado e não há transferência de criptomoedas."
+      ]
+    ],
+    "action": "Veja uma prévia do pagamento"
+  },
+  "billing-details": {
+    "title": "Como atualizo meus dados de faturamento?",
+    "summary": "Edite o endereço de cobrança ou adicione ou remova o cartão de teste do programa piloto.",
+    "sections": [
+      [
+        "Abra a conta certa",
+        "Entre na sua conta, confira o nome de usuário abaixo do avatar e abra «Gerenciar conta» → «Saldo e faturamento». Procure a seção de endereço de cobrança. A localização no perfil de criador é um campo separado."
+      ],
+      [
+        "Salve o endereço",
+        "Selecione «Gerenciar», atualize os campos e clique em «Salvar». Aguarde a confirmação antes de sair da página. Abra o formulário de novo para conferir os dados salvos. Se aparecer um erro, corrija o campo destacado e tente novamente."
+      ],
+      [
+        "Teste a forma de pagamento",
+        "Na seção de formas de pagamento, selecione «Adicionar nova forma de pagamento» e depois «Adicionar cartão de teste». O cartão de demonstração termina em 4242. Para removê-lo, selecione «Remover cartão de teste» e confirme. Use o cartão de teste fornecido nesse processo."
+      ]
+    ],
+    "action": "Edite os dados de faturamento"
+  },
+  "projects": {
+    "title": "Como reúno renders em um projeto?",
+    "summary": "Mantenha os arquivos originais, os testes e as versões finais no mesmo lugar.",
+    "sections": [
+      [
+        "Adicione o material original",
+        "Selecione «Importar mídia» para adicionar arquivos do seu dispositivo. Confira a prévia de cada arquivo antes de organizá-lo. Para começar um curta, vale reunir uma imagem de referência, um teste de vídeo e uma gravação provisória."
+      ],
+      [
+        "Agrupe os arquivos",
+        "Selecione os renders que você quer e escolha «Adicionar ao projeto». Escolha um projeto existente ou digite um nome e selecione «Criar e adicionar». Abra «Projetos» na barra lateral e selecione o novo projeto para conferir o conteúdo."
+      ],
+      [
+        "Separe as melhores versões",
+        "Use «Favoritar» na melhor versão de cada plano. Em «Favoritos», você pode ver rapidamente as versões de vários projetos. Para tirar um arquivo de um projeto sem removê-lo da biblioteca, use «Remover do projeto»."
+      ]
+    ],
+    "action": "Organize «Minhas criações»"
+  },
+  "filters-and-layout": {
+    "title": "Como comparo várias versões de um render?",
+    "summary": "Filtre uma biblioteca grande por data, modelo e tipo de mídia e compare os enquadramentos.",
+    "sections": [
+      [
+        "Monte uma seleção",
+        "Abra «Filtro» e escolha o modelo, o intervalo de datas e o tipo de mídia. Por exemplo, combine «Importação» com «Áudio» para revisar as gravações que você importou. Os filtros ativos são aplicados em conjunto. Adicionar «Curtidos» restringe ainda mais a lista."
+      ],
+      [
+        "Compare a composição",
+        "Abra «Visualização». Use «Quadrado» para ter uma grade uniforme e «Ajustar prévias» para ver todas as bordas de imagens verticais ou panorâmicas. «Preencher prévias» pode cortar parte da miniatura. Abra o arquivo completo antes de concluir que falta algum detalhe."
+      ],
+      [
+        "Organize uma sessão longa",
+        "Ative «Agrupar por data» e ajuste o tamanho das miniaturas. Experimente «Mosaico» para ver imagens de proporções diferentes lado a lado. Se aparecer «Nenhum resultado», comece removendo o último filtro aplicado e limpe o campo de busca."
+      ]
+    ],
+    "action": "Ajuste a visualização da biblioteca"
+  },
+  "restore-render": {
+    "title": "Posso recuperar um render da lixeira?",
+    "summary": "Restaure um arquivo removido e confira outros lugares onde ele pode estar.",
+    "sections": [
+      [
+        "Confira a lixeira",
+        "Abra «Minhas criações» e selecione «Lixeira» na barra lateral. Limpe o campo «Buscar arquivos» para que uma busca anterior não esconda o item. Confira o nome e a prévia antes de restaurar o arquivo, principalmente se houver versões parecidas."
+      ],
+      [
+        "Restaure e confira",
+        "Selecione «Restaurar» no arquivo. Volte a «Minhas criações» e busque pelo nome. Se ele não aparecer no projeto, selecione-o na biblioteca e adicione-o ao projeto de novo."
+      ],
+      [
+        "Se a lixeira estiver vazia",
+        "Confira o perfil do navegador e a conta que você usou originalmente, além da pasta «Downloads». Um arquivo removido de um projeto pode continuar na biblioteca geral. Dados do navegador que já foram apagados talvez não possam ser recuperados. Salve os arquivos importantes fora do navegador antes de limpar o armazenamento."
+      ]
+    ],
+    "action": "Encontre a lixeira em «Minhas criações»"
+  },
+  "choose-a-model": {
+    "title": "Como escolho um modelo?",
+    "summary": "Escolha um modelo com as entradas, o formato de saída e o preço adequados ao que você quer fazer.",
+    "sections": [
+      [
+        "Anote o que é essencial",
+        "Comece pelo que você precisa entregar. Uma imagem de capa para um produto pode exigir uma foto de referência, um recorte 4:5 e uma embalagem legível. Já um vídeo pode exigir uma duração específica e um quadro inicial. Descarte as opções que não aceitem as entradas essenciais."
+      ],
+      [
+        "Confira os controles disponíveis",
+        "Abra a ferramenta e selecione um dos modelos que você está considerando. Confira as proporções disponíveis, os campos para referências e a resolução. Em alguns espaços de trabalho, um modelo do catálogo pode oferecer apenas uma prévia. Confira o que o botão final faz e qual provedor está selecionado."
+      ],
+      [
+        "Compare com um teste pequeno",
+        "Use o mesmo briefing e as mesmas configurações para os dois modelos. Em uma imagem de capa para um produto, confira a fidelidade do rótulo e o enquadramento antes de avaliar o estilo geral. Compare quanto custa obter a quantidade de resultados aproveitáveis de que você precisa, incluindo as prováveis tentativas extras."
+      ]
+    ],
+    "action": "Explore os modelos"
+  },
+  "compare-prices": {
+    "title": "Como comparo preços de modelos para um lote?",
+    "summary": "Compare dois modelos com a mesma quantidade e configuração.",
+    "sections": [
+      [
+        "Escolha uma unidade em comum",
+        "Abra «Preços» → «Comparar modelos». Escolha os dois modelos e uma configuração compatível com ambos. Confira a unidade exibida. O preço por imagem, por clipe de referência e por milhão de tokens corresponde a quantidades de trabalho diferentes."
+      ],
+      [
+        "Informe a quantidade",
+        "Em «Quantidade», informe o número de resultados de que você realmente precisa. Se você quer doze imagens prontas e costuma testar três versões de cada uma, compare 36 resultados. Confira a fonte dos preços antes de usar a diferença em um orçamento."
+      ],
+      [
+        "Consulte o ranking",
+        "Abra «Modelos mais baratos» para fazer uma comparação mais ampla. Se não houver um preço exibido, é porque não há valor publicado para aquela combinação. Confirme o total na ferramenta que você vai usar, com as configurações reais."
+      ]
+    ],
+    "action": "Compare modelos"
+  },
+  "provider-routing": {
+    "title": "Como funciona a seleção de provedores?",
+    "summary": "Compare as ofertas compatíveis e entenda as opções «Mais barato», «Mais rápido» e «Qualidade».",
+    "sections": [
+      [
+        "Compare nas mesmas condições",
+        "Escolha um modelo específico para comparar os provedores desse modelo. Abra «Provedor» e confira pelo menos duas fontes. Se a opção «Testar demonstração» estiver disponível, use-a para experimentar ofertas de exemplo. Para voltar aos controles habituais, deixe apenas Esquisse selecionado e escolha «Automático»."
+      ],
+      [
+        "Escolha uma prioridade",
+        "«Mais barato» prioriza o menor preço entre as ofertas elegíveis. «Mais rápido» exige dados de tempo de execução. Se esses dados não estiverem disponíveis, o preço ainda pode aparecer como referência. «Qualidade» usa a classificação de qualidade disponível. Ofertas externas também exigem uma configuração compatível e uma confirmação recente de saldo suficiente."
+      ],
+      [
+        "Confira a estimativa",
+        "Clique no preço ao lado do botão de ação para ver a oferta escolhida e as alternativas. Confira o tamanho do lote e a unidade de comparação. A prévia usa quantidades de referência, como um clipe de exemplo para vídeo ou 1.000 caracteres por tomada de voz."
+      ],
+      [
+        "Se a opção selecionada mudar",
+        "Uma cotação vencida ou um saldo informado mais baixo pode tornar uma oferta indisponível. Confira as fontes restantes e o modelo selecionado. Comparar rotas não envia uma segunda tarefa."
+      ]
+    ],
+    "action": "Confira os provedores"
+  },
+  "token-prices": {
+    "title": "O que significam I, O e C na Área de testes?",
+    "summary": "Consulte os preços por token e diferencie uma estimativa de referência do uso real.",
+    "sections": [
+      [
+        "Confira as tarifas",
+        "Passe o cursor sobre as tarifas perto de «Enviar». I significa entrada, O significa saída e C significa leitura do cache. Cada tarifa é expressa por milhão de tokens. Um traço indica que a tarifa não está disponível. O modo «Automático» pode mostrar estimativas antes de você escolher um modelo."
+      ],
+      [
+        "Estime o custo de uma conversa curta",
+        "Para 2.000 tokens comuns de entrada e 500 tokens de saída, multiplique a tarifa de entrada por 0,002 e a de saída por 0,0005. Some os dois valores. Por exemplo, com tarifas de $2 e $8 por milhão, o total seria de $0.008."
+      ],
+      [
+        "Confira uma prévia do roteamento",
+        "A comparação de rotas usa como referência 1.000 tokens de entrada e 1.000 tokens de saída por modelo. Ao comparar dois modelos, a estimativa inclui os dois. Use essa referência para comparar as ofertas nas mesmas condições. O tamanho do seu prompt e da resposta pode variar."
+      ]
+    ],
+    "action": "Abra a Área de testes"
+  },
+  "language": {
+    "title": "Como altero o idioma do aplicativo?",
+    "summary": "Escolha um idioma pelo menu do avatar ou pelas configurações pessoais. A mudança vale para as outras abas abertas no mesmo navegador.",
+    "sections": [
+      [
+        "Altere o idioma",
+        "Abra o menu do avatar e selecione «Idioma». Você também pode acessar «Gerenciar conta» → «Perfil pessoal» e usar «Idioma do aplicativo». A marca de seleção indica o idioma escolhido. O nome de cada idioma aparece na própria língua."
+      ],
+      [
+        "Use o teclado",
+        "Coloque o foco no botão «Idioma» e pressione a seta para baixo. Use as setas para navegar pela lista. Pressione Enter para selecionar ou Esc para fechar sem fazer alterações. As abas abertas neste navegador compartilham a preferência."
+      ],
+      [
+        "Se nem tudo mudar de idioma",
+        "A preferência fica salva neste navegador. Se você usar outro perfil de navegador ou dispositivo, selecione o idioma de novo. Alguns rótulos das ferramentas e artigos da Central de Ajuda ainda estão em inglês. A «Moeda de exibição» é uma configuração separada no menu do avatar."
+      ]
+    ],
+    "action": "Abra as configurações pessoais"
+  },
+  "social-links": {
+    "title": "Como adiciono links de redes sociais ao meu perfil?",
+    "summary": "Veja como fica seu perfil de criador, corrija um endereço inválido ou remova apenas um link.",
+    "sections": [
+      [
+        "Adicione o link de um perfil",
+        "No menu da conta, selecione «Ver perfil» e depois «Adicionar links de redes sociais». Cole a URL do perfil no campo correspondente. Por exemplo, insira o endereço do seu canal no campo «YouTube» e o domínio do seu portfólio em «Site». O campo «Discord» aceita um nome de usuário."
+      ],
+      [
+        "Confira o destino de cada link",
+        "Use o link de prévia ao lado de um campo preenchido para conferir a página de destino. Se «Salvar» estiver desativado, procure um campo com domínio inválido ou endereço incompleto. Deixe os campos que você não usa em branco, sem texto provisório."
+      ],
+      [
+        "Revise seu perfil",
+        "Salve as alterações e selecione «Prévia do perfil». Confira o site, a localização e os ícones das redes sociais. Para retirar só uma rede, volte a «Editar links de redes sociais», selecione «Remover» ao lado do campo correspondente e salve de novo. «Cancelar» descarta a edição."
+      ]
+    ],
+    "action": "Edite seu perfil"
+  },
+  "appearance": {
+    "title": "Como mudo a aparência do Esquisse?",
+    "summary": "Experimente uma cor de destaque e um fundo. Você pode desfazer as alterações ou voltar ao padrão.",
+    "sections": [
+      [
+        "Comece com um estilo predefinido",
+        "No menu da conta, selecione «Personalizar interface». Experimente um estilo predefinido e confira um botão de ação principal, um item de menu selecionado e um controle inativo. Esses elementos ajudam a perceber se a cor de destaque é fácil de identificar."
+      ],
+      [
+        "Confira a tela que você mais usa",
+        "Ajuste a cor de fundo e a cor de destaque separadamente. Volte ao espaço de trabalho que você mais usa e confira a legibilidade do texto tanto nos painéis escuros quanto sobre as prévias de imagem. As preferências de aparência ficam salvas neste navegador."
+      ],
+      [
+        "Volte a uma aparência anterior",
+        "Selecione «Desfazer» para reverter a última alteração ou «Redefinir» para voltar à aparência padrão. Se você estiver testando várias versões, dê um nome fácil de identificar ao estilo que salvou antes de tentar outra combinação."
+      ]
+    ],
+    "action": "Personalize a interface"
+  },
+  "api-keys": {
+    "title": "Como crio uma chave de API?",
+    "summary": "Crie uma credencial com nome próprio para um aplicativo e teste-a no simulador gratuito.",
+    "sections": [
+      [
+        "Dê um nome à integração",
+        "Entre na sua conta e abra «Chaves de API» no menu da conta. Selecione «Criar chave de API». No campo «Nome da chave», digite um nome fácil de reconhecer, como «Servidor de prévia da campanha». Ter uma chave para cada aplicativo facilita a troca de uma delas sem interromper os demais."
+      ],
+      [
+        "Defina o prazo de validade",
+        "Ative «Definir data de expiração» se a integração for temporária. Confira a data exibida e selecione «Criar chave». Copie o valor completo antes de fechar a janela. Depois disso, a lista de chaves mostra apenas os dados de identificação."
+      ],
+      [
+        "Faça um teste grátis",
+        "Guarde o valor no ambiente do servidor como ESQUISSE_API_KEY. Envie-o no cabeçalho Authorization com o esquema Bearer. Teste o modelo esquisse-demo e confira se a solicitação foi concluída e se o comprovante mostra chargedCents igual a zero."
+      ],
+      [
+        "Se você não copiou a chave secreta",
+        "Revogue a chave que você não usou e crie outra. Não inclua o valor completo da chave em prompts, capturas de tela, repositórios públicos ou código executado no navegador."
+      ]
+    ],
+    "action": "Gerencie as chaves de API"
+  },
+  "replace-key": {
+    "title": "Como substituo ou revogo uma chave?",
+    "summary": "Desative uma integração antiga, substitua uma credencial expirada ou tome providências se uma chave vazar.",
+    "sections": [
+      [
+        "Identifique a integração",
+        "Abra «Chaves de API» e use o nome e a data de expiração da chave para identificar o aplicativo que a utiliza. Se o valor completo da chave foi divulgado publicamente, revogue-a na hora. Considere exposta qualquer cópia em uma captura de tela ou em um log público."
+      ],
+      [
+        "Troque a chave de um aplicativo em funcionamento",
+        "Se a troca for planejada, crie uma chave e atualize a configuração do servidor do aplicativo. Reinicie o aplicativo se ele só lê as variáveis de ambiente ao iniciar. Verifique o acesso com uma solicitação de demonstração gratuita antes de desativar a chave antiga."
+      ],
+      [
+        "Desative a chave antiga",
+        "Selecione «Revogar» ao lado da chave antiga e confirme. Teste o aplicativo novamente. Um erro 401 após a troca pode indicar que algum processo em execução ainda está enviando o valor antigo. Sair da sessão no navegador é uma ação separada."
+      ]
+    ],
+    "action": "Revise as chaves de API"
+  },
+  "connect-provider": {
+    "title": "Posso usar minha própria chave de provedor?",
+    "summary": "Conecte um provedor compatível, consulte o crédito disponível e veja para onde a solicitação seria enviada.",
+    "sections": [
+      [
+        "Escolha o provedor",
+        "Entre na sua conta e abra «API» → «Provedores». Selecione a conexão do WaveSpeed, do fal ou do OpenRouter. Use uma chave emitida pelo provedor escolhido. Uma chave de API do Esquisse pertence a outro serviço."
+      ],
+      [
+        "Confira o que a conexão consulta",
+        "Atualize o crédito exibido. No fal, a chave precisa ter permissão de leitura dos dados de uso para faturamento. Para algumas chaves do OpenRouter, o valor informado é o limite disponível para aquela chave. O saldo do provedor fica separado da sua carteira do Esquisse."
+      ],
+      [
+        "Veja para onde a solicitação seria enviada",
+        "Em uma ferramenta compatível, selecione o provedor junto com o Esquisse e clique no preço. Confira quais ofertas atendem aos critérios. No piloto, a preferência de encaminhamento mostra qual oferta seria escolhida. Só conectar um saldo não encaminha sua próxima solicitação paga para esse provedor."
+      ],
+      [
+        "Desconecte quando terminar",
+        "A opção «Desconectar» remove a conexão salva no Esquisse e suas preferências. Revogue a chave original com o provedor se você também quiser impedir seu uso em outros lugares."
+      ]
+    ],
+    "action": "Abra «Provedores»"
+  },
+  "mcp-setup": {
+    "title": "Como começo a usar o MCP?",
+    "summary": "Encontre as instruções para seu cliente e teste o envio de um rascunho editável para o Studio de Imagem.",
+    "sections": [
+      [
+        "Escolha seu cliente",
+        "Abra «MCP» no menu principal. Escolha o aplicativo que você usa, como Codex ou Claude Code. O comando de configuração, o briefing de exemplo e o método de envio dependem dessa escolha. Selecione «Outro» se precisar consultar o endpoint diretamente."
+      ],
+      [
+        "Confira o destino",
+        "Consulte o endereço do servidor no guia selecionado. Um endereço local aponta para o computador em que o Studio está rodando. Se o cliente não conseguir acessá-lo, use a opção de envio manual indicada no guia para testar o briefing."
+      ],
+      [
+        "Teste um rascunho",
+        "Digite uma breve descrição em «Prompt do rascunho de imagem» e selecione «Abrir no Studio». Confira se o texto aparece em «Descrição». Assim você testa o envio sem gerar uma imagem. Antes de enviar uma solicitação real, confira o modelo e o preço estimado separadamente."
+      ]
+    ],
+    "action": "Abra os guias de MCP"
+  },
+  "read-guides": {
+    "title": "Como os agentes podem ler a Central de Ajuda?",
+    "summary": "Encontre o índice público de artigos e acesse um guia em Markdown puro.",
+    "sections": [
+      [
+        "Encontre os guias disponíveis",
+        "Solicite o índice público na origem do Studio. O índice agrupa os artigos por assunto e inclui um resumo curto e uma URL absoluta para a versão em Markdown de cada artigo. Você pode ler o índice e os artigos sem uma chave de API."
+      ],
+      [
+        "Consulte uma fonte",
+        "Selecione o guia cujo resumo corresponde à tarefa. Acesse a URL do Markdown listada no índice. O documento inclui as seções do artigo, exemplos e um link para a tela correspondente. Se o artigo não for encontrado, a resposta será 404. Atualize o índice antes de tentar adivinhar uma URL alternativa."
+      ],
+      [
+        "Compartilhe com alguém",
+        "Use o link «Fonte» no fim do documento para abrir o artigo formatado. No navegador, «Copiar página» copia o Markdown. O menu ao lado oferece as opções «Copiar link» e «Ver Markdown»."
+      ]
+    ],
+    "action": "Abra o índice para agentes"
+  },
+  "download-image": {
+    "title": "Como baixo uma imagem pela API?",
+    "summary": "Salve a imagem de uma solicitação concluída e descubra por que um link privado não abre.",
+    "sections": [
+      [
+        "Comece com uma resposta de geração concluída",
+        "Leia image_url na resposta da geração e mantenha o caminho exatamente como foi retornado. Defina IMAGE_URL com esse caminho relativo e ESQUISSE_URL com a mesma origem do Studio usada na solicitação. Se a solicitação ainda estiver pendente, não há arquivo pronto para baixar."
+      ],
+      [
+        "Baixe os dados do arquivo",
+        "Use uma chave ativa do Esquisse da conta que fez a geração. O exemplo salva o resultado no formato padrão, PNG. Se você solicitou outro formato, use a extensão de arquivo que corresponde ao tipo de conteúdo retornado."
+      ],
+      [
+        "Se a URL não funcionar",
+        "Ao colar o link no navegador, a solicitação pode ser enviada sem o cabeçalho Authorization com o esquema Bearer e retornar 401. Se receber 404, confira o caminho exato e a conta. Outra conta não pode baixar o arquivo. Ao compartilhar uma cópia baixada, não inclua a chave na URL."
+      ]
+    ],
+    "action": "Consulte a documentação de download"
+  },
+  "reference-inputs": {
+    "title": "Como envio referências de imagem pela API?",
+    "summary": "Dê um nome às imagens de referência e mantenha a ordem delas nas novas tentativas.",
+    "sections": [
+      [
+        "Monte primeiro a solicitação mais simples",
+        "Comece com uma solicitação bem-sucedida ao modelo esquisse-demo. Na próxima geração, use um novo Idempotency-Key e adicione um array references. Cada item precisa de um campo name e de um campo data com os bytes da imagem codificados em base64."
+      ],
+      [
+        "Confira os limites de entrada",
+        "Use no máximo quatro referências. Cada name deve ter de 1 a 100 caracteres, e cada string data pode ter até 2.000.000 de caracteres. Envie apenas os dados em base64, sem o prefixo de URL de dados nem quebras de linha."
+      ],
+      [
+        "Não altere os dados de entrada",
+        "Salve o corpo da solicitação e a ordem das referências junto com o identificador da tarefa. Trocar duas imagens de lugar altera a solicitação. Se precisar redimensionar ou substituir um arquivo, confira o resultado anterior e envie os dados corrigidos como uma nova tarefa."
+      ]
+    ],
+    "action": "Confira o esquema da solicitação"
+  },
+  "pending-request": {
+    "title": "Minha solicitação à API está pendente. O que faço?",
+    "summary": "Recupere a mesma tarefa após um retorno 202 ou uma resposta perdida e evite cobranças duplicadas.",
+    "sections": [
+      [
+        "Guarde a solicitação original",
+        "Anote a conta, o Idempotency-Key, o corpo JSON exato e o horário em UTC. Um retorno 202 indica que a tarefa está pendente. O cliente também pode atingir o tempo limite depois que o servidor já recebeu a solicitação. Se várias solicitações ficarem paradas, consulte a página de status."
+      ],
+      [
+        "Tente novamente com a mesma tarefa",
+        "Aguarde um pouco e repita o POST original com a mesma conta, o mesmo identificador e os mesmos dados de entrada. Mantenha as imagens de referência na ordem original. Se a tarefa tiver sido concluída nesse intervalo, a resposta pode trazer o comprovante já emitido e a URL da imagem."
+      ],
+      [
+        "Saiba quando parar",
+        "Um retorno 409 indica que o identificador foi usado com parâmetros diferentes. Recupere os dados originais antes de tentar de novo. Se ainda não souber o que aconteceu, confira a reserva em «Faturamento». Um novo identificador pode iniciar uma segunda tarefa paga."
+      ]
+    ],
+    "action": "Confira o status do serviço"
+  },
+  "api-errors": {
+    "title": "O que significam os erros 400, 401, 402, 409 e 429 da API?",
+    "summary": "Veja o que conferir para cada erro antes de reenviar uma solicitação de imagem.",
+    "sections": [
+      [
+        "400 · Confira a solicitação",
+        "Leia a mensagem de erro. Inclua um modelo, um prompt de 1 a 2.000 caracteres e o cabeçalho Idempotency-Key. Use de 1 a 128 caracteres no identificador: letras, dígitos, pontos, sublinhados, dois-pontos ou hífens. Remova os campos não aceitos."
+      ],
+      [
+        "401 ou 402 · Confira o acesso e o crédito",
+        "Para um erro 401, confira o cabeçalho Authorization com o esquema Bearer e a data de expiração da chave. Para um erro 402 em uma tarefa paga, compare o crédito disponível no Esquisse com o preço estimado. Teste a conexão com esquisse-demo usando outro identificador."
+      ],
+      [
+        "409 · Confira o identificador da tarefa",
+        "Uma tarefa anterior usou esse identificador com parâmetros diferentes. Use o corpo original da solicitação para recuperar a tarefa. Só use um novo identificador se quiser iniciar outra geração."
+      ],
+      [
+        "429 · Confira o limite",
+        "Se a mensagem for «Limite diário do piloto atingido», a conta chegou a 100 novas solicitações no mesmo dia em UTC. Aguarde o próximo dia em UTC antes de enviar outras. Trocar as chaves da mesma conta não altera essa contagem."
+      ]
+    ],
+    "action": "Abra a documentação da API"
+  },
+  "no-offer": {
+    "title": "Por que nenhum provedor está disponível?",
+    "summary": "Confira se há configurações incompatíveis, preços indisponíveis ou saldos desatualizados.",
+    "sections": [
+      [
+        "Confira as opções fixadas",
+        "Veja o modelo, a operação, o tipo de entrada e o tamanho de saída selecionados. Um provedor pode aceitar um modelo sem oferecer suporte à configuração exata que você escolheu. Experimente «Automático» para ver se há um preço para outro modelo compatível."
+      ],
+      [
+        "Atualize a conexão",
+        "Abra «Provedores» e atualize o crédito exibido para cada opção selecionada. Um saldo desatualizado, crédito insuficiente ou um preço que perdeu a validade pode tirar uma oferta da lista. Confira o total do lote inteiro. A comparação na demonstração gratuita usa dados de exemplo."
+      ],
+      [
+        "Teste com as configurações padrão",
+        "Volte à ferramenta, deixe apenas o Esquisse selecionado e escolha «Automático». Se quiser apenas testar o Studio de Imagem, escolha «Esquisse Demo». Se a opção «Mais rápido» não tiver dados de tempo, compare os preços, mas não presuma que a oferta mais barata seja a mais rápida."
+      ]
+    ],
+    "action": "Confira os provedores conectados"
+  },
+  "missing-top-up": {
+    "title": "Por que meu saldo não mudou após a finalização da compra?",
+    "summary": "Saiba distinguir um comprovante de teste de um crédito adicionado à sua conta.",
+    "sections": [
+      [
+        "Confira a última tela",
+        "Se você viu «Compra de teste concluída», finalizou uma simulação. O valor exibido em «Após a recarga» na tela de seleção do valor era uma projeção. Ao fechar o comprovante, você volta a ver o saldo original. Se repetir o teste, o resultado será o mesmo."
+      ],
+      [
+        "Confira a conta e a moeda",
+        "Se você espera um crédito do piloto, confira a conta no menu do avatar. Mude a «Moeda de exibição» para USD e abra «Saldo e faturamento». Procure uma entrada de crédito em «Histórico de faturamento» e depois consulte «Uso» para ver se houve gastos após essa entrada."
+      ],
+      [
+        "Se o crédito do piloto não aparecer",
+        "Atualize a tela e anote o valor esperado, a data em UTC e a referência do crédito, se tiver. Compartilhe esses dados em particular com quem concedeu o crédito do piloto. Não publique credenciais da conta nem dados de pagamento."
+      ]
+    ],
+    "action": "Revise o «Histórico de faturamento»"
+  },
+  "ask-community": {
+    "title": "Onde posso compartilhar feedback?",
+    "summary": "Encontre a discussão certa e dê detalhes suficientes para que outras pessoas consigam reproduzir o problema.",
+    "sections": [
+      [
+        "Encontre uma comunidade relevante",
+        "Abra o «Fórum» e procure pelo recurso ou pela mensagem de erro. Se alguém já descreveu o problema, acrescente o detalhe que diferencia o seu caso. Para conversar sobre o desenvolvimento do projeto, acesse a página do GitHub pelo menu «Mais»."
+      ],
+      [
+        "Escreva um relato que permita reproduzir o problema",
+        "Entre na sua conta e abra a comunidade antes de escolher «Nova publicação». Inclua no título a ferramenta e o problema observado. No texto, informe o navegador, os passos, o resultado esperado e o que realmente aconteceu. Um exemplo curto ajuda outras pessoas a repetir o teste.",
+        "Studio de Imagem no celular · Selecionei o formato 4:5, troquei de modelo e voltei ao primeiro. Esperava que o formato 4:5 continuasse selecionado, mas o seletor mostrou 1:1."
+      ],
+      [
+        "Confira o exemplo antes de publicar",
+        "Substitua prompts privados por exemplos e recorte as capturas de tela para ocultar dados da conta. Nunca inclua chaves de API, dados de faturamento ou arquivos privados. Se o problema for específico da sua conta, não publique informações que possam identificá-la."
+      ]
+    ],
+    "action": "Visite o fórum"
+  },
+  "recreate-shot": {
+    "title": "Como recrio um plano da seção «Descobrir»?",
+    "summary": "Abra uma imagem ou um vídeo como ponto de partida editável, sem iniciar uma geração.",
+    "sections": [
+      [
+        "Encontre um exemplo",
+        "Abra «Descobrir». Pesquise um tema ou abra «Filtros» para refinar o feed. Selecione um plano para conferir o prompt, o formato e os detalhes disponíveis. Procure um exemplo que já tenha o enquadramento de que você precisa."
+      ],
+      [
+        "Abra o rascunho",
+        "Escolha «Recriar». Se for uma imagem, ela abre no editor de criação com o prompt e a referência disponível. Se for um vídeo, ele abre em «Criar vídeo» com o clipe e as configurações disponíveis. Abrir o rascunho não inicia uma geração."
+      ],
+      [
+        "Personalize o rascunho",
+        "Revise os arquivos anexados, remova as referências de que não precisa e mude o assunto ou a direção da câmera. Confira o provedor e o preço antes de continuar. Reutilizar as configurações pode gerar um resultado diferente."
+      ],
+      [
+        "Mostre seu trabalho",
+        "A opção «Publicar plano» abre o seletor de planos do seu perfil. Escolha o render que você quer destacar e veja a prévia do perfil. Confira o arquivo selecionado e o que aparece na prévia antes de compartilhar."
+      ]
+    ],
+    "action": "Explore a seção «Descobrir»"
+  },
+  "forum-post": {
+    "title": "Como crio uma comunidade ou escrevo uma publicação?",
+    "summary": "Encontre «Nova publicação» dentro de uma comunidade, participe de uma discussão ou crie seu próprio espaço.",
+    "sections": [
+      [
+        "Escolha onde publicar",
+        "Você pode ler discussões públicas sem entrar na conta. Para participar, entre na sua conta e abra a comunidade em que quer publicar. Leia a descrição e as regras. Entre na comunidade se for solicitado. A opção «Nova publicação» aparece dentro da comunidade."
+      ],
+      [
+        "Escreva uma publicação útil",
+        "Selecione «Nova publicação» e confira o nome da comunidade acima da discussão. Escreva um título e o texto, depois selecione «Publicar». Uma pergunta como «Como mantenho o mesmo enquadramento em três versões?» fica mais fácil de responder se você informar o modelo e o formato."
+      ],
+      [
+        "Crie sua própria comunidade",
+        "Escolha «Iniciar uma comunidade», informe um nome e uma descrição e selecione «Criar comunidade». Se o nome já estiver em uso, escolha outro. Como responsável pela comunidade, use «Editar» no painel de informações para adicionar regras e salvar as alterações."
+      ]
+    ],
+    "action": "Abra o «Fórum»"
+  },
+  "community-packs": {
+    "title": "Como uso um pacote da comunidade?",
+    "summary": "Experimente um prompt reutilizável, preencha as variáveis e abra um rascunho na ferramenta certa.",
+    "sections": [
+      [
+        "Confira o conteúdo",
+        "Abra «Pacotes da comunidade» e escolha um pacote. Confira quem o criou, quais recursos ele inclui e para qual ferramenta foi feito. Os pacotes ainda estão em desenvolvimento. Qualquer pessoa pode explorar o catálogo sem participar do programa de afiliados."
+      ],
+      [
+        "Use um recurso",
+        "Se o pacote oferecer a opção «Importar pacote grátis», entre na sua conta para concluir a importação. Abra um recurso e preencha as variáveis, se houver. Por exemplo, em um modelo com {{planet}}, você pode usar «Saturno». Leia o prompt resultante antes de enviá-lo ao Studio."
+      ],
+      [
+        "Revise o rascunho",
+        "Use «Abrir em» para enviar o recurso à ferramenta indicada. Confira o prompt, adicione as referências que faltam e revise as configurações do modelo. Importar o pacote e abrir um rascunho não inicia uma geração automaticamente. Os custos de uma geração real são cobrados à parte."
+      ]
+    ],
+    "action": "Explore os pacotes da comunidade"
+  },
+  "affiliate-preview": {
+    "title": "Como funciona a prévia do painel de afiliados?",
+    "summary": "Explore links de indicação, exemplos de ganhos e o ranking opcional.",
+    "sections": [
+      [
+        "Comece com uma indicação de exemplo",
+        "No menu da conta, abra «Ganhe com o Esquisse» e selecione «Ver prévia do painel». O painel usa dados de exemplo. Abra «Links» para ver como um criador pode distinguir as indicações vindas de um tutorial das vindas de um perfil em uma rede social."
+      ],
+      [
+        "Acompanhe os números",
+        "Compare a atividade das indicações com os registros de ganhos. O exemplo calcula as comissões com base no lucro elegível, então o gasto do cliente e a comissão do parceiro são valores diferentes. A seção «Progressão» mostra como os clientes que atendem aos critérios afetam o nível do afiliado."
+      ],
+      [
+        "Explore as opções",
+        "Abra «Ranking» para conferir a classificação e as opções de visibilidade. A seção «Pagamentos» mostra um histórico de exemplo. A prévia não inscreve você no programa, não envia pagamentos nem gera saldo real de indicações."
+      ]
+    ],
+    "action": "Veja a prévia do painel"
+  },
+  "reference-library": {
+    "title": "Como reutilizo uma referência visual?",
+    "summary": "Anexe uma foto ou salve um elemento com nome para usar na sua próxima imagem.",
+    "sections": [
+      [
+        "Importe um exemplo claro",
+        "Abra «Referências» em «Criar imagem» e importe uma imagem. Confira se a miniatura selecionada aparece na biblioteca de referências. Use «Favoritar» para encontrar o arquivo com mais facilidade depois. Feche a biblioteca e confira quais imagens estão anexadas."
+      ],
+      [
+        "Salve um elemento com nome",
+        "Em «Referências», abra «Elementos» → «Novo elemento». Dê ao elemento um nome que você reconheça, como «Vaso escarlate». Escolha uma categoria, como «Objeto de cena», e selecione «Salvar elemento». Você poderá encontrá-lo em «Objetos de cena»."
+      ],
+      [
+        "Explique o que deve ser mantido",
+        "Descreva no prompt o papel da referência. Especifique o que precisa ser preservado e quais partes podem mudar. Se o modelo não aceitar a referência, confira o modelo selecionado e quantos espaços para referências estão disponíveis antes de continuar.",
+        "Mantenha o gargalo estreito e a base redonda do vaso vermelho. Coloque o vaso em uma prateleira preta junto a uma parede clara, com uma única sombra à direita."
+      ]
+    ],
+    "action": "Abra a biblioteca de referências em «Imagem»"
+  }
+}

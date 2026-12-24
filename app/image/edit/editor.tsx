@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../../i18n'
 
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import Link from 'next/link'
@@ -30,6 +31,7 @@ function settings(tool:Effect):Adjustment{
 }
 type Props={project:Project,initialTool?:ImageTool,owner:string|null,nanoRoute:NanoRoute,save:(p:Project)=>void,warning:string,remove:()=>void,close:()=>void}
 export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,remove}:Props) {
+  const ui=useCopy()
   useAppearance()
   const [doc,setDoc]=useState(project)
   const latest=useRef(project)
@@ -111,7 +113,7 @@ export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,r
         if(live)update({thumbnail:thumb})
       }
     }
-    void render().catch(()=>{if(live)setError('Could not render a layer.')})
+    void render().catch(()=>{if(live)setError(ui("Could not render a layer."))})
     return ()=>{live=false}
   },[doc.layers])
   useEffect(()=>{
@@ -389,11 +391,11 @@ export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,r
     <div className="ly-blur"><Picture data={doc.thumbnail}/></div>
     <div className="ly-work">
       <div className="ly-compare">
-        <button aria-pressed={original} onClick={()=>setOriginal(true)}>Original</button>
-        <button aria-pressed={!original} onClick={()=>setOriginal(false)}>Edited</button>
+        <button aria-pressed={original} onClick={()=>setOriginal(true)}>{ui("Original")}</button>
+        <button aria-pressed={!original} onClick={()=>setOriginal(false)}>{ui("Edited")}</button>
       </div>
-      <button className="ly-open" aria-label="Edit tools" onClick={()=>setPanel(true)}><Icon name="layers"/></button>
-      <button className="ly-base" title="View original" onClick={()=>setOriginal(!original)}><Picture data={doc.layers[0].data}/></button>
+      <button className="ly-open" aria-label={ui("Edit tools")} onClick={()=>setPanel(true)}><Icon name="layers"/></button>
+      <button className="ly-base" title={ui("View original")} onClick={()=>setOriginal(!original)}><Picture data={doc.layers[0].data}/></button>
       {!original&&!holding&&!adjust&&['canvas','inpaint','eraser'].includes(mode)&&
         <span ref={cursor} hidden className="ly-cursor" style={{borderColor:mode==='canvas'?color:'#fff'}}/>}
       <div className="ly-art" data-mode={holding?'pan':mode}>
@@ -402,7 +404,7 @@ export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,r
           <div className={tool==='crop'&&!original?'lp-crop-view':'lp-pass'} style={tool==='crop'&&!original&&base&&adjust?{
             '--crop-ratio':base.width*(Math.max(1,adjust.frame[2])-Math.min(0,adjust.frame[0]))/(base.height*(Math.max(1,adjust.frame[3])-Math.min(0,adjust.frame[1])))
           } as React.CSSProperties:undefined}>
-          <canvas hidden={original} aria-label="Image preview" ref={canvas}
+          <canvas hidden={original} aria-label={ui("Image preview")} ref={canvas}
             onPointerLeave={()=>{if(cursor.current)cursor.current.hidden=true}}
             onPointerDown={e=>pointer(e,'start')} onPointerMove={e=>pointer(e,'move')} onPointerUp={e=>pointer(e,'end')}
             onPointerCancel={()=>{drag.current=undefined;if(image&&canvas.current){
@@ -415,12 +417,12 @@ export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,r
         </div>
       </div>
       <div className="ly-zoom">
-        <button aria-label="Zoom out" onClick={()=>setZoom(Math.max(25,zoom-25))}><Icon name="minus"/></button>
-        <button title="Reset zoom and position" onClick={()=>{setZoom(100);setPan({x:0,y:0})}}>{zoom}%</button>
-        <button aria-label="Zoom in" onClick={()=>setZoom(Math.min(400,zoom+25))}><Icon name="plus"/></button>
+        <button aria-label={ui("Zoom out")} onClick={()=>setZoom(Math.max(25,zoom-25))}><Icon name="minus"/></button>
+        <button title={ui("Reset zoom and position")} onClick={()=>{setZoom(100);setPan({x:0,y:0})}}>{zoom}%</button>
+        <button aria-label={ui("Zoom in")} onClick={()=>setZoom(Math.min(400,zoom+25))}><Icon name="plus"/></button>
       </div>
       <div className="ly-dock">
-        {mask&&<p>Mask · {mask.name}　<button onClick={reset}>Done</button></p>}
+        {mask&&<p>{ui("Mask ·")} {mask.name}　<button onClick={reset}>{ui("Done")}</button></p>}
         {(error||warning)&&<p role="alert">{error||warning}</p>}
         <DrawingTools mode={mode} choose={pickMode} brush={brush} size={setBrush} color={color} ink={setColor} shape={shape} setShape={setShape}
           undo={undo} past={!!past.length} future={!!future.length} masked={!!mask} source={!!source} clearSource={()=>setSource(undefined)}
@@ -443,47 +445,47 @@ export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,r
           update({references:[...doc.references??[],{...ref,sourceId:id}]})
         }
       }}/>}
-    {panel&&<button aria-label="Hide tools" className="ly-scrim" onClick={()=>setPanel(false)}/>}
+    {panel&&<button aria-label={ui("Hide tools")} className="ly-scrim" onClick={()=>setPanel(false)}/>}
     <aside className="ly-side" inert={busy||!!doc.pending} aria-busy={busy}>
       {detailed&&adjust&&base?<ToolPanel key={tool} a={adjust} set={patch} doc={doc} base={base} image={image} original={original}
         reset={()=>{setOriginal(false);setAdjust(settings(adjust.tool))}} back={reset} close={()=>{reset();setPanel(false)}}
         apply={()=>void apply()} saved={saved} library={()=>void output(true)} save={()=>void output()} prepare={prompt=>{
-          if(doc.prompt.trim()&&!window.confirm('Replace the current prompt with this edit instruction?'))return
+          if(doc.prompt.trim()&&!window.confirm(ui("Replace the current prompt with this edit instruction?")))return
           if(adjust.tool==='crop'&&image){
             lock(true)
             void asBlob(image).then(blob=>{change([...doc.layers,layer(blob,'Expanded canvas',true)]);update({prompt});setPanel(false)})
-              .catch(()=>setError('Could not expand the canvas.')).finally(()=>lock(false))
+              .catch(()=>setError(ui("Could not expand the canvas."))).finally(()=>lock(false))
           }else{reset();update({prompt});setPanel(false)}
         }}/>:<>
-      <header><Link prefetch className="ly-mark" href="/image" aria-label="Image"><Icon name="layers"/>Esquisse Layers</Link>
-        <button className="ly-hide" onClick={()=>setPanel(false)}>Done</button>
-        <button title="My projects" aria-label="Close editor" onClick={close}><Icon name="close"/></button>
+      <header><Link prefetch className="ly-mark" href="/image" aria-label={ui("Image")}><Icon name="layers"/>Esquisse Layers</Link>
+        <button className="ly-hide" onClick={()=>setPanel(false)}>{ui("Done")}</button>
+        <button title={ui("My projects")} aria-label={ui("Close editor")} onClick={close}><Icon name="close"/></button>
       </header>
       <div className="ly-scroll">
         <section>
           {adjust&&tool?<div className="ly-controls">
-            <h1><button aria-label="Back to tools" onClick={reset}><Icon name="back"/></button>{title}</h1>
-            {(tool==='moodboard'||tool==='face-swap')&&<label>{tool==='face-swap'?'Cropped face':'Reference images'}
+            <h1><button aria-label={ui("Back to tools")} onClick={reset}><Icon name="back"/></button>{title}</h1>
+            {(tool==='moodboard'||tool==='face-swap')&&<label>{tool==='face-swap'?ui("Cropped face"):ui("Reference images")}
               <input type="file" accept="image/*" multiple={tool==='moodboard'} onChange={async e=>{
                 try{const extra=await Promise.all(Array.from(e.target.files??[]).map(openImage));setAdjust({...adjust,extra})}
-                catch{setError('Could not read the file.')}
+                catch{setError(ui("Could not read the file."))}
               }}/></label>}
             {label&&<label>{label} · {adjust.level}<input aria-label={label} type="range" min={tool==='crop'?20:0} max={200}
               value={adjust.level} onChange={e=>setAdjust({...adjust,level:+e.target.value})}/></label>}
-            {image&&<small>{image.width} × {image.height} px · Local preview</small>}
-            <button className="ly-primary" onClick={()=>void apply()} disabled={!image||(['moodboard','face-swap'].includes(tool)&&!adjust.extra.length)}>Apply</button>
+            {image&&<small>{image.width} × {image.height} {ui("px · Local preview")}</small>}
+            <button className="ly-primary" onClick={()=>void apply()} disabled={!image||(['moodboard','face-swap'].includes(tool)&&!adjust.extra.length)}>{ui("Apply")}</button>
           </div>:<>
-            <h2><Icon name="enhance"/>Edit Image</h2>
+            <h2><Icon name="enhance"/>{ui("Edit Image")}</h2>
             {(Object.keys(tools) as (keyof typeof tools)[]).map((id,i)=><button key={id} className="ly-row" onClick={()=>choose(id)}>
-              <Icon name={id}/>{tools[id]}{i<3&&<small>New</small>}<Icon name="next"/>
+              <Icon name={id}/>{tools[id]}{i<3&&<small>{ui("New")}</small>}<Icon name="next"/>
             </button>)}
           </>}
         </section>
         <section>
-          <h2><Icon name="layers"/>Layers<button aria-label="New layer" aria-expanded={menu==='add'} onClick={()=>toggleMenu('add')}><Icon name="plus"/></button></h2>
+          <h2><Icon name="layers"/>{ui("Layers")}<button aria-label={ui("New layer")} aria-expanded={menu==='add'} onClick={()=>toggleMenu('add')}><Icon name="plus"/></button></h2>
           {menu==='add'&&<div className="lp-menu">
-            <button onClick={()=>{setMenu('');setPanel(false);document.querySelector<HTMLInputElement>('.ly-input input')?.focus()}}>Generate layer</button>
-            <button onClick={()=>{setMenu('');setPicker('layer')}}>Choose asset</button>
+            <button onClick={()=>{setMenu('');setPanel(false);document.querySelector<HTMLInputElement>('.ly-input input')?.focus()}}>{ui("Generate layer")}</button>
+            <button onClick={()=>{setMenu('');setPicker('layer')}}>{ui("Choose asset")}</button>
           </div>}
           {doc.layers.slice().reverse().map(l=><div key={l.id}><div className="ly-layer" data-hidden={!!l.hidden} data-active={l===active}>
             <button aria-pressed={l===active} title={l.prompt||l.name} onClick={()=>{reset();setSelected(l.id)}}>
@@ -495,48 +497,48 @@ export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,r
             <button aria-label={'Layer actions '+l.name} aria-expanded={menu===l.id} onClick={()=>{setSelected(l.id);toggleMenu(l.id)}}><Icon name="more"/></button>
           </div>
           {menu===l.id&&<div className="lp-menu">
-            <button disabled={l.hidden} onClick={()=>{pickMode('eraser');setMask(l);setPanel(false)}}>Add mask</button>
-            {l.unmasked&&<button onClick={()=>change(doc.layers.map(row=>l===row?{...l,data:l.unmasked!,unmasked:undefined}:row),l.id)}>Remove mask</button>}
-            <button onClick={()=>change([...doc.layers,{...l,id:crypto.randomUUID(),name:l.name+' copy',replace:false}])}>Duplicate</button>
+            <button disabled={l.hidden} onClick={()=>{pickMode('eraser');setMask(l);setPanel(false)}}>{ui("Add mask")}</button>
+            {l.unmasked&&<button onClick={()=>change(doc.layers.map(row=>l===row?{...l,data:l.unmasked!,unmasked:undefined}:row),l.id)}>{ui("Remove mask")}</button>}
+            <button onClick={()=>change([...doc.layers,{...l,id:crypto.randomUUID(),name:l.name+' copy',replace:false}])}>{ui("Duplicate")}</button>
             <button onClick={()=>{
               const name=window.prompt('Rename layer',l.name)?.trim().slice(0,100)
               if(name)change(doc.layers.map(x=>x===l?{...l,name,textStyle:l.textStyle?{...l.textStyle,content:l.textStyle.content??l.name}:undefined}:x),l.id)
-            }}>Rename</button>
-            <button onClick={()=>void downloadLayer(l)}>Download layer</button>
-            {l!==doc.layers[0]&&<button onClick={()=>change(doc.layers.filter(x=>x!==l))}>Delete</button>}
+            }}>{ui("Rename")}</button>
+            <button onClick={()=>void downloadLayer(l)}>{ui("Download layer")}</button>
+            {l!==doc.layers[0]&&<button onClick={()=>change(doc.layers.filter(x=>x!==l))}>{ui("Delete")}</button>}
           </div>}</div>)}
           {active!==doc.layers[0]&&<div className="ly-layer-actions">
-            {active.textStyle&&<button aria-label="Edit text layer" title="Edit text layer" onClick={reviseText}><Icon name="text"/></button>}
-            <input aria-label="Layer opacity" type="range" min="0" max="100" value={Math.round(active.opacity*100)}
+            {active.textStyle&&<button aria-label={ui("Edit text layer")} title={ui("Edit text layer")} onClick={reviseText}><Icon name="text"/></button>}
+            <input aria-label={ui("Layer opacity")} type="range" min="0" max="100" value={Math.round(active.opacity*100)}
               onChange={e=>change(doc.layers.map(l=>l===active?{...l,opacity:+e.target.value/100}:l),active.id)}/>
-            <button aria-label="Move up" disabled={active===doc.layers.at(-1)} onClick={()=>reorder(1)}><Icon name="up"/></button>
-            <button aria-label="Move down" disabled={active===doc.layers[1]} onClick={()=>reorder(-1)}><Icon name="down"/></button>
-            <button aria-label="Delete layer" onClick={()=>change(doc.layers.filter(l=>l!==active))}><Icon name="remove"/></button>
+            <button aria-label={ui("Move up")} disabled={active===doc.layers.at(-1)} onClick={()=>reorder(1)}><Icon name="up"/></button>
+            <button aria-label={ui("Move down")} disabled={active===doc.layers[1]} onClick={()=>reorder(-1)}><Icon name="down"/></button>
+            <button aria-label={ui("Delete layer")} onClick={()=>change(doc.layers.filter(l=>l!==active))}><Icon name="remove"/></button>
           </div>}
         </section>
       </div>
       <footer>
         {menu==='downloads'&&<div className="ly-extra">
-          <button onClick={()=>void archive(true)}>Cropped layers .zip</button>
-          <button onClick={()=>void archive(false)}>Positioned layers .zip</button>
+          <button onClick={()=>void archive(true)}>{ui("Cropped layers .zip")}</button>
+          <button onClick={()=>void archive(false)}>{ui("Positioned layers .zip")}</button>
           <button onClick={()=>{setMenu('');void output()}}>Image .png</button>
         </div>}
         {more&&<div className="ly-extra">
-          <input aria-label="Project name" value={doc.name} maxLength={70} onChange={e=>update({name:e.target.value})} onBlur={()=>{if(!doc.name.trim())update({name:'Untitled project'})}}/>
-          <button onClick={()=>choose('edit')}>Brightness</button>
+          <input aria-label={ui("Project name")} value={doc.name} maxLength={70} onChange={e=>update({name:e.target.value})} onBlur={()=>{if(!doc.name.trim())update({name:'Untitled project'})}}/>
+          <button onClick={()=>choose('edit')}>{ui("Brightness")}</button>
           {(['moodboard','mangaka'] as const).map(id=><button key={id} onClick={()=>choose(id)}>{imageTools.find(t=>t.id===id)?.name}</button>)}
-          <button onClick={()=>choose('face-swap')}>Manual face overlay</button>
-          <button disabled={busy||!!warning} onClick={()=>location.assign('/image/face-swap?project='+doc.id)}>Face Swap</button>
-          <button onClick={close}>Back to projects</button>
-          <button onClick={remove}>Delete project</button>
+          <button onClick={()=>choose('face-swap')}>{ui("Manual face overlay")}</button>
+          <button disabled={busy||!!warning} onClick={()=>location.assign('/image/face-swap?project='+doc.id)}>{ui("Face Swap")}</button>
+          <button onClick={close}>{ui("Back to projects")}</button>
+          <button onClick={remove}>{ui("Delete project")}</button>
         </div>}
-        {saved?<a role="status" href="/assets?section=enhanced">Saved to My renders</a>:
-          <button className="ly-save" disabled={!image||original} onClick={()=>void output(true)}>Save to My renders</button>}
+        {saved?<a role="status" href="/assets?section=enhanced">{ui("Saved to My renders")}</a>:
+          <button className="ly-save" disabled={!image||original} onClick={()=>void output(true)}>{ui("Save to My renders")}</button>}
         <div>
-          <button aria-label="Download PNG" disabled={!image||original} onClick={()=>void output()}><Icon name="download"/>Download</button>
-          <button aria-label="Download options" aria-expanded={menu==='downloads'} onClick={()=>toggleMenu('downloads')}><Icon name="down"/></button>
-          <button aria-label="Favorite" aria-pressed={doc.favorite} onClick={()=>update({favorite:!doc.favorite})}><Icon name="heart"/></button>
-          <button aria-label="More options" aria-expanded={more} onClick={()=>{setMenu('');setMore(!more)}}><Icon name="more"/></button>
+          <button aria-label={ui("Download PNG")} disabled={!image||original} onClick={()=>void output()}><Icon name="download"/>{ui("Download")}</button>
+          <button aria-label={ui("Download options")} aria-expanded={menu==='downloads'} onClick={()=>toggleMenu('downloads')}><Icon name="down"/></button>
+          <button aria-label={ui("Favorite")} aria-pressed={doc.favorite} onClick={()=>update({favorite:!doc.favorite})}><Icon name="heart"/></button>
+          <button aria-label={ui("More options")} aria-expanded={more} onClick={()=>{setMenu('');setMore(!more)}}><Icon name="more"/></button>
         </div>
       </footer>
       </>}

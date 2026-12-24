@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useId, useRef } from 'react'
 import { VideoIcon } from '../video/video-media'
@@ -11,16 +12,17 @@ const modes = {
 export type Approval = keyof typeof modes
 
 export function ApprovalPicker({value,change}:{value:Approval; change:(value:Approval)=>void}) {
+  const ui=useCopy()
   const id=useId()
   const trigger=useRef<HTMLButtonElement>(null)
   return <>
-    <button ref={trigger} className="regie-picker regie-approval-trigger" type="button" title="Action approval"
+    <button ref={trigger} className="regie-picker regie-approval-trigger" type="button" title={ui("Action approval")}
       aria-label={'Action approval: '+value} aria-haspopup="dialog" popoverTarget={id}>
       <VideoIcon name={modes[value].icon}/>{value}
     </button>
-    <div id={id} role="dialog" aria-label="Action approval" className="regie-approval-panel" popover="auto"
+    <div id={id} role="dialog" aria-label={ui("Action approval")} className="regie-approval-panel" popover="auto"
       onToggle={event=>{if(event.newState==='open') event.currentTarget.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({preventScroll:true})}}>
-      <header>How should Régie approve actions?</header>
+      <header>{ui("How should Régie approve actions?")}</header>
       {(Object.keys(modes) as Approval[]).map(mode=>{
         const {label,icon,description}=modes[mode]
         return <button key={mode} type="button" aria-pressed={value===mode} data-full={mode==='Full access'}

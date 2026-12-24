@@ -5,7 +5,7 @@ import {providerJob} from '../app/api/video/edit/provider'
 test('model picker, library, modes, quality and confirmation',async({page})=>{
   await page.setViewportSize({width:1920,height:912})
   await page.goto('/video')
-  await page.getByRole('button',{name:/Model: Happy Wan/}).click()
+  await page.getByRole('button',{name:/Model: Auto/}).click()
   await page.getByLabel('Search video models').fill('motion control')
   await expect(page.getByRole('dialog',{name:'Video models'})).toContainText('No models found')
   await page.keyboard.press('Escape')

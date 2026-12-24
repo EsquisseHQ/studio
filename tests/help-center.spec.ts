@@ -79,3 +79,53 @@ test('Creator Hub tabs open their own pages',async({page})=>{
     await expect(page.getByRole('heading',{name,level:1})).toBeVisible()
   }
 })
+
+test('each topic has practical guides and every article and destination opens',async({request})=>{
+  test.setTimeout(120000)
+  const actions=new Set<string>()
+  expect(new Set(guides.map(guideUrl)).size).toBe(guides.length)
+  for(const topic of Object.keys(topics)){
+    const category=await request.get(home+'/'+topic)
+    expect(category.ok(),topic).toBe(true)
+    const html=await category.text()
+    const articles=guides.filter(g=>g.topic===topic)
+    expect(articles.length).toBeGreaterThanOrEqual(4)
+    for(const g of articles){
+      const path=guideUrl(g)
+      expect(html).toContain('href="'+path+'"')
+      const response=await request.get(path)
+      expect(response.status(),path).toBe(200)
+      const content=await response.text()
+      expect(content).toContain('href="'+g.action[1]+'"')
+      expect(g.sections.length).toBeGreaterThanOrEqual(3)
+      for(const [i] of g.sections.entries())expect(content).toContain('id="section-'+i+'"')
+      if(g.action[1].startsWith('/'))actions.add(g.action[1])
+    }
+  }
+  for(const path of actions){
+    const res=await request.get(path)
+    expect(res.status(),path).toBe(200)
+  }
+})
+
+test('French queries, editable examples and agent commands resolve to the right source',async({page,request})=>{
+  await page.setViewportSize({width:320,height:780})
+  await page.goto(home)
+  const field=page.getByRole('combobox',{name:'Search help articles'})
+  for(const [query,slug] of [
+    ['recharger mon solde','current-plan'],['devise','display-currency'],['clé API','api-keys'],
+    ['corbeille','restore-render'],['créer une communauté','forum-post'],['commande curl','image-request']
+  ]){
+    await field.fill(query)
+    await expect(page.getByRole('option').first()).toHaveAttribute('href',new RegExp('/'+slug+'$'))
+  }
+  await field.press('Enter')
+  await expect(page.locator('.hc-article pre')).toContainText('Idempotency-Key')
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  const md=await request.get(home+'/agents/image-request/markdown')
+  expect(await md.text()).toContain('```sh\ncurl')
+  await page.goto(home+'/getting-started/first-generation')
+  await expect(page.locator('blockquote')).toContainText('amber glass bottle')
+  await page.getByRole('link',{name:'Try Esquisse Demo'}).click()
+  await expect(page).toHaveURL('/image?model=demo')
+})

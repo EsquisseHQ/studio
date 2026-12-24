@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import {useEffect,useRef,useState} from 'react'
 import {VideoIcon} from '../video/video-media'
@@ -27,6 +28,7 @@ function findChat(chat:SearchItem,query:string){
 export function ChatSearch({chats,active,select,close}:{
   chats:SearchItem[];active:string;select:(id?:string)=>void;close:()=>void
 }){
+  const ui=useCopy()
   const dialog=useRef<HTMLDialogElement>(null)
   const [query,setQuery]=useState('')
   const [cursor,setCursor]=useState(0)
@@ -43,12 +45,12 @@ export function ChatSearch({chats,active,select,close}:{
     dialog.current?.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})
   },[selected,query])
 
-  return <dialog className="pg-chat-search" aria-label="Conversations" ref={dialog} onCancel={close}
+  return <dialog className="pg-chat-search" aria-label={ui("Conversations")} ref={dialog} onCancel={close}
     onClick={e=>{if(e.target===e.currentTarget)close()}}>
     <div>
       <header>
         <VideoIcon name="search"/>
-        <input role="combobox" aria-label="Search conversations" placeholder="Search conversations…" autoComplete="off"
+        <input role="combobox" aria-label={ui("Search conversations")} placeholder={ui("Search conversations…")} autoComplete="off"
           aria-expanded="true" aria-controls="pg-chat-list" aria-activedescendant={'pg-result-'+selected}
           value={query} onChange={e=>{
             const value=e.target.value
@@ -62,14 +64,14 @@ export function ChatSearch({chats,active,select,close}:{
             }
             if(e.key==='Enter'){e.preventDefault();select(matches[selected-1]?.id)}
           }}/>
-        <button aria-label="Close dialog" onClick={close}><VideoIcon name="close"/></button>
+        <button aria-label={ui("Close dialog")} onClick={close}><VideoIcon name="close"/></button>
       </header>
-      <div id="pg-chat-list" role="listbox" aria-label="Conversation results">
+      <div id="pg-chat-list" role="listbox" aria-label={ui("Conversation results")}>
         <div role="option" aria-selected={selected===0} id="pg-result-0">
           <button onClick={()=>select()}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 18H9l-5 3 1-5a8 8 0 0 1-2-5 8.5 8.5 0 0 1 17 0m-2 3v8m-4-4h8"/>
-            </svg>New conversation
+            </svg>{ui("New conversation")}
           </button>
         </div>
         {matches.map(({id,title,mode,excerpt},index)=>
@@ -80,7 +82,7 @@ export function ChatSearch({chats,active,select,close}:{
             </button>
           </div>)}
       </div>
-      {term&&!matches.length&&<p role="status">No conversations found.</p>}
+      {term&&!matches.length&&<p role="status">{ui("No conversations found.")}</p>}
     </div>
   </dialog>
 }

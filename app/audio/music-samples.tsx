@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useEffect,useRef,useState} from 'react'
 import {studies} from '../../lib/catalog'
 import {VideoIcon} from '../video/video-media'
@@ -59,7 +60,7 @@ function SampleCard({sample,choose}:{sample:Sample;choose:(prompt:string)=>void}
     <div>
       <a id={'sample-'+id} href={'/audio?study='+id}>{name}</a>
       <p>{error?'Playback unavailable.':prompts[id]}</p>
-      <div><button onClick={()=>choose(prompts[id])}><VideoIcon name="references"/>Use prompt</button>
+      <div><button onClick={()=>choose(prompts[id])}><VideoIcon name="references"/><Label text="Use prompt"/></button>
         <a href={src} download={id+'.wav'} aria-label="Download WAV" aria-describedby={'sample-'+id} title="Download WAV"><VideoIcon name="download"/></a></div>
     </div>
   </article>
@@ -67,7 +68,7 @@ function SampleCard({sample,choose}:{sample:Sample;choose:(prompt:string)=>void}
 
 export function MusicSamples({choose}:{choose:(prompt:string)=>void}){
   return <section className="sp-group music-samples" aria-label="Music samples">
-    <h2>Music samples</h2>
+    <h2><Label text="Music samples"/></h2>
     <div>{studies.audio.map(sample=><SampleCard key={sample.id} sample={sample} choose={choose}/>)}</div>
   </section>
 }

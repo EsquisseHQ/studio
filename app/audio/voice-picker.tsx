@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {AudioIcon,VoicePrint} from './marks'
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react'
 import {cast} from '../../lib/speech-catalog'
@@ -70,13 +71,13 @@ export function VoicePicker({name,reference,voices,add,choose}:Props){
       onToggle={e=>{setOpen(e.newState==='open');if(e.newState==='closed'){stop();warn('')}}}>
       <div className="hf-banner">
         <button type="button" className="hf-x" aria-label="Close" onClick={()=>panel.current?.hidePopover()}><VideoIcon name="close"/></button>
-        <div><h2>Voice library</h2><p>Preview a voice, record your own or upload a sample.</p>
-        <button type="button" aria-label="Create custom voice" onClick={()=>{stop();panel.current?.hidePopover();setCustom(true)}}><AudioIcon name="mic"/>Create custom voice</button></div>
+        <div><h2><Label text="Voice library"/></h2><p><Label text="Preview a voice, record your own or upload a sample."/></p>
+        <button type="button" aria-label="Create custom voice" onClick={()=>{stop();panel.current?.hidePopover();setCustom(true)}}><AudioIcon name="mic"/><Label text="Create custom voice"/></button></div>
         <aside aria-hidden="true"><div>{Array.from({length:34},(_,i)=><i key={i} style={{height:10+Math.abs(Math.sin(i*7.4))*46}}/>)}</div>
           <b><AudioIcon name="mic"/></b>
         </aside>
       </div>
-      <section><header>Voices<button type="button" aria-expanded={filters} onClick={()=>showFilters(!filters)}><AudioIcon name="filter"/>Filter</button>
+      <section><header><Label text="Voices"/><button type="button" aria-expanded={filters} onClick={()=>showFilters(!filters)}><AudioIcon name="filter"/><Label text="Filter"/></button>
         {filters&&<div className="hf-options hf-filter">
           {[['Show','All','Custom'],['Gender','Female','Male'],['Age','Young','Middle aged','Old']].map(([group,...choices],i)=><div key={group}><small>{group}</small>
             {choices.map(choice=><button type="button" key={choice} aria-label={choice} aria-pressed={filter[i]===choice} onClick={()=>{
@@ -93,7 +94,7 @@ export function VoicePicker({name,reference,voices,add,choose}:Props){
             <b><AudioIcon name={playing===v.name?'pause':'play'}/></b><span>{Array.from({length:43},(_,j)=><i key={j} style={{height:3+Math.round(Math.abs(Math.cos(j*.17+i)*Math.sin(j*.77+i))*20)}}/>)}</span>
           </button>
         </div>)}
-        {!matches.length&&<p>No matching voices</p>}
+        {!matches.length&&<p><Label text="No matching voices"/></p>}
       </div></section>
     </div>
     {custom&&<CustomVoice close={()=>setCustom(false)} save={f=>{add(f);select('custom',f);setCustom(false)}}/>}

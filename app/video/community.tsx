@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useEffect,useRef,useState} from 'react'
 import {motions,type Motion} from './motion/library'
 import {VideoIcon} from './video-media'
@@ -55,8 +56,8 @@ function Preview({clip,close,use}:{clip:Motion;close:()=>void;use:(file:File,mod
 export function Community({use}:{use:(file:File,mode:ClipUse)=>void}){
   const [selected,select]=useState<Motion>()
   return <div className="vc-community">
-    <div className="vc-intro"><h2>Community trends</h2>
-      <p>Explore camera moves, performances and framing. Pick a clip to start your own shot.</p>
+    <div className="vc-intro"><h2><Label text="Community trends"/></h2>
+      <p><Label text="Explore camera moves, performances and framing. Pick a clip to start your own shot."/></p>
     </div>
     <div className="vc-trends">{motions.map(clip=><ClipTile key={clip.id} clip={clip} open={()=>select(clip)}/>)}</div>
     <a className="vc-credits" href="/motion/credits.md" target="_blank" rel="noreferrer">Studio samples &amp; Pexels · Clip credits</a>

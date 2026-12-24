@@ -1,3 +1,4 @@
+import { useCopy } from './i18n'
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 import { videoModels } from './video/video-models'
@@ -15,29 +16,31 @@ const featured = videoModels.filter((model,index) =>
 const models = [...featured,...videoModels.filter(model => !featured.includes(model))]
 
 function VideoColumn({title,limit,children}:{title:'Features'|'Models';limit:number;children:ReactNode[]}) {
+  const ui=useCopy()
   const [expanded,setExpanded]=useState(false)
   const id='video-'+title.toLowerCase()
   return <section aria-labelledby={id+'-title'}>
-    <h2 id={id+'-title'}>{title}</h2>
+    <h2 id={id+'-title'}>{ui(title)}</h2>
     <ul id={id}>{expanded?children:children.slice(0,limit)}</ul>
     {children.length>limit&&<button className="video-more" type="button" aria-expanded={expanded}
       aria-controls={id} onClick={()=>setExpanded(value=>!value)}>
-      {expanded?'Less':'More'}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      {expanded?ui("Less"):ui("More")}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
     </button>}
   </section>
 }
 
 export function VideoMenu() {
+  const ui=useCopy()
   return <>
     <div className="image-modes video-modes">
-      <Link href="/video"><img src="/studies/wave.webp" alt=""/><strong>Create Video</strong></Link>
-      <Link prefetch href="/video/edit"><img src="/studies/portrait.webp" alt=""/><strong>Edit Video</strong></Link>
-      <Link href="/video?mode=motion"><img src="/motion/groove.webp" alt=""/><strong>Motion Control</strong></Link>
+      <Link href="/video"><img src="/studies/wave.webp" alt=""/><strong>{ui("Create Video")}</strong></Link>
+      <Link prefetch href="/video/edit"><img src="/studies/portrait.webp" alt=""/><strong>{ui("Edit Video")}</strong></Link>
+      <Link href="/video?mode=motion"><img src="/motion/groove.webp" alt=""/><strong>{ui("Motion Control")}</strong></Link>
     </div>
     <div className="video-menu-columns">
       <VideoColumn title="Features" limit={featured.length}>
         {features.map(({name,icon,href})=><li key={name}>
-          <Link href={href}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon}/></svg><span>{name}</span></Link>
+          <Link href={href}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon}/></svg><span>{ui(name)}</span></Link>
         </li>)}
       </VideoColumn>
       <VideoColumn title="Models" limit={featured.length}>

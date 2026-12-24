@@ -140,3 +140,49 @@ main.hc { padding:0; color:#f6f6f7; display:flex; flex-direction:column; min-hei
   .hc-copy button { padding-inline:8px }
 }
 @media(forced-colors:active) { .hc-metal { color:CanvasText } }
+
+.hc-article section :is(pre,blockquote) {margin:18px 0 0;padding:16px 19px;border-radius:12px;background:#141218;border:1px solid #302c35;font-size:16px;line-height:1.6}
+.hc-article section blockquote {color:#ebdcf7;border-left:3px solid var(--brand-violet)}
+.hc-article section pre {color:#e1d6ef;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;tab-size:2}
+.hc-article .hc-related {margin:48px 0 16px;font-size:21px;letter-spacing:-.03em}
+.hc-related + .hc-list {margin-top:0}
+.hc-results p b {display:block;color:white;margin-top:12px}
+.hc-results strong {font-size:17px}
+.hc-article aside nav {max-height:calc(100dvh - 130px);overflow:auto}
+.hc-article aside a {line-height:1.4}
+@media(max-width:1260px){
+  .hc-article aside nav {grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;background:#101012;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .hc-article aside strong {grid-column:1/-1}
+}
+@media(max-width:590px){
+  .hc-article aside nav {grid-template-columns:1fr}
+  .hc-article section h2 {font-size:22px}
+  .hc-article section p {font-size:16px}
+  .hc-article section pre {padding:12px;font-size:13px}
+}
+
+.hc-bar nav a {text-align:center;line-height:1.2}
+.hc-shell:lang(ja) .hc-metal,.hc-shell:lang(zh) .hc-metal,.hc-shell:lang(ko) .hc-metal {letter-spacing:0;line-height:1.35}
+.hc-shell:not(:lang(en)) .hc-slide h3 {max-width:100%;font-size:clamp(21px,1.8vw,27px);overflow-wrap:anywhere;line-height:1.2}
+.hc-shell:not(:lang(en)) .hc-slide p {-webkit-line-clamp:3}
+.hc-bar,.hc-grid,.hc-results,.hc-byline,.hc-hero,.hc-inner {min-width:0;overflow-wrap:anywhere}
+.hc-actions {gap:4px}
+.hc-modes {min-width:0}
+.hc-modes button {line-height:1.1;min-height:32px;height:auto;padding-block:5px}
+@media(min-width:761px) and (max-width:1100px){
+  .hc-bar {grid-template-columns:auto 1fr auto;gap:14px;padding-inline:16px}
+  .hc-bar nav {justify-content:center;gap:16px}
+}
+@media(max-width:760px){
+  .hc-bar nav {gap:5px}
+  .hc-bar nav a {height:auto;min-height:44px;padding-block:5px}
+  .hc-inner .hc-copy {flex-shrink:0}
+}
+@media(max-width:430px){
+  .hc-modes button {font-size:11px;padding-inline:6px}
+  .hc-modes button svg {display:none}
+  .hc-bar nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  .hc-bar nav a {justify-content:center;min-height:34px;font-size:12px}
+  .hc-bar .hc-brand {letter-spacing:.035em}
+  .hc-copy button {max-width:128px}
+}

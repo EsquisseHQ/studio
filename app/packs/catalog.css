@@ -1,0 +1,107 @@
+.pk-page:has(.pcat){max-width:1550px;padding-top:32px}
+.pcat .pk-head h1{font-size:clamp(35px,3.8vw,52px);letter-spacing:-.055em}
+.pcat-bar,.pcat-bar nav,.pcat-bar label,.pcat-filters,.pcat-controls,.pcat-copy>div,.pcat-art span{display:flex;align-items:center}
+.pcat-bar{justify-content:space-between;margin:19px 0 23px;border-bottom:1px solid var(--edge);gap:20px}
+.pcat-bar nav{gap:clamp(16px,2.1vw,36px);overflow:auto;scrollbar-width:none;min-width:0}
+.pcat-bar nav button{white-space:nowrap;border-bottom:2px solid transparent;padding:15px 0 17px;color:var(--muted);font-size:15px;font-weight:550}
+.pcat-bar button:hover,.pcat-bar button[aria-current]{color:var(--text)}
+.pcat-bar button[aria-current]{border-color:var(--lavender)}
+.pcat-bar label{flex:none;gap:8px;color:var(--muted);background:var(--panel);border:1px solid var(--edge);border-radius:11px;width:clamp(175px,20vw,265px);padding:8px 12px;margin-bottom:10px}
+.pcat-bar label:focus-within{border-color:var(--lavender)}
+.pk .pcat-bar input{border:none;background:none;outline:none;padding:0;margin:0;font-size:14px;min-width:0}
+.pcat-spot{position:relative;overflow:hidden;border-radius:22px;isolation:isolate;background:#110d19;color:white;border:1px solid #ffffff19}
+.pcat-spot>img{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:55% 56%;z-index:-2}
+.pcat-spot:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#110d19 0%,#110d19 24%,#110d19eb 32%,#110d1900 72%),linear-gradient(0deg,#0705125e,transparent 55%)}
+.pcat-copy{padding:clamp(26px,3.2vw,48px)}
+.pcat-copy>div{color:#e4c4fc;font-size:14px;font-weight:560;gap:9px}
+.pcat-copy>div span{color:#8e7b9b}
+.pk .pcat-copy h2{margin:18px 0 8px;font-size:clamp(48px,5.6vw,80px);letter-spacing:-.06em;line-height:1}
+.pk .pcat-copy p{color:#e1dbe6;margin:0 0 22px;max-width:min(36ch,48%);line-height:1.45;font-size:16px}
+.pcat-copy a.pk-button{width:fit-content;background:white;border-radius:30px;color:#120c17}
+.pcat-copy a.pk-button:hover{background:#e8caff;color:#120c17}
+.pcat-controls{gap:8px;position:absolute;bottom:22px;right:24px}
+.pcat-controls button,.pcat-fav{border-radius:50%;border:1px solid #fff4;background:#08071380;backdrop-filter:blur(16px);color:white;display:grid;place-items:center;width:36px;height:36px}
+.pcat-controls button:hover,.pcat-fav:hover{background:#09070bc9}
+.pcat-filters{margin:24px 0 18px;gap:7px;overflow:auto;scrollbar-width:none}
+.pcat-filters button{background:var(--panel);color:var(--muted);border-radius:20px;font-size:14px;font-weight:550;padding:7px 17px;white-space:nowrap}
+.pcat-filters button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.pcat-filters button[aria-pressed=false]:hover{background:var(--control)}
+.pcat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;margin-top:12px}
+.pcat-grid article{min-width:0;position:relative}
+.pcat-grid a{display:block;text-decoration:none}
+.pcat-art{aspect-ratio:1.58;border-radius:16px;position:relative;overflow:hidden;background:var(--panel)}
+.pcat-art img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pcat-art span{position:absolute;bottom:12px;left:12px;padding:5px 9px;color:white;font-size:12px;background:#120d16a1;backdrop-filter:blur(8px);gap:6px;border-radius:8px}
+.pcat-art span svg{width:14px;height:14px}
+.pk .pcat-grid h3{margin:12px 0 5px;font-size:20px;letter-spacing:-.025em}
+.pcat-grid a:hover h3{color:var(--lavender)}
+.pcat-grid a:hover img{transform:scale(1.045)}
+.pcat-fav{position:absolute;top:11px;right:11px;width:34px;height:34px;border-color:#fff2}
+.pk :is(.pcat-save,.pcat-fav)[aria-pressed=true] svg{color:#f5aecc;fill:currentColor}
+.pk select{background:var(--control);border:1px solid var(--edge);border-radius:10px;padding:10px;font-size:14px;max-width:100%}
+.pk-builder select{display:block;width:100%;margin-top:7px}
+.pk-builder .pres-publish{display:flex;align-items:center;gap:16px;margin:18px 0}
+.pres-publish>div{flex:1;min-width:0}
+.pres-publish img{width:100px;height:80px;object-fit:cover;border-radius:10px}
+.pk-builder .pres-publish label{display:flex;gap:8px;font-size:14px;margin-top:8px}
+.pk .pres-publish input[type=checkbox]{width:17px;height:17px;flex:none;margin:1px 0;accent-color:var(--lavender)}
+.pres-editor{padding:20px 0;border-block:1px solid var(--edge);margin-top:22px}
+.pres-editor p{margin:8px 0 16px}
+.pres-editor article{margin-top:16px;border:1px solid var(--edge);border-radius:14px;padding:14px}
+.pres-list{margin:16px 0 24px}
+.pres{border-top:1px solid var(--edge);padding:16px 0}
+.pres:last-child{border-bottom:1px solid var(--edge)}
+.pres summary{display:flex;align-items:center;gap:16px;font-size:17px}
+.pres summary span{color:var(--lavender);font-size:13px;width:60px;flex-shrink:0}
+.pres summary svg{margin-left:auto}
+.pres[open] summary svg{transform:rotate(180deg)}
+.pres[open] summary{margin-bottom:14px}
+.pres p{max-width:80ch;white-space:pre-wrap;margin:12px 0 18px}
+.pres-vars{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));max-width:660px}
+.pres-vars label{font-size:14px}
+.pk audio{display:block;width:min(100%,470px);margin-top:12px}
+.pk-end+.pk-head{margin-top:18px}
+@media(max-width:1050px){.pcat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+.pcat-bar{flex-direction:column-reverse;gap:0;align-items:stretch;margin:15px 0}
+.pcat-bar label{width:100%;margin:0}
+.pcat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pcat-art{aspect-ratio:1.35}
+}
+@media(max-width:620px){
+.pk-page:has(.pcat){padding-top:16px}
+.pcat .pk-head h1{font-size:32px}
+.pcat .pk-head button{font-size:13px;gap:4px;padding:8px 10px;min-height:36px}
+.pcat-bar nav{gap:17px}
+.pcat-bar nav button{font-size:14px;padding:14px 0}
+.pcat-spot{border-radius:16px}
+.pcat-spot>img{width:100%;height:88%;object-position:center 55%}
+.pcat-spot:after{background:linear-gradient(0deg,#100c16 10%,#100c16bd 40%,transparent 100%)}
+.pcat-copy{padding:100px 18px 18px}
+.pk .pcat-copy h2{font-size:42px;margin:10px 0}
+.pk .pcat-copy p{max-width:95%;font-size:14px;margin-bottom:16px}
+.pcat-copy>div{font-size:12px}
+.pcat-controls{right:14px;bottom:19px}
+.pcat-filters{margin:16px 0 12px}
+.pcat-filters button{font-size:13px;padding:6px 10px}
+.pcat-grid{gap:18px 10px}
+.pk .pcat-grid h3{font-size:17px;margin:8px 0 3px}
+.pcat-art{border-radius:12px;aspect-ratio:1.03}
+.pcat-fav{top:7px;right:7px;width:30px;height:30px}
+.pcat-art span{bottom:7px;left:7px;font-size:11px;padding:4px 7px}
+.pk-crumb .pk-button{font-size:12px;padding:8px}
+.pk .pk-crumb{gap:10px}
+.pres-editor .pk-button{font-size:13px;padding:8px 10px}
+.pk-card .pk-row{flex-wrap:wrap}
+}
+@media(max-width:540px){
+  .pcat-bar nav{flex-wrap:wrap;justify-content:center;gap:0 18px;padding-top:6px}
+  .pcat-bar nav button{padding:9px 0}
+  .pcat-filters{gap:4px;flex-wrap:wrap}
+  .pcat-filters button{flex:1;padding:6px;font-size:12px}
+}
+@media(max-width:355px){
+  .pcat-bar nav{column-gap:13px}
+  .pcat-bar nav button{font-size:13px}
+  .pcat-filters button{padding:6px 4px}
+}

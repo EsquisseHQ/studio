@@ -1,20 +1,25 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { studioImageModels as imageModels } from '../../lib/studio-image-models'
 import { ModelMark } from './model-mark'
+import { ModelChoices, type ModelRouting } from '../studio-provider'
+import { RoutingIcon } from '../agent/auto-routing'
 
 type ImageModel = typeof imageModels[number]
 type Props = {
   value: ImageModel['id']
   onChange: (value: ImageModel['id']) => void
   disabled: boolean
+  routing?:ModelRouting
   include?: (id: ImageModel['id']) => boolean
 }
 
 const popularIds = new Set<ImageModel['id']>(['seedream-5.5','gpt-image-2.6-sunburst','nano-banana-pro'])
 
-export function ModelPicker({ value, onChange, disabled, include }: Props) {
+export function ModelPicker({ value, onChange, disabled, include, routing }: Props) {
+  const ui=useCopy()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const root = useRef<HTMLDivElement>(null)
@@ -57,7 +62,7 @@ export function ModelPicker({ value, onChange, disabled, include }: Props) {
       if (groups.length) select(groups[0].models[0].id)
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
-      const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('.model-option'))
+      const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('.route-mode,.model-option'))
       if (!buttons.length) return
       const index = buttons.indexOf(event.target as HTMLButtonElement)
       const next = event.key === 'ArrowDown' ? index + 1 : (index < 0 ? buttons.length : index) - 1
@@ -68,30 +73,31 @@ export function ModelPicker({ value, onChange, disabled, include }: Props) {
   return <div ref={root} className="model-picker" onBlur={event => {
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
   }}>
-    <button ref={trigger} type="button" className="model-trigger" aria-label={'Model: ' + selected.name}
+    <button ref={trigger} type="button" className="model-trigger" aria-label={ui('Model')+': ' + (routing?.label??selected.name)}
       disabled={disabled} aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? 'image-model-picker' : undefined}
       onClick={() => { setQuery(''); setOpen(!open) }}>
-      <ModelMark id={value} />{selected.name}
+      {routing?.mode?<><RoutingIcon name={routing.mode}/>{routing.label}</>:<><ModelMark id={value} />{selected.name}</>}
     </button>
-    {open && <section id="image-model-picker" role="dialog" aria-label="Image models" className="model-panel" onKeyDown={onPanelKey}>
+    {open && <section id="image-model-picker" role="dialog" aria-label={ui("Image models")} className="model-panel" onKeyDown={onPanelKey}>
       <label className="model-search">
         <span aria-hidden="true" className="model-search-icon" />
-        <input ref={search} type="search" aria-label="Search models" placeholder="Search models"
+        <input ref={search} type="search" aria-label={ui("Search models")} placeholder={ui("Search models")}
           value={query} onChange={event => setQuery(event.target.value)} />
       </label>
       <div className="model-results">
+        {routing && !query.trim() && <ModelChoices routing={routing} close={close}/>}
         {groups.map(group => <div className="model-group" key={group.title} role="group" aria-label={group.title}>
           <h3>{group.title}</h3>
           {group.models.map(entry => <button type="button" className="model-option" key={entry.id}
-          aria-pressed={entry.id === value} onClick={() => select(entry.id)}>
+          aria-pressed={!routing?.mode && entry.id === value} onClick={() => select(entry.id)}>
           <ModelMark id={entry.id} />
           <span className="model-option-copy"><strong>{entry.name}</strong>
             <small>{entry.description}</small>
           </span>
-          {entry.id === value && <span aria-hidden="true" className="model-check">✓</span>}
+          {!routing?.mode && entry.id === value && <span aria-hidden="true" className="model-check">✓</span>}
           </button>)}
         </div>)}
-        {matches.length === 0 && <p role="status">No models found.</p>}
+        {matches.length === 0 && <p role="status">{ui("No models found.")}</p>}
       </div>
     </section>}
   </div>

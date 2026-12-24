@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useEffect,useRef,useState} from 'react'
 import {useVideoState} from '../video-session'
 import {VideoIcon} from '../video-media'
@@ -52,15 +53,15 @@ export function MotionLibrary({owner,selected,choose}:{owner:string|null,selecte
     try{localStorage.setItem(key,JSON.stringify(next))}catch{}
   }
   return <div className="mc-library">
-    <div className="mc-intro"><h2>Turn one video into many</h2>
-      <p>Pick a motion for your characters, locations and products, or replace a single element while keeping the rest of the shot intact.</p>
+    <div className="mc-intro"><h2><Label text="Turn one video into many"/></h2>
+      <p><Label text="Pick a motion for your characters, locations and products, or replace a single element while keeping the rest of the shot intact."/></p>
     </div>
     <div className="mc-filters">
       <div role="group" aria-label="Motion categories">{categories.map(c=>
         <button key={c} aria-pressed={category===c} onClick={()=>filter(c)}>{c}</button>)}</div>
       <div role="group" aria-label="Motion order">
-        <button aria-pressed={!latest} title="Most used in this browser, then featured motions" onClick={()=>sort(false)}><VideoIcon name="trend"/>Trending</button>
-        <button aria-pressed={latest} title="Latest additions to this library" onClick={()=>sort(true)}><VideoIcon name="clock"/>Latest</button>
+        <button aria-pressed={!latest} title="Most used in this browser, then featured motions" onClick={()=>sort(false)}><VideoIcon name="trend"/><Label text="Trending"/></button>
+        <button aria-pressed={latest} title="Latest additions to this library" onClick={()=>sort(true)}><VideoIcon name="clock"/><Label text="Latest"/></button>
       </div>
     </div>
     <div className="mc-tiles">{visible.map(m=><Tile key={m.id} item={m} selected={selected===m.id} pick={()=>void pick(m)}/>)}</div>

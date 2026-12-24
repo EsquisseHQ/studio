@@ -26,16 +26,40 @@ test('public demo routes across two sample providers without keys or provider re
   await page.getByRole('link',{name:'Try Régie',exact:true}).click()
   await page.getByRole('textbox',{name:'Prompt',exact:true}).fill('Dessine une image')
   await page.getByRole('button',{name:'Provider: Esquisse'}).click()
-  const priority=page.getByLabel('Provider routing')
-  await priority.selectOption('cost')
-  await expect(page.locator('.pg-route-info')).toContainText('fal · Demo')
-  await priority.selectOption('quality')
-  await expect(page.locator('.pg-route-info')).toContainText('WaveSpeed · Demo')
-  await expect(page.locator('.pg-route-info')).toContainText('4K')
-  await priority.selectOption('availability')
-  await expect(page.locator('.pg-route-info')).toContainText('Latest balance check')
+  const priority=page.getByRole('radiogroup',{name:'Provider routing'})
+  await page.getByRole('checkbox',{name:'OpenRouter',exact:true}).check()
+  const menu=page.getByRole('dialog',{name:'Choose provider'})
+  await expect(menu.getByRole('status')).toContainText('Connect OpenRouter')
+  await expect(menu.getByRole('radio')).toHaveCount(3)
+  await expect(menu).not.toContainText(/Video|Image|Speech|Audio|Task/)
+  await menu.getByRole('button',{name:'Try demo'}).click()
+  const price=page.locator('.pg-route-price')
+  await expect(price).toContainText('OpenRouter')
+  await expect(price).toContainText('Demo')
+  await priority.getByRole('radio',{name:'Quality'}).check()
+  await page.keyboard.press('Escape')
+  await price.click()
+  const details=page.getByRole('dialog',{name:'Routing preview'})
+  await expect(details).toContainText('Agentic Elo')
+  await expect(page.locator('#pg-send-rates')).toBeVisible()
+  await details.getByRole('button',{name:'Change providers'}).click()
+  await priority.getByRole('radio',{name:'Fastest'}).check()
+  await expect(price).toHaveAttribute('title',/Fastest/)
   await expect(page.getByRole('dialog',{name:'Choose provider'})).toBeInViewport({ratio:1})
   expect(calls).toEqual([])
+  // The image composer fetches its own Studio quote when opening, before routing.
+  await page.goto('/image')
+  await page.getByRole('button',{name:'Provider: Esquisse'}).click()
+  await menu.getByRole('checkbox',{name:'WaveSpeed'}).check()
+  await menu.getByRole('checkbox',{name:'fal'}).check()
+  await expect(priority.getByRole('radio',{name:'Cheapest'})).toBeChecked()
+  await expect(menu.getByRole('status')).toContainText('fal')
+  await priority.getByRole('radio',{name:'Quality'}).check()
+  await expect(menu.getByRole('status')).toContainText('1K')
+  await priority.getByRole('radio',{name:'Fastest'}).check()
+  await expect(menu.getByRole('status')).toContainText('fal')
+  await expect(menu.getByRole('status')).toContainText('2.9 s')
+  expect(calls.filter(call=>call!==new URL('/api/studio/quote',page.url()).href)).toEqual([])
 })
 
 test('Pricing connects a supported provider in place and Régie uses it in previews',async({page,baseURL})=>{
@@ -55,18 +79,71 @@ test('Pricing connects a supported provider in place and Régie uses it in previ
   await expect(page.getByRole('button',{name:'Connected OpenRouter'})).toBeVisible()
   const offers=await (await page.request.get(url+'?view=regie')).json()
   expect(offers.options.some((o:RouteOption)=>o.provider==='OpenRouter')).toBe(true)
+  expect(offers.options.every((o:RouteOption)=>o.kind==='models')).toBe(true)
+  const media=await (await page.request.get(url+'?view=image')).json()
+  expect(media.options.every((o:RouteOption)=>o.kind==='image')).toBe(true)
   expect(JSON.stringify(offers)).not.toMatch(/sealed|fixture/)
   await page.goto('/agent')
   await page.getByRole('button',{name:'Provider: Esquisse'}).click()
-  await page.getByLabel('Provider routing').selectOption('cost')
+  await page.getByRole('checkbox',{name:'OpenRouter',exact:true}).check()
   await page.keyboard.press('Escape')
   const prompt=page.getByRole('textbox',{name:'Prompt',exact:true})
-  await prompt.fill('Write a tagline')
-  await expect(page.locator('.pg-route-info')).toContainText('OpenRouter')
+  await prompt.fill('Dessine une image en 4K puis fais une vidéo avec voix off')
+  await expect(page.locator('.pg-route-price')).toContainText('OpenRouter')
   await prompt.press('Enter')
   await expect(page.getByRole('region',{name:'Request preview'})).toContainText('Lowest cost')
   await page.reload()
-  await expect(page.getByRole('button',{name:'Provider: OpenRouter Auto'})).toBeVisible()
+  await expect(page.getByRole('button',{name:'Provider: Cheapest, 2 providers'})).toBeVisible()
+})
+
+test('multi-provider ranking uses the final price, pinned model, allowed sources and known timings',()=>{
+  const now=Date.now()
+  const base:RouteOption={provider:'Esquisse',checked:now,expires:now+60000,price:10,balance:null,
+    model:'A',kind:'image',id:'a',unit:'1 image · 1K · 1:1',quality:1024}
+  const offers=[base,{...base,model:'B',id:'b',price:7.8},{...base,provider:'WaveSpeed',price:8,balance:8,latencyMs:4300},
+    {...base,provider:'fal',price:9.2,balance:10,latencyMs:2100}]
+  const decide=(providers:string[],model?:string,priority:'cost'|'speed'='cost')=>
+    chooseRoute(offers,priority,'image','','auto',now,{providers,model})
+  const all=['Esquisse','WaveSpeed','fal']
+  expect(decide(all)).toMatchObject({model:'B',provider:'Esquisse',estimate:'$7.80'})
+  expect(decide(all,'A')).toMatchObject({model:'A',provider:'WaveSpeed',estimate:'$9.00'})
+  expect(decide(['Esquisse','fal'],'A')).toMatchObject({provider:'Esquisse',estimate:'$10.00'})
+  expect(decide(['fal'],'A').estimate).toBe('$10.35')
+  expect(decide(['WaveSpeed','fal'],'B').provider).toBeUndefined()
+  expect(decide([]).provider).toBeUndefined()
+  expect(decide(all,'A','speed')).toMatchObject({provider:'fal',reason:'Fastest · 2.1 s'})
+  expect(decide(['Esquisse'],'A','speed')).toMatchObject({provider:'Esquisse',estimate:'$10.00',priceOnly:true,duration:undefined})
+  expect(chooseRoute([{...base,kind:'video',unit:'5 s · 720p · 16:9'}],'speed','video','','auto',now,{count:2}))
+    .toMatchObject({provider:'Esquisse',estimate:'$20.00',priceOnly:true,duration:undefined})
+  expect(chooseRoute([{...base,kind:'models',unit:'1K in + 1K out'}],'speed','models','','auto',now))
+    .toMatchObject({priceOnly:true,estimate:'$10.00',duration:undefined})
+  expect(decide(['fal'],'B','speed').provider).toBeUndefined()
+  expect(chooseRoute(offers,'cost','image','','auto',now,{size:'4K'}).provider).toBeUndefined()
+  expect(chooseRoute(offers,'cost','image','','auto',now,{ratio:'16:9'}).provider).toBeUndefined()
+})
+
+test('fallback preserves the exact configuration and compares fee-inclusive prices only',()=>{
+  const now=Date.now()
+  const base:RouteOption={provider:'Esquisse',checked:now,expires:now+60000,price:10,balance:null,
+    model:'A',kind:'image',id:'a',unit:'1 image · 1K · 1:1',quality:1024}
+  const wave={...base,provider:'WaveSpeed',price:8,balance:8,latencyMs:4300}
+  const fal={...base,provider:'fal',price:8.4,balance:10,latencyMs:2100}
+  const previous={provider:'WaveSpeed',model:base.model,unit:base.unit}
+  const sources=['Esquisse','WaveSpeed','fal']
+  const rank=(options:RouteOption[],providers=sources)=>chooseRoute(options,'cost','image','','auto',now,{providers},previous)
+  expect(rank([wave,fal,base]).offers).toEqual([{provider:'WaveSpeed',total:9},{provider:'fal',total:9.45},{provider:'Esquisse',total:10}])
+  const wrongFormat={...base,price:0.1,unit:'1 image · 2K · 1:1'}
+  for(const missing of [{available:false},{balance:7},{expires:now},{checked:now-86400000}]){
+    const result=rank([{...wave,...missing},base,fal,wrongFormat])
+    expect(result).toMatchObject({provider:'fal',fallbackFrom:'WaveSpeed',fallback:'Esquisse',estimate:'$9.45'})
+    expect(result.offers).toHaveLength(2)
+  }
+  expect(rank([fal,wrongFormat],['Esquisse','WaveSpeed']).provider).toBeUndefined()
+  expect(rank([wrongFormat,{...base,model:'B'}]).detail).toContain('No selected provider')
+  expect(rank([wave,base,wrongFormat])).toMatchObject({unit:wrongFormat.unit,fallback:undefined})
+  const pinned=chooseRoute([wave,base,wrongFormat],'cost','image','','auto',now,{providers:sources,size:'1K'},previous)
+  expect(pinned).toMatchObject({provider:'WaveSpeed',unit:base.unit,fallback:'Esquisse'})
+  expect(rank([wave,base],['WaveSpeed']).offers).toHaveLength(1)
 })
 
 test('Régie ranks matching routes only and skips expired or underfunded options',()=>{
@@ -74,11 +151,14 @@ test('Régie ranks matching routes only and skips expired or underfunded options
   const base:RouteOption={provider:'fal',checked:now-2000,expires:now+3600,price:.04,balance:5,model:'Seedream',kind:'image',id:'a',unit:'1 image · 1K · 1:1',quality:1024}
   const options=[base,{...base,provider:'WaveSpeed',price:.09,quality:4096,unit:'1 image · 4K · 1:1',checked:now},
     {...base,provider:'expired',expires:now-1,price:0},{...base,provider:'empty',balance:0,price:.01}]
-  expect(chooseRoute(options,'cost','auto','une image','auto',now).provider).toBe('fal')
-  expect(chooseRoute(options,'quality','auto','une image','auto',now).provider).toBe('WaveSpeed')
-  expect(chooseRoute(options,'availability','image','','auto',now).provider).toBe('WaveSpeed')
+  expect(chooseRoute(options,'cost','image','une image','auto',now).provider).toBe('fal')
+  expect(chooseRoute(options,'quality','image','une image','auto',now).provider).toBe('WaveSpeed')
+  expect(chooseRoute(options.filter(o=>o.expires<now || !o.balance),'cost','image','','auto',now).provider).toBeUndefined()
   expect(chooseRoute(options,'cost','image','4K','auto',now).provider).toBe('WaveSpeed')
-  expect(chooseRoute(options,'cost','auto','une vidéo','auto',now).provider).toBeUndefined()
+  expect(chooseRoute([{...base,balance:.07}],'cost','image','','auto',now,{count:2}).provider).toBeUndefined()
+  expect(chooseRoute(options,'cost','image','','auto',now,{count:2}).estimate).toBe('$0.09')
+  expect(chooseRoute(options,'cost','models','une image','auto',now).provider).toBeUndefined()
+  expect(chooseRoute(options,'cost','video','une vidéo','auto',now).provider).toBeUndefined()
 })
 async function signup(request:APIRequestContext,Origin:string,client=83) {
   const signup = await request.post('/api/auth/sign-up/email',{headers:{Origin,'X-Forwarded-For':'192.0.2.'+client},

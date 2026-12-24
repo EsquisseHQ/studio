@@ -1,6 +1,6 @@
 {
   "Sume": {
-    "checked": "2026-12-22T18:07:43+00:00",
+    "checked": "2026-12-24T18:07:45+00:00",
     "rows": [
       {
         "model": "gpt-image-2.5-flare",
@@ -269,7 +269,7 @@
     ]
   },
   "Kie AI": {
-    "checked": "2026-12-22T18:07:43+00:00",
+    "checked": "2026-12-24T18:07:45+00:00",
     "rows": [
       {
         "model": "nano-banana-2.1",
@@ -586,7 +586,7 @@
     ]
   },
   "Higgsfield": {
-    "checked": "2026-12-22T18:07:43+00:00",
+    "checked": "2026-12-24T18:07:46+00:00",
     "rows": [
       {
         "model": "seedream-5.5",
@@ -618,8 +618,8 @@
           },
           {
             "name": "Ultra (9,000 credits)",
-            "monthlyUsd": 115.0,
-            "imageCents": 3.1944444444444446
+            "monthlyUsd": 119.0,
+            "imageCents": 3.3055555555555554
           }
         ],
         "planUrl": "https://higgsfield.ai/pricing.md"
@@ -654,8 +654,8 @@
           },
           {
             "name": "Ultra (9,000 credits)",
-            "monthlyUsd": 115.0,
-            "imageCents": 3.1944444444444446
+            "monthlyUsd": 119.0,
+            "imageCents": 3.3055555555555554
           }
         ],
         "planUrl": "https://higgsfield.ai/pricing.md"
@@ -690,8 +690,8 @@
           },
           {
             "name": "Ultra (9,000 credits)",
-            "monthlyUsd": 115.0,
-            "imageCents": 4.472222222222222
+            "monthlyUsd": 119.0,
+            "imageCents": 4.627777777777778
           }
         ],
         "planUrl": "https://higgsfield.ai/pricing.md"
@@ -764,8 +764,8 @@
           },
           {
             "name": "Ultra (9,000 credits)",
-            "monthlyUsd": 115.0,
-            "imageCents": 1.2777777777777777
+            "monthlyUsd": 119.0,
+            "imageCents": 1.3222222222222222
           }
         ],
         "planUrl": "https://higgsfield.ai/pricing.md"
@@ -1578,7 +1578,7 @@
     ]
   },
   "OpenArt": {
-    "checked": "2026-12-22T18:07:46+00:00",
+    "checked": "2026-12-24T18:07:50+00:00",
     "rows": [
       {
         "model": "seedream-5.5",
@@ -1693,7 +1693,7 @@
     ]
   },
   "fal": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-23T18:08:26+00:00",
     "rows": [
       {
         "model": "seedream-5.5",
@@ -2022,7 +2022,7 @@
     ]
   },
   "video/Higgsfield": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-24T18:07:52+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2229,22 +2229,11 @@
           }
         ],
         "planUrl": "https://higgsfield.ai/pricing.md"
-      },
-      {
-        "model": "Kling 4.0 Flash",
-        "size": "720p",
-        "channels": [
-          "api"
-        ],
-        "url": "https://open.higgsfield.ai/explore/video",
-        "cents": 47.0,
-        "display": null,
-        "terms": "Five seconds of 16:9 video from a text prompt, without a video reference."
       }
     ]
   },
   "video/Kie AI": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-24T18:07:52+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2417,7 +2406,7 @@
     ]
   },
   "video/WaveSpeed": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-24T18:08:00+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2674,7 +2663,7 @@
     ]
   },
   "video/Sume": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-24T18:08:00+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2859,7 +2848,7 @@
     ]
   },
   "video/OpenArt": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-24T18:08:00+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -2900,7 +2889,7 @@
     ]
   },
   "video/fal": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-24T18:08:00+00:00",
     "rows": [
       {
         "model": "Kling 4.0",
@@ -3085,7 +3074,7 @@
     ]
   },
   "video/Krea": {
-    "checked": "2026-12-22T18:07:53+00:00",
+    "checked": "2026-12-24T18:08:00+00:00",
     "rows": [
       {
         "model": "Seedance 2.5",
@@ -3112,8 +3101,8 @@
           },
           {
             "name": "Max",
-            "monthlyUsd": 54.0,
-            "imageCents": 117.3913043478261
+            "monthlyUsd": 42.0,
+            "imageCents": 91.30434782608695
           }
         ]
       }

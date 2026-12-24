@@ -1,0 +1,25 @@
+[data-metal=Bronze]{--metal:#f0b18a;--alloy:#8c4429;--shine:#ffe7c0}
+[data-metal=Silver]{--metal:#d1b6ff;--alloy:#8053d3;--shine:#f8eaff}
+[data-metal=Gold]{--metal:#ffe295;--alloy:#ad7728;--shine:#fff6ce}
+.af-gem {color:var(--metal);filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--metal) 22%,transparent))}
+.af-pass {
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:420/258;container-type:inline-size;
+  background:linear-gradient(125deg,#fff3,transparent 28%,#fff5 54%,transparent 72%),
+    radial-gradient(ellipse at 68% 12%,#ffffff72,transparent 57%),
+    linear-gradient(137deg,var(--metal),var(--alloy) 66%,var(--metal));
+  border-radius:6% / 10%;color:#180f23;
+  box-shadow:inset 0 1px 1px #fffd,inset 0 -2px 3px #0005,0 16px 42px #0006;
+}
+.af-pass[data-metal=Silver] {
+  background:linear-gradient(120deg,transparent 30%,#fff6 46%,transparent 62%),radial-gradient(ellipse at 95% 3%,#fae1ff 0%,transparent 50%),
+    linear-gradient(130deg,#d7daff 0%,#97a1fa 24%,#dfbaff 53%,#bc8aff 73%,#7a54d6);
+}
+.af-pass .af-etch {position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.64;color:#391663}
+.af-pass>div,.af-pass>strong,.af-pass>b,.af-pass>small,.af-pass>i {position:absolute;line-height:1}
+.af-pass>div {top:9%;left:6%;display:flex;align-items:center;font-size:6.4cqw;font-weight:650;letter-spacing:-.07em;gap:1.5cqw}
+.af-pass>div img {width:8cqw;filter:grayscale(1) brightness(3);mix-blend-mode:multiply;border-radius:26%}
+.af-pass>b,.af-pass>i {font:600 2.7cqw/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+.af-pass>b {top:13%;right:6%}
+.af-pass>strong {left:6%;top:41%;font-size:12cqw;letter-spacing:-.065em;font-weight:550}
+.af-pass>small,.pd .af-pass>small {color:#1b112a;left:6%;bottom:10%;font-size:4cqw;font-weight:600;letter-spacing:-.03em}
+.af-pass>i {right:6%;bottom:10%}

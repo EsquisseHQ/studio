@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../../i18n'
 
 import {useEffect,useRef,useState} from 'react'
 import dynamic from 'next/dynamic'
@@ -21,14 +22,16 @@ const examples=[
 
 type Props={initialTool?:ImageTool,nanoRoute:NanoRoute}
 export function Layers(props:Props){
+  const ui=useCopy()
   const session=authClient.useSession()
   if(session.isPending)return <main aria-busy="true"/>
-  if(session.error&&session.error.status!==503)return <main role="alert">Could not load your session.</main>
+  if(session.error&&session.error.status!==503)return <main role="alert">{ui("Could not load your session.")}</main>
   const owner=session.data?.user.id??null
   return <Library {...props} key={owner??'guest'} owner={owner}/>
 }
 
 function Library({initialTool,nanoRoute,owner}:Props&{owner:string|null}) {
+  const ui=useCopy()
   const [items,setItems]=useState<Project[]>([])
   const [current,setCurrent]=useState<Project>()
   const [model,setModel]=useState<StudioModelId>('demo')
@@ -132,29 +135,29 @@ function Library({initialTool,nanoRoute,owner}:Props&{owner:string|null}) {
       })}
     </div>
     <div className="ly-arrows">
-      <button aria-label="Previous capability" onClick={()=>setIndex((index+4)%5)}><Icon name="back"/></button>
-      <button aria-label="Next capability" onClick={()=>setIndex((index+1)%5)}><Icon name="next"/></button>
+      <button aria-label={ui("Previous capability")} onClick={()=>setIndex((index+4)%5)}><Icon name="back"/></button>
+      <button aria-label={ui("Next capability")} onClick={()=>setIndex((index+1)%5)}><Icon name="next"/></button>
     </div>
     <div className="ly-intro">
       <span className="ly-mark"><Icon name="layers"/>Esquisse Layers</span>
-      <h1>Turn flat images<br/>into editable layers.</h1>
-      <p>Separate elements, adjust the light and edit your image layer by layer.</p>
+      <h1>{ui("Turn flat images")}<br/>{ui("into editable layers.")}</h1>
+      <p>{ui("Separate elements, adjust the light and edit your image layer by layer.")}</p>
       <div className="ly-start">
         <ModelPicker value={model} onChange={setModel} disabled={busy||opening}/>
-        <button className="ly-primary" disabled={busy||opening} onFocus={prepareEditor} onPointerEnter={prepareEditor} onClick={()=>input.current?.click()}><Icon name="plus"/>Upload Media</button>
+        <button className="ly-primary" disabled={busy||opening} onFocus={prepareEditor} onPointerEnter={prepareEditor} onClick={()=>input.current?.click()}><Icon name="plus"/>{ui("Upload Media")}</button>
       </div>
-      <input hidden type="file" ref={input} aria-label="Source image" accept="image/png,image/jpeg,image/webp" onChange={e=>{
+      <input hidden type="file" ref={input} aria-label={ui("Source image")} accept="image/png,image/jpeg,image/webp" onChange={e=>{
         if(e.target.files?.[0])void start(e.target.files[0])
         e.target.value=''
       }}/>
-      <button className="ly-example" disabled={busy||opening} onFocus={prepareEditor} onPointerEnter={prepareEditor} onClick={()=>void start()}>Try a sample</button>
+      <button className="ly-example" disabled={busy||opening} onFocus={prepareEditor} onPointerEnter={prepareEditor} onClick={()=>void start()}>{ui("Try a sample")}</button>
       {error&&<p role="alert">{error}</p>}
     </div>
     <section className="ly-shelf">
-      <div><h2>My projects</h2><button aria-pressed={favorites} onClick={()=>setFavorites(!favorites)}><Icon name="heart"/>Favorites</button></div>
+      <div><h2>{ui("My projects")}</h2><button aria-pressed={favorites} onClick={()=>setFavorites(!favorites)}><Icon name="heart"/>{ui("Favorites")}</button></div>
       <div className="ly-projects">
         {!visible.length&&!busy&&!restoring&&<button className="ly-empty" onClick={()=>favorites?setFavorites(false):input.current?.click()}>
-          <Icon name={favorites?'heart':'plus'}/>{favorites?'Show all projects':'New project'}</button>}
+          <Icon name={favorites?'heart':'plus'}/>{favorites?ui("Show all projects"):ui("New project")}</button>}
         {visible.map(p=><article key={p.id}>
           <button aria-label={'Open project '+p.name} onClick={()=>open(p)}><Picture data={p.thumbnail}/><strong>{p.name}</strong></button>
           <button aria-label={'Delete project '+p.name} onClick={()=>void remove(p)}><Icon name="remove"/></button>

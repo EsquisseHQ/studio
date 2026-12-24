@@ -44,7 +44,7 @@ test('all nine local pilot models generate, edit and replay private batches', as
       expect((await sharp(imageFor(result.id)).metadata()).format).toBe('webp')
       expect(await generate(quote.id,'Test image',edit ? [b64] : [])).toEqual(result)
       expect(submissions).toBe(1)
-      if (id === 'seedream-5.5') expect(quote.totalCents).toBeCloseTo(edit ? 12.9 : 10.5)
+      if (id === 'seedream-5.5') expect(quote.totalCents).toBeCloseTo(edit ? 17.42 : 14.18)
       if (model.family === 'gpt') expect(quote.totalCents).toBeNull()
     }
     expect(() => quoteFor('1:1','nano-banana-2-lite','png',[],{...defaults,resolution:'4K'})).toThrow('settings')

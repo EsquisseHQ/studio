@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../../i18n'
 
 import {GenerationsButton,VideoTabs,useVideoState} from '../video-session'
 import { useStudioProvider } from '../../studio-provider'
@@ -17,16 +18,18 @@ import {MotionLibrary,type Motion} from './library'
 import {modeLabels,inspectVideo,checkImages,motionSettings,type Source,type Mode} from './media'
 
 export function MotionControl(){
+  const ui=useCopy()
   useAppearance()
   const session=authClient.useSession()
   if(session.isPending)return <main aria-busy="true"/>
-  if(session.error&&session.error.status!==503)return <main role="alert">Could not load your session.</main>
+  if(session.error&&session.error.status!==503)return <main role="alert">{ui("Could not load your session.")}</main>
   const owner=session.data?.user.id??null
   return <Workspace key={owner} owner={owner}/>
 }
 
 function Workspace({owner}:{owner:string|null}){
-  const provider=useStudioProvider('video')
+  const ui=useCopy()
+  const provider=useStudioProvider('video',1,{operation:'motion control'})
   const router=useRouter()
   const [mode,setMode]=useVideoState<Mode>('motion.mode','transfer')
   const [history,showHistory]=useVideoState('motion.history',false)
@@ -169,7 +172,7 @@ function Workspace({owner}:{owner:string|null}){
       })
     })
   }
-  return <main className="ve mc" aria-label="Motion Control" onDragOver={e=>e.preventDefault()} onDrop={e=>{
+  return <main className="ve mc" aria-label={ui("Motion Control")} onDragOver={e=>e.preventDefault()} onDrop={e=>{
     e.preventDefault();if(!busy&&!picker&&e.dataTransfer.files.length)drop(Array.from(e.dataTransfer.files))
   }}>
     <aside className="ve-left">
@@ -177,10 +180,10 @@ function Workspace({owner}:{owner:string|null}){
       <button className="mc-jump" onClick={()=>{
         showHistory(false)
         requestAnimationFrame(()=>document.querySelector('.mc .ve-work')?.scrollIntoView())
-      }}><VideoIcon name="web"/>Browse Motion Library</button>
+      }}><VideoIcon name="web"/>{ui("Browse Motion Library")}</button>
       <div className="ve-settings mc-inputs" inert={!!busy}>
         <div className="mc-banner">
-          <Menu label="Motion Control" model cover={<span className="mc-art">Motion Control</span>} value={engine} options={['Seedance 2.5','Seedance 2.5 Flash']}
+          <Menu label="Motion Control" model cover={<span className="mc-art">{ui("Motion Control")}</span>} value={engine} options={['Seedance 2.5','Seedance 2.5 Flash']}
             details={{'Seedance 2.5':'Up to 30 images · 1080p','Seedance 2.5 Flash':'Up to 10 images · 720p'}}
             choose={v=>{
               const fast=v.endsWith('Flash')
@@ -193,55 +196,55 @@ function Workspace({owner}:{owner:string|null}){
           <button key={m} aria-pressed={mode===m} onClick={()=>{setMode(m);warn('')}}>{modeLabels[m]}</button>)}</div>
         {source?<div className="mc-source">
           <FilePreview file={source.file} large/>
-          <div><button title={source.file.name} aria-label="Replace video" onClick={()=>pick('video')}>{source.file.name}</button>
-            <small>{source.seconds.toFixed(1)}s</small><button aria-label="Remove video" onClick={()=>{setSource(undefined);warn('')}}><VideoIcon name="close"/></button></div>
+          <div><button title={source.file.name} aria-label={ui("Replace video")} onClick={()=>pick('video')}>{source.file.name}</button>
+            <small>{source.seconds.toFixed(1)}s</small><button aria-label={ui("Remove video")} onClick={()=>{setSource(undefined);warn('')}}><VideoIcon name="close"/></button></div>
         </div>:<button className="mc-drop" onClick={()=>pick('video')}>
-          <span><i><VideoIcon name="camera"/></i></span><strong>Reference video</strong>
-          <small>Add a 4–30 second video or choose one from the motion library.</small>
+          <span><i><VideoIcon name="camera"/></i></span><strong>{ui("Reference video")}</strong>
+          <small>{ui("Add a 4–30 second video or choose one from the motion library.")}</small>
         </button>}
-        {mode==='swap'&&<label className="mc-field">What should change?
-          <input value={target} maxLength={220} placeholder="e.g. the jacket on the left" onChange={e=>{setTarget(e.target.value);warn('')}}/>
+        {mode==='swap'&&<label className="mc-field">{ui("What should change?")}
+          <input value={target} maxLength={220} placeholder={ui("e.g. the jacket on the left")} onChange={e=>{setTarget(e.target.value);warn('')}}/>
         </label>}
         {images.length===0?<button className="mc-drop" onClick={()=>pick('image')}>
           <span><i><VideoIcon name="people"/></i><i><VideoIcon name="photo"/></i><i><VideoIcon name="box"/></i></span>
-          <strong>{mode==='swap'?'Replacement images':'Characters & objects'}</strong>
-          <small>{mode==='swap'?'Add images of the replacement. The rest of the shot stays in place.':'Add images of characters, products or clothing. Up to '+maxImages+' images.'}</small>
-        </button>:<div className="mc-refs"><header>References · {images.length}/{maxImages}
-          <button onClick={()=>setImages([])}>Clear</button></header>
+          <strong>{mode==='swap'?ui("Replacement images"):ui("Characters & objects")}</strong>
+          <small>{mode==='swap'?ui("Add images of the replacement. The rest of the shot stays in place."):'Add images of characters, products or clothing. Up to '+maxImages+' images.'}</small>
+        </button>:<div className="mc-refs"><header>{ui("References ·")} {images.length}/{maxImages}
+          <button onClick={()=>setImages([])}>{ui("Clear")}</button></header>
           <div>{images.map((f,i)=><button key={i} aria-label={'Remove @Image'+(i+1)} title={'Remove '+f.name} onClick={()=>setImages(images.filter((_,idx)=>idx!==i))}>
             <FilePreview file={f}/><small>{i+1}</small><VideoIcon name="close"/></button>)}
-          {images.length<maxImages&&<button aria-label="Add reference image" onClick={()=>pick('image')}><VideoIcon name="plus"/></button>}</div>
-          {images.length<maxImages&&<button onClick={()=>bulk.current?.click()}>Upload multiple images</button>}
+          {images.length<maxImages&&<button aria-label={ui("Add reference image")} onClick={()=>pick('image')}><VideoIcon name="plus"/></button>}</div>
+          {images.length<maxImages&&<button onClick={()=>bulk.current?.click()}>{ui("Upload multiple images")}</button>}
         </div>}
         <input ref={bulk} type="file" hidden multiple accept="image/png,image/jpeg,image/webp" onChange={e=>{if(e.target.files?.length)drop(Array.from(e.target.files));e.target.value=''}}/>
         <Switch label="Prompt" checked={enabled} toggle={()=>enable(!enabled)}/>
-        {enabled&&<textarea autoFocus value={prompt} aria-label="Motion prompt" rows={4} maxLength={1600}
-          placeholder="Direct the motion using @Video1 and @Image1…" onChange={e=>setPrompt(e.target.value)}/>}
+        {enabled&&<textarea autoFocus value={prompt} aria-label={ui("Motion prompt")} rows={4} maxLength={1600}
+          placeholder={ui("Direct the motion using @Video1 and @Image1…")} onChange={e=>setPrompt(e.target.value)}/>}
         <Menu label="Quality" value={quality} options={flash?['480p','720p']:['480p','720p','1080p']} choose={setQuality}/>
         <Switch label="Generate audio" checked={sound} toggle={()=>setSound(!sound)}/>
       </div>
       <footer>
         {error&&<p role="alert">{error}</p>}
         {provider.picker({busy:!!busy,price:'via fal'})}
-        {provider.preview ? provider.simulate('ve-render') : <>
+        {provider.preview ? provider.simulate('ve-render',{blocked:!!busy||!source||!images.length}) : <>
           <small>{busy||engine+' · fal · Paid generation'}</small>
-          <button className="ve-render" disabled={!!busy} data-ready={!!source&&images.length>0} onClick={prepare}>Generate</button>
+          <button className="ve-render" disabled={!!busy} data-ready={!!source&&images.length>0} onClick={prepare}>{ui("Generate")}</button>
         </>}
       </footer>
     </aside>
-    <section className="ve-work" aria-label="Motion workspace">
+    <section className="ve-work" aria-label={ui("Motion workspace")}>
       <header className="ve-bar">
         <GenerationsButton selected={history} show={()=>showHistory(true)}/>
-        <button aria-pressed={!history} onClick={()=>showHistory(false)}><VideoIcon name="web"/>Motion Library</button>
+        <button aria-pressed={!history} onClick={()=>showHistory(false)}><VideoIcon name="web"/>{ui("Motion Library")}</button>
         {history&&gallery.controls}
       </header>
       {history?<>{gallery.selection}
         <div className="ve-feed" data-layout={gallery.layout} style={gallery.style}>
-          {!gallery.visible.length&&<div className="ve-empty">{gallery.available.length?<><p>No matching videos</p><button onClick={gallery.clear}>Clear filters</button></>:
-            <><p>Your generated videos will appear here.</p><button onClick={()=>showHistory(false)}>Browse motions</button></>}</div>}
+          {!gallery.visible.length&&<div className="ve-empty">{gallery.available.length?<><p>{ui("No matching videos")}</p><button onClick={gallery.clear}>{ui("Clear filters")}</button></>:
+            <><p>{ui("Your generated videos will appear here.")}</p><button onClick={()=>showHistory(false)}>{ui("Browse motions")}</button></>}</div>}
           {gallery.visible.slice(0,limit).map(c=><ClipCard key={c.id} clip={c} actions={gallery.actions(c)} active={false} disabled={!!busy}
             player={player} onMeta={()=>{}} use={()=>void selectClip(c)} edit={()=>void selectClip(c)}/>)}
-          {gallery.visible.length>limit&&<button onClick={()=>setLimit(n=>n+6)}>Load more</button>}
+          {gallery.visible.length>limit&&<button onClick={()=>setLimit(n=>n+6)}>{ui("Load more")}</button>}
         </div>
       </>:<MotionLibrary owner={owner} selected={source?.libraryId} choose={libraryClip}/>}
     </section>
@@ -254,12 +257,12 @@ function Workspace({owner}:{owner:string|null}){
           if(!rows.current.has(id))rows.current.set(id,{id,name,blob,type:'video',date:new Date().toISOString()})
         }else await addImages([file])
       }}/>}
-    <dialog className="ve-confirm" ref={confirm} aria-label="Review motion" onClose={()=>setReview(undefined)}>
-      <h2>{modeLabels[mode]}</h2><p>{engine} · {quality} · {source?.seconds.toFixed(1)}s · Audio {sound?'on':'off'}</p>
+    <dialog className="ve-confirm" ref={confirm} aria-label={ui("Review motion")} onClose={()=>setReview(undefined)}>
+      <h2>{modeLabels[mode]}</h2><p>{engine} · {quality} · {source?.seconds.toFixed(1)}{ui("s · Audio")} {sound?'on':'off'}</p>
       <p>{review?.prompt}</p>
-      <p>Send {source?.file.name}, {images.length} image(s) and these instructions to fal? The connected account will be charged at the provider’s rate. The exact cost is unavailable.</p>
-      <p>Keep this page open. Check fal history before retrying an interrupted request.</p>
-      <div><button onClick={()=>confirm.current?.close()}>Cancel</button><button className="ve-render" onClick={()=>void submit()}>Send paid request</button></div>
+      <p>{ui("Send")} {source?.file.name}, {images.length} {ui("image(s) and these instructions to fal? The connected account will be charged at the provider’s rate. The exact cost is unavailable.")}</p>
+      <p>{ui("Keep this page open. Check fal history before retrying an interrupted request.")}</p>
+      <div><button onClick={()=>confirm.current?.close()}>{ui("Cancel")}</button><button className="ve-render" onClick={()=>void submit()}>{ui("Send paid request")}</button></div>
     </dialog>
   </main>
 }

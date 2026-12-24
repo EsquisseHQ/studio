@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useEffect,useRef,useState} from 'react'
 import {modes,shapes,type Shape,type Mode} from './drawing'
 import {Icon} from './icons'
@@ -54,15 +55,15 @@ export function DrawingTools({mode,choose,brush,size,color,ink,shape,setShape,un
   const paint=mode==='canvas'||mode==='shapes'
   return <div ref={root} className="ly-tools" role="toolbar" aria-label="Drawing tools" hidden={hidden} inert={disabled}>
     {hasRegion&&<div className="ly-float ly-region"><strong>{mode==='lasso'?'Lasso edit':mode==='ellipse'?'Ellipse':'Regional edit'}</strong>
-      <button onClick={extract}>Copy to layer</button><button aria-label="Clear selection" onClick={clear}><Icon name="close"/></button>
+      <button onClick={extract}><Label text="Copy to layer"/></button><button aria-label="Clear selection" onClick={clear}><Icon name="close"/></button>
     </div>}
     {(open||masked||mode==='inpaint')&&<div className="ly-float" role="group" aria-label={modes[mode]+' settings'}>
-      {mode==='select'?<button onClick={()=>choose('ellipse')}><Icon name="ellipse"/>Ellipse selection</button>:<>
+      {mode==='select'?<button onClick={()=>choose('ellipse')}><Icon name="ellipse"/><Label text="Ellipse selection"/></button>:<>
         <div className="ly-size">
-          {mode==='eraser'&&!masked&&<button onClick={()=>choose('inpaint')}><Icon name="inpaint"/>Inpaint</button>}
+          {mode==='eraser'&&!masked&&<button onClick={()=>choose('inpaint')}><Icon name="inpaint"/><Label text="Inpaint"/></button>}
           {mode==='inpaint'&&<button onClick={clearSource}>{source?'Reset source':'Tap a source first'}</button>}
           <input aria-label="Brush size" type="range" min="1" max="120" value={brush} onChange={e=>size(+e.target.value)}/>
-          <output>{brush}px</output>
+          <output>{brush}<Label text="px"/></output>
         </div>
         {paint&&<div className="ly-swatches">
           {mode==='shapes'&&<div>{shapes.map(id=><button key={id} title={id} aria-label={id[0].toUpperCase()+id.slice(1)} aria-pressed={shape===id} onClick={()=>setShape(id)}><Icon name={id}/></button>)}</div>}

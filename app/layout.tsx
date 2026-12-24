@@ -1,3 +1,5 @@
+import { CopyProvider } from './i18n'
+import { DisplayCurrencyProvider } from './display-currency'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './studio.css'
@@ -12,5 +14,5 @@ const instrument = localFont({
 export const metadata: Metadata = { title: 'Image Studio · Esquisse', description: 'Image, video and audio studios, model catalog and pricing.' }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={instrument.variable}><body>{children}</body></html>
+  return <html lang="en" className={instrument.variable}><body><CopyProvider><DisplayCurrencyProvider>{children}</DisplayCurrencyProvider></CopyProvider></body></html>
 }

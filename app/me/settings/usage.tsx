@@ -1,14 +1,19 @@
+import { useLanguage } from '../../language'
+import { useCopy } from '../../i18n'
+import { useDisplay } from '../../display-currency'
 import { useEffect, useRef, useState } from 'react'
 import type { UsageEntry } from '../../../lib/account-usage'
 import { AccountIcon } from '../../account-icon'
 import { Icon } from '../../more/api/api-icon'
 import { CreditPreview } from '../../more/api/credit-preview'
+import { ChoiceMenu } from './choice-menu'
 import { Panel, Refresh, RefillPanel } from './panels'
 
 type Report = {entries:UsageEntry[]; balance:number}
 const colors = ['#31bf80','#ea54b9','#22bbdf','#a17bff','#edbf3e','#fb8766','#739cf9']
 const day = 86400000
 const iso = (ms:number)=>new Date(ms).toISOString().slice(0,10)
+const periodStart=(today:string,days:number)=>iso(Date.parse(today)-(days-1)*day)
 const modelName = (name:string)=>({'nano-rendergrid':'Nano Banana Pro · Rendergrid','Esquisse Démo':'Esquisse Demo',demo:'Esquisse Demo'}[name]??name)
 
 function Filter({title,options,selected,change,searchLabel,empty}:{
@@ -39,12 +44,13 @@ function Filter({title,options,selected,change,searchLabel,empty}:{
 }
 
 export function Usage({fr}:{fr:boolean}) {
-  const t=(en:string,french:string)=>fr?french:en
-  const locale=fr?'fr-FR':'en-US'
-  const money=(cents:number)=>(cents/100).toLocaleString(locale,{style:'currency',currency:'USD'})
+  const t=useCopy()
+  const locale=useLanguage()
+  const fx=useDisplay()
+  const money=fx.cents
   const today=iso(Date.now())
   const [preset,setPreset]=useState('7')
-  const [custom,setCustom]=useState({start:iso(Date.parse(today)-6*day),end:today})
+  const [custom,setCustom]=useState({start:periodStart(today,7),end:today})
   const [revision,setRevision]=useState(0)
   const [data,setData]=useState<Report>()
   const [failed,setFailed]=useState(false)
@@ -53,7 +59,7 @@ export function Usage({fr}:{fr:boolean}) {
   const [actions,setActions]=useState<string[]>([])
   const [page,setPage]=useState(0)
   const [size,setSize]=useState(25)
-  const {start,end}=preset==='custom'?custom:{start:iso(Date.parse(today)-(Number(preset)-1)*day),end:today}
+  const {start,end}=preset==='custom'?custom:{start:periodStart(today,Number(preset)),end:today}
   const valid=!!start && !!end && start<=end && end<=today
 
   useEffect(()=>{
@@ -98,6 +104,13 @@ export function Usage({fr}:{fr:boolean}) {
   const loading=!data&&!failed&&valid
   const noMatches=t('No matches','Aucun résultat')
   const dateFormat=new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+  const shortDate=new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',timeZone:'UTC'})
+  const periods=[1,7,30,90,180,365].map(days=>{
+    const from=periodStart(today,days)
+    const format=from.slice(0,4)===today.slice(0,4)?shortDate:dateFormat
+    return {value:String(days),label:days===1?t('Today','Aujourd’hui'):t('Last {n} days').replace('{n}',String(days)),
+      detail:format.formatRange(new Date(from),new Date(today))}
+  })
   const timeFormat=new Intl.DateTimeFormat(locale,{hour:'numeric',minute:'2-digit',timeZone:'UTC'})
 
   return <div className="ms-usage">
@@ -105,11 +118,9 @@ export function Usage({fr}:{fr:boolean}) {
       <div><h1>{t('Usage history','Historique d’utilisation')}</h1>
         <p>{t('View studio generations, API spend and credits','Consulte tes créations, tes dépenses et tes crédits API')}</p></div>
       <div className="ms-tools"><Refresh fr={fr} busy={loading||!valid} onClick={()=>setRevision(n=>n+1)}/>
-        <label><Icon name="calendar"/><select aria-label={t('Period','Période')} value={preset} onChange={e=>{setPreset(e.target.value);resetFilters()}}>
-          <option value="1">{t('Today','Aujourd’hui')}</option>
-          {[7,30,90,180,365].map(n=><option key={n} value={n}>{t('Last '+n+' days',n+' derniers jours')}</option>)}
-          <option value="custom">{t('Custom','Personnalisée')}</option>
-        </select><AccountIcon name="chevron"/></label>
+        <ChoiceMenu label={t('Period','Période')} value={preset} icon={<Icon name="calendar"/>}
+          options={[...periods,{value:'custom',label:t('Custom','Personnalisée'),icon:<Icon name="calendar"/>}]}
+          change={value=>{setPreset(value);resetFilters()}}/>
       </div>
     </header>
     {preset==='custom' && <div className="ms-dates">
@@ -124,7 +135,7 @@ export function Usage({fr}:{fr:boolean}) {
       </div>)}</div>
       <div className="ms-surface ms-breakdown">
         <div className="ms-stack" aria-hidden="true">{shares.map(({name,percent},i)=><span key={name} style={{width:percent+'%',background:colors[i%colors.length]}}/>)}</div>
-        <div className="ms-legend">{shares.map(({name,cents,percent},i)=><span key={name} title={money(cents)}>
+        <div className="ms-legend">{shares.map(({name,cents,percent},i)=><span key={name} title={fx.centsText(cents)+(fx.converted?" · "+fx.title(cents/100):"")}>
           <i style={{background:colors[i%colors.length]}}/>{name} <small>{Math.round(percent)}%</small></span>)}
           {!spent && <small>{data?t('No spend in this period.','Aucune dépense sur cette période.'):loading?'…':'—'}</small>}
         </div>
@@ -140,7 +151,7 @@ export function Usage({fr}:{fr:boolean}) {
               searchLabel={t('Search features…','Rechercher un modèle…')} change={values=>{setModels(values);setPage(0)}}/></th>
             <th><Filter title={t('All actions','Toutes les actions')} options={Object.values(actionLabels)} selected={actions} empty={noMatches}
               change={values=>{setActions(values);setPage(0)}}/></th>
-            <th>Date (UTC)</th>
+            <th>{t("Date (UTC)")}</th>
           </tr></thead>
           <tbody>{filtered.slice(page*size,(page+1)*size).map((row,i)=><tr key={page*size+i}>
             <td><strong>{row.action==='granted'?'+':''}{money(row.cents)}</strong></td>

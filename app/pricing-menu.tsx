@@ -1,3 +1,4 @@
+import { useCopy } from './i18n'
 export const pricingCategories = [
   {id:'image', name:'Image', art:'portrait'},
   {id:'video', name:'Video', art:'coupe'},
@@ -6,17 +7,18 @@ export const pricingCategories = [
 ] as const
 
 export function PricingMenu() {
+  const ui=useCopy()
   return <>
     <div className="image-modes pricing-modes">
-      <a className="pricing-overview" href="/pricing?view=all"><strong>All Model Prices</strong></a>
+      <a className="pricing-overview" href="/pricing?view=all"><strong>{ui("All Model Prices")}</strong></a>
       {pricingCategories.map(category =>
       <a key={category.id} href={'/pricing?category=' + category.id}>
         <img src={'/studies/' + category.art + '.webp'} alt="" loading="lazy" />
-        <strong>{category.name}</strong>
+        <strong>{ui(category.name)}</strong>
       </a>)}</div>
     <div className="image-menu-columns pricing-shortcuts">
       {priceTools.map(tool=><a key={tool.id} href={'/pricing?view='+tool.id}>
-        <PriceToolIcon view={tool.id}/>{tool.name}
+        <PriceToolIcon view={tool.id}/>{ui(tool.name)}
       </a>)}
     </div>
   </>

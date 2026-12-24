@@ -48,6 +48,36 @@ test('an older session can see this device but must sign in again for the others
   await expect(page.getByRole('dialog')).toBeVisible()
 })
 
+test('period menu uses the same inclusive UTC dates as the report across New Year',async({page})=>{
+  await page.clock.setFixedTime(new Date('2027-01-03T00:05:00Z'))
+  await page.route('**/api/**',route=>{
+    const path=new URL(route.request().url()).pathname
+    if(path==='/api/auth/get-session')return route.fulfill({json:{
+      user:{id:'dates',name:'Creator',email:'dates@example.test'},
+      session:{id:'dates',userId:'dates',expiresAt:'2099-01-01T00:00:00Z'}
+    }})
+    return route.fulfill({json:{entries:[],balance:0}})
+  })
+  await page.goto('/me/settings?view=usage')
+  const period=page.getByRole('button',{name:/^Period ·/})
+  await period.click()
+  const menu=page.getByRole('menu',{name:'Period'})
+  await expect(menu.getByRole('menuitemradio',{checked:true})).toContainText(/Last 7 days.*Dec 28, 2026.*Jan 3, 2027/)
+  await expect(menu.getByRole('menuitemradio')).toHaveCount(7)
+  await page.keyboard.press('Escape')
+  await expect(period).toBeFocused()
+  await period.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  const request=page.waitForRequest(req=>req.url().includes('/api/account/usage?')&&req.url().includes('part=history'))
+  await page.keyboard.press('Enter')
+  const query=new URL((await request).url()).searchParams
+  expect([query.get('start'),query.get('end')]).toEqual(['2026-12-05','2027-01-03'])
+  await expect(period).toHaveText('Last 30 days')
+  await period.click()
+  await page.getByRole('heading',{name:'Usage history',level:1}).click()
+  await expect(menu).toBeHidden()
+})
+
 for(const width of [1440,320]){
   test('sessions and usage at '+width+'px',async({page},testInfo)=>{
     await page.setViewportSize({width,height:960})
@@ -113,14 +143,17 @@ for(const width of [1440,320]){
     await page.getByRole('checkbox',{name:'Spent'}).check()
     await page.keyboard.press('Escape')
     await expect(page.getByText('No matches',{exact:true})).toBeVisible()
-    await page.getByLabel('Period',{exact:true}).selectOption('30')
+    await page.getByRole('button',{name:/^Period ·/}).click()
+    await page.getByRole('menuitemradio',{name:/^Last 30 days/}).click()
     await expect(page.getByText('Page 1 of 2')).toBeVisible()
-    await page.getByLabel('Period',{exact:true}).selectOption('custom')
+    await page.getByRole('button',{name:/^Period ·/}).click()
+    await page.getByRole('menuitemradio',{name:/^Custom/}).click()
     await page.getByLabel('End',{exact:true}).fill('2000-01-01')
     await expect(page.getByRole('alert').filter({hasText:'Choose a valid date range'})).toBeVisible()
     await fits()
     await page.goto('/me/settings')
-    await page.getByLabel('Application language').selectOption('fr')
+    await page.getByRole('button',{name:/^Application language/}).click()
+    await page.getByRole('menuitemradio',{name:'Français'}).click()
     await page.getByRole('link',{name:'Utilisation',exact:true}).click()
     await expect(page.getByText('Modèles utilisés')).toBeVisible()
     await fits()

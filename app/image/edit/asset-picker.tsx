@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useEffect,useRef,useState} from 'react'
 import {collectAssets,libraryPreferences,type LibraryAsset} from '../../assets/library-data'
 import {storeMedia} from '../../assets/media-store'
@@ -115,11 +116,11 @@ export function AssetPicker({owner,close,pick,selected,video=false,videoOnly=fal
       </div>}
       <section>
         <div className="ly-filter"><strong>{busy?'Adding media…':video&&tab==='Image Generations'?'Generations':tab}</strong>
-          <button aria-expanded={filter} onClick={()=>setFilter(!filter)}><Icon name="filter"/>Filter</button>
-          {filter&&<div role="group" aria-label="Sort by"><span>Sort by</span>{sorts.map(s=>
+          <button aria-expanded={filter} onClick={()=>setFilter(!filter)}><Icon name="filter"/><Label text="Filter"/></button>
+          {filter&&<div role="group" aria-label="Sort by"><span><Label text="Sort by"/></span>{sorts.map(s=>
             <button key={s} aria-pressed={sort===s} onClick={()=>{setSort(s);setFilter(false)}}>{s}{s===sort&&<Icon name="check"/>}</button>)}</div>}
         </div>
-        {error&&<p role="alert">{error} <button onClick={()=>{setError('');setReload(n=>n+1)}}>Retry</button></p>}
+        {error&&<p role="alert">{error} <button onClick={()=>{setError('');setReload(n=>n+1)}}><Label text="Retry"/></button></p>}
         <div className="ly-tiles" key={tab+media}>
           <input ref={input} hidden type="file" aria-label={video?'Upload media file':'Upload image'} accept={[
             !videoOnly&&(media==='All'||media==='Images')&&'image/png,image/jpeg,image/webp',
@@ -128,7 +129,7 @@ export function AssetPicker({owner,close,pick,selected,video=false,videoOnly=fal
           ].filter(Boolean).join(',')} onChange={e=>{
             const file=e.target.files?.[0];if(file)void choose(file);e.target.value=''
           }}/>
-          {tab==='Uploads'&&<button className="ly-upload-tile" onClick={()=>input.current?.click()}><Icon name="cloud"/>Upload file</button>}
+          {tab==='Uploads'&&<button className="ly-upload-tile" onClick={()=>input.current?.click()}><Icon name="cloud"/><Label text="Upload file"/></button>}
           {visible.map(a=><button key={a.id} aria-label={'Select '+a.name} title={a.name} disabled={selected.includes(a.id)} onClick={()=>void choose(a)}>
             {a.audio?<span className="ce-sound-tile">♫ {a.name}</span>:a.video?<video src={a.src} muted preload="metadata"/>:<img src={a.src} loading="lazy" alt=""/>}{selected.includes(a.id)&&<Icon name="check"/>}
           </button>)}

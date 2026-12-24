@@ -1,3 +1,4 @@
+import { useCopy } from './i18n'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { imageFeatures, imageToolUrl } from '../lib/image-tools'
@@ -16,24 +17,25 @@ const icons:Record<string,string> = {
 }
 
 export function ImageMenu() {
+  const ui=useCopy()
   const [expanded,setExpanded]=useState(false)
   const firstExtra=useRef<HTMLAnchorElement>(null)
   const t=translator(useLanguage())
   return <>
     <div className="image-modes">
-      <Link prefetch href="/image#prompt"><img src="/studies/chrome.webp" alt="" /><strong>Create Image</strong></Link>
-      <Link prefetch href="/image/edit"><img src="/studies/portrait.webp" alt="" /><strong>Edit Image</strong></Link>
+      <Link prefetch href="/image#prompt"><img src="/studies/chrome.webp" alt="" /><strong>{ui("Create Image")}</strong></Link>
+      <Link prefetch href="/image/edit"><img src="/studies/portrait.webp" alt="" /><strong>{ui("Edit Image")}</strong></Link>
     </div>
     <div className="image-menu-columns">
       <section aria-labelledby="image-features-title">
-        <h2 id="image-features-title">Features</h2>
+        <h2 id="image-features-title">{ui("Features")}</h2>
         <ul className="image-features" style={{listStyle:'none',padding:0,margin:0}}>{imageFeatures.map(tool =>
           <li key={tool.id}><Link href={imageToolUrl(tool.id)} prefetch={tool.id!=='canvas'}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[tool.id]} /></svg>{tool.name}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[tool.id]} /></svg>{ui(tool.name)}
           </Link></li>)}</ul>
       </section>
       <section aria-labelledby="image-models-title">
-        <h2 id="image-models-title">Models</h2>
+        <h2 id="image-models-title">{ui("Models")}</h2>
         <ul id="image-model-shortcuts" className="image-features image-shortcuts">
           {(expanded?allModels:shortcuts).map((id,index)=><li key={id}><a
             ref={index===shortcuts.length?firstExtra:undefined} href={'/image/edit?model='+id}>

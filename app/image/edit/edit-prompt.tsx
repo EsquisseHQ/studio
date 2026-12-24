@@ -1,3 +1,5 @@
+import { Label } from '../../i18n'
+import { Money } from '../../display-currency'
 import {useEffect,useRef,useState} from 'react'
 import {post,closest} from './requests'
 import { useStudioProvider } from '../../studio-provider'
@@ -27,8 +29,8 @@ function amount(price:Price){
 }
 
 export function EditPrompt({model,nanoRoute,prompt,owner,canvas,update,result,busy,lock,add,pending,references,region}:Props) {
-  const provider=useStudioProvider('image')
   const name=studioImageModels.find(entry=>entry.id===model)!.name
+  const provider=useStudioProvider('image',1,{prompt,model:model==='demo'?undefined:name,operation:'image edit'})
   const route=model==='nano-banana-pro'?nanoRoute:model
   const [notice,setNotice]=useState('')
   const [offer,setOffer]=useState<{price:Price,images:string[]}>()
@@ -90,7 +92,7 @@ export function EditPrompt({model,nanoRoute,prompt,owner,canvas,update,result,bu
         <img src={ref.data} alt={'Reference '+(i+1)}/>
         <button aria-label={'Remove reference '+(i+1)} disabled={busy||!!pending} onClick={()=>{update({references:references.filter(r=>r!==ref)});setNotice('')}}><Icon name="close"/></button>
       </div>)}
-      <small>{references.length}/{maxReferences-1} references{(model==='demo'||model==='flux')&&' · Combined with the canvas'}</small>
+      <small>{references.length}/{maxReferences-1} <Label text="references"/>{(model==='demo'||model==='flux')&&' · Combined with the canvas'}</small>
     </div>}
     <div className="ly-input">
       <button title="Add reference image" aria-label="Add reference image" onClick={add} disabled={busy||!!pending||references.length>=maxReferences-1}><Icon name="plus"/></button>
@@ -105,7 +107,7 @@ export function EditPrompt({model,nanoRoute,prompt,owner,canvas,update,result,bu
         lock(true)
         try{await receive(await post<Outcome>('status',{quoteId:pending}))}
         catch{setNotice('Could not check the edit. Try again.')}finally{finish()}
-      }}>Check status</button>:
+      }}><Label text="Check status"/></button>:
         <button className="ly-primary" onClick={()=>void run()} disabled={!canvas||!prompt.trim()||busy}>
           <Icon name="enhance"/>{model==='demo'?'Edit · Free':'Review edit'}
         </button>}
@@ -115,13 +117,13 @@ export function EditPrompt({model,nanoRoute,prompt,owner,canvas,update,result,bu
       if(window.confirm('Stop tracking this edit? This does not cancel the provider request or any charges.')){
         update({pending:undefined});setNotice('')
       }
-    }}>Stop tracking</button>}
+    }}><Label text="Stop tracking"/></button>}
     {offer&&<dialog className="ly-confirm" ref={confirm} onCancel={cancel}>
       <h2>{name}</h2>
       <p>{offer.price.supplier??'BFL'} · {offer.price.format} · {offer.price.settings?.resolution}</p>
-      <strong>{amount(offer.price)}</strong>
-      <p>This sends {region?'the selection’s bounding rectangle':'the visible image'}{references.length?' and '+references.length+' reference image(s)':''} with your prompt to the provider. Charges may apply.</p>
-      <div><button onClick={cancel}>Cancel</button><button className="ly-primary" onClick={()=>void submit(offer.price,offer.images)}>Confirm edit</button></div>
+      <strong>{offer.price.totalCents===null?amount(offer.price):<Money cents={offer.price.totalCents} source={offer.price.currency} original={amount(offer.price)}/>}</strong>
+      <p><Label text="This sends"/> {region?'the selection’s bounding rectangle':'the visible image'}{references.length?' and '+references.length+' reference image(s)':''} <Label text="with your prompt to the provider. Charges may apply."/></p>
+      <div><button onClick={cancel}><Label text="Cancel"/></button><button className="ly-primary" onClick={()=>void submit(offer.price,offer.images)}><Label text="Confirm edit"/></button></div>
     </dialog>}
   </div>
 }

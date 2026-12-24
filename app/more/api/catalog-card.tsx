@@ -1,7 +1,9 @@
 'use client'
+import { Label, useCopy } from '../../i18n'
 
+import { Money, DisplayUnit } from '../../display-currency'
 import { createContext, useContext, useRef } from 'react'
-import { RateValues, rateUnit } from '../../models/model-rates'
+import { RateValues } from '../../models/model-rates'
 import { VideoIcon } from '../../video/video-media'
 import { SeriesMark } from '../../video/video-model-picker'
 import { Icon } from './api-icon'
@@ -20,14 +22,17 @@ const featured = ['Seedance 2.5','Wan 3.0 Prime','MAGI-2','Kling 4.0','nano-rend
   .flatMap(id=>entries.filter(entry=>entry.id===id))
 
 export function CatalogPrice({item}:{item:Entry}) {
+  const ui=useCopy()
   const rate = useContext(CatalogRates)[item.id]
+  if(!rate&&item.supplierCents!=null)return <span className="catalog-rate">{ui("Supplier ·")} {item.rate.includes('From ')?ui("From "):''}<Money cents={item.supplierCents}/> / {item.unit}</span>
   if (!rate) return <span className="catalog-rate">{item.rate}</span>
   return <span className="catalog-rate" title={rate.detail}>
-    <span>{rate.label}</span> <b>{rate.amount}</b> <span>/ {rate.unit}</span>
+    <span>{ui(rate.label)}</span> <b><Money cents={rate.dollars*100} original={rate.amount}/></b> <span>/ {rate.unit}</span>
   </span>
 }
 
 export function ModelCard({item}:{item:Entry}) {
+  const ui=useCopy()
   const player = useRef<HTMLVideoElement>(null)
   if (item.category === 'Models') return <a className="catalog-card catalog-llm" href={item.href}>
     <div className="catalog-llm-name">
@@ -35,7 +40,7 @@ export function ModelCard({item}:{item:Entry}) {
       <div><h3>{item.name}</h3><span>{item.provider} · {item.description}</span></div>
     </div>
     <div className="llm-catalog-prices">
-      <small>Catalog · {rateUnit}</small>
+      <small>{ui("Catalog ·")} <DisplayUnit/> / 1M tokens</small>
       <div><RateValues modelId={item.id}/></div>
     </div>
   </a>
@@ -52,7 +57,7 @@ export function ModelCard({item}:{item:Entry}) {
     <div className="catalog-cover">
       {clip ? <video ref={player} src={clip+'.mp4'} style={{objectPosition:item.id === 'MAGI-2' ? 'center 23%' : undefined}} poster={poster} preload="none" muted playsInline loop aria-hidden="true"/>
         : <img alt="" src={poster} loading="lazy"/>}
-      <span data-kind={item.category}><VideoIcon name={badges[item.category]}/>{item.category}</span>
+      <span data-kind={item.category}><VideoIcon name={badges[item.category]}/><Label text={item.category}/></span>
     </div>
     <div className="catalog-copy">
       <h3 title={provider+' / '+name}>
@@ -67,10 +72,11 @@ export function ModelCard({item}:{item:Entry}) {
 }
 
 export function Explore({dashboard=false}:{dashboard?:boolean}) {
+  const ui=useCopy()
   return <section className="catalog-preview">
     <h2><a href="/more/api?view=explore">Explore models &amp; workflows</a></h2>
-    <p>Discover and launch new models</p>
+    <p>{ui("Discover and launch new models")}</p>
     <div className="catalog-grid">{featured.map(item=><ModelCard item={item} key={item.id}/>)}</div>
-    <a className="catalog-all" href="/more/api?view=explore"><Icon name="explore"/>{dashboard ? 'Explore all' : 'View all'}</a>
+    <a className="catalog-all" href="/more/api?view=explore"><Icon name="explore"/>{dashboard ? ui("Explore all") : ui("View all")}</a>
   </section>
 }

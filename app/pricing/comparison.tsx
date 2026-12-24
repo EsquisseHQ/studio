@@ -1,5 +1,7 @@
 'use client'
+import { Label, useCopy } from '../i18n'
 
+import { DisplayUnit, Money, useDisplay } from '../display-currency'
 import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
@@ -15,7 +17,8 @@ import { VideoIcon } from '../video/video-media'
 import './comparison.css'
 import { ConnectProvider } from './pricing-connections'
 
-const usd = (cents:number|null, estimated=false) => cents === null ? 'Unpublished' : (estimated ? '≈ ' : '') + money(cents,'USD')
+const rawPrice=(cents:number,estimated=false)=>(estimated?'≈ ':'')+money(cents,'USD')
+const displayPrice=(cents:number|null,estimated=false)=>cents===null?<Label text="Unpublished"/>:<Money cents={cents} original={rawPrice(cents,estimated)}/>
 const percent = (value:number) => value.toLocaleString('en-US',{maximumFractionDigits:1})+'%'
 
 type Disclosure = {'aria-expanded':boolean; 'aria-controls':string; onClick:()=>void}
@@ -29,22 +32,24 @@ function SupplierLink({supplier}:{supplier:Supplier}) {
 }
 
 function OfferLine({offer,checked,unit}:{offer:Offer;checked:string;unit:'image'|'clip'}) {
+  const ui=useCopy()
   const [missing,setMissing] = useState(false)
   const host = new URL(offer.url).hostname.replace(/^(www|api|open|help|geo|i18n)\./,'')
   return <details className="pc-offer">
     <summary><span className="pc-logo" aria-hidden="true">{missing ? offer.name.slice(0,1) : <img alt="" width="24" height="24" src={'/competitors/'+host+'.png'} onError={()=>setMissing(true)}/>}</span>
       <span>{offer.name}<ConnectProvider name={offer.name}/>{offer.plan && <small className="pc-offer-plan">{offer.plan}</small>}</span>
-      <b>{offer.planCents != null ? usd(offer.planCents,true)+' / '+unit : offer.display ?? usd(offer.cents,offer.estimated)}</b>
+      <b>{offer.planCents != null ? <>{displayPrice(offer.planCents,true)} / {unit}</> : offer.display ?? displayPrice(offer.cents,offer.estimated)}</b>
     </summary>
     {offer.planOptions && <table className="pc-plan-rates" aria-label={offer.name+' individual annual plans'}>
-      <thead><tr><th>Annual plan</th><th>USD / month</th><th>Est. / {unit}</th></tr></thead>
-      <tbody>{offer.planOptions.map(plan=><tr key={plan.name}><th scope="row">{plan.name}</th><td>{usd(plan.monthlyUsd*100)}</td><td>{usd(plan.imageCents,true)}</td></tr>)}</tbody>
+      <thead><tr><th>{ui("Annual plan")}</th><th><DisplayUnit/> / month</th><th>{ui("Est. /")} {unit}</th></tr></thead>
+      <tbody>{offer.planOptions.map(plan=><tr key={plan.name}><th scope="row">{plan.name}</th><td>{displayPrice(plan.monthlyUsd*100)}</td><td>{displayPrice(plan.imageCents,true)}</td></tr>)}</tbody>
     </table>}
-    <p>{offer.terms} <a href={offer.url} target="_blank" rel="noreferrer">Source ↗</a>{offer.planUrl && <> · <a href={offer.planUrl} target="_blank" rel="noreferrer">Plan ↗</a></>} · <time>{offer.checked ?? checked}</time></p>
+    <p>{offer.terms} <a href={offer.url} target="_blank" rel="noreferrer">{ui("Source ↗")}</a>{offer.planUrl && <> · <a href={offer.planUrl} target="_blank" rel="noreferrer">{ui("Plan ↗")}</a></>} · <time>{offer.checked ?? checked}</time></p>
   </details>
 }
 
-function OfferDialog({id,row,checked,price,margins,included,onDismiss}:{id:string;row:PriceRow;checked:string;price:string;margins:Record<string,string>;included:number;onDismiss:()=>void}) {
+function OfferDialog({id,row,checked,price,margins,included,onDismiss}:{id:string;row:PriceRow;checked:string;price:React.ReactNode;margins:Record<string,string>;included:number;onDismiss:()=>void}) {
+  const ui=useCopy()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(()=>{
     const dialog = ref.current!
@@ -61,24 +66,26 @@ function OfferDialog({id,row,checked,price,margins,included,onDismiss}:{id:strin
   const supplier = row.suppliers[0]
   return <dialog ref={ref} id={id} className="pc-dialog" aria-labelledby={id+'-title'} onCancel={e=>{e.preventDefault();onDismiss()}} onClick={e=>{if(e.target===ref.current) onDismiss()}}>
     <div className="pc-dialog-body">
-      <header><div><h3 id={id+'-title'}>{row.name}</h3><small>{row.unit}</small></div><button autoFocus type="button" aria-label="Close price details" onClick={onDismiss}>×</button></header>
-      <h4>Platforms{prices.length > 0 && ' ('+prices.length+')'}</h4>
-      {prices.length > 0 && <small>{included} of {prices.length} included in the average</small>}
-      {prices.length ? prices.map(offer=><OfferLine key={offer.name} offer={offer} checked={checked} unit={row.category==='video'?'clip':'image'}/>) : <p>No platform prices available.</p>}
+      <header><div><h3 id={id+'-title'}>{row.name}</h3><small>{row.unit}</small></div><button autoFocus type="button" aria-label={ui("Close price details")} onClick={onDismiss}>×</button></header>
+      <h4>{ui("Platforms")}{prices.length > 0 && ' ('+prices.length+')'}</h4>
+      {prices.length > 0 && <small>{included} {ui("of")} {prices.length} {ui("included in the average")}</small>}
+      {prices.length ? prices.map(offer=><OfferLine key={offer.name} offer={offer} checked={checked} unit={row.category==='video'?'clip':'image'}/>) : <p>{ui("No platform prices available.")}</p>}
       <details className="pc-fold"><summary>Esquisse price details <b>{price}</b></summary>
-        <dl><div><dt>Supplier</dt><dd>{supplier ? <SupplierLink supplier={supplier}/> : 'Unpublished'}</dd></div><div><dt>Supplier cost</dt><dd>{usd(supplier?.cents ?? null,supplier?.estimated)}</dd></div>
-          <div><dt>Esquisse fee</dt><dd>{usd(row.fee)}</dd></div>
-          {Object.entries(margins).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        <dl><div><dt>{ui("Supplier")}</dt><dd>{supplier ? <SupplierLink supplier={supplier}/> : ui("Unpublished")}</dd></div><div><dt>{ui("Supplier cost")}</dt><dd>{displayPrice(supplier?.cents ?? null,supplier?.estimated)}</dd></div>
+          <div><dt>Esquisse fee</dt><dd>{displayPrice(row.fee)}</dd></div>
+          {Object.entries(margins).map(([label,value])=><div key={label}><dt>{ui(label)}</dt><dd>{value}</dd></div>)}
         </dl>
-        {row.otherCostsCents == null && <p>Net margin is unavailable because other expenses per unit are unpublished.</p>}
+        {row.otherCostsCents == null && <p>{ui("Net margin is unavailable because other expenses per unit are unpublished.")}</p>}
       </details>
     </div>
   </dialog>
 }
 
 function PriceLine({row, checked, open, onDetails, variants, nested}:{row:PriceRow; checked:string; open:boolean; onDetails:()=>void; variants?:Disclosure; nested?:boolean}) {
+  const ui=useCopy()
   const supplier = row.suppliers[0]
   const cost = supplier?.cents ?? null
+  const fx=useDisplay()
   const {price,gross,markup,net} = priceMargins(cost,row.fee,row.otherCostsCents)
   const offers = row.offers
   const comparable = offers.filter(offer => offer.cents !== null)
@@ -97,19 +104,19 @@ function PriceLine({row, checked, open, onDetails, variants, nested}:{row:PriceR
         {!nested && <span className="pc-model-mark" aria-hidden="true"><PricingMark mark={row.mark}/></span>}
         <span>{nested ? (row.category === 'image' || row.category === 'video' ? row.unit : row.variant) : row.name}{!nested && <small>{row.unit}</small>}</span>
       </button></th>
-      <td className="pc-price" data-published={price!==null}><button type="button" className="pc-price-link" {...toggle} aria-haspopup="dialog" title="View price details" aria-label={'View price details for '+row.name+' · '+row.unit+' · '+usd(price,supplier?.estimated)}>
-        {usd(price,supplier?.estimated)}
+      <td className="pc-price" data-published={price!==null}><button type="button" className="pc-price-link" {...toggle} aria-haspopup="dialog" title={ui("View price details")} aria-label={'View price details for '+row.name+' · '+row.unit+' · '+(price===null?'Unpublished':fx.text(price/100,rawPrice(price,supplier?.estimated)))}>
+        {displayPrice(price,supplier?.estimated)}
         {offers.length > 0 && <span className="pc-mobile-icon">{compareIcon}</span>}
       </button>
-        {open && <OfferDialog id={id} row={row} checked={checked} price={usd(price,supplier?.estimated)} margins={margins} included={comparable.length} onDismiss={onDetails}/>}
+        {open && <OfferDialog id={id} row={row} checked={checked} price={displayPrice(price,supplier?.estimated)} margins={margins} included={comparable.length} onDismiss={onDetails}/>}
       </td>
-      <td className="pc-wide">{mean !== null ? <span title={'Based on '+comparable.length+' matching unit prices'}>{usd(mean,approximate)}{(row.category==='image' || row.category==='video') && comparable.length===1 && <small className="pc-single-price">1 price</small>}</span> : '—'}</td>
+      <td className="pc-wide">{mean !== null ? <span title={'Based on '+comparable.length+' matching unit prices'}>{displayPrice(mean,approximate)}{(row.category==='image' || row.category==='video') && comparable.length===1 && <small className="pc-single-price">{ui("1 price")}</small>}</span> : '—'}</td>
       <td className="pc-wide">{offers.length ? <button type="button" className="pc-price-link pc-platform-button" {...toggle} aria-haspopup="dialog" aria-label={action+' for '+row.name+' · '+row.unit} title={action}>{compareIcon}{offers.length}</button> : '—'}</td>
-      <td className={delta !== null && delta < 0 ? 'pc-lower' : ''}>{delta === null ? '—' : (approximate || supplier?.estimated ? '≈ ' : '')+(delta === 0 ? 'Same price' : percent(Math.abs(delta))+(delta < 0 ? ' lower' : ' higher'))}</td>
+      <td className={delta !== null && delta < 0 ? 'pc-lower' : ''}>{delta === null ? '—' : (approximate || supplier?.estimated ? '≈ ' : '')+(delta === 0 ? ui('Same price') : ui(delta < 0 ? '{n} lower' : '{n} higher').replace('{n}',percent(Math.abs(delta))))}</td>
       <td className="pc-wide">{supplier ? <><SupplierLink supplier={supplier}/><ConnectProvider name={supplier.name}/></> : '—'}</td>
-      <td className="pc-wide">{cost===null ? '—' : usd(cost,supplier?.estimated)}</td>
+      <td className="pc-wide">{cost===null ? '—' : displayPrice(cost,supplier?.estimated)}</td>
       {Object.entries(margins).map(([label,value])=><td className="pc-wide" data-metric={label} key={label}>
-        {value}{label==='Gross margin' && gross!==null && <small className="pc-fee">{usd(row.fee)}</small>}
+        {value}{label==='Gross margin' && gross!==null && <small className="pc-fee">{displayPrice(row.fee)}</small>}
       </td>)}
     </tr>
 }
@@ -134,6 +141,7 @@ function ModelPrices({entries,checked}:{entries:PriceRow[];checked:string}) {
 
 
 export function Comparison({rows,tokenModels,channel,checked,apiDashboard}:{rows:PriceRow[];tokenModels:TokenModel[];channel:Channel;checked:string;apiDashboard:boolean}) {
+  const ui=useCopy()
   const params = useSearchParams()
   const category = params.get('view')==='all' || !params.has('category') ? 'all' :
     pricingCategories.find(cat=>cat.id===params.get('category'))?.id ?? (apiDashboard ? 'all' : 'image')
@@ -164,44 +172,44 @@ export function Comparison({rows,tokenModels,channel,checked,apiDashboard}:{rows
   return <div className="pc">
     <div className="pc-toolbar">
       {!apiDashboard && <div>
-        <div className="pc-title"><h1>Pricing</h1><span role="status">{count} {count===1?'model':'models'}</span></div>
-        <p>USD before tax <span>Prices per configuration</span></p>
+        <div className="pc-title"><h1>{ui("Pricing")}</h1><span role="status">{count} {count===1?'model':ui("models")}</span></div>
+        <p><DisplayUnit/> {ui("before tax")} <span>{ui("Pay as you go")}</span> <Link href="/top-up">{ui("Top up")} ↗</Link></p>
       </div>}
       <label className="pc-find"><VideoIcon name="search"/>
-        <input type="search" aria-label="Search model prices" placeholder="Search models or suppliers" value={query} onChange={event=>setQuery(event.target.value)} />
+        <input type="search" aria-label={ui("Search model prices")} placeholder={ui("Search models or suppliers")} value={query} onChange={event=>setQuery(event.target.value)} />
       </label>
     </div>
     <div className="pc-controls">
-      <nav className="pc-switch pc-categories" aria-label="Pricing category">
+      <nav className="pc-switch pc-categories" aria-label={ui("Pricing category")}>
         {(['all','video','image','audio','models'] as const).map(id=>
           <a key={id} aria-current={id===category?'page':undefined} href={href(id,channel)} onClick={event=>{
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0) return
             event.preventDefault()
             if (id!==category) window.history.pushState(null,'',event.currentTarget.href)
           }}>
-            <CategoryIcon category={id}/>{id==='all' ? 'All models' : pricingCategories.find(cat=>cat.id===id)?.name}
+            <CategoryIcon category={id}/>{id==='all' ? ui("All models") : ui(pricingCategories.find(cat=>cat.id===id)?.name??'')}
           </a>)}
       </nav>
       <div className="pc-actions">
-        {!apiDashboard && <nav aria-label="Pricing channel" className="pc-switch">
+        {!apiDashboard && <nav aria-label={ui("Pricing channel")} className="pc-switch">
           {(['studio','api'] as const).map(mode=>
-            <Link key={mode} scroll={false} aria-current={mode===channel?'page':undefined} href={href(category,mode)}>{mode==='api'?'API':'Studio'}</Link>)}
+            <Link key={mode} scroll={false} aria-current={mode===channel?'page':undefined} href={href(category,mode)}>{mode==='api'?'API':ui("Studio")}</Link>)}
         </nav>}
         {comparing && <ProviderPicker providers={providers} selected={selected} onChange={names=>setComparison(true,names)}/>}
-        <button className="pc-compare" type="button" onClick={()=>setComparison(!comparing,selected)}><VideoIcon name={comparing?'arrow':'masonry'}/>{comparing?'Back to pricing':'Compare prices with others'}</button>
+        <button className="pc-compare" type="button" onClick={()=>setComparison(!comparing,selected)}><VideoIcon name={comparing?'arrow':'masonry'}/>{comparing?ui("Back to pricing"):ui("Compare prices with others")}</button>
       </div>
     </div>
     {comparing && <ProviderComparison key={category+'/'+query} rows={filtered} models={tokens} selected={selected}/>}
     {!comparing && pricingCategories.map(cat=>{
       const entries=filtered.filter(row=>row.category===cat.id)
-      return entries.length > 0 && <section key={cat.id}><h2><CategoryIcon category={cat.id}/>{cat.name}</h2><div className="pc-table"><table aria-label={cat.name+' price comparison'}>
-        <thead><tr><th>Model / configuration</th><th>Esquisse price</th><th className="pc-wide">Market average</th><th className="pc-wide">Platforms</th><th>Difference</th><th className="pc-wide">Supplier</th><th className="pc-wide">Supplier cost</th><MarginHeaders/></tr></thead>
+      return entries.length > 0 && <section key={cat.id}><h2><CategoryIcon category={cat.id}/>{ui(cat.name)}</h2><div className="pc-table"><table aria-label={cat.name+' price comparison'}>
+        <thead><tr><th>{ui("Model / configuration")}</th><th>{ui('Esquisse price')}</th><th className="pc-wide">{ui("Market average")}</th><th className="pc-wide">{ui("Platforms")}</th><th>{ui("Difference")}</th><th className="pc-wide">{ui("Supplier")}</th><th className="pc-wide">{ui("Supplier cost")}</th><MarginHeaders/></tr></thead>
         {Object.entries(Object.groupBy(entries,row=>row.name)).map(([name,group])=>
           group && <ModelPrices key={name} entries={group} checked={checked}/>)}
       </table></div></section>
     })}
     {!comparing && tokens.length > 0 && <TokenPricing models={tokens}/>}
-    {!filtered.length && !tokens.length && <p role="status">{query ? 'No model matches your search.' : 'No models available in this category on the developer API.'}</p>}
-    <details className="pc-method"><summary>How prices are compared</summary><p>Esquisse sells the products shown here. Our image and video panels cover Higgsfield, Kie AI, fal, WaveSpeed, Sume, Krea and OpenArt. The average includes each selected platform with a comparable price verified in the last 24 hours once per configuration. The market average uses matching unit prices for the selected channel. Video quotes cover a five-second 16:9 clip. Edits use a five-second source at the listed resolution. A draft covers the preview only. A single offer is a direct comparison. Subscription bundles and unverified conversions appear in the detail only. Approximate figures use ≈.</p><p>Difference is measured against the market average. Gross margin divides the Esquisse fee by the pre-tax price. Markup divides the same fee by the supplier cost. Net margin divides profit after all costs and taxes by the pre-tax price. A dash indicates missing data or a zero denominator.</p><a href="https://github.com/EsquisseHQ/studio/issues/new?title=Price+correction">Report a pricing error</a></details>
+    {!filtered.length && !tokens.length && <p role="status">{query ? ui("No model matches your search.") : ui("No models available in this category on the developer API.")}</p>}
+    <details className="pc-method"><summary>{ui("How prices are compared")}</summary><p>{ui("Esquisse sells the products shown here. Our image and video panels cover Higgsfield, Kie AI, fal, WaveSpeed, Sume, Krea and OpenArt. The average includes each selected platform with a comparable price verified in the last 24 hours once per configuration. The market average uses matching unit prices for the selected channel. Video quotes cover a five-second 16:9 clip. Edits use a five-second source at the listed resolution. A draft covers the preview only. A single offer is a direct comparison. Subscription bundles and unverified conversions appear in the detail only. Approximate figures use ≈.")}</p><p>{ui("Difference is measured against the market average. Gross margin divides the Esquisse fee by the pre-tax price. Markup divides the same fee by the supplier cost. Net margin divides profit after all costs and taxes by the pre-tax price. A dash indicates missing data or a zero denominator.")}</p><a href="https://github.com/EsquisseHQ/studio/issues/new?title=Price+correction">{ui("Report a pricing error")}</a></details>
   </div>
 }

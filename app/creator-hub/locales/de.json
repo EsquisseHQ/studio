@@ -1,0 +1,1005 @@
+{
+  "what-is-esquisse": {
+    "title": "Was ist Esquisse?",
+    "summary": "Plane eine Aufnahme, probiere eine Bildidee aus und speichere das Ergebnis samt Einstellungen.",
+    "sections": [
+      [
+        "Starte mit dem gewünschten Dateityp",
+        "Öffne „Bild“ für ein Einzelbild, „Video“ für eine Aufnahme oder „Audio“ für eine Stimme, einen Soundtrack oder einen Soundeffekt. Wenn du bereits Videomaterial hast, starte mit „Video bearbeiten“. Du kannst einen Look an einem kurzen Ausschnitt testen, bevor du ihn auf den gesamten Clip anwendest."
+      ],
+      [
+        "Teste den Ablauf kostenlos",
+        "Wähle unter „Bild erstellen“ die Option „Esquisse Demo“. Der Simulator erstellt eine Beispiel-PNG, mit der du das Bildformat, den Download und den Beleg prüfen kannst. So kannst du deinen Arbeitsablauf testen. Ein echtes Modell wird denselben Prompt anders interpretieren."
+      ],
+      [
+        "Prüfe vor dem Start, was die Aktion auslöst",
+        "„Entwurf ansehen“ speichert deine Einstellungen zur Überprüfung. Ein Anbietervergleich zeigt vorab, wie deine Anfrage weitergeleitet würde. Eine echte Bildanfrage kann dein Guthaben belasten. Prüfe bei jedem Moduswechsel das Modell, die Anzahl der Ergebnisse und den angegebenen Gesamtpreis."
+      ],
+      [
+        "Sichere deine Ergebnisse",
+        "Lade das Ergebnis zusammen mit dem Beleg herunter. Unter „Meine Werke“ kannst du gespeicherte Dateien in Projekten organisieren. Bewahre von allem, was du auf einem zweiten Gerät brauchst, eine separate Kopie auf."
+      ]
+    ],
+    "action": "Studio erkunden"
+  },
+  "choose-a-tool": {
+    "title": "Welches Esquisse-Tool passt zu mir?",
+    "summary": "Wähle den Arbeitsbereich danach aus, was du schon hast und was du erstellen möchtest.",
+    "sections": [
+      [
+        "Du hast eine Beschreibung",
+        "Nutze „Bild erstellen“ für ein Einzelbild. Überlege dir bei einer Sequenz zuerst, was in einer einzelnen Einstellung passiert. Unter „Video erstellen“ kannst du die Handlung und die Referenzbilder vorbereiten. Wenn du vorher noch Ideen brauchst, entwirf im Playground verschiedene Beschreibungen."
+      ],
+      [
+        "Du hast ein Foto oder einen Clip",
+        "Mit „Bild bearbeiten“ kannst du ein vorhandenes Bild verändern. Wähle „Hochskalieren“, wenn der Bildaufbau stimmt und du eine größere Version brauchst. Unter „Video bearbeiten“ kannst du mit „Bildausschnitt ändern“ die Komposition anpassen oder unter „Look“ verschiedene Farbgestaltungen vergleichen."
+      ],
+      [
+        "Du brauchst eine Tonspur",
+        "Wähle „Text zu Sprache“ für einen geschriebenen Satz. Nutze „Stimme ändern“, wenn du von einer Aufnahme ausgehst, oder „Übersetzen“ für eine andere Sprache. Für eine zuschlagende Tür oder Schritte, die zeitlich zum Clip passen sollen, öffne „SFX“ und füge das Video hinzu."
+      ],
+      [
+        "Du möchtest ein Ergebnis wiederverwenden",
+        "Öffne unter „Entdecken“ eine Aufnahme und wähle „Nachstellen“. Prüfe im Zieltool die Referenz und den Prompt, bevor du etwas startest."
+      ]
+    ],
+    "action": "Bildtools entdecken"
+  },
+  "first-generation": {
+    "title": "Wie generiere ich mein erstes Bild?",
+    "summary": "Erstelle ein Beispiel im Hochformat, lade die PNG-Datei herunter und verwende die Einstellungen erneut.",
+    "sections": [
+      [
+        "Bild einrichten",
+        "Öffne unten die kostenlose Demo. Prüfe unter „Bild erstellen“, ob „Esquisse Demo“ ausgewählt ist. Öffne „Seitenverhältnis“ und wähle 4:5 für ein Hochformat. Für ein quadratisches Vorschaubild wählst du stattdessen 1:1."
+      ],
+      [
+        "Kurze Beschreibung schreiben",
+        "Beschreibe unter „Beschreibung“ das Motiv, seine Umgebung und die Lichtquelle. In diesem Beispiel bleibt über dem Motiv Platz für eine Überschrift.",
+        "Eine Flasche aus Braunglas auf einem weißen Tisch. Morgenlicht fällt durch ein Fenster auf der linken Seite. Die Flasche steht in der unteren Hälfte des Bildes im Hochformat."
+      ],
+      [
+        "Bild generieren und Datei prüfen",
+        "Prüfe, ob auf der Schaltfläche „Generieren“ der Hinweis „Kostenlose Demo“ steht. Klicke einmal darauf und warte, bis „PNG herunterladen“ erscheint. Öffne die gespeicherte Datei und prüfe den Bildausschnitt. Der Simulator dient zum Testen des Ablaufs. Das Beispiel kann daher anders aussehen als die beschriebene Szene."
+      ],
+      [
+        "Zweite Version erstellen",
+        "Öffne das Ergebnis und speichere den JSON-Beleg. Wähle „Einstellungen wiederverwenden“, ändere nur das Seitenverhältnis und generiere das Bild erneut. Bewahre beide Belege auf, um die Unterschiede zwischen den Durchläufen nachzuvollziehen."
+      ]
+    ],
+    "action": "Esquisse Demo ausprobieren"
+  },
+  "video-draft": {
+    "title": "Wie erstelle ich einen Videoentwurf?",
+    "summary": "Plane eine Aufnahme mit einem Prompt, Referenzbildern und einer Kamerabewegung.",
+    "sections": [
+      [
+        "Eine durchgehende Einstellung beschreiben",
+        "Öffne „Video erstellen“ und wähle ein Modell. Beschreibe, was zuerst zu sehen ist, was sich bewegt und wo die Kamera am Ende steht. Wenn deine Idee einen Schnitt erfordert, plane zwei Entwürfe.",
+        "Totale eines leeren Bahnsteigs. Ein gelber Zug fährt von links ein. Die Kamera bleibt stehen, bis sich die Türen öffnen, und bewegt sich dann langsam auf die nächstgelegene Tür zu."
+      ],
+      [
+        "Startbild hinzufügen",
+        "Wenn dein Modell ein Startbild unterstützt, wähle eines mit genügend Platz für die Bewegung. Prüfe den Bildausschnitt, nachdem du das Seitenverhältnis festgelegt hast. Wenn du ein Endbild angeben kannst, wähle eines, auf dem das Motiv eine Position einnimmt, die es innerhalb des Clips erreichen könnte."
+      ],
+      [
+        "Zeitlichen Ablauf prüfen",
+        "Lege die Dauer fest und prüfe, welche Toneinstellungen dein Modell bietet. Wähle „Entwurf ansehen“ und überprüfe die Einstellungen. Der Entwurf dient als Planungshilfe. Speichere den Prompt und die Ausgangsbilder separat, wenn du später daran weiterarbeiten möchtest."
+      ],
+      [
+        "Wenn ein Anbieterpreis angezeigt wird",
+        "Wenn du mehrere Anbieter auswählst, wechselt der Editor in den Vergleichsmodus. Klicke auf den Preis, um den Referenzclip und den Gesamtpreis für den Batch zu prüfen. Wechsle zurück zu „Automatisch“ und lass nur Esquisse ausgewählt, damit wieder die üblichen Optionen für Entwürfe erscheinen."
+      ]
+    ],
+    "action": "Videoentwurf erstellen"
+  },
+  "usage-history": {
+    "title": "Wo sehe ich meine Nutzung?",
+    "summary": "Finde heraus, welches Modell oder welche Aktion Kosten verursacht hat und welchen Zeitraum der Bericht abdeckt.",
+    "sections": [
+      [
+        "Zeitraum auswählen",
+        "Melde dich an und öffne „Konto verwalten“ → „Nutzung“. Wähle im Menü „Letzte 7 Tage“ einen Zeitraum aus. Bei jeder Voreinstellung siehst du, welche Tage der Bericht umfasst. Wähle für ein bestimmtes Projekt „Benutzerdefiniert“ und lege das Start- und Enddatum fest. Der Bericht verwendet UTC."
+      ],
+      [
+        "Gesamtwerte vergleichen",
+        "„Gesamtkosten“ bezieht sich auf den ausgewählten Zeitraum. „API-Guthaben“ zeigt dein verfügbares Guthaben an. Unter „Generierungen insgesamt“ können auch kostenlose Generierungen mitgezählt werden. Die Aufschlüsselung nach Modellen zeigt dir, welche Tools die Kosten verursacht haben."
+      ],
+      [
+        "Bestimmten Eintrag finden",
+        "Grenze die Liste über „Alle Funktionen“ auf ein Modell und über „Alle Aktionen“ auf eine bestimmte Aktivität ein. Wenn du keine Treffer erhältst, setze beide Filter zurück und erweitere den Zeitraum. Aktualisiere die Ansicht, um auch die neuesten Aktivitäten zu sehen."
+      ]
+    ],
+    "action": "Nutzung anzeigen"
+  },
+  "image-request": {
+    "title": "Wie kann ein Agent ein Bild generieren?",
+    "summary": "Sende eine kostenlose Bildanfrage von einem Server aus und prüfe den zurückgegebenen Beleg.",
+    "sections": [
+      [
+        "Umgebung vorbereiten",
+        "Setze ESQUISSE_URL auf die Origin-URL deines Studios ohne abschließenden Schrägstrich. Stelle ESQUISSE_API_KEY über die Serverumgebung bereit. Gib dem Auftrag eine eindeutige ID und speichere sie zusammen mit der Anfrage. Das Beispiel verwendet eine feste ID, damit du bei einer Wiederholung denselben Auftrag abrufst."
+      ],
+      [
+        "Demoanfrage senden",
+        "Führe dieses Beispiel in einer Shell mit curl aus. Das Demomodell akzeptiert einen kurzen Prompt und erstellt standardmäßig eine quadratische PNG-Datei. Verwende für einen neuen Prompt auch eine neue Auftrags-ID."
+      ],
+      [
+        "Ergebnis prüfen",
+        "Speichere bei Erfolg id, image_url und receipt. Prüfe, ob receipt.chargedCents bei dieser Demo null ist. Wenn du den Statuscode 202 erhältst, warte kurz und wiederhole dieselbe Anfrage mit der ursprünglichen ID. Lade das Bild mit einem aktiven Schlüssel desselben Kontos herunter."
+      ]
+    ],
+    "action": "API-Referenz zur Bildgenerierung lesen"
+  },
+  "find-renders": {
+    "title": "Wo finde ich meine gespeicherten Renderings?",
+    "summary": "Finde ein Bild, ein Video oder eine Aufnahme und lade eine Kopie herunter.",
+    "sections": [
+      [
+        "Mit der gesamten Bibliothek beginnen",
+        "Öffne „Meine Werke“ in dem Browser, in dem du deine Arbeit gespeichert hast. Wähle in der Seitenleiste die allgemeine Bibliothek aus. Ein Projekt, eine Medienkategorie oder die Ansicht „Favoriten“ zeigt möglicherweise nur einen Teil deiner Sammlung."
+      ],
+      [
+        "Nach Namen suchen",
+        "Drücke /, um ins Feld „Medien durchsuchen“ zu springen. Gib ein markantes Wort aus dem Dateinamen ein. Wenn die Datei von deinem Computer stammt, öffne „Filter“ → „Alle Modelle“ und aktiviere „Import“. Falls nichts erscheint, lösche den Suchbegriff und setze alle aktiven Filter zurück."
+      ],
+      [
+        "Datei prüfen",
+        "Öffne die Vorschau und prüfe den Inhalt. Über „Herunterladen“ kannst du eine separate Kopie speichern. Wenn die Datei fehlt, sieh im „Papierkorb“ nach. Falls das Tool die Option „In Meine Werke speichern“ bietet, kehre zu den Ergebnissen zurück und prüfe, ob der Speichervorgang abgeschlossen wurde."
+      ]
+    ],
+    "action": "Meine Werke öffnen"
+  },
+  "manage-sessions": {
+    "title": "Wie melde ich mich auf anderen Geräten ab?",
+    "summary": "Finde deine aktuelle Sitzung und beende eine oder mehrere andere Sitzungen.",
+    "sections": [
+      [
+        "Aktuelle Sitzung finden",
+        "Öffne „Konto verwalten“ → „Alle Sitzungen“. „Dieses Gerät“ kennzeichnet die Browsersitzung, die du gerade nutzt. Vergleiche Browser, Gerät und Zeitpunkt der Aktivität, bevor du eine Sitzung beendest. Zwei Browser auf demselben Laptop können getrennt aufgeführt sein."
+      ],
+      [
+        "Sitzungen zum Beenden auswählen",
+        "Wähle „Widerrufen“ für eine einzelne Sitzung. Um alle anderen Sitzungen auf einmal zu beenden, wähle „Alle widerrufen“ und lass die Option zum Einbeziehen der aktuellen Sitzung deaktiviert. Lies den Bestätigungstext und aktualisiere anschließend die Liste."
+      ],
+      [
+        "Wenn du dich erneut anmelden musst",
+        "Bei älteren Sitzungen musst du dich möglicherweise erneut anmelden, bevor du die vollständige Geräteliste sehen kannst. Wähle „Erneut anmelden“ und öffne wieder „Alle Sitzungen“. Wenn eine Integration weiterhin Zugriff hat, prüfe auch die API-Schlüssel deines Kontos."
+      ]
+    ],
+    "action": "Sitzungen prüfen"
+  },
+  "write-a-prompt": {
+    "title": "Wie schreibe ich einen guten Bild-Prompt?",
+    "summary": "Formuliere eine Beschreibung, die du überarbeiten kannst, ohne zu verlieren, was schon funktioniert.",
+    "sections": [
+      [
+        "Zuerst den Bildausschnitt festlegen",
+        "Überlege, wo das Bild erscheinen soll. Ein Titelbild im Hochformat braucht Platz über dem Motiv. Bei einem Banner im Querformat muss oft eine Seite frei bleiben. Stelle das Seitenverhältnis so ein, dass der beschriebene Bildausschnitt zum Ausgabeformat passt."
+      ],
+      [
+        "Eine einzelne Szene beschreiben",
+        "Beginne mit dem Motiv, seiner Position und dem Lichteinfall. Ersetze vage Adjektive durch sichtbare Details. Eine matte Oberfläche, eine Spiegelung oder ein Schlagschatten sind Merkmale, die du am Ergebnis tatsächlich überprüfen kannst.",
+        "Eine mattrote Teekanne auf der rechten Seite einer Arbeitsplatte aus hellem Eichenholz. Seitliches Licht wirft einen langen Schatten nach links. Blick auf Augenhöhe, schlichte cremefarbene Wand."
+      ],
+      [
+        "Pro Test ein Detail ändern",
+        "Behalte Modell und Format bei. Ersetze „Blick auf Augenhöhe“ durch „Blick senkrecht von oben“ und vergleiche die beiden Kompositionen. Wenn dir die Farbe wichtiger ist als der Bildaufbau, füge eine Referenz hinzu und beschreibe, welches Detail erhalten bleiben soll."
+      ]
+    ],
+    "action": "„Bild erstellen“ öffnen"
+  },
+  "demo-or-live": {
+    "title": "Wird bei dieser Aktion mein Guthaben belastet?",
+    "summary": "Erkenne schon vor dem Klick, ob du den Simulator, eine lokale Vorschau oder eine echte Anfrage vor dir hast.",
+    "sections": [
+      [
+        "Auf die letzte Schaltfläche achten",
+        "Unter „Bild“ erstellt die „Kostenlose Demo“ ein Beispiel, für das Kosten von null vermerkt werden. Ein Preis im Modellvergleich ist eine Schätzung. Wenn du ein Modell auswählst, einen Prompt bearbeitest oder eine Aufnahme über „Nachstellen“ öffnest, kannst du die Einstellungen noch in Ruhe prüfen."
+      ],
+      [
+        "Ausgewählten Anbieter prüfen",
+        "Wenn du mehrere Anbieter vergleichst, öffnest du mit einem Klick auf den Preis die Details zur Weiterleitung. Die Routing-Vorschau zeigt, welche Option gewählt würde. Um zu den üblichen Einstellungen zurückzukehren, wähle „Automatisch“ und lass nur Esquisse ausgewählt."
+      ],
+      [
+        "Echten Auftrag prüfen",
+        "Prüfe vor dem Absenden eines echten Auftrags die Batchgröße und den Gesamtpreis für deine Einstellungen. Vergleiche nach Abschluss den Beleg mit den Angaben unter „Nutzung“. Wenn der Auftrag noch als „Ausstehend“ angezeigt wird, bewahre die ursprünglichen Anfragedaten auf und prüfe den Status, bevor du es erneut versuchst."
+      ]
+    ],
+    "action": "Kostenlosen Simulator ausprobieren"
+  },
+  "audio-modes": {
+    "title": "Welcher Audiomodus passt zu meiner Aufnahme?",
+    "summary": "Wähle zwischen Sprechertext, Übersetzung, Stimmwechsel und Soundeffekten.",
+    "sections": [
+      [
+        "Mit einem Skript beginnen",
+        "Wähle „Text zu Sprache“. Gib einen kurzen Satz mit den Namen oder ungewöhnlichen Wörtern aus deinem Skript ein. Wähle eine Stimme und prüfe Sprache und Modell, bevor du den ganzen Abschnitt testest. Mit Satzzeichen kannst du die Pausen schnell anpassen."
+      ],
+      [
+        "Mit einer Aufnahme beginnen",
+        "Wähle „Übersetzen“, um die gesprochene Sprache zu ändern. Füge für „Stimme ändern“ eine Ausgangsaufnahme hinzu und wähle die Zielstimme separat aus. Hör dir die Stimmprobe an, bevor du dich entscheidest. Verwende nur Aufnahmen und Stimmen, für die du die nötige Erlaubnis hast."
+      ],
+      [
+        "Eine stumme Aufnahme vertonen",
+        "Öffne „SFX“ und füge den Clip hinzu. Beschreibe das Ereignis, für das du ein Geräusch brauchst. Probiere es mit „Eine einzelne Keramiktasse wird auf einem Holztisch abgestellt. Ein kurzer Nachhall ist im Raum zu hören.“ Prüfe, ob der Ton zeitlich zum Bild passt."
+      ],
+      [
+        "Ergebnis prüfen",
+        "Prüfe gegebenenfalls die Bestätigung des Anbieters und die Anzahl der angeforderten Takes. Sobald ein Ergebnis vorliegt, entscheide, ob du die Tonspur oder das Video mit Ton brauchst, und wähle den passenden Download."
+      ]
+    ],
+    "action": "„Text zu Sprache“ öffnen"
+  },
+  "edit-video": {
+    "title": "Wie exportiere ich einen kurzen Videoschnitt?",
+    "summary": "Teste einen Schwarz-Weiß-Look an einem Beispielclip und vergleiche ihn mit dem Original.",
+    "sections": [
+      [
+        "Quelle auswählen",
+        "Wähle unter „Video bearbeiten“ das Schnittwerkzeug aus und nutze für den ersten Versuch den Beispielclip. Wähle „Quelle verwenden“. Prüfe bei einem eigenen Clip das erste Bild und die Dauer, damit du das Original nach dem Export wiedererkennst."
+      ],
+      [
+        "Eine sichtbare Änderung vornehmen",
+        "Öffne „Modell“ und wähle für diese Übung die Option „FFmpeg“. Wähle unter „Look“ die Option „Noir“. Verschiebe „Start“ auf einen Zeitpunkt kurz vor Beginn der Handlung. Halte den ersten Export kurz, damit du den Schnitt schnell prüfen kannst."
+      ],
+      [
+        "Exportieren und vergleichen",
+        "Wähle „MP4 exportieren“. Warte, bis „In Meine Werke gespeichert“ erscheint, und wechsle dann zwischen „Vorher“ und „Nachher“. Prüfe am ersten und letzten Bild, ob der Schnitt zu abrupt ist. Mit „Erneut ausführen“ kannst du die vorherigen Einstellungen wiederherstellen, wenn du den Ausschnitt zeitlich anpassen möchtest."
+      ],
+      [
+        "Wenn du das Tool wechselst",
+        "Manche Tools nutzen ein anderes Modell und müssen den Auftrag auf einem externen Server ausführen. Prüfe das ausgewählte Modell und gegebenenfalls die Bestätigungsabfrage, bevor du dein eigenes Videomaterial sendest."
+      ]
+    ],
+    "action": "„Video bearbeiten“ öffnen"
+  },
+  "current-plan": {
+    "title": "Wie lade ich mein Guthaben auf?",
+    "summary": "Simuliere eine einmalige Aufladung und sieh dir an, wie viel Guthaben dir danach zur Verfügung stehen würde.",
+    "sections": [
+      [
+        "Kontomenü öffnen",
+        "Wähle deinen Avatar und dann „Guthaben aufladen“. Im Fenster siehst du links dein aktuelles Guthaben und rechts das voraussichtliche Guthaben. Wenn du $70 zur Verfügung hast und $25 auswählst, sollte die Vorschau $95 anzeigen."
+      ],
+      [
+        "Betrag auswählen",
+        "Wähle einen voreingestellten Betrag, ziehe den Schieberegler oder gib einen genauen Betrag ein. In USD reicht die Spanne von $5 bis $10,000. Prüfe bei einer anderen Währung den Gegenwert in Dollar. Die Bildanzahlen darunter zeigen verschiedene Möglichkeiten, denselben Aufladebetrag zu nutzen."
+      ],
+      [
+        "Gesamtbetrag prüfen",
+        "Wähle „Weiter“. Die Übersicht zeigt den Betrag, der deinem Guthaben gutgeschrieben würde, und die geschätzte Steuer getrennt an. Über „Ändern“ kannst du dir die Zahlungsmethoden ansehen. Schließe die Übersicht, um den Betrag anzupassen."
+      ],
+      [
+        "Was passiert nach der Bestätigung?",
+        "Der Bezahlvorgang ist derzeit eine Simulation. Über „Testkauf bestätigen“ gelangst du zu einem Testbeleg. Es fließt kein Geld und dein Guthaben bleibt unverändert. In der Pilotphase schreibt dir ein Mitarbeiter das tatsächliche Guthaben gut."
+      ]
+    ],
+    "action": "Aufladebeträge ausprobieren"
+  },
+  "pay-as-you-go": {
+    "title": "Brauche ich ein Abo?",
+    "summary": "Erfahre, wie die nutzungsabhängige Abrechnung, die kostenlosen Demos und die Guthabenanzeige in deinem Konto funktionieren.",
+    "sections": [
+      [
+        "So funktioniert der Zugang",
+        "Bei Esquisse zahlst du nach Nutzung. Du kannst die Tools erkunden, Entwürfe vorbereiten und den kostenlosen Bildsimulator nutzen, ohne einen Monatstarif zu wählen. Bei einem neuen API-Konto ist ein Guthaben von null normal."
+      ],
+      [
+        "Wann du Guthaben brauchst",
+        "Für einen kostenpflichtigen Auftrag muss dein verfügbares Guthaben den angegebenen Preis decken. Vergleiche vor dem Absenden den Gesamtpreis für deine Einstellungen mit deinem Guthaben. Gekauftes Guthaben verfällt nicht. Der Zeitraum unter „Nutzung“ ändert nur den angezeigten Bericht."
+      ],
+      [
+        "Konto prüfen",
+        "Öffne „Konto verwalten“ → „Guthaben & Abrechnung“. Vergleiche den verfügbaren Betrag mit den erfassten Aufladungen und deinen bisherigen Ausgaben. In der Pilotphase zeigt die Simulation, wie der Bezahlvorgang künftig ablaufen soll. Dein verfügbares Guthaben bleibt unverändert."
+      ]
+    ],
+    "action": "„Guthaben & Abrechnung“ anzeigen"
+  },
+  "auto-top-up": {
+    "title": "Kann ich automatische Aufladungen einrichten?",
+    "summary": "Teste eine Regel für niedriges Guthaben und erfahre, was Schwellenwert und Aufladebetrag bedeuten.",
+    "sections": [
+      [
+        "Regelvorschau öffnen",
+        "Suche unter „Guthaben & Abrechnung“ den Abschnitt für automatische Aufladungen und wähle „Einrichten“. Aktiviere „Regelvorschau“, um die Felder zu bearbeiten. Beide Beträge werden in USD angegeben, auch wenn die übrige Oberfläche eine andere Währung anzeigt."
+      ],
+      [
+        "Zwei unterschiedliche Beträge wählen",
+        "Die „Guthabenschwelle“ gibt an, bei welchem Kontostand eine Aufladung ausgelöst würde. Der „Aufladebetrag“ ist die Summe, die hinzukäme. Bei einer Schwelle von $10 und einem Aufladebetrag von $20 werden im Beispiel $20 zum Restguthaben addiert. Das Guthaben wird nicht auf $20 gesetzt."
+      ],
+      [
+        "Was du in der Pilotphase beachten solltest",
+        "Lies den Satz unter den Feldern und schließe die Vorschau. In dieser Pilotphase sind keine automatischen Zahlungen möglich. Prüfe dein verfügbares Guthaben selbst, bevor du einen Batch startest."
+      ]
+    ],
+    "action": "Regelvorschau anzeigen"
+  },
+  "estimate-output": {
+    "title": "Für wie viele Bilder reicht eine Aufladung?",
+    "summary": "Lies die beiden Schätzungen zur Bildanzahl und plane die Kosten für einen Batch mit deinen eigenen Einstellungen.",
+    "sections": [
+      [
+        "Jedes Modell einzeln betrachten",
+        "Öffne über deinen Avatar „Guthaben aufladen“ und wähle einen Betrag. Die beiden Zeilen zeigen, wie viele 1K-Bilder du ungefähr erhalten würdest, wenn du den gesamten Betrag für jeweils eines der Modelle ausgeben würdest. Nutze für deine Schätzung nur eine Zeile. Wenn du beide Bildanzahlen addierst, rechnest du dasselbe Guthaben doppelt ein."
+      ],
+      [
+        "Mit deinen tatsächlichen Einstellungen rechnen",
+        "Öffne „Bild“ und stelle das gewünschte Modell, die Auflösung und die Anzahl der Bilder ein. Prüfe den gesamten Angebotspreis. Wenn du bereits Guthaben hast, berechne anhand des voraussichtlichen Guthabens, für wie viele vollständige Batches es reichen würde."
+      ],
+      [
+        "Auf ganze Batches abrunden",
+        "Kostet ein Batch mit vier Bildern zum Beispiel $1.20, reicht ein Guthaben von $10 für acht vollständige Batches, also 32 Bilder. Übrig bleiben $0.40. Ersetze den Beispielpreis durch den für deine Einstellungen angegebenen Preis, bevor du einen Durchlauf planst."
+      ]
+    ],
+    "action": "Beispielbeträge vergleichen"
+  },
+  "balance-ring": {
+    "title": "Was bedeutet der Ring um meinen Avatar?",
+    "summary": "Erfahre, warum sich der Ring verändert, wenn du Guthaben ausgibst oder eine neue Gutschrift erhältst.",
+    "sections": [
+      [
+        "Finde den Referenzbetrag",
+        "Öffne dein Kontomenü. Bewege den Mauszeiger über das Infosymbol neben „Guthaben“ oder tippe auf dem Smartphone darauf. „Nach dem Aufladen“ zeigt dein Guthaben unmittelbar nach der letzten Gutschrift an, einschließlich des Betrags, den du vorher noch hattest."
+      ],
+      [
+        "Lies den Prozentsatz ab",
+        "Wenn dein Guthaben nach der letzten Aufladung $100 betrug und du noch $70 übrig hast, ist der Ring zu 70 % gefüllt. Die Punkte unter „Guthaben“ beziehen sich auf denselben Referenzbetrag. Ein Wechsel der Anzeigewährung ändert nichts an diesem Prozentsatz."
+      ],
+      [
+        "Wann sich der Ring wieder füllt",
+        "Angenommen, du hast noch $70 und erhältst weitere $20. Der neue Referenzbetrag liegt bei $90 und der Ring ist wieder voll. Bei einer simulierten Zahlung bleiben beide Beträge unverändert. Ein neues Konto ohne Gutschrift hat noch keinen Referenzbetrag."
+      ]
+    ],
+    "action": "Konto überprüfen"
+  },
+  "display-currency": {
+    "title": "Kann ich Preise in Euro oder Kryptowährungen anzeigen lassen?",
+    "summary": "Ändere die Währung im gesamten Studio und sieh dir den ursprünglichen Betrag in USD an.",
+    "sections": [
+      [
+        "Wähle eine Anzeigewährung",
+        "Öffne das Menü über deinen Avatar und wähle „Anzeigewährung“. Zur Auswahl stehen USD, EUR, BTC, ETH, SOL, KAS, XMR und USDT. Die Einstellung wird in diesem Browser gespeichert und gilt auch für deine anderen Esquisse-Tabs."
+      ],
+      [
+        "Prüfe die Umrechnung",
+        "Ein ≈ neben einem Preis kennzeichnet einen Schätzwert. Bewege den Mauszeiger über einen umgerechneten Preis, um den Betrag in USD zu sehen. Über das Infosymbol neben „Anzeigewährung“ kannst du das Datum des Wechselkurses prüfen. Schlägt eine Aktualisierung fehl, kann die Oberfläche einen älteren Kurs mit Datumsangabe anzeigen."
+      ],
+      [
+        "Vergleiche frühere Ausgaben",
+        "Dein Wallet-Guthaben wird in USD geführt. Frühere Beträge werden zum aktuellen Anzeigekurs umgerechnet. Daher kann eine ältere Ausgabe heute in Euro anders ausfallen. Wähle USD, um sie mit einem Beleg zu vergleichen. Wenn du XMR auswählst, ändert sich nur die Preisanzeige. Es wird keine Monero-Wallet erstellt."
+      ]
+    ],
+    "action": "Studio öffnen"
+  },
+  "reserved-funds": {
+    "title": "Warum ist ein Teil meines Guthabens reserviert?",
+    "summary": "Verfolge eine kostenpflichtige Anfrage von der ersten Reservierung bis zur endgültigen Abbuchung oder Freigabe des Betrags.",
+    "sections": [
+      [
+        "Finde die Anfrage",
+        "Öffne „API“ → „Abrechnung“ und suche den Eintrag zum Zeitpunkt der Anfrage. Vergleiche ihn mit dem Preisangebot und dem zugehörigen Eintrag unter „Nutzung“. Bei einer kostenpflichtigen Anfrage kann der angebotene Betrag reserviert werden, solange das Ergebnis noch aussteht."
+      ],
+      [
+        "Prüfe den Ausgang der Anfrage",
+        "Bei einer abgeschlossenen Anfrage ist die Abbuchung erfasst. Bei einer endgültigen Ablehnung wird der reservierte Betrag freigegeben. Kann der Dienst nicht feststellen, ob der Anbieter den Auftrag angenommen hat, bleibt der Betrag unter Umständen reserviert, damit er nicht doppelt ausgegeben wird."
+      ],
+      [
+        "Bewahre die ursprünglichen Auftragsdaten auf",
+        "Bewahre bei einer API-Anfrage den ursprünglichen Anfragebody und den Idempotency-Key auf. Verwende beide zusammen, um dieselbe Anfrage zu überprüfen. Ein neuer Auftrag mit einer anderen Kennung kann eine zweite Reservierung auslösen. Halte die Uhrzeit in UTC und die Anfrage-ID bereit, falls du Hilfe brauchst."
+      ]
+    ],
+    "action": "Transaktionsverlauf prüfen"
+  },
+  "read-a-receipt": {
+    "title": "Wie viel hat mein Bild gekostet?",
+    "summary": "Vergleiche das angenommene Preisangebot mit der Abbuchung auf dem Beleg für dein Bild.",
+    "sections": [
+      [
+        "Speichere den Beleg",
+        "Öffne unter „Bild erstellen“ ein fertiges Bild und wähle „JSON-Beleg“. Lade auch das Bild herunter. Gib beiden Dateien denselben Namen, damit du den Beleg auch dann wiederfindest, wenn du das Bild später in ein anderes Projekt verschiebst."
+      ],
+      [
+        "Lies die beiden Beträge ab",
+        "Suche nach quote.totalCents und chargedCents. Das erste Feld enthält den angebotenen Preis, das zweite den tatsächlich abgebuchten Betrag in Cent. Bei einer Demo können die geschätzten Kosten sechs Cent betragen, während die Abbuchung bei null liegt. Dieses gekürzte Beispiel zeigt die beiden Felder."
+      ],
+      [
+        "Gleiche das Ergebnis mit deinem Nutzungsverlauf ab",
+        "Öffne „Konto verwalten“ → „Nutzung“ und wähle einen Zeitraum, in dem das Bild erstellt wurde. Stelle die „Anzeigewährung“ auf USD, wenn du den Betrag mit einem Beleg in Dollar vergleichst. Ein Beleg gehört zu einer einzelnen Generierung. Ein Aufladungseintrag zeigt dagegen, wie viel Guthaben deinem Konto gutgeschrieben wurde."
+      ]
+    ],
+    "action": "Bild öffnen"
+  },
+  "transaction-history": {
+    "title": "Wo finde ich meine Aufladungen und Abbuchungen?",
+    "summary": "Gutschriften findest du im Abrechnungsverlauf, einzelne Transaktionen in der API-Abrechnung.",
+    "sections": [
+      [
+        "Finde eine Gutschrift",
+        "Scrolle unter „Konto verwalten“ → „Guthaben und Abrechnung“ zum „Abrechnungsverlauf“. Suche nach dem Datum und dem gutgeschriebenen Betrag. Bei einem simulierten Kauf wird nie eine Gutschrift eingetragen. Falls du mit einem anderen Konto angemeldet bist, wechsle zurück, bevor du nach einer fehlenden Transaktion suchst."
+      ],
+      [
+        "Finde eine Abbuchung",
+        "Öffne „API“ → „Abrechnung“ und sieh unter „Transaktionsverlauf“ nach. Grenze den Zeitraum ein und filtere nach Transaktionstyp oder Status. „Gutschrift“ steht für eingegangene Beträge. „API-Nutzung“ kennzeichnet eine Anfrage, die dein Guthaben belastet."
+      ],
+      [
+        "Wenn die Liste leer erscheint",
+        "Stelle den Zeitraum wieder auf „Gesamter Zeitraum“ und entferne die übrigen Filter. Prüfe das Datum in UTC, besonders bei Aufträgen, die du kurz vor oder nach Mitternacht abgeschickt hast. Nutze „Zurück“ und „Weiter“, wenn sich die Ergebnisse über mehrere Seiten erstrecken."
+      ]
+    ],
+    "action": "API-Abrechnung öffnen"
+  },
+  "test-checkout": {
+    "title": "Warum ist der Gesamtbetrag beim Bezahlvorgang höher als mein Aufladebetrag?",
+    "summary": "Unterscheide zwischen der simulierten Gutschrift, der geschätzten Mehrwertsteuer und dem umgerechneten Zahlbetrag.",
+    "sections": [
+      [
+        "Lies die erste Zeile",
+        "„Guthabenaufladung“ zeigt den Betrag, den du für deine Wallet ausgewählt hast. Die Vorschau berechnet die geschätzte Mehrwertsteuer separat. Prüfe in der Übersicht die angegebene Region und den Steuersatz, bevor du den Aufladebetrag mit dem Gesamtbetrag vergleichst."
+      ],
+      [
+        "Ein Beispiel mit $50",
+        "Die Zahlungssimulation verwendet derzeit als Beispiel den Mehrwertsteuersatz von 20 % für das französische Festland. Bei einer Aufladung von $50 zeigt sie $10 geschätzte Mehrwertsteuer und einen Gesamtbetrag von $60 an. Das voraussichtliche Guthaben steigt um $50. Die Vorschau ermittelt nicht, welcher Steuersatz an deinem Standort gelten würde."
+      ],
+      [
+        "Vergleiche die Währungen",
+        "Der geschätzte Gegenwert gibt den Gesamtbetrag in einer anderen Einheit an. Du siehst also denselben Betrag in zwei Darstellungen. Mit „Testkauf bestätigen“ erstellst du lediglich einen simulierten Beleg. Es wird weder eine Karte belastet noch Kryptowährung übertragen."
+      ]
+    ],
+    "action": "Zahlungsvorschau ansehen"
+  },
+  "billing-details": {
+    "title": "Wie aktualisiere ich meine Rechnungsdaten?",
+    "summary": "Bearbeite deine Rechnungsadresse oder füge die Testkarte der Pilotversion hinzu und entferne sie wieder.",
+    "sections": [
+      [
+        "Öffne das richtige Konto",
+        "Melde dich an, prüfe deinen Benutzernamen unter dem Avatar und öffne „Konto verwalten“ → „Guthaben und Abrechnung“. Suche den Bereich „Rechnungsadresse“. Der Standort in deinem Creator-Profil ist ein separates Feld."
+      ],
+      [
+        "Speichere die Adresse",
+        "Wähle „Verwalten“, aktualisiere die Felder und klicke auf „Speichern“. Warte auf die Bestätigung, bevor du die Seite verlässt. Öffne das Formular erneut, um die gespeicherten Angaben zu prüfen. Bei einer Fehlermeldung korrigierst du den markierten Eintrag und versuchst es noch einmal."
+      ],
+      [
+        "Teste die Zahlungsmethode",
+        "Wähle unter „Zahlungsmethoden“ zuerst „Neue Zahlungsmethode hinzufügen“ und dann „Testkarte hinzufügen“. Die Kartennummer endet auf 4242. Um die Karte zu entfernen, wähle „Testkarte entfernen“ und bestätige den Vorgang. Verwende für diesen Ablauf die bereitgestellte Testkarte."
+      ]
+    ],
+    "action": "Rechnungsdaten bearbeiten"
+  },
+  "projects": {
+    "title": "Wie sammle ich Renderings in einem Projekt?",
+    "summary": "Bewahre Quelldateien, Experimente und deine endgültige Auswahl an einem Ort auf.",
+    "sections": [
+      [
+        "Füge das Ausgangsmaterial hinzu",
+        "Wähle „Medien importieren“ für Dateien auf deinem Gerät. Prüfe vor dem Sortieren jede Vorschau. Für einen Kurzfilm kannst du zum Beispiel mit einem Referenzbild, einem Testvideo und einer vorläufigen Tonaufnahme beginnen."
+      ],
+      [
+        "Fasse die Dateien in einem Projekt zusammen",
+        "Markiere die gewünschten Renderings und wähle „Zum Projekt hinzufügen“. Wähle ein bestehendes Projekt aus oder gib einen Namen ein und klicke auf „Erstellen und hinzufügen“. Öffne in der Seitenleiste „Projekte“ und wähle das neue Projekt aus, um den Inhalt zu prüfen."
+      ],
+      [
+        "Halte deine Favoriten fest",
+        "Markiere die beste Version jeder Einstellung mit „Als Favorit markieren“. Unter „Favoriten“ bekommst du schnell einen projektübergreifenden Überblick. Mit „Aus Projekt entfernen“ nimmst du eine Datei aus einem Projekt, ohne sie aus der Mediathek zu löschen."
+      ]
+    ],
+    "action": "Meine Werke organisieren"
+  },
+  "filters-and-layout": {
+    "title": "Wie vergleiche ich mehrere Versionen eines Renderings?",
+    "summary": "Grenze eine große Mediathek nach Datum, Modell und Medientyp ein und vergleiche dann die Bildausschnitte.",
+    "sections": [
+      [
+        "Triff eine Vorauswahl",
+        "Öffne „Filter“ und wähle Modell, Zeitraum und Medientyp aus. Kombiniere zum Beispiel „Import“ mit „Audio“, um deine importierten Aufnahmen durchzusehen. Alle aktiven Filter gelten gleichzeitig. Mit „Gefällt mir“ grenzt du die Liste weiter ein."
+      ],
+      [
+        "Vergleiche den Bildaufbau",
+        "Öffne „Ansicht“. Wähle „Quadratisch“ für ein gleichmäßiges Raster oder „Vorschauen einpassen“, wenn du die Ränder eines Hoch- oder Breitformats sehen möchtest. „Vorschauen ausfüllen“ kann die Miniaturansicht beschneiden. Öffne die vollständige Datei, bevor du beurteilst, ob ein Detail fehlt."
+      ],
+      [
+        "Gliedere die Ergebnisse einer langen Sitzung",
+        "Aktiviere „Nach Datum gruppieren“ und passe die Größe der Miniaturansichten an. Probiere „Versetztes Raster“ aus, um Bilder mit unterschiedlichen Seitenverhältnissen gemeinsam zu betrachten. Wenn „Keine Treffer“ erscheint, entferne zuerst den zuletzt gesetzten Filter und leere das Suchfeld."
+      ]
+    ],
+    "action": "Mediatheksansicht anpassen"
+  },
+  "restore-render": {
+    "title": "Kann ich ein Rendering aus dem Papierkorb wiederherstellen?",
+    "summary": "Stelle eine entfernte Datei wieder her und prüfe, wo sie sich sonst noch befinden könnte.",
+    "sections": [
+      [
+        "Sieh im Papierkorb nach",
+        "Öffne „Meine Werke“ und wähle in der Seitenleiste „Papierkorb“. Leere das Feld „Medien suchen“, damit eine frühere Suchanfrage die Datei nicht ausblendet. Prüfe vor der Wiederherstellung den Namen und die Vorschau, besonders wenn sich mehrere Versionen ähneln."
+      ],
+      [
+        "Stelle die Datei wieder her und prüfe das Ergebnis",
+        "Wähle bei der Datei „Wiederherstellen“. Kehre zu „Meine Werke“ zurück und suche nach dem Dateinamen. Fehlt die Datei in einem Projekt, markiere sie in der Mediathek und füge sie dem Projekt erneut hinzu."
+      ],
+      [
+        "Wenn der Papierkorb leer ist",
+        "Prüfe das ursprünglich verwendete Browserprofil, dein Konto und den Ordner „Downloads“. Eine aus einem Projekt entfernte Datei kann noch in der Mediathek liegen. Bereits gelöschte Browserdaten lassen sich möglicherweise nicht wiederherstellen. Sichere wichtige Dateien außerhalb des Browsers, bevor du den Speicher leerst."
+      ]
+    ],
+    "action": "Papierkorb unter „Meine Werke“ finden"
+  },
+  "choose-a-model": {
+    "title": "Wie wähle ich ein Modell aus?",
+    "summary": "Stimme Eingaben, Ausgabeformat und Preis auf deinen Auftrag ab.",
+    "sections": [
+      [
+        "Notiere die wichtigsten Anforderungen",
+        "Überlege zuerst, was du am Ende brauchst. Für ein Produkttitelbild benötigst du vielleicht ein Referenzfoto, einen Bildausschnitt im Format 4:5 und eine gut lesbare Verpackungsaufschrift. Bei einem Video können eine bestimmte Dauer und ein Startbild wichtig sein. Schließe alle Modelle aus, die deine unverzichtbaren Eingaben nicht unterstützen."
+      ],
+      [
+        "Prüfe die verfügbaren Einstellungen",
+        "Öffne das Tool und wähle ein Modell aus, das infrage kommt. Prüfe die verfügbaren Seitenverhältnisse, die Anzahl der Referenzfelder und die Auflösung. Ein Modell aus dem Katalog bietet in einem bestimmten Arbeitsbereich möglicherweise nur eine Vorschau. Achte darauf, welche Aktion die abschließende Schaltfläche auslöst und welcher Anbieter ausgewählt ist."
+      ],
+      [
+        "Vergleiche einige Testergebnisse",
+        "Verwende für beide Modelle dasselbe Briefing und dieselben Einstellungen. Prüfe bei einem Produkttitelbild zuerst, ob das Etikett korrekt dargestellt ist und der Bildausschnitt passt. Beurteile dann den Gesamtstil. Vergleiche die Kosten für die benötigte Anzahl brauchbarer Ergebnisse und rechne mit ein, wie viele Wiederholungen voraussichtlich nötig sind."
+      ]
+    ],
+    "action": "Modelle durchsuchen"
+  },
+  "compare-prices": {
+    "title": "Wie vergleiche ich die Modellpreise für einen ganzen Batch?",
+    "summary": "Vergleiche zwei Modelle mit derselben Menge und Konfiguration.",
+    "sections": [
+      [
+        "Wähle eine gemeinsame Einheit",
+        "Öffne „Preise“ → „Modelle vergleichen“. Wähle die beiden Modelle und eine Konfiguration, die beide unterstützen. Prüfe die angezeigte Einheit. Ein Preis pro Bild, pro Referenzclip oder pro Million Tokens bezieht sich jeweils auf einen anderen Leistungsumfang."
+      ],
+      [
+        "Gib die Menge ein",
+        "Trage unter „Menge“ die tatsächlich benötigte Anzahl ein. Wenn du zwölf fertige Bilder brauchst und normalerweise jeweils drei Versionen testest, vergleiche die Preise für 36 Ergebnisse. Prüfe die Quelle der Preisangaben, bevor du die Differenz in dein Budget einrechnest."
+      ],
+      [
+        "Sieh dir die Rangliste an",
+        "Öffne „Günstigste Modelle“ für einen umfassenderen Vergleich. Fehlt ein Preis, wurde für diese Kombination kein Betrag veröffentlicht. Prüfe den endgültigen Gesamtpreis mit deinen tatsächlichen Einstellungen in dem Tool, das du verwenden möchtest."
+      ]
+    ],
+    "action": "Modelle vergleichen"
+  },
+  "provider-routing": {
+    "title": "Wie funktioniert die Anbieterauswahl?",
+    "summary": "Vergleiche passende Angebote und erfahre, was „Am günstigsten“, „Am schnellsten“ und „Qualität“ bedeuten.",
+    "sections": [
+      [
+        "Schaffe vergleichbare Bedingungen",
+        "Wähle ein bestimmtes Modell aus, um die Anbieter für dieses Modell zu vergleichen. Öffne „Anbieter“ und markiere mindestens zwei Quellen. Mit „Demo ausprobieren“ kannst du Beispielangebote testen, sofern diese Option verfügbar ist. Um die gewohnten Einstellungen wiederherzustellen, lass nur Esquisse ausgewählt und wähle „Automatisch“."
+      ],
+      [
+        "Lege eine Priorität fest",
+        "„Am günstigsten“ bevorzugt den niedrigsten Preis unter den passenden Angeboten. „Am schnellsten“ setzt Angaben zur Bearbeitungszeit voraus. Fehlen diese, kann der Preis trotzdem als Richtwert angezeigt werden. „Qualität“ orientiert sich an der verfügbaren Qualitätsrangliste. Für externe Angebote brauchst du außerdem eine kompatible Konfiguration und ein laut aktueller Abfrage ausreichendes Guthaben."
+      ],
+      [
+        "Prüfe die Kostenschätzung",
+        "Klicke auf den Preis neben der Aktionsschaltfläche, um das ausgewählte Angebot und die Alternativen zu sehen. Prüfe die Batchgröße und die Vergleichseinheit. Die Vorschau verwendet Referenzmengen, etwa einen Beispielclip für Videos oder 1.000 Zeichen pro Sprachaufnahme."
+      ],
+      [
+        "Wenn sich die Auswahl ändert",
+        "Ein abgelaufenes Preisangebot oder ein niedrigeres gemeldetes Guthaben kann dazu führen, dass ein Angebot nicht mehr verfügbar ist. Prüfe die verbleibenden Quellen und das ausgewählte Modell. Beim Vergleich der Weiterleitungswege wird kein zweiter Auftrag abgeschickt."
+      ]
+    ],
+    "action": "Anbieter prüfen"
+  },
+  "token-prices": {
+    "title": "Was bedeuten I, O und C im Playground?",
+    "summary": "Lies die Tokenpreise ab und unterscheide zwischen einer Schätzung anhand von Referenzwerten und der tatsächlichen Nutzung.",
+    "sections": [
+      [
+        "Lies die Preise ab",
+        "Bewege den Mauszeiger über die Preisangaben neben „Senden“. I steht für Eingabe, O für Ausgabe und C für das Lesen aus dem Cache. Jeder Preis gilt für eine Million Tokens. Ein Strich bedeutet, dass kein Preis verfügbar ist. Bei „Automatisch“ können schon vor der Modellauswahl Schätzwerte erscheinen."
+      ],
+      [
+        "Schätze die Kosten eines kurzen Dialogs",
+        "Bei 2.000 gewöhnlichen Eingabetokens und 500 Ausgabetokens multiplizierst du den Eingabepreis mit 0,002 und den Ausgabepreis mit 0,0005. Addiere die beiden Beträge. Bei Preisen von $2 und $8 pro Million Tokens ergibt das zum Beispiel insgesamt $0.008."
+      ],
+      [
+        "Prüfe die Routing-Vorschau",
+        "Der Routing-Vergleich rechnet pro Modell mit 1.000 Eingabe- und 1.000 Ausgabetokens. Beim Vergleich zweier Modelle fließen beide in die Berechnung ein. Mit diesen Referenzwerten kannst du Angebote auf derselben Grundlage vergleichen. Dein tatsächlicher Prompt und die Antwort können unterschiedlich lang ausfallen."
+      ]
+    ],
+    "action": "Playground öffnen"
+  },
+  "language": {
+    "title": "Wie ändere ich die Sprache der Anwendung?",
+    "summary": "Wähle über deinen Avatar oder deine persönlichen Einstellungen eine Sprache aus, die für alle offenen Tabs gilt.",
+    "sections": [
+      [
+        "Ändere die Sprache",
+        "Öffne das Menü über deinen Avatar und wähle „Sprache“. Alternativ findest du unter „Konto verwalten“ → „Persönliches Profil“ die Einstellung „Anwendungssprache“. Ein Häkchen kennzeichnet die ausgewählte Sprache. Jede Sprache ist unter ihrem eigenen Namen aufgeführt."
+      ],
+      [
+        "Nutze die Tastatur",
+        "Setze den Fokus auf die Schaltfläche zur Sprachauswahl und drücke die Pfeiltaste nach unten. Navigiere mit den Pfeiltasten durch die Liste. Drücke die Eingabetaste, um eine Sprache auszuwählen, oder Esc, um die Liste ohne Änderung zu schließen. Die Einstellung gilt für alle offenen Tabs in diesem Browser."
+      ],
+      [
+        "Wenn die Umstellung unvollständig erscheint",
+        "Die Einstellung wird in diesem Browser gespeichert. In einem anderen Browserprofil oder auf einem anderen Gerät musst du die Sprache erneut auswählen. Einige Beschriftungen in den Tools und Artikel im Hilfecenter sind noch auf Englisch. Die Anzeigewährung stellst du separat über deinen Avatar ein."
+      ]
+    ],
+    "action": "Persönliche Einstellungen öffnen"
+  },
+  "social-links": {
+    "title": "Wie füge ich meinem Profil Links zu sozialen Netzwerken hinzu?",
+    "summary": "Sieh dir die Vorschau eines Creator-Profils an, korrigiere eine ungültige Adresse oder entferne einen einzelnen Link.",
+    "sections": [
+      [
+        "Füge ein Profil hinzu",
+        "Öffne im Kontomenü „Profil anzeigen“ und wähle „Social-Media-Links hinzufügen“. Füge die Profil-URL in das passende Feld ein. Trage zum Beispiel unter „YouTube“ die Adresse deines YouTube-Kanals und unter „Website“ die Domain deines Portfolios ein. Bei Discord kannst du einen Benutzernamen angeben."
+      ],
+      [
+        "Prüfe jedes Linkziel",
+        "Über den Vorschaulink neben einem ausgefüllten Feld kannst du prüfen, wohin der Link führt. Falls „Speichern“ deaktiviert ist, suche nach einem Feld mit einer ungültigen Domain oder einer unvollständigen Adresse. Lass ungenutzte Felder leer, statt Platzhalter einzutragen."
+      ],
+      [
+        "Überprüfe dein Profil",
+        "Speichere die Änderungen und wähle „Profilvorschau“. Prüfe die Website, den Standort und die Symbole der sozialen Netzwerke. Um nur ein Netzwerk zu entfernen, öffne erneut „Social-Media-Links bearbeiten“, wähle neben dem entsprechenden Feld „Entfernen“ und speichere noch einmal. Mit „Abbrechen“ verwirfst du die Änderung."
+      ]
+    ],
+    "action": "Profil bearbeiten"
+  },
+  "appearance": {
+    "title": "Wie ändere ich das Erscheinungsbild von Esquisse?",
+    "summary": "Probiere eine Akzentfarbe und einen Hintergrund aus. Anschließend kannst du deine Änderungen rückgängig machen oder zurücksetzen.",
+    "sections": [
+      [
+        "Beginne mit einer Vorlage",
+        "Wähle im Kontomenü „Oberfläche anpassen“. Probiere eine Vorlage aus und sieh dir eine Hauptaktion, einen ausgewählten Menüpunkt und ein inaktives Bedienelement an. An diesen Stellen kannst du gut beurteilen, ob die Akzentfarbe leicht zu erkennen ist."
+      ],
+      [
+        "Prüfe deinen Arbeitsbereich",
+        "Passe die Flächenfarbe und die Akzentfarbe getrennt an. Kehre zu dem Arbeitsbereich zurück, den du am häufigsten nutzt, und prüfe die Lesbarkeit von Text auf dunklen Flächen und über Bildvorschauen. Die Einstellungen für das Erscheinungsbild werden in diesem Browser gespeichert."
+      ],
+      [
+        "Stelle ein früheres Erscheinungsbild wieder her",
+        "Mit „Rückgängig“ nimmst du die letzte Änderung zurück. Mit „Zurücksetzen“ stellst du das Standarddesign wieder her. Wenn du mehrere Varianten ausprobierst, gib einem gespeicherten Stil einen eindeutigen Namen, bevor du die nächste Kombination testest."
+      ]
+    ],
+    "action": "Oberfläche anpassen"
+  },
+  "api-keys": {
+    "title": "Wie erstelle ich einen API-Schlüssel?",
+    "summary": "Gib einer App einen eigenen Schlüssel mit einem eindeutigen Namen und teste ihn mit dem kostenlosen Simulator.",
+    "sections": [
+      [
+        "Benenne die Integration",
+        "Melde dich an und öffne im Kontomenü „API-Schlüssel“. Wähle „API-Schlüssel erstellen“. Gib unter „Schlüsselname“ einen leicht erkennbaren Namen ein, zum Beispiel „Vorschauserver für Kampagnen“. Mit einem eigenen Schlüssel für jede App kannst du einzelne Schlüssel leichter ersetzen, ohne den Betrieb der anderen Apps zu unterbrechen."
+      ],
+      [
+        "Lege die Gültigkeitsdauer fest",
+        "Aktiviere „Ablaufdatum festlegen“, wenn du die Integration nur vorübergehend brauchst. Prüfe das angezeigte Datum und wähle „Schlüssel erstellen“. Kopiere den vollständigen Schlüssel, bevor du das Dialogfenster schließt. Danach siehst du in der Schlüsselliste nur noch Angaben zur Identifizierung."
+      ],
+      [
+        "Führe einen kostenlosen Test durch",
+        "Speichere den Schlüssel auf deinem Server in der Umgebungsvariable ESQUISSE_API_KEY. Sende ihn im Header Authorization mit dem Schema Bearer. Teste das Modell esquisse-demo und prüfe, ob der Beleg den Auftrag als abgeschlossen ausweist und chargedCents den Wert null hat."
+      ],
+      [
+        "Wenn du den geheimen Schlüssel nicht kopiert hast",
+        "Widerrufe den ungenutzten Schlüssel und erstelle einen neuen. Der vollständige geheime Schlüssel gehört weder in Prompts noch in Screenshots, öffentliche Repositorys oder Code, der im Browser ausgeführt wird."
+      ]
+    ],
+    "action": "API-Schlüssel verwalten"
+  },
+  "replace-key": {
+    "title": "Wie ersetze oder widerrufe ich einen Schlüssel?",
+    "summary": "Lege eine alte Integration still, ersetze abgelaufene Zugangsdaten oder reagiere auf einen offengelegten Schlüssel.",
+    "sections": [
+      [
+        "Ordne den Schlüssel der richtigen Integration zu",
+        "Öffne „API-Schlüssel“ und finde anhand des Namens und des Ablaufdatums den Schlüssel, den die App verwendet. Wurde der vollständige geheime Schlüssel öffentlich geteilt, widerrufe ihn sofort. Betrachte jede Kopie in einem Screenshot oder einem öffentlichen Protokoll als offengelegt."
+      ],
+      [
+        "Stelle eine laufende App auf den neuen Schlüssel um",
+        "Erstelle für einen geplanten Wechsel einen neuen Schlüssel und aktualisiere die Serverkonfiguration der App. Starte die App neu, wenn sie ihre Umgebungsvariablen nur beim Start einliest. Prüfe den Zugriff mit einer kostenlosen Demoanfrage, bevor du den alten Schlüssel widerrufst."
+      ],
+      [
+        "Widerrufe den alten Schlüssel",
+        "Wähle neben dem alten Eintrag „Widerrufen“ und bestätige die Aktion. Prüfe die App erneut. Ein Fehler 401 nach dem Wechsel kann bedeuten, dass einer deiner laufenden Prozesse noch den alten Schlüssel sendet. Das Abmelden im Browser ist ein separater Vorgang."
+      ]
+    ],
+    "action": "API-Schlüssel überprüfen"
+  },
+  "connect-provider": {
+    "title": "Kann ich meinen eigenen Anbieterschlüssel verwenden?",
+    "summary": "Verbinde einen unterstützten Anbieter, prüfe dein verfügbares Guthaben dort und sieh dir die Routing-Vorschau an.",
+    "sections": [
+      [
+        "Wähle den Anbieter",
+        "Melde dich an und öffne „API → Anbieter“. Wähle die Verbindung für WaveSpeed, fal oder OpenRouter. Verwende einen Schlüssel, den dieser Anbieter ausgestellt hat. Ein Esquisse-API-Schlüssel gehört zu einem anderen Dienst."
+      ],
+      [
+        "Prüfe, welche Daten die Verbindung abruft",
+        "Aktualisiere die Guthabenanzeige. Bei fal braucht der Schlüssel Lesezugriff auf die abrechnungsrelevanten Nutzungsdaten. Bei manchen OpenRouter-Schlüsseln entspricht der angezeigte Betrag dem Budget für diesen Schlüssel. Dein Guthaben beim Anbieter bleibt von deinem Esquisse-Wallet getrennt."
+      ],
+      [
+        "Sieh dir die Routing-Vorschau an",
+        "Wähle in einem kompatiblen Tool neben Esquisse auch den Anbieter aus und klicke auf den Preis. Prüfe, welche Angebote infrage kommen. In der Pilotphase zeigt die Routing-Einstellung vorab, welches Angebot ausgewählt würde. Allein durch das Verknüpfen eines Guthabens geht dein nächster kostenpflichtiger Auftrag noch nicht an diesen Anbieter."
+      ],
+      [
+        "Trenne die Verbindung, wenn du fertig bist",
+        "Mit „Verbindung trennen“ entfernst du die in Esquisse gespeicherte Verbindung und die zugehörigen Einstellungen. Widerrufe den ursprünglichen Schlüssel beim Anbieter, wenn du auch verhindern möchtest, dass er anderswo verwendet wird."
+      ]
+    ],
+    "action": "Anbieter öffnen"
+  },
+  "mcp-setup": {
+    "title": "Wie steige ich in MCP ein?",
+    "summary": "Finde die passende Einrichtung für deinen Client und teste die Übergabe eines bearbeitbaren Entwurfs an das Bildstudio.",
+    "sections": [
+      [
+        "Wähle deinen Client",
+        "Öffne „MCP“ in der Hauptnavigation. Wähle die App, die du verwendest, etwa Codex oder Claude Code. Davon hängen der Einrichtungsbefehl, das Beispielbriefing und die verfügbare Übergabeoption ab. Wähle „Sonstige“, wenn du den Endpunkt direkt prüfen möchtest."
+      ],
+      [
+        "Prüfe das Ziel",
+        "Lies die Serveradresse in der ausgewählten Anleitung nach. Eine lokale Adresse verweist auf den Rechner, auf dem das Studio läuft. Kann dein Client ihn nicht erreichen, teste das Briefing mit der manuellen Übergabe aus der Anleitung."
+      ],
+      [
+        "Teste einen Entwurf",
+        "Gib unter „Prompt für den Bildentwurf“ eine kurze Beschreibung ein und wähle „Im Studio öffnen“. Prüfe, ob der Text unter „Beschreibung“ erscheint. So testest du die Übergabe, ohne ein Bild zu generieren. Prüfe Modell und Preisangebot gesondert, bevor du eine echte Anfrage startest."
+      ]
+    ],
+    "action": "MCP-Anleitungen öffnen"
+  },
+  "read-guides": {
+    "title": "Wie können Agenten das Hilfecenter lesen?",
+    "summary": "Finde das öffentliche Artikelverzeichnis und rufe eine Anleitung als reinen Markdown-Text ab.",
+    "sections": [
+      [
+        "Finde verfügbare Anleitungen",
+        "Rufe das öffentliche Verzeichnis über den Origin des Studios ab. Es gruppiert die Artikel nach Themen und enthält für jeden Artikel eine kurze Zusammenfassung und eine absolute Markdown-URL. Das Verzeichnis und die Artikeltexte sind ohne API-Schlüssel lesbar."
+      ],
+      [
+        "Lies einen Quelltext",
+        "Wähle die Anleitung, deren Zusammenfassung zur Aufgabe passt. Rufe die angegebene Markdown-URL ab. Das Dokument enthält die Abschnitte des Artikels, Beispiele und einen Link zur passenden Ansicht. Fehlt ein Artikel, erhältst du den Statuscode 404. Aktualisiere das Verzeichnis, bevor du eine alternative URL errätst."
+      ],
+      [
+        "Teile den Artikel mit einer Person",
+        "Über den Link „Quelle“ am Ende des Dokuments öffnest du den formatierten Artikel. Im Browser kopiert „Seite kopieren“ den Markdown-Text. Im Menü daneben findest du „Link kopieren“ und „Markdown anzeigen“."
+      ]
+    ],
+    "action": "Artikelverzeichnis für Agenten öffnen"
+  },
+  "download-image": {
+    "title": "Wie lade ich ein über die API erstelltes Bild herunter?",
+    "summary": "Speichere das Ergebnis einer abgeschlossenen Anfrage als Bilddatei und finde heraus, warum ein privater Link nicht funktioniert.",
+    "sections": [
+      [
+        "Beginne mit der Antwort auf eine abgeschlossene Anfrage",
+        "Lies image_url aus der Antwort auf die Generierungsanfrage aus und übernimm den zurückgegebenen Pfad unverändert. Setze IMAGE_URL auf diesen relativen Pfad und ESQUISSE_URL auf denselben Studio-Origin wie bei der Anfrage. Solange der Auftrag noch aussteht, kannst du keine fertige Datei abrufen."
+      ],
+      [
+        "Rufe die Bilddaten ab",
+        "Verwende einen aktiven Esquisse-Schlüssel des Kontos, über das das Bild generiert wurde. Das Beispiel speichert die Standardausgabe als PNG. Hast du ein anderes Format angefordert, passe die Dateiendung an den zurückgegebenen Inhaltstyp an."
+      ],
+      [
+        "Wenn die URL nicht funktioniert",
+        "Wenn du einen Link in einen Browsertab einfügst, fehlt möglicherweise der Bearer-Header und du erhältst den Statuscode 401. Prüfe bei 404 den genauen Pfad und das Konto. Über ein anderes Konto kannst du die Datei nicht abrufen. Wenn du eine heruntergeladene Kopie teilst, darf die URL keinen Schlüssel enthalten."
+      ]
+    ],
+    "action": "Download-Referenz lesen"
+  },
+  "reference-inputs": {
+    "title": "Wie sende ich Referenzbilder über die API?",
+    "summary": "Gib deinen Referenzbildern Namen und behalte ihre Reihenfolge bei erneuten Anfragen bei.",
+    "sections": [
+      [
+        "Starte mit einer möglichst einfachen Anfrage",
+        "Sende zunächst eine erfolgreiche Anfrage an esquisse-demo. Verwende für den nächsten Auftrag einen neuen Idempotency-Key und füge ein Array namens references hinzu. Jeder Eintrag braucht ein Feld name und ein Feld data mit den Base64-kodierten Bilddaten."
+      ],
+      [
+        "Prüfe die Eingabegrenzen",
+        "Verwende höchstens vier Referenzen. Jeder Wert für name muss 1 bis 100 Zeichen lang sein, jede Zeichenfolge in data darf höchstens 2.000.000 Zeichen enthalten. Sende nur die Base64-Daten. Entferne das Präfix einer etwaigen Daten-URL und alle eingebetteten Zeilenumbrüche."
+      ],
+      [
+        "Lass die Eingaben unverändert",
+        "Speichere den Anfragetext und die Reihenfolge der Referenzen zusammen mit der Auftragskennung. Schon das Vertauschen zweier Bilder verändert die Anfrage. Wenn du die Größe einer Datei ändern oder sie ersetzen musst, prüfe zuerst das bisherige Ergebnis und behandle die korrigierten Daten als neuen Auftrag."
+      ]
+    ],
+    "action": "Anfrageschema prüfen"
+  },
+  "pending-request": {
+    "title": "Meine API-Anfrage steht noch aus. Was soll ich tun?",
+    "summary": "Rufe nach einer 202-Antwort oder einer verlorenen Antwort denselben Auftrag erneut ab und vermeide doppelte Abbuchungen.",
+    "sections": [
+      [
+        "Bewahre die ursprüngliche Anfrage auf",
+        "Notiere das Konto, den Idempotency-Key, den exakten JSON-Anfragetext und den Zeitpunkt in UTC. Der Statuscode 202 bedeutet, dass der Auftrag noch aussteht. Auch wenn der Server die Anfrage bereits erhalten hat, kann es beim Client zu einer Zeitüberschreitung kommen. Prüfe die Statusseite, wenn mehrere Anfragen hängen bleiben."
+      ],
+      [
+        "Wiederhole denselben Auftrag",
+        "Warte kurz und wiederhole dann die ursprüngliche POST-Anfrage mit demselben Konto, derselben Kennung und denselben Eingaben. Behalte die ursprüngliche Reihenfolge der Referenzbilder bei. Wurde der Auftrag in der Zwischenzeit abgeschlossen, kann die Antwort den vorhandenen Beleg und die Bild-URL enthalten."
+      ],
+      [
+        "Wann du keine weiteren Versuche starten solltest",
+        "Der Statuscode 409 bedeutet, dass die Kennung bereits mit anderen Parametern verwendet wurde. Stelle vor einem erneuten Versuch die ursprünglichen Anfragedaten wieder her. Bleibt das Ergebnis unklar, prüfe unter „Abrechnung“ den reservierten Betrag. Eine neue Kennung kann einen zweiten kostenpflichtigen Auftrag auslösen."
+      ]
+    ],
+    "action": "Dienststatus prüfen"
+  },
+  "api-errors": {
+    "title": "Was bedeuten die API-Fehler 400, 401, 402, 409 und 429?",
+    "summary": "Erfahre, was du je nach Fehlercode prüfen solltest, bevor du eine Bildanfrage erneut sendest.",
+    "sections": [
+      [
+        "400 · Prüfe die Anfrage",
+        "Lies die Fehlermeldung. Gib ein Modell, einen Prompt mit 1 bis 2.000 Zeichen und einen Idempotency-Key an. Die Kennung darf 1 bis 128 Zeichen lang sein. Zulässig sind Buchstaben, Ziffern, Punkte, Unterstriche, Doppelpunkte und Bindestriche. Entferne nicht unterstützte Felder."
+      ],
+      [
+        "401 oder 402 · Prüfe Zugriff und Guthaben",
+        "Prüfe bei 401 den Bearer-Header und das Ablaufdatum des Schlüssels. Vergleiche bei 402 für einen kostenpflichtigen Auftrag dein verfügbares Esquisse-Guthaben mit dem angebotenen Preis. Teste die Verbindung mit esquisse-demo und einer separaten Kennung."
+      ],
+      [
+        "409 · Prüfe die Auftragskennung",
+        "Ein früherer Auftrag hat diese Kennung mit anderen Parametern verwendet. Rufe ihn mit dem ursprünglichen Anfragetext erneut ab. Verwende nur dann eine neue Kennung, wenn du eine andere Generierung starten möchtest."
+      ],
+      [
+        "429 · Prüfe das Limit",
+        "Die Meldung „Tageskontingent der Pilotphase erreicht“ bedeutet, dass das Konto am aktuellen UTC-Tag bereits 100 neue Anfragen gestellt hat. Warte bis zum nächsten UTC-Tag, bevor du weitere Anfragen startest. Ein Schlüsselwechsel im selben Konto ändert den Zählerstand nicht."
+      ]
+    ],
+    "action": "API-Referenz öffnen"
+  },
+  "no-offer": {
+    "title": "Warum kommt kein Anbieter infrage?",
+    "summary": "Prüfe, ob Einstellungen inkompatibel sind, Preise fehlen oder Guthabenanzeigen veraltet sind.",
+    "sections": [
+      [
+        "Prüfe die festgelegten Einstellungen",
+        "Sieh dir das ausgewählte Modell, die Aktion, den Eingabetyp und die Ausgabegröße an. Ein Anbieter kann ein Modell unterstützen, aber nicht die genaue Konfiguration, die du gewählt hast. Probiere „Automatisch“ aus, um zu sehen, ob für ein anderes kompatibles Modell ein Preisangebot vorliegt."
+      ],
+      [
+        "Aktualisiere die Verbindung",
+        "Öffne „Anbieter“ und aktualisiere die Guthabenanzeige für jede ausgewählte Quelle. Ein veralteter Guthabenstand, zu wenig Guthaben oder ein abgelaufener Preis können dazu führen, dass ein Angebot wegfällt. Prüfe den Gesamtpreis für den ganzen Stapel. Ein kostenloser Demovergleich verwendet Beispieldaten."
+      ],
+      [
+        "Probiere die Standardeinstellungen aus",
+        "Kehre zum Tool zurück und lass bei „Automatisch“ nur Esquisse ausgewählt. Wenn du lediglich das Bildstudio testen möchtest, wähle „Esquisse Demo“. Fehlen bei „Am schnellsten“ die Zeitangaben, vergleiche stattdessen die Preise. Das günstigste Angebot ist nicht unbedingt das schnellste."
+      ]
+    ],
+    "action": "Verbundene Anbieter prüfen"
+  },
+  "missing-top-up": {
+    "title": "Warum hat sich mein Guthaben nach dem Bezahlvorgang nicht geändert?",
+    "summary": "Erkenne den Unterschied zwischen einem Testbeleg und einer Gutschrift auf deinem Konto.",
+    "sections": [
+      [
+        "Lies die letzte Anzeige",
+        "Wenn du „Testkauf abgeschlossen“ gesehen hast, hast du eine Simulation beendet. Der Betrag unter „Nach dem Aufladen“ in der Betragsauswahl war eine Vorschau. Sobald du den Beleg schließt, siehst du wieder dein ursprüngliches Guthaben. Eine Wiederholung des Tests führt zum selben Ergebnis."
+      ],
+      [
+        "Prüfe Konto und Währung",
+        "Wenn du eine Gutschrift für die Pilotphase erwartest, prüfe das Konto unter deinem Avatar. Stelle „Anzeigewährung“ auf USD und öffne „Guthaben & Abrechnung“. Suche im „Abrechnungsverlauf“ nach einer Gutschrift und prüfe anschließend unter „Nutzung“, ob du danach Guthaben ausgegeben hast."
+      ],
+      [
+        "Wenn eine Gutschrift für die Pilotphase fehlt",
+        "Aktualisiere die Ansicht und notiere den erwarteten Betrag, das Datum in UTC und, falls vorhanden, die Referenznummer der Gutschrift. Sende diese Angaben privat an die Person, die dir das Pilotguthaben gewährt hat. Veröffentliche keine Zugangsdaten oder Zahlungsinformationen in öffentlichen Diskussionen."
+      ]
+    ],
+    "action": "Abrechnungsverlauf prüfen"
+  },
+  "ask-community": {
+    "title": "Wo kann ich Feedback geben?",
+    "summary": "Finde die passende Diskussion und liefere genug Details, damit andere das Problem nachstellen können.",
+    "sections": [
+      [
+        "Finde eine passende Community",
+        "Öffne das Forum und suche nach der Funktion oder Fehlermeldung. Hat jemand das Problem bereits beschrieben, ergänze, was deinen Fall davon unterscheidet. Für Diskussionen zur Projektentwicklung findest du unter „Mehr“ die GitHub-Seite."
+      ],
+      [
+        "Beschreibe das Problem so, dass andere es nachstellen können",
+        "Melde dich an und öffne die Community, bevor du „Neuer Beitrag“ wählst. Nenne im Titel das Tool und das Problem. Beschreibe im Beitrag, welchen Browser du verwendest, wie du vorgegangen bist, was du erwartet hast und was du tatsächlich gesehen hast. Mit einem kurzen Beispiel können andere den Test wiederholen.",
+        "Bildstudio auf dem Smartphone · Ich habe das Seitenverhältnis 4:5 ausgewählt, das Modell gewechselt und bin dann zum ersten Modell zurückgekehrt. Ich hatte erwartet, dass 4:5 ausgewählt bleibt. Angezeigt wurde aber 1:1."
+      ],
+      [
+        "Prüfe dein Beispiel vor dem Veröffentlichen",
+        "Ersetze private Prompts durch ein Beispiel und schneide Kontodaten aus Screenshots heraus. Teile niemals API-Schlüssel, Abrechnungsdaten oder private Dateien. Wenn das Problem nur dein Konto betrifft, lass Angaben, die dich identifizieren könnten, aus der öffentlichen Diskussion heraus."
+      ]
+    ],
+    "action": "Forum besuchen"
+  },
+  "recreate-shot": {
+    "title": "Wie erstelle ich eine Aufnahme aus „Entdecken“ nach?",
+    "summary": "Öffne ein Bild oder Video als bearbeitbare Vorlage, ohne einen Auftrag zu starten.",
+    "sections": [
+      [
+        "Finde ein Beispiel",
+        "Öffne „Entdecken“. Suche nach einem Motiv oder grenze den Feed über „Filter“ ein. Wähle eine Aufnahme aus, um den Prompt, das Format und weitere verfügbare Details anzusehen. Suche nach einem Beispiel, das bereits den gewünschten Bildausschnitt hat."
+      ],
+      [
+        "Öffne den Entwurf",
+        "Wähle „Nachstellen“. Ein Bild öffnet sich im Bildeditor mit dem zugehörigen Prompt und der verfügbaren Referenz. Ein Video öffnet sich unter „Video erstellen“ mit dem verfügbaren Clip und den zugehörigen Einstellungen. Beim Öffnen des Entwurfs wird noch keine Generierung gestartet."
+      ],
+      [
+        "Gestalte deine eigene Version",
+        "Prüfe die angehängten Medien, entferne nicht benötigte Referenzen und ändere das Motiv oder die Blickrichtung der Kamera. Prüfe Anbieter und Preis, bevor du fortfährst. Auch mit denselben Einstellungen kann ein anderes Ergebnis entstehen."
+      ],
+      [
+        "Zeige deine eigene Arbeit",
+        "Mit „Aufnahme veröffentlichen“ öffnest du die Auswahl der Aufnahmen in deinem Profil. Wähle das Rendering aus, das du präsentieren möchtest, und öffne die Vorschau deines Profils. Prüfe vor dem Teilen die ausgewählte Datei und die Darstellung in der Vorschau."
+      ]
+    ],
+    "action": "„Entdecken“ durchstöbern"
+  },
+  "forum-post": {
+    "title": "Wie gründe ich eine Community oder schreibe einen Beitrag?",
+    "summary": "Finde „Neuer Beitrag“ in einer Community, beteilige dich an einer Diskussion oder richte deinen eigenen Bereich ein.",
+    "sections": [
+      [
+        "Wähle die passende Community",
+        "Öffentliche Diskussionen kannst du ohne Anmeldung lesen. Um mitzumachen, melde dich an und öffne die Community, in der du posten möchtest. Lies die Beschreibung und die Regeln. Tritt der Community bei, wenn du dazu aufgefordert wirst. „Neuer Beitrag“ findest du innerhalb der Community."
+      ],
+      [
+        "Schreibe einen hilfreichen Beitrag",
+        "Wähle „Neuer Beitrag“ und prüfe den Namen der Community über der Diskussion. Gib einen Titel und deinen Text ein und wähle dann „Veröffentlichen“. Eine Frage wie „Wie behalte ich in drei Versionen denselben Bildausschnitt bei?“ lässt sich leichter beantworten, wenn du Modell und Format angibst."
+      ],
+      [
+        "Gründe deine eigene Community",
+        "Wähle „Community gründen“, gib einen Namen und eine Beschreibung ein und wähle dann „Community erstellen“. Ist der Name schon vergeben, wähle einen anderen, der sich deutlich davon unterscheidet. Als Inhaber deiner Community kannst du im Infobereich über „Bearbeiten“ Regeln hinzufügen und deine Änderungen speichern."
+      ]
+    ],
+    "action": "Forum öffnen"
+  },
+  "community-packs": {
+    "title": "Wie verwende ich ein Community-Paket?",
+    "summary": "Probiere einen wiederverwendbaren Prompt aus, fülle die Variablen aus und öffne einen Entwurf im passenden Tool.",
+    "sections": [
+      [
+        "Sieh dir den Inhalt an",
+        "Öffne „Community-Pakete“ und wähle ein Paket aus. Prüfe, wer es erstellt hat, welche Ressourcen es enthält und für welches Tool es gedacht ist. Die Pakete sind noch in Entwicklung. Du kannst den Katalog auch ohne Teilnahme am Partnerprogramm durchstöbern."
+      ],
+      [
+        "Nutze eine Ressource",
+        "Wenn ein Paket die Option „Kostenloses Paket importieren“ bietet, melde dich an, um den Import abzuschließen. Öffne eine Ressource und fülle die vorhandenen Variablen aus. In einer Vorlage mit {{planet}} könntest du zum Beispiel „Saturn“ einsetzen. Lies den fertigen Prompt, bevor du ihn ans Studio übergibst."
+      ],
+      [
+        "Prüfe den Entwurf",
+        "Wähle „Öffnen in“ für das bei der Ressource angezeigte Ziel. Prüfe den Prompt, ergänze fehlende Referenzen und sieh dir die Modelleinstellungen an. Weder der Import des Pakets noch das Öffnen eines Entwurfs startet automatisch eine Generierung. Die Kosten für eine echte Generierung fallen separat an."
+      ]
+    ],
+    "action": "Community-Pakete entdecken"
+  },
+  "affiliate-preview": {
+    "title": "Wie funktioniert die Vorschau des Partner-Dashboards?",
+    "summary": "Entdecke Empfehlungslinks, Beispieleinnahmen und die optionale Rangliste.",
+    "sections": [
+      [
+        "Beginne mit einer Beispielempfehlung",
+        "Öffne im Kontomenü „Mit Esquisse Geld verdienen“ und wähle „Dashboard-Vorschau“. Das Dashboard verwendet Beispieldaten. Unter „Links“ siehst du, wie du als Creator Empfehlungen aus einem Tutorial von denen über ein Social-Media-Profil unterscheiden könntest."
+      ],
+      [
+        "So liest du die Zahlen",
+        "Vergleiche die Empfehlungen mit den Einträgen unter „Einnahmen“. Im Beispiel werden die Provisionen auf Grundlage des anrechenbaren Gewinns berechnet. Deshalb unterscheiden sich die Ausgaben des Kunden und die Provision des Partners. Unter „Fortschritt“ siehst du, wie sich Kunden, die die Voraussetzungen erfüllen, auf deine Stufe auswirken."
+      ],
+      [
+        "Erkunde die Funktionen",
+        "Öffne „Rangliste“, um die Platzierungen und die Sichtbarkeitseinstellungen anzusehen. Unter „Auszahlungen“ findest du einen beispielhaften Zahlungsverlauf. Die Vorschau meldet dich weder zum Programm an noch löst sie eine Auszahlung aus. Es entsteht auch kein echtes Guthaben aus Empfehlungen."
+      ]
+    ],
+    "action": "Dashboard-Vorschau öffnen"
+  },
+  "reference-library": {
+    "title": "Wie verwende ich eine Bildreferenz erneut?",
+    "summary": "Hänge ein Foto an oder speichere ein Element unter einem eigenen Namen für dein nächstes Bild.",
+    "sections": [
+      [
+        "Importiere ein gut erkennbares Beispiel",
+        "Öffne unter „Bild erstellen“ die „Referenzen“ und importiere ein Bild. Prüfe, ob das ausgewählte Vorschaubild in der Referenzbibliothek erscheint. Mit „Als Favorit markieren“ findest du die Datei später leichter wieder. Schließe die Bibliothek und prüfe, welche Bilder angehängt sind."
+      ],
+      [
+        "Speichere ein Element unter einem eigenen Namen",
+        "Öffne unter „Referenzen“ den Bereich „Elemente → Neues Element“. Gib dem Motiv einen Namen, den du leicht wiedererkennst, etwa „Scharlachrote Vase“. Wähle eine Kategorie wie „Requisite“ und dann „Element speichern“. Du findest es jetzt unter „Requisiten“."
+      ],
+      [
+        "Beschreibe, was erhalten bleiben soll",
+        "Erkläre im Prompt, welche Rolle die Referenz spielt. Gib an, welches Merkmal du übernehmen möchtest und was sich ändern darf. Wenn ein Modell deine Referenz nicht akzeptiert, prüfe vor dem Fortfahren das ausgewählte Modell und die verfügbaren Referenzplätze.",
+        "Behalte den schmalen Hals und den runden Boden der roten Vase bei. Stelle sie auf ein schwarzes Regal vor einer hellen Wand. Sie soll einen einzigen Schatten nach rechts werfen."
+      ]
+    ],
+    "action": "Referenzbibliothek unter „Bild“ öffnen"
+  }
+}

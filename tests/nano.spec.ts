@@ -23,7 +23,7 @@ test('the local pilot edits through the quoted supplier and saves a private, rep
     for (const route of ['nano-google', 'nano-rendergrid'] as const) {
       const google = route === 'nano-google'
       const quote = quoteFor('4:5', route, 'webp', [ref], {...defaults, resolution:'4K'}, owner)
-      expect(quote).toMatchObject({modelId:route, supplier:nanoRoutes[route].supplier, totalCents: google ? 24 : 7, studioCents:0})
+      expect(quote).toMatchObject({modelId:route, supplier:nanoRoutes[route].supplier, totalCents: google ? 32.4 : 9.45, studioCents:google ? 8.4 : 2.45})
       let calls = 0
       global.fetch = async (input, init) => {
         calls++
@@ -128,11 +128,11 @@ test('pricing links the quoted supplier and keeps the selected configuration', a
 test('Nano Banana Pro supplier routes open with the correct generation price', async ({page}) => {
   await page.goto('/image?model=nano-getvibe')
   await expect(page.getByRole('button',{name:'Model: Nano Banana Pro',exact:true})).toBeVisible()
-  await expect(page.getByRole('button',{name:/Generate.*\$0\.0375/})).toBeDisabled()
+  await expect(page.getByRole('button',{name:/Generate.*\$0\.0506/})).toBeDisabled()
   await page.goto('/image?model=nano-rendergrid')
   await expect(page.getByRole('button',{name:'Model: Nano Banana Pro',exact:true})).toBeVisible()
   await expect(page.getByText('Sign in with the configured pilot account to generate.')).toBeVisible()
-  await expect(page.getByRole('button',{name:/Generate.*\$0\.04/})).toBeDisabled()
+  await expect(page.getByRole('button',{name:/Generate.*\$0\.054/})).toBeDisabled()
 })
 
 test('one Nano Banana Pro entry exposes only supported creation settings', async ({page}) => {

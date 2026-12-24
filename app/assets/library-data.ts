@@ -4,10 +4,11 @@ import { readGuestRenders } from '../image/render-history'
 import { savedTakes, type Take } from '../audio/speech-takes'
 import { speechModels } from '../../lib/speech-catalog'
 import { type Receipt } from '../../lib/types'
-import { storedMedia, type MediaType } from './media-store'
+import { storedMedia, type StoredMedia, type MediaType } from './media-store'
 
 export type LibraryAsset = {
   id:string; name:string; date:string; type:MediaType; model:string; src:string; download:string
+  videoEdit?:StoredMedia['videoEdit']; motion?:StoredMedia['motion']
   element?:boolean; enhanced?:boolean; favorite?:boolean; reference?:LibraryImage; take?:Take; receipt?:Receipt
 }
 export type AssetState = {favorite?:boolean; downloaded?:boolean; trash?:boolean; projects?:string[]}
@@ -18,7 +19,9 @@ export async function collectAssets(owner:string|null, objectUrl:(blob:Blob)=>st
     if (!response.ok) throw Error('Could not load your saved renders.')
     return response.json()
   }) : Promise.resolve(readGuestRenders())
-  const [images,references,media,takes] = await Promise.all([receipts,loadLibrary(owner),storedMedia(owner),savedTakes(owner)])
+  const [images,references,media,takes,music] = await Promise.all([
+    receipts,loadLibrary(owner),storedMedia(owner),savedTakes(owner),savedTakes(owner,'music')
+  ])
   const byId = new Map<string,LibraryAsset>()
   for (const row of references) {
     byId.set(row.id,{id:row.id,name:row.name,date:new Date(row.created).toISOString(),type:'image',src:row.data,
@@ -33,10 +36,10 @@ export async function collectAssets(owner:string|null, objectUrl:(blob:Blob)=>st
     const src = objectUrl(row.blob)
     byId.set(row.id,{...row,src,download:src,model:row.videoEdit?.engine ?? (row.enhanced ? 'Image editor' : 'Import')})
   }
-  for (const row of takes) {
+  for (const row of [...takes,...music]) {
     if (!row.date || !row.audio) continue
     const src = objectUrl(row.audio)
-    byId.set(row.id,{id:row.id,name:row.script,date:row.date,type:'audio',model:speechModels[row.settings.model]?.name ?? 'Speech',
+    byId.set(row.id,{id:row.id,name:row.script,date:row.date,type:'audio',model:row.music?.model ?? speechModels[row.settings.model]?.name ?? 'Speech',
       src,download:src,take:row,favorite:row.liked})
   }
   return [...byId.values()].sort((a,b)=>b.date.localeCompare(a.date))

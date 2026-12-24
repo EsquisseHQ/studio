@@ -24,18 +24,13 @@
 .ms-usage .ms-page-header h1 { font-size:25px }
 .ms-page-header p { font-size:14px;color:var(--caption);margin-top:7px }
 .ms-tools { gap:8px;flex-wrap:wrap }
-.ms-page-header .ms-refresh,.ms-tools label,.ms-panel>header a:not(.ms-action) {
+.ms-page-header .ms-refresh,.ms-panel>header a:not(.ms-action) {
   display:inline-flex;align-items:center;gap:6px;min-height:26px;
   border:1px solid #323136;border-radius:7px;background:transparent;
   padding:3px 13px;font-size:12px;font-weight:600;text-decoration:none;
 }
 .ms-page-header .ms-refresh:hover,.ms-panel>header a:hover { background:#27262c }
 .ms-tools .ms-refresh { min-height:29px;background:var(--surface);padding:4px 10px;color:var(--caption);border-color:transparent }
-.ms-tools label { position:relative;padding:0 }
-.ms-tools label svg { position:absolute;pointer-events:none;left:9px }
-.ms-tools label .account-icon { left:auto;right:6px;transform:rotate(90deg) }
-.ms-tools select { appearance:none;background:transparent;font-size:12px;padding:6px 23px 6px 27px }
-.ms-tools option { background:var(--surface) }
 .ms-page-header svg,.ms-panel>header svg,.ms-app-footer svg { width:13px;height:13px;flex:none }
 .ms-session-tip {
   background:var(--surface);border-radius:16px;padding:15px 16px;gap:16px;

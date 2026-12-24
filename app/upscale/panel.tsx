@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {Icon} from '../image/edit/icons'
 import {defaults,dimensions,fits,models,profiles,videoLooks,type Model,type Settings,type Size} from './render'
@@ -63,21 +64,21 @@ export function Panel({video,size,s,set,children,busy}:Props){
     })}</div></div>
   }
   return <aside className="up-panel">
-    <header><h1><Icon name="upscale"/>Upscale</h1><button disabled={busy} onClick={()=>{set(defaults(size,video));expand(true)}}><Icon name="undo"/>Reset</button></header>
+    <header><h1><Icon name="upscale"/><Label text="Upscale"/></h1><button disabled={busy} onClick={()=>{set(defaults(size,video));expand(true)}}><Icon name="undo"/><Label text="Reset"/></button></header>
     <div className="up-fields" inert={busy}>
       <Choice label="Model" options={options} value={s.model} change={model=>{if(model!==s.model)set(defaults(size,video,model as Model))}}/>
       {video||bytedance?choices('Resolution',video&&s.model!=='FLUX.3 Upscale'?[1920,2048,3840]:[2048,video?3840:4096],s.target,target=>patch({target}),n=>n===1920?'1080p':n===2048?'2K':'4K'):
         choices('Scale factor',[1,2,4,8,16],s.scale,scale=>patch({scale}),n=>'x'+n)}
       {video&&choices('Target FPS',[30,60],s.fps,fps=>patch({fps}),String)}
       {(video||!bytedance)&&<>
-        <button className="up-advanced" aria-expanded={advanced} onClick={()=>expand(!advanced)}>Advanced settings<Icon name={advanced?'up':'down'}/></button>
+        <button className="up-advanced" aria-expanded={advanced} onClick={()=>expand(!advanced)}><Label text="Advanced settings"/><Icon name={advanced?'up':'down'}/></button>
         {advanced&&<div className="up-details">
           <Choice label="Preset" value={s.preset} options={video?Object.fromEntries(Object.keys(videoLooks[s.model]).map(k=>[k,''])):
             Object.fromEntries(Object.entries(profiles).map(([k,v])=>[k,v[2]]))} change={preset=>patch(video?{preset}:{preset,sharp:profiles[preset][0],denoise:profiles[preset][1]})}/>
           {!video&&<>
             <Meter label="Sharpness" value={s.sharp} change={sharp=>patch({sharp})} hint="Increase contrast around edges."/>
             <Meter label="Denoise" value={s.denoise} change={denoise=>patch({denoise})} hint="Smooth noise in areas of similar colour."/>
-            <button role="switch" aria-checked={s.face} className="up-toggle" title="Local approximation based on skin tones" onClick={()=>patch({face:!s.face})}>Face enhancement<i/></button>
+            <button role="switch" aria-checked={s.face} className="up-toggle" title="Local approximation based on skin tones" onClick={()=>patch({face:!s.face})}><Label text="Face enhancement"/><i/></button>
             {s.face&&<>
               <Meter label="Creativity" value={s.creativity} unit="%" change={creativity=>patch({creativity})} hint="Add fine grain to warm skin tones."/>
               <Meter label="Strength" value={s.strength} unit="%" change={strength=>patch({strength})} hint="Increase local detail on skin tones."/>
@@ -86,7 +87,7 @@ export function Panel({video,size,s,set,children,busy}:Props){
         </div>}
       </>}
     </div>
-    <footer><small>{size.width} × {size.height} → {output.width} × {output.height} px</small>
-      <small>Local simulation · {video?'Real-time WebM':'PNG'} · No provider calls</small>{children}</footer>
+    <footer><small>{size.width} × {size.height} → {output.width} × {output.height} <Label text="px"/></small>
+      <small><Label text="Local simulation ·"/> {video?'Real-time WebM':'PNG'} <Label text="· No provider calls"/></small>{children}</footer>
   </aside>
 }

@@ -8,7 +8,7 @@ for (const width of [390,1280]) {
     const history=page.getByRole('region',{name:'Speech history'})
     await expect(history.getByRole('article')).toHaveCount(3)
     await expect(form.getByText('Device voices')).toHaveCount(0)
-    await form.getByRole('button',{name:'Model: Seed Audio 1.0',exact:true}).click()
+    await form.getByRole('button',{name:'Model: Auto',exact:true}).click()
     await form.getByRole('textbox',{name:'Search speech models'}).fill('eleven')
     await expect(form.locator('.sp-model-results button')).toHaveCount(3)
     await form.getByRole('button',{name:/ElevenLabs v4 Turbo Fast/}).click()

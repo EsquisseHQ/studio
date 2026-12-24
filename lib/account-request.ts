@@ -1,7 +1,7 @@
 import { accountId } from './auth'
 import { StudioError } from './server'
 
-export async function requireAccount(request: Request, message='Sign in to view this account.') {
+export function checkOrigin(request: Request) {
   if (request.method !== 'GET') {
     const host = request.headers.get('host')
     const origin = request.headers.get('origin')
@@ -10,6 +10,10 @@ export async function requireAccount(request: Request, message='Sign in to view 
     if (!origin || !(loopback && [`http://${host}`, `https://${host}`].includes(origin) || expected && new URL(expected).origin === origin))
       throw new StudioError(403,'Unexpected request origin.')
   }
+}
+
+export async function requireAccount(request: Request, message='Sign in to view this account.') {
+  checkOrigin(request)
   const id = await accountId(request)
   if (!id) throw new StudioError(401,message)
   return id

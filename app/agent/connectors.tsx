@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState } from 'react'
 import { ChatDialog } from '../models/playground-dialogs'
@@ -20,6 +21,7 @@ const branches=[
   ['WhatsApp Business','Google Drive','YouTube Data','Slack'],['Notion','Telegram','Linear']
 ]
 function Network() {
+  const ui=useCopy()
   return <div className="cn-network" aria-hidden="true">
     <svg viewBox="0 0 600 280" preserveAspectRatio="none">
       <path d="M25 14 Q135 138 300 140 Q470 136 575 14 M25 266 Q135 142 300 140 Q470 144 575 266"/>
@@ -28,11 +30,12 @@ function Network() {
       const left=[4,14,25,37][i],top=[5,24,39,47][i]
       return <span key={name} style={{left:(branch<2?left:100-left)+'%',top:(branch%2?100-top:top)+'%'}}><AppIcon item={allApps.find(app=>app.name===name)!}/></span>
     }))}
-    <div className="cn-hub"><img src="/esquisse-logo.png" alt=""/><strong>Connectors</strong></div>
+    <div className="cn-hub"><img src="/esquisse-logo.png" alt=""/><strong>{ui("Connectors")}</strong></div>
   </div>
 }
 
 function WorkflowArt({app}:{app:string}) {
+  const ui=useCopy()
   return <div className="cn-art" data-app={app} aria-hidden="true">
     {app==='Meta Ads' && <>
       {['/atelier.webp','/studies/chrome.webp','/studies/coupe.webp','/studies/iris.webp','/studies/concrete.webp','/studies/portrait.webp']
@@ -41,17 +44,17 @@ function WorkflowArt({app}:{app:string}) {
     </>}
     {app==='Telegram' && <div className="cn-phone">
       <b><img src="/esquisse-logo.png" alt=""/>Régie</b>
-      <span>Try a softer palette for the campaign.</span>
-      <div><img src="/studies/portrait.webp" alt=""/>Here’s a new direction.</div>
+      <span>{ui("Try a softer palette for the campaign.")}</span>
+      <div><img src="/studies/portrait.webp" alt=""/>{ui("Here’s a new direction.")}</div>
     </div>}
     {app==='TikTok' && <>
       <img src="/motion/groove.webp" alt=""/><span>♪ &nbsp; TikTok draft</span>
-      <div className="cn-draft">Cut to the beat. Keep the last frame for the release date.<b>Régie <VideoIcon name="arrow"/></b></div>
+      <div className="cn-draft">{ui("Cut to the beat. Keep the last frame for the release date.")}<b>Régie <VideoIcon name="arrow"/></b></div>
     </>}
     {app==='Slack' && <div className="cn-channel">
       <b># &nbsp; creative-team</b>
       <span><img src="/esquisse-logo.png" alt=""/>Régie &nbsp; · &nbsp; 10:34</span>
-      First cut is ready for review.
+      {ui("First cut is ready for review.")}
       <div><img src="/studies/concrete.webp" alt=""/><img src="/studies/wave.webp" alt=""/></div>
       <small>▶ &nbsp; campaign_v02.mp4</small>
     </div>}
@@ -59,6 +62,7 @@ function WorkflowArt({app}:{app:string}) {
 }
 
 function ConnectionProfile({item,saved,connected,toggleSave}:{item:Connector;saved:boolean;connected:boolean;toggleSave:()=>void}) {
+  const ui=useCopy()
   const [pending,setPending]=useState(false)
   const [message,setMessage]=useState('')
   const request=useRef<AbortController|null>(null)
@@ -82,22 +86,23 @@ function ConnectionProfile({item,saved,connected,toggleSave}:{item:Connector;sav
     <AppIcon item={item}/><p>{item.detail}</p>
     <div className="cn-account-actions">
       {profile.slug && <button className="sk-create" disabled={pending || connected} onClick={connect}>
-        {pending && <i aria-hidden="true"/>}{connected?'Connected':pending?'Connecting…':'Connect'}</button>}
-      <button onClick={toggleSave}>{saved?'Remove saved app':'Save to My connectors'}</button>
+        {pending && <i aria-hidden="true"/>}{connected?ui("Connected"):pending?ui("Connecting…"):ui("Connect")}</button>}
+      <button onClick={toggleSave}>{saved?ui("Remove saved app"):ui("Save to My connectors")}</button>
     </div>
     {message && <small role="alert">{message}</small>}
-    <section className="cn-features"><h3>Features</h3><ul>{profile.features.map(feature=><li key={feature}><VideoIcon name="workflow"/>{feature}</li>)}</ul></section>
-    <section className="cn-links"><h3>Links</h3><div>
-      <a href={profile.website} target="_blank" rel="noreferrer"><VideoIcon name="web"/>Website</a>
-      <a href={profile.docs} target="_blank" rel="noreferrer"><VideoIcon name="book"/>Documentation</a>
-      <a href={profile.support} target="_blank" rel="noreferrer"><VideoIcon name="chatBubble"/>Support</a>
+    <section className="cn-features"><h3>{ui("Features")}</h3><ul>{profile.features.map(feature=><li key={feature}><VideoIcon name="workflow"/>{feature}</li>)}</ul></section>
+    <section className="cn-links"><h3>{ui("Links")}</h3><div>
+      <a href={profile.website} target="_blank" rel="noreferrer"><VideoIcon name="web"/>{ui("Website")}</a>
+      <a href={profile.docs} target="_blank" rel="noreferrer"><VideoIcon name="book"/>{ui("Documentation")}</a>
+      <a href={profile.support} target="_blank" rel="noreferrer"><VideoIcon name="chatBubble"/>{ui("Support")}</a>
     </div></section>
-    <small>{profile.slug?'Account authorization via Pipedream':'Planned studio integration'}</small>
+    <small>{profile.slug?ui("Account authorization via Pipedream"):ui("Planned studio integration")}</small>
   </div>
 }
 
 type Dialog = {kind:'app';item:Connector}|{kind:'workflow';item:typeof workflows[number]}|{kind:'custom'}
 export function Connectors({mine,changeTab}:{mine:boolean;changeTab:(mine:boolean)=>void}) {
+  const ui=useCopy()
   const [library,setLibrary]=useState<Connector[]>([])
   const [accounts,setAccounts]=useState<string[]>([])
   const [accountNotice,setAccountNotice]=useState('')
@@ -157,7 +162,7 @@ export function Connectors({mine,changeTab}:{mine:boolean;changeTab:(mine:boolea
     }
     mutate(current=>[...current,appEndpoint(label,endpoint.href)])
   }
-  const addButton=<button className="sk-create" onClick={()=>{setName('');setUrl('');open({kind:'custom'})}}><VideoIcon name="auto"/>Add custom MCP</button>
+  const addButton=<button className="sk-create" onClick={()=>{setName('');setUrl('');open({kind:'custom'})}}><VideoIcon name="auto"/>{ui("Add custom MCP")}</button>
   const needle=query.trim().toLowerCase()
   function matches(item:Connector) {return (item.name+' '+item.detail).toLowerCase().includes(needle)}
   const listedGroups=mine?[...connectorGroups,{title:'Custom MCP',icon:'workflow' as const,apps:library.filter(app=>app.endpoint)}]:connectorGroups
@@ -168,45 +173,45 @@ export function Connectors({mine,changeTab}:{mine:boolean;changeTab:(mine:boolea
   const selected=dialog?.kind==='app'?dialog.item:undefined
   const saved=selected && library.some(item=>item.name===selected.name)
   return <div className="skill-gallery cn-page" onScroll={e=>setStuck(e.currentTarget.scrollTop >= (hero.current?.offsetHeight ?? Infinity))}>
-    <section className="cn-hero" ref={hero}><div className="cn-copy"><h1>Connect Régie<br/>to your apps</h1>
-      <p><VideoIcon name="workflow"/>Find the apps your team works with.</p>
-      <p><VideoIcon name="grid"/>Explore workflows across your creative tools.</p>
-      <p><VideoIcon name="code"/>Add a custom MCP server to your library.</p>
+    <section className="cn-hero" ref={hero}><div className="cn-copy"><h1>{ui("Connect Régie")}<br/>{ui("to your apps")}</h1>
+      <p><VideoIcon name="workflow"/>{ui("Find the apps your team works with.")}</p>
+      <p><VideoIcon name="grid"/>{ui("Explore workflows across your creative tools.")}</p>
+      <p><VideoIcon name="code"/>{ui("Add a custom MCP server to your library.")}</p>
       {addButton}</div><Network/></section>
     <div className="sk-controls" data-stuck={stuck}>
-      <div className="sk-tabs" role="group" aria-label="Connector collection">{['Explore','My connectors'].map((tab,i)=>
+      <div className="sk-tabs" role="group" aria-label={ui("Connector collection")}>{['Explore','My connectors'].map((tab,i)=>
         <button key={tab} aria-pressed={mine===Boolean(i)} onClick={()=>{setQuery('');setCategory('');changeTab(Boolean(i))}}>{tab}</button>)}</div>
       <div className="sk-filters"><ToolSearch label="Search connectors" value={query} change={setQuery}/>
-        <div className="sk-selects"><ToolMenu title="Connector category" label={category || 'Category'} variant="category" icon="grid" onOpen={()=>setCategoryQuery('')}>{close=><>
+        <div className="sk-selects"><ToolMenu title={ui("Connector category")} label={category || 'Category'} variant="category" icon="grid" onOpen={()=>setCategoryQuery('')}>{close=><>
           <ToolSearch label="Search categories" value={categoryQuery} change={setCategoryQuery}/>
           {categories.map(title=>{
             const value=title==='All categories'?'':title
             return <button key={title} aria-pressed={value===category} onClick={()=>{setCategory(value);close()}}>{title}{value===category && <VideoIcon name="check"/>}</button>
           })}
-          {!categories.length && <p className="regie-tool-empty" role="status">No matching categories</p>}
+          {!categories.length && <p className="regie-tool-empty" role="status">{ui("No matching categories")}</p>}
         </>}</ToolMenu></div>
         {stuck && addButton}
       </div>
     </div>
     <div className="sk-body cn-body">
       {accountNotice && <p role="status">{accountNotice}</p>}
-      {!mine && !needle && !category && <section><h2><VideoIcon name="auto"/>Best connector workflows</h2>
+      {!mine && !needle && !category && <section><h2><VideoIcon name="auto"/>{ui("Best connector workflows")}</h2>
         <div className="cn-workflows">{workflows.map(flow=><button key={flow.name} onClick={()=>open({kind:'workflow',item:flow})}>
           <WorkflowArt app={flow.app}/>
           <strong><AppIcon item={allApps.find(app=>app.name===flow.app)!}/>{flow.name}</strong></button>)}</div></section>}
       {groups.map(group=><section key={group.title}><h2><VideoIcon name={group.icon}/>{group.title}</h2><div className="cn-grid">
         {group.apps.map(item=><button className="cn-card" key={item.name} onClick={()=>open({kind:'app',item})}><AppIcon item={item}/>
-          <span><strong>{item.name} {accounts.includes(item.name)?<em>Connected</em>:library.some(app=>app.name===item.name)?<em>Saved</em>:!item.endpoint && !connectorProfiles[item.name]?.slug && <em>Planned</em>}</strong><small>{item.endpoint || item.detail}</small></span><i><VideoIcon name={accounts.includes(item.name)?'check':mine?'arrow':'plus'}/></i></button>)}
+          <span><strong>{item.name} {accounts.includes(item.name)?<em>{ui("Connected")}</em>:library.some(app=>app.name===item.name)?<em>{ui("Saved")}</em>:!item.endpoint && !connectorProfiles[item.name]?.slug && <em>{ui("Planned")}</em>}</strong><small>{item.endpoint || item.detail}</small></span><i><VideoIcon name={accounts.includes(item.name)?'check':mine?'arrow':'plus'}/></i></button>)}
       </div></section>)}
-      {!groups.length && <div className="cn-empty" role="status"><span>No connectors found</span>
-        {(needle || category) && <button className="sd-button" onClick={()=>{setQuery('');setCategory('')}}>Clear filters</button>}</div>}
+      {!groups.length && <div className="cn-empty" role="status"><span>{ui("No connectors found")}</span>
+        {(needle || category) && <button className="sd-button" onClick={()=>{setQuery('');setCategory('')}}>{ui("Clear filters")}</button>}</div>}
       {error && !dialog && <p role="alert">{error}</p>}
     </div>
     {dialog && <ChatDialog title={selected?.name ?? (dialog.kind==='workflow'?dialog.item.name:'Add custom MCP')} close={()=>setDialog(null)}>
       <div className="cn-dialog">
         {selected && (selected.endpoint ? <><AppIcon item={selected}/><p>{selected.detail}</p><code>{selected.endpoint}</code>
-          <small>Endpoint saved locally. Server execution is not enabled.</small>
-          <button className="pg-solid" onClick={()=>mutate(current=>current.filter(item=>item.name!==selected.name))}>Remove from My connectors</button></> :
+          <small>{ui("Endpoint saved locally. Server execution is not enabled.")}</small>
+          <button className="pg-solid" onClick={()=>mutate(current=>current.filter(item=>item.name!==selected.name))}>{ui("Remove from My connectors")}</button></> :
           <ConnectionProfile key={selected.name} item={selected} connected={accounts.includes(selected.name)} saved={Boolean(saved)}
             toggleSave={()=>mutate(current=>saved?current.filter(item=>item.name!==selected.name):[...current.filter(item=>item.name!==selected.name),selected])}/>)}
         {dialog.kind==='workflow' && <><p>{dialog.item.detail}</p>{[dialog.item.app,dialog.item.tool].map(name=>{
@@ -214,10 +219,10 @@ export function Connectors({mine,changeTab}:{mine:boolean;changeTab:(mine:boolea
           return <button className="cn-flow-app" key={name} onClick={()=>open({kind:'app',item})}><AppIcon item={item}/>{name}<VideoIcon name="arrow"/></button>
         })}</>}
         {dialog.kind==='custom' && <form onSubmit={e=>{e.preventDefault();addEndpoint()}}>
-          <label>Server name<input className="pg-search" autoFocus required maxLength={80} value={name} onChange={e=>setName(e.target.value)} placeholder="Studio tools"/></label>
-          <label>Server URL<input className="pg-search" type="url" required value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://studio.example/mcp"/></label>
-          <small>Save the endpoint in this browser. Authentication and tool execution are planned.</small>
-          <button className="pg-solid">Save MCP server</button></form>}
+          <label>{ui("Server name")}<input className="pg-search" autoFocus required maxLength={80} value={name} onChange={e=>setName(e.target.value)} placeholder={ui("Studio tools")}/></label>
+          <label>{ui("Server URL")}<input className="pg-search" type="url" required value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://studio.example/mcp"/></label>
+          <small>{ui("Save the endpoint in this browser. Authentication and tool execution are planned.")}</small>
+          <button className="pg-solid">{ui("Save MCP server")}</button></form>}
         {error && <p role="alert">{error}</p>}
       </div></ChatDialog>}
   </div>

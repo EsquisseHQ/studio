@@ -33,6 +33,12 @@ export function initializeApi(db: DatabaseSync) {
   try {
     if (!db.prepare('PRAGMA table_info(api_credit_grants)').all().some(column=>column.name==='created_at'))
       db.exec('ALTER TABLE api_credit_grants ADD COLUMN created_at INTEGER')
+    if (!db.prepare('PRAGMA table_info(api_credit_grants)').all().some(column=>column.name==='balance_after'))
+      db.exec('ALTER TABLE api_credit_grants ADD COLUMN balance_after INTEGER')
+    // Freeze the reference at insertion, including the remaining balance and active reservations.
+    db.exec(`CREATE TRIGGER IF NOT EXISTS api_grant_balance AFTER INSERT ON api_credit_grants BEGIN
+      UPDATE api_credit_grants SET balance_after=${availableSql('NEW.owner')} WHERE reference=NEW.reference;
+    END`)
     db.exec(`CREATE TRIGGER IF NOT EXISTS api_grant_date AFTER INSERT ON api_credit_grants
       WHEN NEW.created_at IS NULL BEGIN
         UPDATE api_credit_grants SET created_at=CAST(unixepoch('subsec')*1000 AS INTEGER) WHERE reference=NEW.reference;
@@ -63,11 +69,26 @@ export function createKey(db: DatabaseSync, owner: string, label: string, expire
 export function apiBalance(db: DatabaseSync, owner: string) {
   // A submitted request reserves its price. A definitive failure releases it.
   // A completed or unconfirmed submission continues to count exactly once.
-  const row = db.prepare(`SELECT
-    (SELECT COALESCE(SUM(cents),0) FROM api_credit_grants WHERE owner=?) -
+  return Number(db.prepare(`SELECT ${availableSql(':owner')} AS available`).get({owner})!.available)
+}
+
+function availableSql(owner:':owner'|'NEW.owner') {
+  return `(SELECT COALESCE(SUM(cents),0) FROM api_credit_grants WHERE owner=${owner}) -
     (SELECT COALESCE(SUM(r.cents),0) FROM api_requests r JOIN nano_attempts a ON r.quote_id=a.id
-      WHERE r.owner=? AND a.state!='failed') AS available`).get(owner, owner)!
-  return Number(row.available)
+      WHERE r.owner=${owner} AND a.state!='failed')`
+}
+
+export function balanceProgress(db:DatabaseSync,owner:string) {
+  // For grants predating snapshots, reconstruct the last refill from the dated ledger.
+  const row=db.prepare(`SELECT ${availableSql(':owner')} AS balance, g.balance_after, g.created_at,
+    CASE WHEN g.balance_after IS NULL THEN (
+      SELECT COALESCE(SUM(r.cents),0) FROM api_requests r JOIN nano_attempts a ON a.id=r.quote_id
+      WHERE r.owner=:owner AND a.state!='failed' AND r.created_at>=COALESCE(g.created_at,0)
+    ) END AS since_grant
+    FROM api_credit_grants g WHERE g.owner=:owner ORDER BY g.rowid DESC LIMIT 1`).get({owner})
+  if(!row)return {balance:0,reference:0}
+  const balance=Number(row.balance)
+  return {balance,reference:row.balance_after==null?balance+Number(row.since_grant):Number(row.balance_after)}
 }
 export function listKeys(db: DatabaseSync, owner: string) {
   return db.prepare('SELECT id,label,prefix,created_at,expires_on,expires_at FROM api_keys WHERE owner=? ORDER BY created_at DESC').all(owner)

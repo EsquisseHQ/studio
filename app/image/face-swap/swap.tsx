@@ -1,5 +1,7 @@
 'use client'
+import { useCopy } from '../../i18n'
 
+import { Money } from '../../display-currency'
 import {useEffect,useRef,useState} from 'react'
 import {usePathname,useRouter} from 'next/navigation'
 import {authClient} from '../../../lib/auth-client'
@@ -20,10 +22,11 @@ type Slot=keyof Pair
 type Props={route:NanoRoute,owner:string|null,character:boolean,pair:Pair,change:(pair:Pair)=>void}
 
 export function Swap({route}:{route:NanoRoute}){
+  const ui=useCopy()
   useAppearance()
   const session=authClient.useSession()
   if(session.isPending)return <main aria-busy="true"/>
-  if(session.error&&session.error.status!==503)return <main role="alert">Could not load your session.</main>
+  if(session.error&&session.error.status!==503)return <main role="alert">{ui("Could not load your session.")}</main>
   const owner=session.data?.user.id??null
   return <Workspace key={owner??'guest'} route={route} owner={owner}/>
 }
@@ -37,6 +40,7 @@ async function preparePhoto(blob:Blob,name:string){
 }
 
 function Workspace({route,owner}:Pick<Props,'route'|'owner'>){
+  const ui=useCopy()
   const character=usePathname()==='/image/character-swap'
   const [pair,change]=useState<Pair>({})
   const [projectError,fail]=useState(false)
@@ -54,7 +58,7 @@ function Workspace({route,owner}:Pick<Props,'route'|'owner'>){
     return ()=>{active=false}
   },[owner])
   // Keep the scene and identity across tabs. A new combination needs its own price and consent.
-  return <>{projectError&&!pair.target&&<p role="alert">Could not load this Layers project. Choose another image.</p>}
+  return <>{projectError&&!pair.target&&<p role="alert">{ui("Could not load this Layers project. Choose another image.")}</p>}
     <Form key={[character,pair.source?.id,pair.target?.id].join('/')}
       route={route} owner={owner} character={character} pair={pair} change={change}/></>
 }
@@ -62,7 +66,7 @@ function Workspace({route,owner}:Pick<Props,'route'|'owner'>){
 function Form({route,owner,character,pair,change}:Props){
   const router=useRouter()
   const fr=useLanguage()==='fr'
-  const t=(en:string,frText:string)=>fr?frText:en
+  const t=useCopy()
   const face=t('Face Swap','Échange de visage')
   const person=t('Character Swap','Échange de personnage')
   const title=character?person:face
@@ -85,7 +89,7 @@ function Form({route,owner,character,pair,change}:Props){
   const locked=busy||loading||!!pending
   const available=!!price&&!price.unavailable&&!price.missingKey&&consent&&!locked&&!result
   const amount=price&&(price.totalCents===null?t('Billed by usage','Selon utilisation'):
-    (price.estimated?t('Est. ','Env. '):'')+money(price.totalCents,price.currency))
+    <Money cents={price.totalCents} source={price.currency} original={(price.estimated?t('Est. ','Env. '):'')+money(price.totalCents,price.currency)}/>)
   useEffect(()=>{document.title=title+' · Esquisse'},[title])
   useEffect(()=>{dialog.current?.close()},[price])
 
@@ -117,7 +121,7 @@ function Form({route,owner,character,pair,change}:Props){
 
   const unavailable=fr&&price?.unavailable?.startsWith('Sign in with the configured pilot account')?
     'Connecte-toi au compte pilote pour lancer la génération.':price?.unavailable
-  return <main className="sw-page" lang={fr?'fr':'en'}>
+  return <main className="sw-page" >
     <nav aria-label={t('Image tools','Outils image')}>
       {[face,person].map((label,i)=><a key={label} aria-current={label===title?'page':undefined}
         href={i?'/image/character-swap':'/image/face-swap'} onClick={e=>{

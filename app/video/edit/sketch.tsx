@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useEffect,useRef,useState} from 'react'
 import {VideoIcon} from '../video-media'
 import type {Clip} from './clip'
@@ -51,8 +52,8 @@ export function Sketch({clip,close,choose,apply}:{clip?:Clip,close:()=>void,choo
   }
   return <dialog className="ve-sketch" ref={dialog} onCancel={close} aria-label="Draw to Edit">
     <header><div className="ve-segments">
-      <button aria-pressed={create} onClick={()=>mode(true)}>Draw to Video</button>
-      <button aria-pressed={!create} onClick={()=>mode(false)}>Draw to Edit</button>
+      <button aria-pressed={create} onClick={()=>mode(true)}><Label text="Draw to Video"/></button>
+      <button aria-pressed={!create} onClick={()=>mode(false)}><Label text="Draw to Edit"/></button>
     </div><button aria-label="Close drawing" onClick={close}><VideoIcon name="close"/></button></header>
     <h2>{create?'Draw to Video':'Draw to Edit'}</h2>
     <p>{create?'Animate a sketch with Seedance using it as a reference.':'Sketch on a frame to show what to add, replace or remove.'}</p>
@@ -74,18 +75,18 @@ export function Sketch({clip,close,choose,apply}:{clip?:Clip,close:()=>void,choo
           const p=position(e)
           set(prev=>prev.length?[...prev.slice(0,-1),{...prev.at(-1)!,points:[...prev.at(-1)!.points,p]}]:prev)
         }}/>
-      {!clip&&!create&&<button onClick={choose}><VideoIcon name="upload"/>Upload media</button>}
+      {!clip&&!create&&<button onClick={choose}><VideoIcon name="upload"/><Label text="Upload media"/></button>}
     </div>
-    {clip&&duration>0&&<label>Frame · {time.toFixed(2)}s<input aria-label="Frame" type="range" min={0} step={.01} max={duration} value={time}
+    {clip&&duration>0&&<label><Label text="Frame ·"/> {time.toFixed(2)}s<input aria-label="Frame" type="range" min={0} step={.01} max={duration} value={time}
       onChange={e=>{video.current!.currentTime=e.target.valueAsNumber;seek(e.target.valueAsNumber)}}/></label>}
     {(clip||create)&&<footer>
       <input type="color" aria-label="Brush color" value={color} onChange={e=>{tint(e.target.value);eraser(false)}}/>
       <input type="range" aria-label="Brush width" min={1} max={60} value={width} onChange={e=>size(e.target.valueAsNumber)}/>
-      <button aria-pressed={erase} onClick={()=>eraser(!erase)}>Eraser</button>
-      <button disabled={!lines.length} onClick={()=>{restore([...redo,lines.at(-1)!]);set(lines.slice(0,-1))}}>Undo</button>
-      <button disabled={!redo.length} onClick={()=>{set([...lines,redo.at(-1)!]);restore(redo.slice(0,-1))}}>Redo</button>
-      <button onClick={()=>{set([]);restore([])}}>Clear</button>
-      <button className="ve-render" disabled={!lines.length||!!clip&&!duration} onClick={finish}>Use sketch</button>
+      <button aria-pressed={erase} onClick={()=>eraser(!erase)}><Label text="Eraser"/></button>
+      <button disabled={!lines.length} onClick={()=>{restore([...redo,lines.at(-1)!]);set(lines.slice(0,-1))}}><Label text="Undo"/></button>
+      <button disabled={!redo.length} onClick={()=>{set([...lines,redo.at(-1)!]);restore(redo.slice(0,-1))}}><Label text="Redo"/></button>
+      <button onClick={()=>{set([]);restore([])}}><Label text="Clear"/></button>
+      <button className="ve-render" disabled={!lines.length||!!clip&&!duration} onClick={finish}><Label text="Use sketch"/></button>
     </footer>}
     {error&&<p role="alert">{error}</p>}
   </dialog>

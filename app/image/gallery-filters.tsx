@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import { useRef, useState } from 'react'
 import { studioImageModels, studioModelId, type StudioModelId } from '../../lib/studio-image-models'
 import type { GalleryItem } from '../gallery'
@@ -61,11 +62,11 @@ export function GalleryFilterMenu({filters, change}: {filters:GalleryFilters; ch
   return <div id="creation-filters" className="gallery-filter-menu" data-pane={pane} role="group" aria-label="Filter gallery"
     onKeyDown={e => { if (pane && e.key === 'Escape') { e.stopPropagation(); back() } }}>
     <div className="filter-surface filter-main">
-    <fieldset><legend>Source</legend>
+    <fieldset><legend><Label text="Source"/></legend>
       {(Object.keys(sources) as (keyof typeof sources)[]).map(id => <button key={id} aria-pressed={filters.source === id}
         onClick={() => change({...filters,source:filters.source === id ? undefined : id})}><Icon name={id} />{sources[id]}</button>)}
     </fieldset>
-    <fieldset><legend>Type</legend>
+    <fieldset><legend><Label text="Type"/></legend>
       {(['models','dates'] as const).map(key => <button key={key} aria-expanded={pane === key}
         onClick={e => { trigger.current=e.currentTarget; setQuery(''); setPane(pane === key ? undefined : key) }}>
         <Icon name={key === 'models' ? 'model' : 'period'} />
@@ -73,24 +74,24 @@ export function GalleryFilterMenu({filters, change}: {filters:GalleryFilters; ch
         <span className="filter-chevron" aria-hidden="true" />
       </button>)}
     </fieldset>
-    <fieldset><legend>Activity</legend>
-      <button aria-pressed={!!filters.favorites} onClick={() => change({...filters,favorites:!filters.favorites})}><Icon name="favorites" />Favorites</button>
-      <button aria-pressed={!!filters.downloaded} onClick={() => change({...filters,downloaded:!filters.downloaded})}><Icon name="downloaded" />Downloaded</button>
+    <fieldset><legend><Label text="Activity"/></legend>
+      <button aria-pressed={!!filters.favorites} onClick={() => change({...filters,favorites:!filters.favorites})}><Icon name="favorites" /><Label text="Favorites"/></button>
+      <button aria-pressed={!!filters.downloaded} onClick={() => change({...filters,downloaded:!filters.downloaded})}><Icon name="downloaded" /><Label text="Downloaded"/></button>
     </fieldset>
     </div>
     {pane && <section key={pane} className="filter-flyout" aria-label={pane === 'models' ? 'Models' : 'Date range'}>
-      <button className="filter-back" onClick={back}>‹ Back to filters</button>
+      <button className="filter-back" onClick={back}><Label text="‹ Back to filters"/></button>
       {pane === 'dates' ? <GalleryDateFilter period={filters.period} change={period => change({...filters,period},true)} /> :
         <div className="filter-surface">
-          <h3>Models</h3>
+          <h3><Label text="Models"/></h3>
           <label className="filter-search"><input autoFocus type="search" aria-label="Search models" placeholder="Search models"
             value={query} onChange={e => setQuery(e.target.value)} /><span className="model-search-icon" aria-hidden="true" /></label>
-          <button aria-pressed={!selected.length} onClick={() => change({...filters,models:undefined},true)}>All models</button>
+          <button aria-pressed={!selected.length} onClick={() => change({...filters,models:undefined},true)}><Label text="All models"/></button>
           <div className="filter-model-list">
             {matches.map(model => <label key={model.id}><ModelMark id={model.id} />{model.name}
               <input type="checkbox" checked={selected.includes(model.id)} onChange={e => change({...filters,
                 models:e.target.checked ? [...selected,model.id] : selected.filter(id => id !== model.id)},true)} /></label>)}
-            {!matches.length && <p role="status">No models found.</p>}
+            {!matches.length && <p role="status"><Label text="No models found."/></p>}
           </div>
         </div>}
     </section>}

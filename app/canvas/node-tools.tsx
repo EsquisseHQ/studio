@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useEffect,useRef,useState} from 'react'
 import type {Card} from './board'
 import {Icon} from '../image/edit/icons'
@@ -29,8 +30,8 @@ export function DataTable({node,change}:Props){
       <tr>{cells[0].map((_,j)=><td key={j}><button title="Remove column" aria-label={'Remove column '+(j+1)} disabled={cols===1}
         onClick={()=>update(cells.map(row=>row.filter((_,k)=>k!==j)))}><Icon name="minus"/></button></td>)}</tr>
     </tbody></table></div>
-    <footer><button onClick={()=>update([...cells,Array(cols).fill('')])}><Icon name="plus"/>Row</button>
-      <button onClick={()=>update(cells.map(row=>[...row,'']))}><Icon name="plus"/>Column</button></footer>
+    <footer><button onClick={()=>update([...cells,Array(cols).fill('')])}><Icon name="plus"/><Label text="Row"/></button>
+      <button onClick={()=>update(cells.map(row=>[...row,'']))}><Icon name="plus"/><Label text="Column"/></button></footer>
   </div>
 }
 
@@ -64,7 +65,7 @@ export function Voiceover({node,change,script}:Props&{script:string}){
     </select>
     {error&&<small>{error}</small>}
     <footer><button disabled={!playing&&(!text.trim()||!voices.length)} onClick={preview}>{playing?'Stop':'Preview'}</button>
-      <button disabled={!text.trim()||text.length>2000} onClick={()=>location.assign('/audio?mode=speech#'+new URLSearchParams({canvasScript:text}))}>Audio Studio <Icon name="arrow"/></button>
+      <button disabled={!text.trim()||text.length>2000} onClick={()=>location.assign('/audio?mode=speech#'+new URLSearchParams({canvasScript:text}))}><Label text="Audio Studio"/> <Icon name="arrow"/></button>
       <small>{text.length}/2000</small></footer>
   </div>
 }
@@ -114,7 +115,7 @@ export function ChangeVoice({node,change,source,output}:Props&{source?:Card,outp
     el.playbackRate=rate
   },[rate,file])
   return <div className="cn-tool">
-    <header><button onClick={()=>input.current?.click()}><Icon name="cloud"/>Choose audio</button>
+    <header><button onClick={()=>input.current?.click()}><Icon name="cloud"/><Label text="Choose audio"/></button>
       <small>{file?node.text||source?.text:'Or connect audio'}</small>
       {node.blob&&<button aria-label="Remove recording" onClick={()=>change({blob:undefined,text:''})}><Icon name="close"/></button>}
     </header>
@@ -125,7 +126,7 @@ export function ChangeVoice({node,change,source,output}:Props&{source?:Card,outp
       e.target.value=''
     }}/>
     <audio ref={audio} controls onError={()=>warn('Unsupported recording')}/>
-    <label>Pitch and speed · {rate.toFixed(2)}×<input aria-label="Pitch and speed" type="range" min=".5" max="2" step=".05" value={rate}
+    <label><Label text="Pitch and speed ·"/> {rate.toFixed(2)}×<input aria-label="Pitch and speed" type="range" min=".5" max="2" step=".05" value={rate}
       onChange={e=>change({rate:Number(e.target.value)},node.id)}/></label>
     <footer><button disabled={busy||!file} onClick={render}>{busy?'Rendering…':'Add WAV to board'}</button>
       {error&&<span>{error}</span>}</footer>

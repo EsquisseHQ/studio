@@ -1,4 +1,5 @@
 'use client'
+import { Label, useCopy } from '../i18n'
 
 import {useEffect,useRef,useState,type PointerEvent as Pointer,type ComponentProps} from 'react'
 import {Icon} from '../image/edit/icons'
@@ -55,6 +56,7 @@ function zoom(v:View,factor:number,p=center()){
 type Gesture={mode:'pan'|'move'|'wire'|'resize'|'pen'|'box',start:Point,view:View,base:Board,ids:string[],path?:Point[]}
 type Panel='add'|'find'|'name'|'chat'|'share'|'map'|'agent'|''
 export default function Editor({board,initial,owner}:{board:Board,initial:string,owner:Owner}){
+  const ui=useCopy()
   const [b,set]=useState(board)
   const [page,go]=useState('')
   const nodes=b.nodes.filter(n=>n.parent===page)
@@ -319,7 +321,7 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
     if(n.kind==='page'){
       const children=b.nodes.filter(m=>m.parent===n.id)
       return <div><strong>{children.length?children.length+(children.length===1?' block':' blocks'):'Empty page'}</strong>
-        <button onPointerDown={e=>e.stopPropagation()} onClick={()=>enter(n.id)}>Double-click to enter</button></div>
+        <button onPointerDown={e=>e.stopPropagation()} onClick={()=>enter(n.id)}><Label text="Double-click to enter"/></button></div>
     }
     if(n.kind==='image'||n.kind==='video'){
       const {media,prompt}=inputs(b,n.id)
@@ -331,7 +333,7 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
           {prompt&&<p title={prompt}>{prompt}</p>}
           <div><select aria-label={names[n.kind]+' model'} value={model?.id} onChange={e=>patch(n.id,{model:e.target.value})}>
             {models[n.kind].map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
-            <button disabled={saving!=='Saved locally'} title={'Open '+names[n.kind]+' Studio with connected inputs'} onClick={()=>studio(n)}>Open studio <Glyph name="arrow"/></button></div>
+            <button disabled={saving!=='Saved locally'} title={'Open '+names[n.kind]+' Studio with connected inputs'} onClick={()=>studio(n)}><Label text="Open studio"/> <Glyph name="arrow"/></button></div>
         </footer>
       </div>
     }
@@ -348,8 +350,8 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
     place(world(point(e),v));show('add');select([]);choose('select')
   }
   const style={left:v.x,top:v.y,transform:'scale('+v.z+')'}
-  return <main className="ce-board" aria-label="Canvas editor">
-    <input hidden ref={upload} type="file" aria-label="Upload from device"
+  return <main className="ce-board" aria-label={ui("Canvas editor")}>
+    <input hidden ref={upload} type="file" aria-label={ui("Upload from device")}
       accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,audio/*"
       onChange={e=>{
         const file=e.target.files?.[0]
@@ -374,14 +376,14 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
         if(files.length)insert(files.map((file,i)=>({...card('media',p.x+i*342,p.y,page),text:file.name,blob:file})))
         else warn('Drop a PNG, JPEG, WebP, MP4, MOV, WebM or audio file.')
       }}>
-      {!nodes.length&&!panel&&tool==='select'&&<div className="ce-hint">Double-click to add a block or drop media here</div>}
+      {!nodes.length&&!panel&&tool==='select'&&<div className="ce-hint">{ui("Double-click to add a block or drop media here")}</div>}
       <div className="ce-world" style={style}>
         <svg className="ce-edges" width="1" height="1" overflow="visible">
           {b.edges.map(edge=>{
             const a=byId.get(edge.from),c=byId.get(edge.to)
             if(!a||!c)return null
             const d=curve(port(a),port(c,true))
-            return <g key={a.id+c.id}><path d={d}/><path d={d} className="ce-hit" onPointerDown={e=>e.stopPropagation()} onClick={()=>edit({...b,edges:b.edges.filter(x=>x!==edge)})}><title>Disconnect</title></path></g>
+            return <g key={a.id+c.id}><path d={d}/><path d={d} className="ce-hit" onPointerDown={e=>e.stopPropagation()} onClick={()=>edit({...b,edges:b.edges.filter(x=>x!==edge)})}><title>{ui("Disconnect")}</title></path></g>
           })}
           {origin&&tip&&<path d={curve(port(origin),tip)} strokeDasharray="5 6"/>}
           {gesture?.path&&<polyline points={gesture.path.map(p=>p.x+','+p.y).join(' ')} stroke={color} strokeWidth={stroke} strokeLinejoin="round"/>}
@@ -394,14 +396,14 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
             <div className="ce-label">{n.kind==='media'?n.text:n.kind==='page'?n.text||'Page':names[n.kind]}</div>
             {body(n)}
             <button className="ce-port ce-in" aria-label={'Input '+names[n.kind]} onPointerDown={e=>{e.stopPropagation();if(link)join(link,n.id);else select([n.id])}}/>
-            <button className="ce-port ce-out" aria-label={'Connect '+names[n.kind]} title="Drag to another block" onPointerDown={e=>{connect(n.id);begin(e,'wire',[n.id])}}/>
+            <button className="ce-port ce-out" aria-label={'Connect '+names[n.kind]} title={ui("Drag to another block")} onPointerDown={e=>{connect(n.id);begin(e,'wire',[n.id])}}/>
             {selected&&n.kind!=='ink'&&<button className="ce-corner" aria-label={'Resize '+names[n.kind]} onPointerDown={e=>begin(e,'resize',[n.id])}/>}
           </div>
         })}
       </div>
     </div>
     <div className="ce-left ce-bar">
-      <a href="/canvas" title="All boards" aria-label="All boards"><img src="/esquisse-logo.png" alt=""/><Glyph name="down"/></a>
+      <a href="/canvas" title={ui("All boards")} aria-label={ui("All boards")}><img src="/esquisse-logo.png" alt=""/><Glyph name="down"/></a>
       <button onClick={()=>toggle('name')} className="ce-title"><strong>{b.title||'Untitled'}</strong><Glyph name="down"/></button>
       {parent&&<button onClick={()=>enter(parent.parent)}><Glyph name="back"/>{parent.text||'Page'}</button>}
       <Btn icon="undo" label="Undo" action={()=>history(true)} disabled={!undo.current.length}/>
@@ -410,48 +412,48 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
     <div className="ce-right ce-bar">
       <span className="ce-state" title={saving} role="status">{saving}</span>
       <span className="ce-avatar">{initial}</span>
-      <button aria-label="Chat" onClick={()=>toggle('chat')}><Glyph name="chat"/><span>Chat</span></button>
-      <button aria-label="Share" className="ce-white" onClick={()=>toggle('share')}><Glyph name="share"/><span>Share</span></button>
+      <button aria-label={ui("Chat")} onClick={()=>toggle('chat')}><Glyph name="chat"/><span>{ui("Chat")}</span></button>
+      <button aria-label={ui("Share")} className="ce-white" onClick={()=>toggle('share')}><Glyph name="share"/><span>{ui("Share")}</span></button>
     </div>
     {panel==='name'&&<section className="ce-pop ce-name">
-      <label>Board name<input autoFocus maxLength={120} value={b.title} onFocus={e=>e.currentTarget.select()}
+      <label>{ui("Board name")}<input autoFocus maxLength={120} value={b.title} onFocus={e=>e.currentTarget.select()}
         onChange={e=>edit({...b,title:e.target.value},'title')} onKeyDown={e=>{if(e.key==='Enter')show('')}}/></label>
-      <button onClick={()=>{save(b);show('')}}><Glyph name="check"/>Save locally</button>
-      <a href="/canvas"><Glyph name="back"/>All boards</a>
+      <button onClick={()=>{save(b);show('')}}><Glyph name="check"/>{ui("Save locally")}</button>
+      <a href="/canvas"><Glyph name="back"/>{ui("All boards")}</a>
     </section>}
     {panel==='share'&&<section className="ce-pop ce-side">
-      <strong>Share a copy</strong>
-      <p>Includes all pages, media and chat messages. Import the file from Canvas on another device.</p>
-      <button onClick={()=>download(b).catch(()=>warn('Could not export this board. Check media formats.'))}><Glyph name="download"/>Download board</button>
-      <button onClick={async()=>{try{await navigator.clipboard.writeText(location.href);show('');warn('Local link copied. Only works in this browser and account.')}catch{warn('Copy the local URL from your address bar.')}}}><Glyph name="copy"/>Copy local link</button>
+      <strong>{ui("Share a copy")}</strong>
+      <p>{ui("Includes all pages, media and chat messages. Import the file from Canvas on another device.")}</p>
+      <button onClick={()=>download(b).catch(()=>warn('Could not export this board. Check media formats.'))}><Glyph name="download"/>{ui("Download board")}</button>
+      <button onClick={async()=>{try{await navigator.clipboard.writeText(location.href);show('');warn('Local link copied. Only works in this browser and account.')}catch{warn('Copy the local URL from your address bar.')}}}><Glyph name="copy"/>{ui("Copy local link")}</button>
     </section>}
     {panel==='chat'&&<section className="ce-pop ce-side">
-      <strong>Board chat</strong><p>Saved locally with this board.</p>
+      <strong>{ui("Board chat")}</strong><p>{ui("Saved locally with this board.")}</p>
       <div className="ce-log">{b.chat.map((msg,i)=><div key={i}>{msg}</div>)}</div>
       <form onSubmit={e=>{e.preventDefault();if(message.trim()){edit({...b,chat:[...b.chat,message.trim()]});typeMessage('')}}}>
-        <input autoFocus aria-label="Message" value={message} placeholder="Write a message" onChange={e=>typeMessage(e.target.value)}/>
-        <button disabled={!message.trim()}>Send</button>
+        <input autoFocus aria-label={ui("Message")} value={message} placeholder={ui("Write a message")} onChange={e=>typeMessage(e.target.value)}/>
+        <button disabled={!message.trim()}>{ui("Send")}</button>
       </form>
     </section>}
     {panel==='agent'&&<section className="ce-pop ce-assist">
-      <strong>Ask Agent · Local workflow</strong>
-      <p>Start a prompt → image → video sequence. Open a studio to review and run each step.</p>
-      <textarea aria-label="Creative brief" autoFocus placeholder="Describe the shot…" value={draft} onChange={e=>say(e.target.value)}/>
-      <button onClick={workflow}><Glyph name="spark"/>Build workflow</button>
-      <a href="/agent"><Glyph name="arrow"/>Open Régie</a>
+      <strong>{ui("Ask Agent · Local workflow")}</strong>
+      <p>{ui("Start a prompt → image → video sequence. Open a studio to review and run each step.")}</p>
+      <textarea aria-label={ui("Creative brief")} autoFocus placeholder={ui("Describe the shot…")} value={draft} onChange={e=>say(e.target.value)}/>
+      <button onClick={workflow}><Glyph name="spark"/>{ui("Build workflow")}</button>
+      <a href="/agent"><Glyph name="arrow"/>{ui("Open Régie")}</a>
     </section>}
     <div className="ce-zoom ce-bar">
       <Btn icon="minus" label="Zoom out" action={()=>view(zoom(v,1/1.2))}/>
-      <button title="Actual size" onClick={()=>view(zoom(v,1/v.z))}>{Math.round(v.z*100)}%</button>
+      <button title={ui("Actual size")} onClick={()=>view(zoom(v,1/v.z))}>{Math.round(v.z*100)}%</button>
       <Btn icon="plus" label="Zoom in" action={()=>view(zoom(v,1.2))}/>
       <i/><Btn icon="select" label="Fit to view" action={()=>view(viewFor(nodes))}/>
       <Btn icon="map" label="Minimap" action={()=>toggle('map')} on={panel==='map'}/>
     </div>
     {panel==='map'&&<section className="ce-pop ce-map">
-      {!extent?'No blocks':nodes.map(n=><button key={n.id} aria-label={'Go to '+names[n.kind]} style={{left:10+(n.x-extent.x)*mini,top:10+(n.y-extent.y)*mini,width:Math.max(3,n.w*mini),height:Math.max(3,n.h*mini)}}
+      {!extent?ui("No blocks"):nodes.map(n=><button key={n.id} aria-label={'Go to '+names[n.kind]} style={{left:10+(n.x-extent.x)*mini,top:10+(n.y-extent.y)*mini,width:Math.max(3,n.w*mini),height:Math.max(3,n.h*mini)}}
         onClick={()=>{view(viewFor([n]));select([n.id])}}/>)}
     </section>}
-    <div className="ce-dock ce-bar" role="toolbar" aria-label="Canvas tools">
+    <div className="ce-dock ce-bar" role="toolbar" aria-label={ui("Canvas tools")}>
       <Btn label="Select" icon="move" on={tool==='select'} action={()=>selectTool('select')}/>
       <Btn label="Hand" icon="pan" on={tool==='pan'} action={()=>selectTool('pan')}/><i/>
       <Btn label="Pen" icon="canvas" on={tool==='pen'} action={()=>selectTool(tool==='pen'?'select':'pen')}/>
@@ -459,11 +461,11 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
       <i/><Btn label="Find" icon="search" action={()=>toggle('find')} on={panel==='find'}/>
       <Btn label="Add node" icon={panel==='add'?'close':'plus'} action={()=>toggle('add')} on={panel==='add'}/>
     </div>
-    {tool==='pen'&&!panel&&<div className="ce-tools ce-bar"><input aria-label="Pen color" type="color" value={color} onChange={e=>tint(e.target.value)}/>
-      <input type="range" min="1" max="24" aria-label="Pen width" value={stroke} onChange={e=>width(+e.target.value)}/>{stroke}px</div>}
+    {tool==='pen'&&!panel&&<div className="ce-tools ce-bar"><input aria-label={ui("Pen color")} type="color" value={color} onChange={e=>tint(e.target.value)}/>
+      <input type="range" min="1" max="24" aria-label={ui("Pen width")} value={stroke} onChange={e=>width(+e.target.value)}/>{stroke}{ui("px")}</div>}
     {!!active.length&&!panel&&tool==='select'&&<div className="ce-tools ce-bar">
-      {single&&['note','shape','text','heart','ink'].includes(single.kind)&&<input aria-label="Block color" type="color" value={single.color} onChange={e=>patch(single.id,{color:e.target.value},'color')}/>}
-      {single?.kind==='page'&&<><input aria-label="Page name" maxLength={50} placeholder="Page" value={single.text} onChange={e=>patch(single.id,{text:e.target.value},single.id)}/><button onClick={()=>enter(single.id)}>Enter</button></>}
+      {single&&['note','shape','text','heart','ink'].includes(single.kind)&&<input aria-label={ui("Block color")} type="color" value={single.color} onChange={e=>patch(single.id,{color:e.target.value},'color')}/>}
+      {single?.kind==='page'&&<><input aria-label={ui("Page name")} maxLength={50} placeholder={ui("Page")} value={single.text} onChange={e=>patch(single.id,{text:e.target.value},single.id)}/><button onClick={()=>enter(single.id)}>{ui("Enter")}</button></>}
       {single&&<Btn icon="arrow" label="Connect" on={!!link} action={()=>connect(link?'':single.id)}/>}
       <Btn icon="copy" label="Duplicate selection" action={()=>duplicate()}/>
       <Btn icon="remove" label="Delete selection" action={remove}/>
@@ -473,11 +475,11 @@ export default function Editor({board,initial,owner}:{board:Board,initial:string
       else add(action)
     }} close={()=>{show('');place(undefined)}}/>}
     {panel==='find'&&<section className="ce-pop ce-find">
-      <input type="search" autoFocus value={query} aria-label="Search blocks" placeholder="Find on this board" onChange={e=>search(e.target.value)}/>
+      <input type="search" autoFocus value={query} aria-label={ui("Search blocks")} placeholder={ui("Find on this board")} onChange={e=>search(e.target.value)}/>
       {b.nodes.filter(n=>(names[n.kind]+' '+n.text).toLowerCase().includes(query.toLowerCase())).map(n=>
         <button key={n.id} onClick={()=>{enter(n.parent);select([n.id]);view(viewFor([n]))}}><Glyph name={symbols[n.kind]}/>{n.text||names[n.kind]}</button>)}
     </section>}
-    <div className="ce-agent ce-bar"><button aria-label="Ask Agent" onClick={()=>toggle('agent')}><Glyph name="spark"/><span>Ask Agent</span></button></div>
+    <div className="ce-agent ce-bar"><button aria-label={ui("Ask Agent")} onClick={()=>toggle('agent')}><Glyph name="spark"/><span>{ui("Ask Agent")}</span></button></div>
     {(error||link)&&<button className="ce-toast" onClick={()=>{warn('');connect('')}}>{error||'Select a destination block · Esc to cancel'}</button>}
     {picker&&<AssetPicker owner={owner} video audio selected={[]} close={()=>{pick(false);place(undefined)}} pick={async(blob,name)=>add('media',{blob,text:name})}/>}
   </main>

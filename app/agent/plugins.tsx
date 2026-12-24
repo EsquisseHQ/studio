@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useMemo, useState } from 'react'
 import { mcpPlugins } from '../../lib/mcp-directory'
@@ -80,6 +81,7 @@ function PluginIcon({plugin}:{plugin:Plugin}) {
 }
 
 export function PluginGallery({mine,changeTab}:{mine:boolean; changeTab:(mine:boolean)=>void}) {
+  const ui=useCopy()
   const [query,setQuery] = useState('')
   const [category,setCategory] = useState('')
   const [sort,setSort] = useState('Relevance')
@@ -136,17 +138,17 @@ export function PluginGallery({mine,changeTab}:{mine:boolean; changeTab:(mine:bo
       .join(' ').toLowerCase().includes(needle)
   })
   if(sort!=='Relevance') results.sort((a,b)=>a.name.localeCompare(b.name,'en')*(sort==='A–Z'?1:-1))
-  const unavailable = <p role="alert">Couldn’t access saved plugins on this device.</p>
+  const unavailable = <p role="alert">{ui("Couldn’t access saved plugins on this device.")}</p>
 
   return <div className="skill-gallery plugin-gallery">
-    <h1 className="sr-only">Plugins</h1>
+    <h1 className="sr-only">{ui("Plugins")}</h1>
     <GalleryControls kind="plugins" mine={mine} changeTab={next=>{setSource('All');setLimit(pageSize);changeTab(next)}} categories={categories}
       category={category} setCategory={value=>{setLimit(pageSize);setCategory(value)}} sortIcons={sortIcons}
       sort={sort} setSort={value=>{setLimit(pageSize);setSort(value)}} query={query} setQuery={value=>{setLimit(pageSize);setQuery(value)}}/>
     <div className="sk-body">
       {error && !detail && unavailable}
       {browsing && <section>
-        <div className="sk-heading"><h2><VideoIcon name="puzzle"/>Featured plugins</h2></div>
+        <div className="sk-heading"><h2><VideoIcon name="puzzle"/>{ui("Featured plugins")}</h2></div>
         <div className="sk-showcase">{featured.map(plugin=>
           <button key={plugin.id} className="sk-card" onClick={()=>setDetail(plugin)}>
             <img src={'/studies/'+plugin.image+'.webp'} alt=""/>
@@ -154,46 +156,46 @@ export function PluginGallery({mine,changeTab}:{mine:boolean; changeTab:(mine:bo
             <span className="sk-tags">
               <span><PluginIcon plugin={plugin}/>{plugin.source}</span>
               <span>{plugin.category}</span>
-              {!plugin.hermes && <span>Preview</span>}
-              {saved.includes(plugin.id) && <span><VideoIcon name="check"/>Saved</span>}
+              {!plugin.hermes && <span>{ui("Preview")}</span>}
+              {saved.includes(plugin.id) && <span><VideoIcon name="check"/>{ui("Saved")}</span>}
             </span>
           </button>)}</div>
       </section>}
       <section>
         <div className="sk-heading">
-          <h2><VideoIcon name="grid"/>{mine?'Saved plugins':'Marketplace'}</h2>
-          {!mine && <div className="plugin-sources" role="group" aria-label="Plugin source">
+          <h2><VideoIcon name="grid"/>{mine?ui("Saved plugins"):ui("Marketplace")}</h2>
+          {!mine && <div className="plugin-sources" role="group" aria-label={ui("Plugin source")}>
             {['All','Esquisse','Hermes'].map(name=><button key={name} aria-pressed={name===source}
               onClick={()=>{setSource(name);setLimit(pageSize)}}>{name}</button>)}
           </div>}
         </div>
-        {status==='loading' && <p role="status">Loading Hermes plugins…</p>}
-        {status==='offline' && <p role="status">Hermes is unavailable. Only Esquisse previews are available.</p>}
-        {status==='stale' && <p role="status">Showing the last available Hermes catalog.</p>}
+        {status==='loading' && <p role="status">{ui("Loading Hermes plugins…")}</p>}
+        {status==='offline' && <p role="status">{ui("Hermes is unavailable. Only Esquisse previews are available.")}</p>}
+        {status==='stale' && <p role="status">{ui("Showing the last available Hermes catalog.")}</p>}
         {results.length>0 ? <div className="sk-grid">{results.slice(0,limit).map(plugin=>
           <button key={plugin.id} className="sk-mini" data-source={plugin.source} onClick={()=>setDetail(plugin)}>
             <span className="sk-mini-icon"><PluginIcon plugin={plugin}/></span>
             <strong>{plugin.name}</strong><span className="sk-summary">{plugin.detail}</span>
             <span className="sk-foot"><span>{plugin.source}{!plugin.hermes && ' · Preview'}</span>
-              {saved.includes(plugin.id) && <span aria-label="Saved"><VideoIcon name="check"/></span>}
+              {saved.includes(plugin.id) && <span aria-label={ui("Saved")}><VideoIcon name="check"/></span>}
               <span>{plugin.category}</span></span>
           </button>)}</div> : status!=='loading' && (mine && !needle && !saved.length ? <>
-            <p>Save a plugin from Explore to find it here on this device.</p>
-            <button className="sk-create" onClick={()=>changeTab(false)}>Explore plugins</button>
-          </> : <p role="status">No matching plugins.</p>)}
-        {results.length>limit && <button className="plugin-more" onClick={()=>setLimit(limit+pageSize)}>Show more</button>}
+            <p>{ui("Save a plugin from Explore to find it here on this device.")}</p>
+            <button className="sk-create" onClick={()=>changeTab(false)}>{ui("Explore plugins")}</button>
+          </> : <p role="status">{ui("No matching plugins.")}</p>)}
+        {results.length>limit && <button className="plugin-more" onClick={()=>setLimit(limit+pageSize)}>{ui("Show more")}</button>}
       </section>
     </div>
     {detail && <ChatDialog title={detail.name} close={()=>setDetail(null)}>
       {detail.image && <img className="sk-detail-art" src={'/studies/'+detail.image+'.webp'} alt=""/>}
       <p className="sk-instructions">{detail.hermes?.description ?? detail.detail}</p>
       {detail.hermes ? <p className="plugin-meta">{['Hermes',detail.hermes.tier,detail.hermes.maintainer].filter(Boolean).join(' · ')}</p>
-        : <p>This Esquisse plugin is planned. You can save the preview on this device.</p>}
+        : <p>{ui("This Esquisse plugin is planned. You can save the preview on this device.")}</p>}
       {error && unavailable}
       <footer className="plugin-actions">
         {detail.hermes && <a href={'https://hermes-agent.nousresearch.com/marketplace/'+encodeURIComponent(detail.hermes.name)}
-          target="_blank" rel="noopener noreferrer">View on Hermes <VideoIcon name="open"/></a>}
-        <button className="pg-solid" onClick={()=>toggleSaved(detail.id)}>{saved.includes(detail.id)?'Remove from my plugins':'Save to my plugins'}</button>
+          target="_blank" rel="noopener noreferrer">{ui("View on Hermes")} <VideoIcon name="open"/></a>}
+        <button className="pg-solid" onClick={()=>toggleSaved(detail.id)}>{saved.includes(detail.id)?ui("Remove from my plugins"):ui("Save to my plugins")}</button>
       </footer>
     </ChatDialog>}
   </div>

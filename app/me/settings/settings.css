@@ -70,3 +70,40 @@
 .ms-table{overflow-x:auto;margin:18px 0 8px}.ms-table table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.ms-table th,.ms-table td{padding:9px 5px;border-bottom:1px solid #37343a}.ms-table th{color:var(--ms-muted);font-weight:500}
 @media(max-width:760px){.ms-layout{display:block}.ms-sidebar{position:static;height:auto;padding:12px 14px}.ms-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-layout .ms-signout{position:absolute;right:12px;top:auto;margin:0;padding:0}.ms-sidebar small{padding-right:90px}.ms-content{width:calc(100% - 28px);margin:12px auto 42px}.ms-avatar{width:60px;height:60px}}
 @media(max-width:490px){.ms-pair{grid-template-columns:1fr}.ms-stat{min-height:120px}.ms-card,.ms-stat,.ms-notice{padding:15px}.ms-card .ms-row,.ms-heading,.ms-row,.ms-ledger-row{flex-wrap:wrap}.ms-row>div:first-of-type{flex:1 1 135px}.ms-card .ms-row>svg{display:none}.ms-content select{max-width:100%}.ms-card .ms-table{max-width:100%}}
+
+.ms-choice {max-width:100%}
+.ms-choice .ms-choice-trigger {
+  display:flex;align-items:center;gap:9px;min-height:39px;padding:7px 11px;
+  background:#2b292f;border:1px solid #ffffff0f;border-radius:10px;font-size:14px;font-weight:550
+}
+.ms-choice-trigger>.account-icon {margin-left:auto;width:14px;height:14px;transform:rotate(90deg);color:var(--ms-muted)}
+.ms-choice-trigger[aria-expanded=true]>.account-icon {transform:rotate(-90deg);color:var(--lavender)}
+.ms-choice .ms-choice-trigger:is(:hover,[aria-expanded=true]) {border-color:color-mix(in srgb,var(--brand-violet) 66%,var(--edge));filter:none}
+.ms-choice .ms-choice-trigger[aria-expanded=true] {box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-violet) 11%,transparent)}
+.ms-language .ms-choice-trigger {min-width:146px}
+.ms-tools .ms-choice-trigger {min-height:30px;font-size:12px;padding:5px 9px;gap:7px;border-radius:8px;background:#1e1d22;border-color:#39373f}
+.ms-tools .ms-choice-trigger>svg:first-child {color:var(--lavender)}
+.ms-choice-list {
+  display:grid;gap:2px;position:fixed;z-index:20;width:min(224px,100vw - 24px);padding:6px;overflow:auto;overscroll-behavior:contain;
+  border-radius:15px;border:1px solid #ffffff24;background:#1a191e;box-shadow:0 12px 40px #0008,0 2px 6px #0003;scrollbar-width:thin
+}
+.ms-choice-list button {
+  display:flex;align-items:center;gap:10px;min-height:38px;padding:8px 10px;
+  background:transparent;border-radius:9px;text-align:left;font-size:14px;font-weight:500;line-height:1.35
+}
+.ms-choice-list button:is(:hover,:focus-visible) {background:#ffffff0d;filter:none}
+.ms-choice-list button:focus-visible {outline-offset:-2px}
+.ms-choice-list button[aria-checked=true] {background:color-mix(in srgb,var(--accent) 56%,#1a191e);color:var(--lavender)}
+.ms-choice-list .account-icon {margin-left:auto;color:var(--lavender)}
+.ms-tools .ms-choice-list {width:min(322px,100vw - 24px)}
+.ms-tools .ms-choice-list button {display:grid;grid-template-columns: auto 1fr 15px;gap:8px;font-size:13px;font-weight:550}
+.ms-tools .ms-choice-list small {text-align:right;text-wrap:balance;font-size:12px;font-weight:450;font-variant-numeric:tabular-nums}
+.ms-tools .ms-choice-list [aria-checked=true] small {color:inherit}
+.ms-tools .ms-choice-list button:last-child {margin-top:5px;position:relative;grid-template-columns:15px 1fr 15px}
+.ms-tools .ms-choice-list button:last-child::before {content:'';position:absolute;inset:-4px 8px auto;height:1px;background:#ffffff14}
+.ms-tools .ms-choice-list button:last-child>svg:first-child {color:var(--lavender)}
+@media(max-width:490px) {
+  .ms-language .ms-choice,.ms-language .ms-choice-trigger {width:100%}
+  .ms-choice-list button {min-height:42px}
+  .ms-tools .ms-choice-list button {font-size:12px}
+}

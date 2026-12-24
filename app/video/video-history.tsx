@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import { useState, type CSSProperties } from 'react'
 import {sampleShots,sampleTags,ShotDetails,shotSizes} from './shot-details'
 import { matchesPeriod } from '../image/gallery-date-filter'
@@ -24,8 +25,8 @@ function HistoryCard({card,liked,toggleLiked,download,failed,onFailure,openStudy
     <div className="vc-stage" onErrorCapture={event => {
       if (event.target instanceof HTMLMediaElement || event.target instanceof HTMLImageElement) onFailure()
     }}>
-      {failed ? <div className="vc-message"><VideoIcon name="film"/><h2>Preview unavailable</h2></div> : draft ? file ? <FilePreview file={file} large/> :
-        <div className="vc-message"><VideoIcon name="film"/><h2>Text-only draft</h2><p>{prompt}</p></div> :
+      {failed ? <div className="vc-message"><VideoIcon name="film"/><h2><Label text="Preview unavailable"/></h2></div> : draft ? file ? <FilePreview file={file} large/> :
+        <div className="vc-message"><VideoIcon name="film"/><h2><Label text="Text-only draft"/></h2><p>{prompt}</p></div> :
         <video ref={element => {if (element?.error) onFailure()}} onError={onFailure} controls playsInline preload="metadata"
           src={asset} poster={poster} aria-label={'Play '+name}/>}
       <div className="vc-actions"><button title="Favorite" aria-label="Favorite shot" aria-pressed={liked} onClick={toggleLiked}><VideoIcon name="heart"/></button>
@@ -65,21 +66,21 @@ export function VideoHistory({drafts,study,filters,setFilters,view,setView,use}:
   return <>
     <header className="vc-toolbar">
       <GenerationsButton selected={view==='generations'} show={()=>setView('generations')}/>
-      <button aria-pressed={view==='community'} onClick={()=>setView('community')}><VideoIcon name="web"/>Community</button>
-      <button aria-pressed={view==='help'} onClick={()=>setView('help')}><VideoIcon name="book"/>How it works</button>
+      <button aria-pressed={view==='community'} onClick={()=>setView('community')}><VideoIcon name="web"/><Label text="Community"/></button>
+      <button aria-pressed={view==='help'} onClick={()=>setView('help')}><VideoIcon name="book"/><Label text="How it works"/></button>
       {view==='generations' && <HistoryControls filters={filters} change={setFilters} layout={layout} setLayout={setLayout} size={size} setSize={setSize}/>}
     </header>
     {view==='community'?<Community use={use}/>:view==='help' ? <div className="vc-message">
-      <VideoIcon name="film"/><h2>Compose a video draft</h2>
-      <p>Choose References to combine media, or Frames to set the opening and closing images. Edit changes a source clip. Extend continues the action after the last frame.</p>
-      <p>Upload a clip or pick one from Community, describe the shot and select Preview draft. My generations keeps your drafts until you leave Video or reload.</p>
-      <button onClick={()=>setView('community')}>Browse community clips</button></div> :
+      <VideoIcon name="film"/><h2><Label text="Compose a video draft"/></h2>
+      <p><Label text="Choose References to combine media, or Frames to set the opening and closing images. Edit changes a source clip. Extend continues the action after the last frame."/></p>
+      <p><Label text="Upload a clip or pick one from Community, describe the shot and select Preview draft. My generations keeps your drafts until you leave Video or reload."/></p>
+      <button onClick={()=>setView('community')}><Label text="Browse community clips"/></button></div> :
       visible.length ? <div className="vc-feed" data-layout={layout} style={shotSizes(size)}><div className="vc-feed-cards">
         {visible.map(card => <HistoryCard key={card.id} card={card} liked={liked.includes(card.id)} failed={failed.includes(card.id)}
           openStudy={() => {setActiveStudy(card.id);setLayout('list');requestAnimationFrame(() => document.getElementById('shot-'+card.id)?.scrollIntoView({block:'nearest'}))}}
           toggleLiked={() => setLiked(ids => ids.includes(card.id) ? ids.filter(id => id !== card.id) : [...ids,card.id])}
           onFailure={() => setFailed(ids => ids.includes(card.id) ? ids : [...ids,card.id])}
           download={() => setDownloads(ids => ids.includes(card.id) ? ids : [...ids,card.id])}/>)}
-      </div></div> : <div className="vc-message"><VideoIcon name="filter"/><h2>No matching videos</h2><button onClick={() => setFilters({})}>Clear filters</button></div>}
+      </div></div> : <div className="vc-message"><VideoIcon name="filter"/><h2><Label text="No matching videos"/></h2><button onClick={() => setFilters({})}><Label text="Clear filters"/></button></div>}
   </>
 }

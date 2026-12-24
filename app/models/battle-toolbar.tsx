@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { VideoIcon } from '../video/video-media'
@@ -42,13 +43,14 @@ function Menu({label,trigger,children,disabled,attachment=false}:{label:string;t
 }
 
 export function BattleMenus({task,onTask,mode,onMode,onUpload,disabled}:{task:BattleTask;onTask:(t:BattleTask)=>void;mode:ChatMode;onMode:(m:ChatMode)=>void;onUpload:()=>void;disabled:boolean}) {
+  const ui=useCopy()
   const icon=tasks.find(([name])=>name===task)![2]
   return <>
     <Menu label="Add attachments" trigger={<VideoIcon name="plus"/>} attachment disabled={disabled}>{close=><button type="button" className="bt-add-files" onClick={()=>{close();onUpload()}}>
-      <span><strong>Add files</strong><small>Up to {attachmentLimitMB} MB per file</small></span><VideoIcon name="paperclip"/></button>}</Menu>
-    <Menu label="Change mode" trigger={<><VideoIcon name={mode==='agent'?'agent':'chatBubble'}/>{mode==='agent'?'Agent':'Chat'}</>} disabled={disabled}>{close=>modes.map(([id,name,detail])=><button type="button" key={id} aria-pressed={id===mode} onClick={()=>{close();onMode(id)}}>
+      <span><strong>{ui("Add files")}</strong><small>{ui("Up to")} {attachmentLimitMB} {ui("MB per file")}</small></span><VideoIcon name="paperclip"/></button>}</Menu>
+    <Menu label="Change mode" trigger={<><VideoIcon name={mode==='agent'?'agent':'chatBubble'}/>{mode==='agent'?ui("Agent"):ui("Chat")}</>} disabled={disabled}>{close=>modes.map(([id,name,detail])=><button type="button" key={id} aria-pressed={id===mode} onClick={()=>{close();onMode(id)}}>
       <VideoIcon name={id==='agent'?'agent':'chatBubble'}/><span><strong>{name}</strong><small>{detail}</small></span></button>)}</Menu>
-    <Menu label={'Task type: '+task} trigger={<><VideoIcon name={icon}/><span>{task==='Auto'?'Task':task}</span></>} disabled={disabled}>{close=>tasks.map(([name,detail,symbol])=><button type="button" key={name} aria-pressed={task===name} onClick={()=>{close();onTask(name)}}>
+    <Menu label={'Task type: '+task} trigger={<><VideoIcon name={icon}/><span>{task==='Auto'?ui("Task"):task}</span></>} disabled={disabled}>{close=>tasks.map(([name,detail,symbol])=><button type="button" key={name} aria-pressed={task===name} onClick={()=>{close();onTask(name)}}>
       <VideoIcon name={symbol}/><span><strong>{name}</strong><small>{detail}</small></span></button>)}</Menu>
   </>
 }
@@ -56,18 +58,19 @@ export function BattleMenus({task,onTask,mode,onMode,onUpload,disabled}:{task:Ba
 export function BattleEffort({levels,value,change,disabled}:{
   levels:Effort[];value?:Effort;change:(level?:Effort)=>void;disabled:boolean
 }){
+  const ui=useCopy()
   return <Menu label={'Reasoning effort: '+(value??'Auto')} disabled={disabled} trigger={<>
     <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
       {[4,7,10,13].map((h,i)=><rect key={h} x={1+i*3.8} y={14.5-h} rx="1" width="2.3" height={h}
         opacity={!value||value!=='Off'&&i<=Math.round(levels.indexOf(value)*3/(levels.length-1))?1:.28}/>)}
     </svg>{value??'Auto'}<i className="bt-caret"/>
   </>}>{close=><>
-    <p className="bt-effort-title">Reasoning effort</p>
+    <p className="bt-effort-title">{ui("Reasoning effort")}</p>
     <button type="button" aria-pressed={!value} onClick={()=>{change();close()}}>
-      <span><strong>Auto</strong><small>Use each model’s default</small></span>
+      <span><strong>{ui("Auto")}</strong><small>{ui("Use each model’s default")}</small></span>
     </button>
     {levels.map(level=><button type="button" key={level} aria-pressed={value===level} onClick={()=>{change(level);close()}}>{level}</button>)}
-    {!levels.length&&<p className="bt-effort-title">No shared settings available for this pair.</p>}
+    {!levels.length&&<p className="bt-effort-title">{ui("No shared settings available for this pair.")}</p>}
   </>}</Menu>
 }
 
@@ -77,11 +80,12 @@ export const agentChallenges = {
 } as const
 
 export function BattleShortcuts({onTask,onChallenge}:{onTask:(task:BattleTask)=>void;onChallenge:(prompt:string)=>void}) {
-  return <div className="pg-suggestions" role="group" aria-label="Battle starters">
-    <button onClick={()=>onTask('Code')}><VideoIcon name="website"/>Build a website</button>
-    <button onClick={()=>onChallenge(agentChallenges.plan)}><VideoIcon name="milestones"/>Plan a mission</button>
-    <button onClick={()=>onTask('Web Search')}><VideoIcon name="search"/>Search the Web</button>
-    <button onClick={()=>onChallenge(agentChallenges.automate)}><VideoIcon name="workflow"/>Automate a task</button>
-    <button onClick={()=>onTask('Text')}><VideoIcon name="chatBubble"/>Ask a question</button>
+  const ui=useCopy()
+  return <div className="pg-suggestions" role="group" aria-label={ui("Battle starters")}>
+    <button onClick={()=>onTask('Code')}><VideoIcon name="website"/>{ui("Build a website")}</button>
+    <button onClick={()=>onChallenge(agentChallenges.plan)}><VideoIcon name="milestones"/>{ui("Plan a mission")}</button>
+    <button onClick={()=>onTask('Web Search')}><VideoIcon name="search"/>{ui("Search the Web")}</button>
+    <button onClick={()=>onChallenge(agentChallenges.automate)}><VideoIcon name="workflow"/>{ui("Automate a task")}</button>
+    <button onClick={()=>onTask('Text')}><VideoIcon name="chatBubble"/>{ui("Ask a question")}</button>
   </div>
 }

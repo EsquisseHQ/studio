@@ -1,5 +1,6 @@
 
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { ModelPriceHint } from './model-rates'
@@ -24,8 +25,9 @@ type Props = {
 }
 
 export function Battle({state,update,draft,setDraft,connection,setConnection}:Props) {
+  const ui=useCopy()
   const {pair,rounds}=state
-  const provider=useStudioProvider('battle')
+  const provider=useStudioProvider('battle',1,{primary:pair[0].catalogId??pair[0].id,second:pair[1].catalogId??pair[1].id})
   const [picker,setPicker]=useState<number|null>(null)
   const chooser=useRef<HTMLDivElement>(null)
   const modelButton=useRef<HTMLButtonElement>(null)
@@ -157,22 +159,22 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
   }
   const matches=options.filter(m=>picker!==null && m.id!==pair[1-picker].id && (m.name+' '+m.id+' '+(m.provider??'')).toLowerCase().includes(search.trim().toLowerCase()))
   return <>
-    {last && <div ref={feed} className="pg-thread bt-feed" role="region" aria-label="Battle rounds">
+    {last && <div ref={feed} className="pg-thread bt-feed" role="region" aria-label={ui("Battle rounds")}>
       {rounds.map((round,i)=><article key={round.id}>
-        <div className="bt-round-label">Round {i+1}</div>
+        <div className="bt-round-label">{ui("Round")} {i+1}</div>
         <div className="pg-user"><p>{round.prompt}</p>{round.files?.map((f,i)=><span className="pg-file" key={i}>{f.name}</span>)}</div>
         <div className="bt-answers">{round.pair.map((m,side)=><section key={m.id} className={'bt-answer side-'+side}>
           <header><Mark model={m} side={side}/><strong>{m.name}</strong><small>{side?'B':'A'}</small></header>
-          <p aria-live="polite">{round.replies[side].pending?'Waiting for reply…':round.replies[side].error || round.replies[side].text}</p>
+          <p aria-live="polite">{round.replies[side].pending?ui("Waiting for reply…"):round.replies[side].error || round.replies[side].text}</p>
         </section>)}</div>
         <div className="bt-votes" role="group" aria-label={'Vote on round '+(i+1)}>{votes.map(v=><button key={v} disabled={!round.replies.every(r=>r.text)} aria-pressed={round.vote===v} onClick={()=>vote(round.id,v)}>{v}</button>)}</div>
       </article>)}
     </div>}
     <div className="pg-center bt-center"><div className="pg-compose-wrap">
-      {!last && <div className="pg-welcome"><BattleIcon/><h1>Which model wins this round?</h1></div>}
+      {!last && <div className="pg-welcome"><BattleIcon/><h1>{ui("Which model wins this round?")}</h1></div>}
       <form className="pg-composer" onSubmit={e=>{e.preventDefault();void send()}}>
         {files.length>0 && <div className="pg-attached">{files.map((f,i)=><button type="button" key={i} aria-label={'Remove '+f.name} onClick={()=>update(b=>({...b,files:b.files?.filter((_,j)=>i!==j)}))}>{f.name}<VideoIcon name="close"/></button>)}</div>}
-        <div className="pg-provider-line"><textarea ref={input} aria-label="Battle prompt" placeholder={task==='Code'?'Describe the website or app…':task==='Web Search'?'What would you like to look up?':last?'Ask a follow-up…':'Type @ to pick your models, then give them a prompt…'} rows={2} value={draft}
+        <div className="pg-provider-line"><textarea ref={input} aria-label={ui("Battle prompt")} placeholder={task==='Code'?ui("Describe the website or app…"):task==='Web Search'?ui("What would you like to look up?"):last?ui("Ask a follow-up…"):ui("Type @ to pick your models, then give them a prompt…")} rows={2} value={draft}
           onChange={e=>edit(e.target.value,e.target.selectionStart)}
           onKeyDown={e=>{if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing){e.preventDefault();void send()}}}/>
           {provider.picker({busy:pending||reading,price:connection?'Connected':'Key required'})}
@@ -180,10 +182,10 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
         <div className="pg-controls bt-controls">
           <input ref={upload} type="file" hidden multiple accept=".txt,.md,.csv,.json" onChange={e=>{const selection=Array.from(e.target.files??[]);e.target.value='';if(selection.length) void attach(selection)}}/>
           <BattleMenus task={task} onTask={selectTask} mode={mode} onMode={mode=>update(b=>({...b,mode}))} onUpload={()=>upload.current?.click()} disabled={pending || reading}/>
-          <button type="button" ref={modelButton} className="bt-model" disabled={pending} onClick={()=>picker===null?showPicker(0):chooser.current?.hidePopover()} aria-label="Model" aria-expanded={picker!==null} aria-controls={chooserId} aria-haspopup="dialog" title={pair.map(m=>m.name).join(' / ')}>
-            <span className="bt-pair-icons">{pair.map((m,i)=><Mark key={i} model={m} side={i}/>)}</span>Model<i className="bt-caret"/></button>
+          <button type="button" ref={modelButton} className="bt-model" disabled={pending} onClick={()=>picker===null?showPicker(0):chooser.current?.hidePopover()} aria-label={ui("Model")} aria-expanded={picker!==null} aria-controls={chooserId} aria-haspopup="dialog" title={pair.map(m=>m.name).join(' / ')}>
+            <span className="bt-pair-icons">{pair.map((m,i)=><Mark key={i} model={m} side={i}/>)}</span>{ui("Model")}<i className="bt-caret"/></button>
           <BattleEffort levels={levels} value={effort} change={effort=>update(b=>({...b,effort}))} disabled={pending}/>
-          {!provider.preview && <button type="submit" className="pg-send" aria-label="Send" title="Send" disabled={!draft.trim() || pending || reading}>
+          {!provider.preview && <button type="submit" className="pg-send" aria-label={ui("Send")} title={ui("Send")} disabled={!draft.trim() || pending || reading}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
           </button>}
         </div>
@@ -194,8 +196,8 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
     </div></div>
     {picker!==null && <div ref={chooser} id={chooserId} role="dialog" aria-label={'Choose model '+(picker?'B':'A')} className="pg-agent-menu bt-chooser" popover="auto"
       onToggle={event=>{if(event.newState==='closed'){setPicker(null);mention.current=null}}}>
-      <div className="bt-slots">{pair.map((m,i)=><button key={i} aria-pressed={picker===i} onClick={()=>{setSearch('');setPicker(i)}}><Mark model={m} side={i}/><span><small>Model {i?'B':'A'}</small><strong>{m.name}</strong></span></button>)}</div>
-      <div className="pg-model-search"><VideoIcon name="search"/><input className="pg-search" aria-label="Search battle models" placeholder="Search models…" value={search} onChange={e=>setSearch(e.target.value)}
+      <div className="bt-slots">{pair.map((m,i)=><button key={i} aria-pressed={picker===i} onClick={()=>{setSearch('');setPicker(i)}}><Mark model={m} side={i}/><span><small>{ui("Model")} {i?'B':'A'}</small><strong>{m.name}</strong></span></button>)}</div>
+      <div className="pg-model-search"><VideoIcon name="search"/><input className="pg-search" aria-label={ui("Search battle models")} placeholder={ui("Search models…")} value={search} onChange={e=>setSearch(e.target.value)}
         onKeyDown={e=>{if(e.key==='Enter' && matches.length){e.preventDefault();choose(matches[0])}}}/>
       </div>
       <div className="pg-quick-list" key={picker+':'+search}>{matches.map(m=><div key={m.id} className="pg-priced-model">
@@ -205,16 +207,16 @@ export function Battle({state,update,draft,setDraft,connection,setConnection}:Pr
         </button>
         <ModelPriceHint model={m}/>
       </div>)}
-        {!matches.length && <p>No matching models.</p>}</div>
-      <a className="pg-catalog-link" href="/models" target="_blank" rel="noopener">View model catalog</a>
+        {!matches.length && <p>{ui("No matching models.")}</p>}</div>
+      <a className="pg-catalog-link" href="/models" target="_blank" rel="noopener">{ui("View model catalog")}</a>
     </div>}
-    {keyDialog && <ChatDialog title="Connect OpenRouter" close={()=>{if(!connecting){setKeyDialog(false);setKeyInput('')}}}>
+    {keyDialog && <ChatDialog title={ui("Connect OpenRouter")} close={()=>{if(!connecting){setKeyDialog(false);setKeyInput('')}}}>
       <form className="bt-connect" onSubmit={e=>{e.preventDefault();void connect()}}>
-        <p>Each prompt goes to both models using your OpenRouter credits. Your key stays in this tab.</p>
+        <p>{ui("Each prompt goes to both models using your OpenRouter credits. Your key stays in this tab.")}</p>
         <label>OpenRouter API key<input autoFocus className="pg-search" type="password" autoComplete="off" value={keyInput} onChange={e=>setKeyInput(e.target.value)}/></label>
         {authError && <p role="alert">{authError}</p>}
-        <footer>{connection && <button type="button" disabled={connecting || pending} onClick={()=>{setConnection(null);setKeyInput('');setKeyDialog(false)}}>Disconnect</button>}
-          <button className="pg-solid" disabled={!keyInput.trim() || connecting || pending}>{connecting?'Connecting…':'Connect'}</button></footer>
+        <footer>{connection && <button type="button" disabled={connecting || pending} onClick={()=>{setConnection(null);setKeyInput('');setKeyDialog(false)}}>{ui("Disconnect")}</button>}
+          <button className="pg-solid" disabled={!keyInput.trim() || connecting || pending}>{connecting?ui("Connecting…"):ui("Connect")}</button></footer>
       </form>
     </ChatDialog>}
   </>

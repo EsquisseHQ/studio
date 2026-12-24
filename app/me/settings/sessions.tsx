@@ -1,3 +1,5 @@
+import { useLanguage } from '../../language'
+import { useCopy } from '../../i18n'
 import { useEffect, useState } from 'react'
 import { authClient } from '../../../lib/auth-client'
 import { AccountIcon } from '../../account-icon'
@@ -16,18 +18,20 @@ function device(agent:string) {
   return {os, mobile:/Android|iPhone|iPad|Mobile/.test(agent), browser:browser ? (names[browser[1]]??browser[1])+' '+browser[2] : ''}
 }
 
-function relative(date:Date, fr:boolean) {
+function relative(date:Date, locale:string, now:string) {
   const seconds = Math.max(0, Math.floor((Date.now()-new Date(date).getTime())/1000))
-  const format = new Intl.RelativeTimeFormat(fr?'fr':'en')
-  if (seconds<60) return fr?'À l’instant':'Just now'
+  const format = new Intl.RelativeTimeFormat(locale)
+  if (seconds<60) return now
   if (seconds<3600) return format.format(-Math.floor(seconds/60),'minute')
   if (seconds<86400) return format.format(-Math.floor(seconds/3600),'hour')
   return format.format(-Math.floor(seconds/86400),'day')
 }
 
 export function Sessions({session,fr}:{session:Session;fr:boolean}) {
+  const ui=useCopy()
   const current=session.id
-  const t=(en:string,french:string)=>fr?french:en
+  const locale=useLanguage()
+  const t=useCopy()
   const [rows,setRows]=useState<Session[]>()
   const [revision,setRevision]=useState(0)
   const [error,setError]=useState(false)
@@ -85,7 +89,7 @@ export function Sessions({session,fr}:{session:Session;fr:boolean}) {
       {!rows && !error && !needsLogin && <p className="ms-empty" role="status">{t('Loading…','Chargement…')}</p>}
       {(rows||needsLogin||error) && <div className="ms-surface">
         <table className="ms-grid"><thead><tr>
-          <th>{t('Device','Appareil')}</th><th>{t('Location','Emplacement')}</th><th>{t('Last active','Dernière activité')}</th><th aria-label="Actions"/>
+          <th>{t('Device','Appareil')}</th><th>{t('Location','Emplacement')}</th><th>{t('Last active','Dernière activité')}</th><th aria-label={ui("Actions")}/>
         </tr></thead>
         <tbody>{(rows??[session]).slice().sort((a,b)=>Number(b.id===current)-Number(a.id===current)||+new Date(b.updatedAt)-+new Date(a.updatedAt)).map(s=>{
           const here=s.id===current
@@ -96,7 +100,7 @@ export function Sessions({session,fr}:{session:Session;fr:boolean}) {
               <div><strong>{d.os||t('Device','Appareil')}</strong>{here && <span className="ms-here">{t('This device','Cet appareil')}</span>}
                 {d.browser && <small>{d.browser}</small>}</div></div></td>
             <td><strong>{local?t('Local network','Réseau local'):s.ipAddress?t('IP address','Adresse IP'):t('Unavailable','Indisponible')}</strong><small>{s.ipAddress}</small></td>
-            <td><time className={here?'ms-active':''} title={new Date(s.updatedAt).toLocaleString(fr?'fr-FR':'en-US')}>{here?t('Active now','En ligne'):relative(s.updatedAt,fr)}</time></td>
+            <td><time className={here?'ms-active':''} title={new Date(s.updatedAt).toLocaleString(locale)}>{here?t('Active now','En ligne'):relative(s.updatedAt,locale,t('Just now','À l’instant'))}</time></td>
             <td><button className="ms-revoke" disabled={busy} onClick={()=>revoke(s)}>{t('Revoke','Révoquer')}</button></td>
           </tr>
         })}</tbody></table>
@@ -116,7 +120,9 @@ export function Sessions({session,fr}:{session:Session;fr:boolean}) {
 }
 
 function ConnectedApps({revision,fr}:{revision:number;fr:boolean}) {
-  const t=(en:string,french:string)=>fr?french:en
+  const ui=useCopy()
+  const locale=useLanguage()
+  const t=useCopy()
   const [keys,setKeys]=useState<AppKey[]>()
   const [error,setError]=useState(false)
   const [busy,setBusy]=useState(false)
@@ -144,13 +150,13 @@ function ConnectedApps({revision,fr}:{revision:number;fr:boolean}) {
       }
     } catch {setError(true)} finally {setBusy(false)}
   }
-  const date=(value:string)=>new Date(value).toLocaleDateString(fr?'fr-FR':'en-US',{day:'numeric',month:'short',year:'numeric',timeZone:value.length===10?'UTC':undefined})
+  const date=(value:string)=>new Date(value).toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric',timeZone:value.length===10?'UTC':undefined})
   return <Panel title={t('Connected apps','Applications connectées')} icon="plug" count={keys?.length}
     action={<a href="/more/api?view=keys">{t('Manage API keys','Gérer les clés API')}</a>}>
     <div className="ms-surface">
       {error && <p className="ms-empty" role="alert">{t('Unable to update API keys. Refresh to retry.','Impossible de mettre à jour les clés API. Actualise la page.')}</p>}
       {!keys && !error && <p className="ms-empty" role="status">{t('Loading…','Chargement…')}</p>}
-      {keys && <><table className="ms-grid"><thead><tr><th>{t('App · API key','Application · Clé API')}</th><th>{t('Created','Création')}</th><th>{t('Expires','Expiration')}</th><th aria-label="Actions"/></tr></thead>
+      {keys && <><table className="ms-grid"><thead><tr><th>{t('App · API key','Application · Clé API')}</th><th>{t('Created','Création')}</th><th>{t('Expires','Expiration')}</th><th aria-label={ui("Actions")}/></tr></thead>
         <tbody>{keys.map(k=><tr key={k.id}>
           <td><div className="ms-device"><AccountIcon name="keys"/><strong>{k.label}</strong></div></td>
           <td data-label={t('Created','Création')}>{date(k.created_at)}</td><td data-label={t('Expires','Expiration')}>{k.expires_at||k.expires_on?date((k.expires_at||k.expires_on)!):t('Never','Jamais')}</td>

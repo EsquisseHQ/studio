@@ -1,3 +1,4 @@
+import { Label, useCopy } from '../i18n'
 import { useId, useRef, type CSSProperties, type ReactNode } from 'react'
 import { VideoIcon } from './video-media'
 
@@ -11,8 +12,9 @@ type Props = {
 }
 
 function SettingButton({label,value,target}: {label:string;value:string;target:string}) {
-  return <button type="button" className="vc-setting vc-shot-trigger" popoverTarget={target} aria-label={label+': '+value}>
-    <small>{label}</small><strong>{value}</strong><VideoIcon name="arrow"/>
+  const ui=useCopy()
+  return <button type="button" className="vc-setting vc-shot-trigger" popoverTarget={target} aria-label={ui(label)+': '+ui(value)}>
+    <small><Label text={label}/></small><strong><Label text={value}/></strong><VideoIcon name="arrow"/>
   </button>
 }
 
@@ -24,13 +26,13 @@ export function ShotChoice({label,value,options,onChange,icon}: {
   return <>
     <SettingButton label={label} value={value} target={id}/>
     <div ref={panel} popover="auto" id={id} role="group" aria-label={'Choose '+label.toLowerCase()} className="vc-shot-pop vc-choice-pop">
-      <small>{label}</small>
+      <small><Label text={label}/></small>
       {options.map(option => <button type="button" key={option} aria-pressed={value === option} onClick={() => {
         onChange(option)
         panel.current?.hidePopover()
         document.querySelector<HTMLButtonElement>(`[popovertarget="${id}"]`)?.focus()
       }}>
-        {icon?.(option)}{option}{value === option && <span className="vc-choice-check" aria-hidden="true">✓</span>}
+        {icon?.(option)}<Label text={option}/>{value === option && <span className="vc-choice-check" aria-hidden="true">✓</span>}
       </button>)}
     </div>
   </>
@@ -54,7 +56,7 @@ export function ShotSettings({seconds,duration,ratios,ratio,onDuration,onRatio}:
   return <div className="vc-pair">
     <SettingButton label="Duration" value={duration+'s'} target={durationId}/>
     <div popover="auto" id={durationId} role="group" aria-label="Total duration" className="vc-shot-pop vc-duration-pop">
-      <label htmlFor={durationId+'-range'}>Total duration</label>
+      <label htmlFor={durationId+'-range'}><Label text="Total duration"/></label>
       <strong>{duration}<small>s</small></strong>
       <input id={durationId+'-range'} type="range" min={0} max={last} step="any" value={position}
         aria-valuemin={min} aria-valuemax={max} aria-valuenow={duration} aria-valuetext={duration+' seconds'}
@@ -73,6 +75,6 @@ export function ShotSettings({seconds,duration,ratios,ratio,onDuration,onRatio}:
       <div className="vc-scale" aria-hidden="true">{marks.map((mark,index) =>
         <span key={mark} style={{left:index/last*100+'%'}}>{mark}</span>)}</div>
     </div>
-    {ratios.length?<ShotChoice label="Aspect ratio" value={ratio} options={ratios} onChange={onRatio} icon={ratioShape}/>:<span className="vc-setting"><small>Aspect ratio</small><strong>Source ratio</strong></span>}
+    {ratios.length?<ShotChoice label="Aspect ratio" value={ratio} options={ratios} onChange={onRatio} icon={ratioShape}/>:<span className="vc-setting"><small><Label text="Aspect ratio"/></small><strong><Label text="Source ratio"/></strong></span>}
   </div>
 }

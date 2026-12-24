@@ -1,7 +1,4 @@
-.rg-routing {display:grid;gap:8px;margin:6px;padding:12px 4px 8px;border-block:1px solid #ffffff16}
-.rg-routing label {display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:6px}
-.rg-routing select {color-scheme:dark;max-width:57%;background:var(--control);color:var(--text);border:1px solid var(--edge);padding:7px;border-radius:8px}
-.rg-routing strong,.rg-settings p a,.pg-route-info strong {color:var(--lavender)}
+.rg-settings p a,.pg-route-info strong {color:var(--lavender)}
 .pg-route-info {font-size:12px;line-height:1.55;color:var(--muted);margin:7px 0;overflow-wrap:anywhere}
 .regie-rail .rg-settings-button { margin-top:auto; flex:none }
 .pg-playground .regie-rail #pg-library { min-height:0; flex:1 }

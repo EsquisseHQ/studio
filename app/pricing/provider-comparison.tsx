@@ -1,5 +1,7 @@
 'use client'
+import { useCopy } from '../i18n'
 
+import { Money } from '../display-currency'
 import { useEffect, useRef, useState } from 'react'
 import { tokenMetrics, type PriceRow, type TokenModel } from '../../lib/price-comparison'
 import { money } from '../../lib/types'
@@ -22,6 +24,7 @@ export function ProviderMark({name}:{name:string}) {
 }
 
 export function ProviderPicker({providers,selected,onChange}:{providers:string[];selected:string[];onChange:(names:string[])=>void}) {
+  const ui=useCopy()
   const menu = useRef<HTMLDetailsElement>(null)
   useEffect(()=>{
     function dismiss(event:PointerEvent) {
@@ -38,10 +41,10 @@ export function ProviderPicker({providers,selected,onChange}:{providers:string[]
   }}>
     <summary aria-label={'Compare with providers: '+(selected.join(', ') || 'none selected')}>
       {selected.length ? <span className="pc-mark-stack">{selected.slice(0,3).map(name=><ProviderMark key={name} name={name}/>)}</span> : <VideoIcon name="sliders"/>}
-      {selected.length===1 ? selected[0] : selected.length ? selected.length+' providers' : 'Choose providers'}
+      {selected.length===1 ? selected[0] : selected.length ? selected.length+' providers' : ui("Choose providers")}
       <span className="pc-disclose"><VideoIcon name="arrow"/></span>
     </summary>
-    <fieldset><legend>Compare with</legend>
+    <fieldset><legend>{ui("Compare with")}</legend>
       {providers.map(name=><label key={name}><input type="checkbox" checked={selected.includes(name)}
         onChange={event=>onChange(event.target.checked ? [...selected,name] : selected.filter(item=>item!==name))}/>
         <ProviderMark name={name}/>{name}<span aria-hidden="true" className="pc-pick-check"><VideoIcon name="check"/></span></label>)}
@@ -86,6 +89,7 @@ function difference(line:Line,quote:Quote) {
 }
 
 export function ProviderComparison({rows,models,selected}:{rows:PriceRow[];models:TokenModel[];selected:string[]}) {
+  const ui=useCopy()
   const [page,setPage]=useState(0)
   const lines=[...rows.map(mediaLine),...models.flatMap(tokenLines)]
   const size=12
@@ -94,34 +98,35 @@ export function ProviderComparison({rows,models,selected}:{rows:PriceRow[];model
   const hasPlan=visible.some(line=>selected.some(name=>line.quotes.get(name)?.plan))
   if (!lines.length) return null
   return <section className="pc-matrix">
-    <h2>Compare prices with others</h2>
+    <h2>{ui("Compare prices with others")}</h2>
     <div className="pc-matrix-frame">
-      <div className="pc-matrix-scroll" tabIndex={0} role="region" aria-label="Provider comparison">
-        <table aria-label="Prices by provider">
-          <thead><tr><th scope="col"><span className="pc-matrix-label"><VideoIcon name="grid"/>Model / configuration</span></th>
+      <div className="pc-matrix-scroll" tabIndex={0} role="region" aria-label={ui("Provider comparison")}>
+        <table aria-label={ui("Prices by provider")}>
+          <thead><tr><th scope="col"><span className="pc-matrix-label"><VideoIcon name="grid"/>{ui("Model / configuration")}</span></th>
             {['Esquisse',...selected].map(name=><th scope="col" key={name}><span className="pc-matrix-label"><ProviderMark name={name}/>{name}<ConnectProvider name={name}/></span></th>)}</tr></thead>
           <tbody>{visible.map(line=><tr key={line.id}>
             <th scope="row"><span className="pc-matrix-label">
               <span className="pc-model-mark" aria-hidden="true"><PricingMark mark={line.mark}/></span>
               <span>{line.name}<small>{line.unit}</small></span>
             </span></th>
-            <td>{line.cents===null?'Unpublished':(line.estimated?'≈ ':'')+money(line.cents,'USD')}</td>
+            <td>{line.cents===null?ui("Unpublished"):<Money cents={line.cents} original={(line.estimated?'≈ ':'')+money(line.cents,'USD')}/>}</td>
             {selected.map(name=>{
               const quote=line.quotes.get(name)
-              if (!quote) return <td key={name}><span aria-label="No comparable quote">—</span></td>
+              if (!quote) return <td key={name}><span aria-label={ui("No comparable quote")}>—</span></td>
+              const value=quote.cents==null?quote.label:<Money cents={quote.cents} original={quote.label}/>
               return <td key={name}>{quote.plan ? <details className="pc-plan-quote">
-                <summary aria-label={quote.label+' – subscription estimate, show plan details'}>{quote.label}<sup>*</sup></summary>
-                <div><strong>{quote.plan}</strong><p>{quote.note}</p><a href={quote.planUrl ?? quote.url} target="_blank" rel="noreferrer">Source ↗</a></div>
-              </details> : <a href={quote.url} target="_blank" rel="noreferrer" title={quote.note}>{quote.label}</a>}
+                <summary aria-label={quote.label+' – subscription estimate, show plan details'}>{value}<sup>*</sup></summary>
+                <div><strong>{quote.plan}</strong><p>{quote.note}</p><a href={quote.planUrl ?? quote.url} target="_blank" rel="noreferrer">{ui("Source ↗")}</a></div>
+              </details> : <a href={quote.url} target="_blank" rel="noreferrer" title={quote.note}>{value}</a>}
                 <small>{difference(line,quote)}</small></td>
             })}
           </tr>)}</tbody>
         </table>
       </div>
-      {hasPlan && <p className="pc-plan-note">* Estimated unit price with a subscription. Select the price for plan details.</p>}
-      <footer><span aria-live="polite">{start+1}–{Math.min(start+size,lines.length)} of {lines.length} rates</span>
-        <nav aria-label="Comparison pages"><button type="button" disabled={!page} onClick={()=>setPage(page-1)}>Previous</button>
-          <button type="button" disabled={start+size>=lines.length} onClick={()=>setPage(page+1)}>Next</button></nav>
+      {hasPlan && <p className="pc-plan-note">{ui("* Estimated unit price with a subscription. Select the price for plan details.")}</p>}
+      <footer><span aria-live="polite">{start+1}–{Math.min(start+size,lines.length)} {ui("of")} {lines.length} {ui("rates")}</span>
+        <nav aria-label={ui("Comparison pages")}><button type="button" disabled={!page} onClick={()=>setPage(page-1)}>{ui("Previous")}</button>
+          <button type="button" disabled={start+size>=lines.length} onClick={()=>setPage(page+1)}>{ui("Next")}</button></nav>
       </footer>
     </div>
   </section>

@@ -1,3 +1,4 @@
+import { Label, useCopy } from './i18n'
 import { useState } from 'react'
 import { models, mediaNames } from '../lib/catalog'
 import { languageModels, playgroundUrl } from '../lib/language-models'
@@ -27,6 +28,10 @@ const motion = {name:'Motion Control', href:'/video?mode=motion', group:'Video',
 const speech = {name:'Text to Speech', href:'/audio?mode=speech', group:'Audio', detail:'Read a script aloud'}
 const playground = {name:'Playground', href:'/models/playground', group:'Language', detail:'Preview a model request'}
 const tools: Entry[] = [
+  {name:'Shots',href:'/community',group:'Community',detail:'Explore images, videos and your favorites'},
+  {name:'Discord',href:'/community/discord',group:'Community',detail:'Join the Esquisse Discord server'},
+  {name:'Discovery',href:'/community#discovery',group:'Community',detail:'Swipe through shots'},
+  {name:'Forum',href:'/community/forum',group:'Community',detail:'Discuss models and workflows'},
   {name:'Help Center', href:'/creator-hub/help-center', group:'Creator Hub', detail:'Browse guides for creators and agents'},
   {name:'Affiliate program', href:'/affiliate', group:'Account', detail:'Preview referral links and estimate commissions'},
   create, {name:'Edit Image', href:'/image/edit', group:'Image', detail:'Edit a reference image'},
@@ -53,10 +58,11 @@ export function SearchIcon() {
 }
 
 function Results({title, entries}: {title:string; entries:Entry[]}) {
+  const ui=useCopy()
   if (!entries.length) return null
-  return <section><h2>{title}</h2><div className="search-rows">
+  return <section><h2>{ui(title)}</h2><div className="search-rows">
     {entries.map(e => <a key={e.name+e.href} href={e.href}>
-      <strong>{e.name}</strong><small>{e.group} · {e.detail}</small>
+      <strong>{title==='Models'?e.name:ui(e.name)}</strong><small>{ui(e.group)} · {ui(e.detail)}</small>
     </a>)}
   </div></section>
 }
@@ -69,62 +75,64 @@ function ModelIcon({group}: {group:ModelGroup}) {
 }
 
 function ModelBrowser({entries, group, select}: {entries:ModelEntry[]; group:ModelGroup; select:(group:ModelGroup)=>void}) {
+  const ui=useCopy()
   const groups = modelGroups.map(name => ({name, models:entries.filter(m => m.group === name)}))
   const filters = [{name:'All models' as const, count:entries.length}, ...groups.map(g => ({name:g.name, count:g.models.length}))]
   const visible = groups.filter(g => g.models.length && (group === 'All models' || g.name === group))
   return <div className="search-model-browser">
-    <div className="model-filters" role="group" aria-label="Model type">
+    <div className="model-filters" role="group" aria-label={ui("Model type")}>
       {filters.map(f => <button key={f.name} type="button" aria-pressed={group === f.name} onClick={() => select(f.name)}>
-        <ModelIcon group={f.name}/><span>{f.name}</span><small>{f.count}</small>
+        <ModelIcon group={f.name}/><span>{ui(f.name)}</span><small>{f.count}</small>
       </button>)}
     </div>
     <div key={group} className="search-model-list">
-      {visible.map(g => <section key={g.name}><h2>{g.name} models</h2>
+      {visible.map(g => <section key={g.name}><h2>{ui(g.name)} <Label text="models"/></h2>
         {g.models.map(m => <a key={m.href} href={m.href}>
           <span className="search-model-icon"><ModelIcon group={m.group}/></span>
           <span><strong>{m.name}</strong><small>{m.description}</small></span>
         </a>)}
       </section>)}
-      {!visible.length && <p role="status">No matching models in this category.</p>}
+      {!visible.length && <p role="status"><Label text="No matching models in this category."/></p>}
     </div>
   </div>
 }
 
 export function StudioSearch({close}: {close:()=>void}) {
+  const ui=useCopy()
   const [tab,setTab] = useState('All')
   const [query,setQuery] = useState('')
   const [group,setGroup] = useState<ModelGroup>('All models')
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   function matches(entry: Entry) {
-    const text = [entry.name,entry.group,entry.detail].join(' ').toLowerCase()
+    const text = [entry.name,entry.group,entry.detail,ui(entry.group),ui(entry.name),ui(entry.detail)].join(' ').toLowerCase()
     return words.every(word => text.includes(word))
   }
   const foundModels = tab === 'Tools' ? [] : modelEntries.filter(e => matches({...e, detail:e.detail + ' ' + e.description}))
   const foundTools = tab === 'Models' ? [] : tools.filter(matches)
   const explore = tab === 'All' && !words.length
-  return <div role="search" aria-label="Studio search" className="studio-search">
+  return <div role="search" aria-label={ui("Studio search")} className="studio-search">
     <div className="search-field"><SearchIcon />
-      <input type="search" autoFocus aria-label="Search models and tools" placeholder="Search models and tools" value={query}
+      <input type="search" autoFocus aria-label={ui("Search models and tools")} placeholder={ui("Search models and tools")} value={query}
         onChange={e => setQuery(e.target.value)} onKeyDown={e => {
-          if (e.key === 'Enter' && words.length) {
+          if (e.key === 'Enter' && !e.nativeEvent.isComposing && words.length) {
             const first = e.currentTarget.closest('.studio-search')?.querySelector<HTMLAnchorElement>('.search-panel a')
             first?.click()
           }
         }} />
-      <button type="button" onClick={close} aria-label="Close search">×</button>
+      <button type="button" onClick={close} aria-label={ui("Close search")}>×</button>
     </div>
     <div className="search-panel" data-model-browser={tab === 'Models'} onClick={e => { if ((e.target as Element).closest('a')) close() }}>
-      <div className="studio-filters" role="group" aria-label="Search category">
-        {['All','Models','Tools'].map(t => <button key={t} type="button" aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}
+      <div className="studio-filters" role="group" aria-label={ui("Search category")}>
+        {['All','Models','Tools'].map(t => <button key={t} type="button" aria-pressed={t === tab} onClick={() => setTab(t)}>{ui(t)}</button>)}
       </div>
       {explore ? <>
-        <section><h2>Popular</h2><div className="image-modes search-popular">
-          {popular.map(([e,art]) => <a key={e.href} href={e.href}><img src={'/studies/' + art + '.webp'} alt="" /><strong>{e.name}</strong></a>)}
+        <section><h2><Label text="Popular"/></h2><div className="image-modes search-popular">
+          {popular.map(([e,art]) => <a key={e.href} href={e.href}><img src={'/studies/' + art + '.webp'} alt="" /><strong>{ui(e.name)}</strong></a>)}
         </div></section>
         <div className="search-suggestions"><Results title="Trending" entries={trending}/><Results title="Models" entries={modelEntries.slice(0,3)}/></div>
       </> : tab === 'Models' ? <ModelBrowser entries={foundModels} group={group} select={setGroup}/> : <>
         <Results title="Models" entries={foundModels}/><Results title="Tools" entries={foundTools}/>
-        {!foundModels.length && !foundTools.length && <p role="status">No results. Try another name or category.</p>}
+        {!foundModels.length && !foundTools.length && <p role="status"><Label text="No results. Try another name or category."/></p>}
       </>}
     </div>
   </div>

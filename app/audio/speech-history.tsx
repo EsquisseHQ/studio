@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {AudioHelp,SoundProject} from './audio-help'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { GalleryDateFilter, dayKey, matchesPeriod, periodLabel, type Period } from '../image/gallery-date-filter'
@@ -46,7 +47,7 @@ function TakeRow({take,change,reuse,card}:Omit<Props,'takes'> & {take:Take;card:
       <a aria-label="Download video" title="Download video" href={url} download={'esquisse-'+take.id+'.'+ext} onClick={()=>change({...take,downloaded:true})}><VideoIcon name="download"/></a>
     </div>
     {take.job&&take.job.mode!=='voice'&&<small className="audio-caption" title={take.script}>{take.script}{take.job.mode==='translate'&&take.job.lipSync?' · Lip sync':''}</small>}
-    {error&&<small role="alert">Playback unavailable.</small>}
+    {error&&<small role="alert"><Label text="Playback unavailable."/></small>}
   </article>
   return <article className="sp-take" aria-label={name+' take'}>
     {!video&&<audio {...player} preload="none"/>}
@@ -67,7 +68,7 @@ function TakeRow({take,change,reuse,card}:Omit<Props,'takes'> & {take:Take;card:
       <button title="Like take" aria-label="Like take" aria-pressed={!!take.liked} onClick={() => change({...take,liked:!take.liked})}><VideoIcon name="heart"/></button>
       <button title={take.music?'Use prompt and settings':'Use voice and settings'} aria-label="Reuse take" onClick={() => reuse(take)}><VideoIcon name="references"/></button>
       {take.date && <a title="Download" aria-label={video?'Download video':'Download audio'} href={url} download={'esquisse-'+take.id+'.'+ext} onClick={() => change({...take,downloaded:true})}><VideoIcon name="download"/></a>}
-    </div>{error && <small role="alert">Playback unavailable.</small>}
+    </div>{error && <small role="alert"><Label text="Playback unavailable."/></small>}
   </article>
 }
 
@@ -114,22 +115,22 @@ export function SpeechHistory({takes,change,reuse,mode,children}:Props&{mode:Aud
     e.currentTarget.querySelectorAll<HTMLMediaElement>('audio,video').forEach(player => {if (player!==e.target&&(!player.closest('.hf-project')||!player.closest('.hf-project')!.contains(e.target as Node))) player.pause()})
   }}>
     <header className="sp-toolbar">
-      <button aria-pressed={!guide} onClick={() => setHelp(false)}><AudioIcon name={sfx?'projects':'history'}/>{sfx?'My projects':'History'}</button>
-      <button aria-pressed={guide} onClick={() => {setHelp(true);setOpen(false)}}><AudioIcon name="guide"/>How it works</button>
+      <button aria-pressed={!guide} onClick={() => setHelp(false)}><AudioIcon name={sfx?'projects':'history'}/><Label text={sfx?'My projects':'History'}/></button>
+      <button aria-pressed={guide} onClick={() => {setHelp(true);setOpen(false)}}><AudioIcon name="guide"/><Label text="How it works"/></button>
       {gallery&&!sfx&&<input className="vc-size" type="range" min="1" max="4" value={5-columns} aria-label="Video size" onChange={e=>setColumns(5-e.target.valueAsNumber)}/>}
-      {!sfx && <div ref={controls} className="gallery-controls"><button aria-expanded={open} onClick={() => {setHelp(false);setOpen(!open);setDates(false)}}><AudioIcon name="filter"/>Filters{(activity!=='All'||period||allTools) && <i/>}</button>
+      {!sfx && <div ref={controls} className="gallery-controls"><button aria-expanded={open} onClick={() => {setHelp(false);setOpen(!open);setDates(false)}}><AudioIcon name="filter"/><Label text="Filters"/>{(activity!=='All'||period||allTools) && <i/>}</button>
         {open && <div className="gallery-filter-menu" data-pane={dates?'dates':undefined}><div className="filter-surface filter-main">
-          {gallery&&<fieldset><legend>Show results from</legend>
+          {gallery&&<fieldset><legend><Label text="Show results from"/></legend>
             <button aria-pressed={!allTools} onClick={()=>showAll(false)}><AudioIcon name="voice"/>{modeNames[mode]}</button>
-            <button aria-pressed={allTools} onClick={()=>showAll(true)}><VideoIcon name="grid"/>All audio tools</button>
+            <button aria-pressed={allTools} onClick={()=>showAll(true)}><VideoIcon name="grid"/><Label text="All audio tools"/></button>
           </fieldset>}
-          <fieldset><legend>Date</legend><button className="sp-date" aria-expanded={dates} onClick={() => setDates(!dates)}><VideoIcon name="calendar"/>{period?periodLabel(period):'Date range'}<span className="filter-chevron"/></button></fieldset>
-          <fieldset><legend>Activity</legend>{(['All','Liked','Downloaded'] as const).map(item =>
-            <button key={item} aria-pressed={activity===item} onClick={() => setActivity(item)}><VideoIcon name={item==='All'?'grid':item==='Liked'?'heart':'download'}/>{item}</button>)}</fieldset>
-        </div>{dates && <section className="filter-flyout" aria-label="Choose dates"><button className="filter-back" onClick={() => setDates(false)}>‹ Back to filters</button><GalleryDateFilter period={period} change={setPeriod}/></section>}</div>}
+          <fieldset><legend><Label text="Date"/></legend><button className="sp-date" aria-expanded={dates} onClick={() => setDates(!dates)}><VideoIcon name="calendar"/>{period?periodLabel(period):'Date range'}<span className="filter-chevron"/></button></fieldset>
+          <fieldset><legend><Label text="Activity"/></legend>{(['All','Liked','Downloaded'] as const).map(item =>
+            <button key={item} aria-pressed={activity===item} onClick={() => setActivity(item)}><VideoIcon name={item==='All'?'grid':item==='Liked'?'heart':'download'}/><Label text={item}/></button>)}</fieldset>
+        </div>{dates && <section className="filter-flyout" aria-label="Choose dates"><button className="filter-back" onClick={() => setDates(false)}><Label text="‹ Back to filters"/></button><GalleryDateFilter period={period} change={setPeriod}/></section>}</div>}
       </div>}
     </header>
-    {guide ? music?<div className="sp-help"><h2>Create a track</h2><p>Describe the instruments, mood and tempo, or start with a sample below. Choose ElevenLabs for a timed track or MiniMax to write your own lyrics.</p><p>Review the request before sending it to fal. Tracks stay in this browser. Download a copy to keep it.</p></div>:gallery?<AudioHelp mode={mode}/>:<div className="sp-help"><h2>{modeNames[mode]}</h2><p>Choose a model and write your script. Seed Audio accepts one reference image or up to three voices and audio clips.</p><p>Results are saved in this browser.</p></div> :
+    {guide ? music?<div className="sp-help"><h2><Label text="Create a track"/></h2><p><Label text="Describe the instruments, mood and tempo, or start with a sample below. Choose ElevenLabs for a timed track or MiniMax to write your own lyrics."/></p><p><Label text="Review the request before sending it to fal. Tracks stay in this browser. Download a copy to keep it."/></p></div>:gallery?<AudioHelp mode={mode}/>:<div className="sp-help"><h2>{modeNames[mode]}</h2><p><Label text="Choose a model and write your script. Seed Audio accepts one reference image or up to three voices and audio clips."/></p><p><Label text="Results are saved in this browser."/></p></div> :
       Array.from(groups,([group,entries]) => <section key={group} className="sp-group"><h2>{group==='samples'?'Voice samples':new Date(entries[0].date!).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</h2>
         <div className={gallery?'vc-gallery':undefined} style={gallery?{'--cols':columns} as CSSProperties:undefined}>
           {entries.map(take => take.tracks?.length?<SoundProject key={take.id} take={take} reuse={reuse}/>:<TakeRow key={take.id} take={take} change={change} reuse={reuse} card={gallery}/>)}
@@ -138,6 +139,6 @@ export function SpeechHistory({takes,change,reuse,mode,children}:Props&{mode:Aud
     {!guide && !groups.size && !showExamples && (gallery&&!period&&activity==='All'&&!allTools?<div className="vc-empty">
       <i className="vc-orb">{mode==='voice'?<AudioIcon name="voice"/>:<SoundMark name={mode==='translate'?'Translate':'SFX'}/>}</i><h2>{mode==='voice'?'No voice changes yet':mode==='translate'?'No translations yet':'No projects yet'}</h2>
       <p>{sfx?'Upload a video to start':'Your audio and video results will appear here.'}</p>
-    </div>:<div className="sp-help"><h2>No matching takes</h2><button onClick={() => {setPeriod(undefined);setActivity('All');showAll(false);setOpen(false)}}>Clear filters</button></div>)}
+    </div>:<div className="sp-help"><h2><Label text="No matching takes"/></h2><button onClick={() => {setPeriod(undefined);setActivity('All');showAll(false);setOpen(false)}}><Label text="Clear filters"/></button></div>)}
   </section>
 }

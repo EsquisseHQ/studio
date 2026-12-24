@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { VideoIcon } from '../video/video-media'
@@ -69,6 +70,7 @@ export function PlaygroundLibrary({ discussions, active, open, move, onNew, proj
   open: (id: string) => void
   move: (id: string, folderId?: string) => void
 }) {
+  const ui=useCopy()
   const [localFolders, setFolders] = useState<Folder[]>([])
   const folders = projects ? projects.names.map(name=>({id:name,name})) : localFolders
   const collection=projects?'Chats':'Discussions'
@@ -116,13 +118,13 @@ export function PlaygroundLibrary({ discussions, active, open, move, onNew, proj
 
   return <div className="pg-library">
     <LibrarySection label={projects?'Projects':'Folders'} pinned={foldersOpen} setPinned={setFoldersOpen}
-      options={projects && <ToolMenu title="Project options" label="" icon="more" variant="library">{close=><>
-        <button role="menuitem" onClick={()=>{close();projects.browse()}}><VideoIcon name="grid"/>All projects</button>
-        <button role="menuitem" onClick={()=>{close();setFoldersOpen(true);projects.create()}}><VideoIcon name="folderPlus"/>New project</button>
+      options={projects && <ToolMenu title={ui("Project options")} label="" icon="more" variant="library">{close=><>
+        <button role="menuitem" onClick={()=>{close();projects.browse()}}><VideoIcon name="grid"/>{ui("All projects")}</button>
+        <button role="menuitem" onClick={()=>{close();setFoldersOpen(true);projects.create()}}><VideoIcon name="folderPlus"/>{ui("New project")}</button>
         {folders.length>0 && <>
           <hr/>
-          <button role="menuitem" onClick={()=>{close();setFoldersOpen(true);setExpanded(projects.names)}}><AccountIcon name="expand"/>Expand all</button>
-          <button role="menuitem" onClick={()=>{close();setExpanded([])}}><AccountIcon name="shrink"/>Collapse all</button>
+          <button role="menuitem" onClick={()=>{close();setFoldersOpen(true);setExpanded(projects.names)}}><AccountIcon name="expand"/>{ui("Expand all")}</button>
+          <button role="menuitem" onClick={()=>{close();setExpanded([])}}><AccountIcon name="shrink"/>{ui("Collapse all")}</button>
         </>}
       </>}</ToolMenu>}
       create={projects?.create ?? (()=>{if(creating)folderInput.current?.focus();else {setName('');setCreating(true)}})}>
@@ -133,9 +135,9 @@ export function PlaygroundLibrary({ discussions, active, open, move, onNew, proj
         setFolders(items => [...items, folder])
         setCreating(false)
       }}>
-        <input ref={folderInput} aria-label="Folder name" autoFocus={foldersOpen} maxLength={80} placeholder="New folder" value={name} onChange={e => setName(e.target.value)} onKeyDown={e => {if (e.key === 'Escape') { e.stopPropagation(); setCreating(false) }}}/>
-        <button aria-label="Save folder" disabled={!name.trim()}><VideoIcon name="check"/></button>
-        <button type="button" aria-label="Cancel new folder" onClick={() => setCreating(false)}><VideoIcon name="close"/></button>
+        <input ref={folderInput} aria-label={ui("Folder name")} autoFocus={foldersOpen} maxLength={80} placeholder={ui("New folder")} value={name} onChange={e => setName(e.target.value)} onKeyDown={e => {if (e.key === 'Escape') { e.stopPropagation(); setCreating(false) }}}/>
+        <button aria-label={ui("Save folder")} disabled={!name.trim()}><VideoIcon name="check"/></button>
+        <button type="button" aria-label={ui("Cancel new folder")} onClick={() => setCreating(false)}><VideoIcon name="close"/></button>
       </form>}
       {folders.map(folder => {
         const isOpen = expanded.includes(folder.id)
@@ -148,23 +150,23 @@ export function PlaygroundLibrary({ discussions, active, open, move, onNew, proj
               {!projects && <small>{members.length}</small>}
             </button>
             {projects && <ToolMenu title={'Options for '+folder.name} label="" icon="more" variant="library">{close=><>
-              <button role="menuitem" onClick={()=>{close();projects.act(folder.name,'pin')}}><VideoIcon name="pin"/>{projects.pinned.includes(folder.name)?'Unpin project':'Pin project'}</button>
-              <button role="menuitem" onClick={()=>{close();projects.act(folder.name,'settings')}}><AccountIcon name="settings"/>Project settings</button>
+              <button role="menuitem" onClick={()=>{close();projects.act(folder.name,'pin')}}><VideoIcon name="pin"/>{projects.pinned.includes(folder.name)?ui("Unpin project"):ui("Pin project")}</button>
+              <button role="menuitem" onClick={()=>{close();projects.act(folder.name,'settings')}}><AccountIcon name="settings"/>{ui("Project settings")}</button>
               <hr/>
-              <button role="menuitem" onClick={()=>{close();setExpanded([...new Set([...expanded,folder.id])]);projects.newChat(folder.name)}}><VideoIcon name="prompt"/>New chat</button>
+              <button role="menuitem" onClick={()=>{close();setExpanded([...new Set([...expanded,folder.id])]);projects.newChat(folder.name)}}><VideoIcon name="prompt"/>{ui("New chat")}</button>
               {projects.saved.includes(folder.name) && <>
                 <hr/>
-                <button role="menuitem" className="rg-danger" onClick={()=>{close();projects.act(folder.name,'delete')}}><VideoIcon name="trash"/>Delete project</button>
+                <button role="menuitem" className="rg-danger" onClick={()=>{close();projects.act(folder.name,'delete')}}><VideoIcon name="trash"/>{ui("Delete project")}</button>
               </>}
             </>}</ToolMenu>}
-            {projects && <button className="pg-library-tool" aria-label={'New chat in '+folder.name} title="New chat in project" onClick={()=>{
+            {projects && <button className="pg-library-tool" aria-label={'New chat in '+folder.name} title={ui("New chat in project")} onClick={()=>{
               if(!isOpen) setExpanded([...expanded,folder.id])
               projects.newChat(folder.name)
             }}><VideoIcon name="prompt"/></button>}
           </div>
           {isOpen && <div className="pg-folder-entries">
             {rows(members)}
-            {!members.length && <small>{projects?'No chats yet':'No discussions yet'}</small>}
+            {!members.length && <small>{projects?ui("No chats yet"):ui("No discussions yet")}</small>}
           </div>}
         </div>
       })}
@@ -173,7 +175,7 @@ export function PlaygroundLibrary({ discussions, active, open, move, onNew, proj
       {rows(visible.filter(chat => !chat.folderId))}
     </LibrarySection>
     {archived.length>0 && <details className="rg-archives">
-      <summary><VideoIcon name="archive"/>Archived chats<VideoIcon name="arrow"/></summary>
+      <summary><VideoIcon name="archive"/>{ui("Archived chats")}<VideoIcon name="arrow"/></summary>
       {rows(archived)}
     </details>}
     {destinationFor && <ChatDialog title={moveLabel} close={() => setDestinationFor(null)}>

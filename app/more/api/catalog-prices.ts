@@ -2,7 +2,7 @@ import { apiMarkupCents } from '../../../lib/api-store'
 import { loadImageMarket } from '../../../lib/image-market-server'
 import { comparisonRows, priceMargins, type PriceRow } from '../../../lib/price-comparison'
 
-export type CatalogRate = { label:string; amount:string; unit:string; detail:string }
+export type CatalogRate = { label:string; dollars:number; amount:string; unit:string; detail:string }
 export type CatalogPrices = Record<string,CatalogRate | undefined>
 
 // Keep supplier cost out of the retail price. Market offers are a separate comparison.
@@ -26,7 +26,7 @@ export function catalogPrices(rows:PriceRow[]):CatalogPrices {
     const source = own ? 'Esquisse API' : offer.name + ' · market reference'
     best.set(id,{cents,own,rate:{
       label:own ? 'API from' : 'Market from',
-      amount:'$'+dollars.toLocaleString('en-US',{minimumFractionDigits:video ? 3 : 2,maximumFractionDigits:4}),
+      dollars,amount:'$'+dollars.toLocaleString('en-US',{minimumFractionDigits:video ? 3 : 2,maximumFractionDigits:4}),
       unit:video ? 's' : 'image',
       detail:source + ' · ' + row.unit,
     }})

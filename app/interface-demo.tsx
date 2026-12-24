@@ -1,4 +1,5 @@
 'use client'
+import { Label, useCopy } from './i18n'
 
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -78,6 +79,7 @@ export function lookOptions(language:Language) {
 }
 
 export function LookControls({language,look,save,advanced=false}:Pick<Props,'language'|'look'|'save'>&{advanced?:boolean}) {
+  const ui=useCopy()
   const t=translator(language)
   const choices=lookOptions(language)
   const color=/^#[0-9a-f]{6}$/i.test(look.accent)?look.accent:colors[look.accent]??colors.violet
@@ -104,7 +106,7 @@ export function LookControls({language,look,save,advanced=false}:Pick<Props,'lan
           {key==='accent'&&<span className="look-dot" aria-hidden="true">{look[key]===value&&<AccountIcon name="check"/>}</span>}
           {key==='surface'&&<i aria-hidden="true"/>}
           {key==='corners'&&<i aria-hidden="true"/>}
-          {key==='typeface'&&<b aria-hidden="true">Aa</b>}
+          {key==='typeface'&&<b aria-hidden="true"><Label text="Aa"/></b>}
           <span>{name}</span>
         </button>
       )}</div>
@@ -117,7 +119,7 @@ export function LookControls({language,look,save,advanced=false}:Pick<Props,'lan
       <div className="look-options">{Object.entries(presets).map(([name,value])=>
         <button type="button" key={name} data-preset={name} onClick={()=>save(value)}
           aria-pressed={sameLook(look,value)}>
-          <span className="look-mini" aria-hidden="true"><i/><b>Aa</b><i/></span>{name}
+          <span className="look-mini" aria-hidden="true"><i/><b>{ui("Aa")}</b><i/></span>{name}
         </button>
       )}</div>
     </fieldset>

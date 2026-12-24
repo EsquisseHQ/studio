@@ -1,3 +1,4 @@
+import { Label } from '../../i18n'
 import {useRef,useState,type ReactNode} from 'react'
 import {languages,voiceNames,engines,hdrFormats,isSeed,looks,modelName,modes,palettes,panel,presets,rates,ratios,scenes,toolNames,type Engine,type Settings,type Tool} from '../../../lib/video-edit'
 import {FilePreview,VideoIcon} from '../video-media'
@@ -57,8 +58,8 @@ export function Menu({label,value,options,choose,details,model=false,children,co
         {visible?.map(v=><button key={v} aria-pressed={v===value} onClick={()=>{choose?.(v);dialog.current?.close()}}>
           {model&&<i><VideoIcon name="box"/></i>}<span>{v}{details?.[v]&&<small>{details[v]}</small>}</span>{v===value&&<VideoIcon name="check"/>}
         </button>)}
-        {visible?.length===0&&<p>No matching models</p>}
-        {children&&<>{children}<button onClick={()=>dialog.current?.close()}>Done</button></>}
+        {visible?.length===0&&<p><Label text="No matching models"/></p>}
+        {children&&<>{children}<button onClick={()=>dialog.current?.close()}><Label text="Done"/></button></>}
       </div>
     </dialog>
   </div>
@@ -88,7 +89,7 @@ export function Panel({s,update,clip,meta,seek,files,setFiles,pick,clear,back,re
     requestAnimationFrame(()=>{t.focus();t.setSelectionRange(first+text.length+1,first+text.length+1)})
   }
   const input=(placeholder:string,optional=false)=><div className="ve-compose">
-    <label>Prompt{optional&&<small>Optional</small>}<textarea aria-label="Prompt" ref={prompt} value={s.prompt} maxLength={2000}
+    <label><Label text="Prompt"/>{optional&&<small><Label text="Optional"/></small>}<textarea aria-label="Prompt" ref={prompt} value={s.prompt} maxLength={2000}
       onChange={e=>{update({prompt:e.target.value});setMention(e.target.value[e.target.selectionStart-1]==='@')}}
       placeholder={placeholder}/></label>
     {seed&&!effects&&<><button aria-label="Mention reference" onClick={()=>setMention(!mention)}>＠</button>
@@ -115,25 +116,25 @@ export function Panel({s,update,clip,meta,seek,files,setFiles,pick,clear,back,re
       {quality(engine==='flash'?['480p','720p']:['480p','720p','1080p','4K'])}
       <Switch label="Audio" checked={s.sound} toggle={()=>update({sound:!s.sound})}/>
     </div>
-    <details><summary>Advanced settings</summary>
+    <details><summary><Label text="Advanced settings"/></summary>
       <Menu label="Bitrate" value={s.bitrate} options={['High','Standard']} choose={bitrate=>update({bitrate})}/>
-      <button className="ve-reset" onClick={reset}>Reset settings</button>
+      <button className="ve-reset" onClick={reset}><Label text="Reset settings"/></button>
     </details>
   </div>
   return <>
     <div className="ve-banner ve-hero" style={{backgroundImage:'linear-gradient(0deg,#07070afa,transparent 95%),url(/studies/'+art+'.webp)'}}>
-      {back&&<button onClick={back}><VideoIcon name="arrow"/>All tools</button>}
+      {back&&<button onClick={back}><VideoIcon name="arrow"/><Label text="All tools"/></button>}
       <h1>{toolNames[tool]}</h1><span>{hint}</span>
     </div>
     <div className="ve-fields">
       {model}
       {tool==='edit'&&seed&&<div className="ve-segments" role="tablist" aria-label="Edit method">
-        <button role="tab" aria-selected="true" onClick={()=>prompt.current?.focus()}>Prompt</button>
-        <button role="tab" aria-selected="false" onClick={draw}>Draw</button>
+        <button role="tab" aria-selected="true" onClick={()=>prompt.current?.focus()}><Label text="Prompt"/></button>
+        <button role="tab" aria-selected="false" onClick={draw}><Label text="Draw"/></button>
       </div>}
       <div className="ve-pick">
         <button aria-label={'Choose '+title} onClick={()=>pick('video')}>
-          {clip?<><video key={clip.id} muted playsInline src={clip.url} preload="metadata"/><b>{clip.name}</b><small>Replace video{duration?' · '+duration+'s':''}</small></>:
+          {clip?<><video key={clip.id} muted playsInline src={clip.url} preload="metadata"/><b>{clip.name}</b><small><Label text="Replace video"/>{duration?' · '+duration+'s':''}</small></>:
             <><i><VideoIcon name="camera"/></i><b>{title}</b><small>{local?'Add 1 video up to 150 MB':engine==='flux'||seed?limit:'Add 1 video up to 32 MB'}</small></>}
         </button>
         {clip&&<button aria-label="Remove video" onClick={clear}><VideoIcon name="close"/></button>}
@@ -142,24 +143,24 @@ export function Panel({s,update,clip,meta,seek,files,setFiles,pick,clear,back,re
         <Menu label="Source language" value={s.from} options={['Auto',...Object.keys(languages)]} choose={from=>update({from})}/>
         <Menu label="Target language" value={s.language} options={Object.keys(languages)} choose={language=>update({language})}/>
         <Menu label="Speakers" value={s.speakers?String(s.speakers):'Auto'} options={['Auto',...Array.from({length:10},(_,i)=>String(i+1))]} choose={v=>update({speakers:Number(v)||0})}/>
-        <p>Dub speech in the selected language. A video with dialogue is required.</p>
+        <p><Label text="Dub speech in the selected language. A video with dialogue is required."/></p>
       </>}
       {tool==='voice'&&(local?<><Slider label="Pitch" value={s.pitch} min={-12} max={12} unit=" st" change={pitch=>update({pitch})}/>
-        <p>Shifts the entire audio track without changing the speed.</p></>:<>
+        <p><Label text="Shifts the entire audio track without changing the speed."/></p></>:<>
         <Menu label="Voice" value={s.voice} options={voiceNames} choose={voice=>update({voice})}/>
         <Slider label="Stability" value={s.stability} change={stability=>update({stability})}/>
         <Switch label="Remove background noise" checked={s.denoise} toggle={()=>update({denoise:!s.denoise})}/>
-        <p>Only the audio track goes to fal. The returned voice replaces the full soundtrack.</p>
+        <p><Label text="Only the audio track goes to fal. The returned voice replaces the full soundtrack."/></p>
       </>)}
       {seed&&!effects&&<>
         <div className="ve-pick ve-refpick"><button aria-label="Add elements or references" onClick={()=>pick('image')}>
-          <em>Optional</em><i><VideoIcon name="photo"/><VideoIcon name="audio"/></i><b>References</b>
+          <em><Label text="Optional"/></em><i><VideoIcon name="photo"/><VideoIcon name="audio"/></i><b><Label text="References"/></b>
           <small>{engine==='flash'?'Up to 10 images and 5 audio files':'Up to 30 images and 10 audio files'}</small></button></div>
         {files.length>0&&<div className="ve-refrow">{files.map((f,i)=><button key={i} title={'Remove '+labels[i]} onClick={()=>setFiles(files.filter((_,j)=>i!==j))}>
           <FilePreview file={f}/>{labels[i]} ×</button>)}</div>}
         {tool==='extend'&&<><Menu label="Direction" value={s.direction} options={['Sequel','Prequel']} choose={direction=>update({direction})}
           details={{Sequel:'Continue after the end',Prequel:'Build before the start using the source as reference'}}/>
-          {s.direction==='Prequel'&&<p>Uses reference generation. The final frame may differ from the start of the source.</p>}</>}
+          {s.direction==='Prequel'&&<p><Label text="Uses reference generation. The final frame may differ from the start of the source."/></p>}</>}
         {input(tool!=='extend'?'Describe your changes. Mention a reference using @':s.direction==='Sequel'?'Describe what happens next…':'Describe what happens before the first frame…')}
       </>}
       {seed&&<>
@@ -176,7 +177,7 @@ export function Panel({s,update,clip,meta,seek,files,setFiles,pick,clear,back,re
         {tool==='palette'||tool==='relight'?<div className="ve-grades">{looks.slice(0,6).map(look=>
           <button key={look} data-grade={look} aria-pressed={s.look===look} onClick={()=>update({look})}><i/>{look}</button>)}</div>:
           <Menu label="Look" value={s.look} options={looks} choose={look=>update({look})}/>}
-        {tool==='relight'&&<p>Adjust global light locally. Choose Seedance for directional or scene-specific lighting.</p>}
+        {tool==='relight'&&<p><Label text="Adjust global light locally. Choose Seedance for directional or scene-specific lighting."/></p>}
         <Slider label="Brightness" min={-100} value={s.brightness} change={brightness=>update({brightness})}/>
         <Slider label="Contrast" max={200} value={s.contrast} change={contrast=>update({contrast})}/>
         <Slider label="Saturation" max={200} value={s.saturation} change={saturation=>update({saturation})}/>
@@ -207,18 +208,18 @@ export function Panel({s,update,clip,meta,seek,files,setFiles,pick,clear,back,re
           <Slider label="Tolerance" min={1} value={s.tolerance} change={tolerance=>update({tolerance})}/>
           <Slider label="Feather" value={s.softness} change={softness=>update({softness})}/>
         </>:<Menu label="Subject" value={s.subject} options={['General Use (Light)','Portrait','Matting']} choose={subject=>update({subject})}/>}
-        <fieldset><legend>Output format</legend>{['Cutout video','Alpha mask'].map((v,i)=>
+        <fieldset><legend><Label text="Output format"/></legend>{['Cutout video','Alpha mask'].map((v,i)=>
           <label key={v}><input type="radio" name="mask" checked={s.mask===!!i} onChange={()=>update({mask:!!i})}/>{v}</label>)}</fieldset>
       </>}
       {tool==='hdr'&&<><Menu label="Output format" value={s.format} options={hdrFormats} choose={format=>update({format})}
         details={{'H.265 10-bit':'HEVC · compact MP4','ProRes 10-bit':'Editing master · large MOV','EXR 16-bit':'Linear frames · ZIP up to 160 MB · no audio'}}/>
-        {s.format==='EXR 16-bit'?<p>Linear half-float frames · ZIP up to 160 MB. Trim long clips first.</p>:<Slider label="Reference white" unit=" nits" min={100} max={1000} step={10} value={s.nits} change={nits=>update({nits})}/>}</>}
+        {s.format==='EXR 16-bit'?<p><Label text="Linear half-float frames · ZIP up to 160 MB. Trim long clips first."/></p>:<Slider label="Reference white" unit=" nits" min={100} max={1000} step={10} value={s.nits} change={nits=>update({nits})}/>}</>}
       {tool==='fps'&&<>
         <Menu label="Frame rate" value={s.fps+' FPS'} options={rates.map(f=>f+' FPS')} choose={v=>update({fps:parseInt(v)})}/>
         <Menu label="Interpolation" value={s.interpolation} options={['Blend','Motion estimation']} choose={interpolation=>update({interpolation})}/>
       </>}
       {tool==='depth'&&<>
-        <fieldset className="ve-palettes"><legend>Color map</legend>{palettes.map(v=>
+        <fieldset className="ve-palettes"><legend><Label text="Color map"/></legend>{palettes.map(v=>
           <label key={v}><input type="radio" name="palette" checked={s.palette===v} onChange={()=>update({palette:v})}/><MapPreview name={v}/>{v}</label>)}</fieldset>
         <div className="ve-depth-settings">
           <Menu label="Resolution" value={s.resolution} options={['Auto','360p','480p','720p','1080p']} choose={resolution=>update({resolution})}/>
@@ -228,7 +229,7 @@ export function Panel({s,update,clip,meta,seek,files,setFiles,pick,clear,back,re
         </div>
       </>}
       {local&&tool!=='voice'&&s.format!=='EXR 16-bit'&&<Switch label="Keep audio" checked={s.sound} toggle={()=>update({sound:!s.sound})}/>}
-      <button className="ve-reset" onClick={reset}>Reset settings</button>
+      <button className="ve-reset" onClick={reset}><Label text="Reset settings"/></button>
     </div>
   </>
 }

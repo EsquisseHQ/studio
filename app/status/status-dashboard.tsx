@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
 
 const services=[
@@ -32,6 +33,7 @@ function Timeline({days,results}:{days:string[];results:(date:string)=>boolean|u
 }
 
 export function StatusDashboard() {
+  const ui=useCopy()
   const [tab,setTab]=useState<Tab>('Status')
   const [history,setHistory]=useState<History>({})
   const [report,setReport]=useState<{time:number;results:Results}>()
@@ -82,28 +84,28 @@ export function StatusDashboard() {
   const ok=report && Object.values(report.results).every(Boolean)
   return <main className="st-page"><div className="st-wrap"><header className="st-header">
     <a className="st-brand" href="/more/api"><img src="/esquisse-logo.png" alt="" width="26" height="26"/>Esquisse</a>
-    <nav aria-label="Status navigation">{tabs.map(t=><a key={t} href={'#'+t.toLowerCase().replace(' ','-')}
-      aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}>{t}</a>)}</nav>
+    <nav aria-label={ui("Status navigation")}>{tabs.map(t=><a key={t} href={'#'+t.toLowerCase().replace(' ','-')}
+      aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}>{ui(t)}</a>)}</nav>
     <details ref={updates} className="st-updates" onKeyDown={e=>{if(e.key==='Escape') updates.current?.removeAttribute('open')}}>
-      <summary>Get updates</summary><div><button disabled={checking} onClick={()=>{setRevision(n=>n+1);updates.current?.removeAttribute('open')}}>Check now</button>
-      <label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Refresh every minute while open</label></div></details>
+      <summary>{ui("Get updates")}</summary><div><button disabled={checking} onClick={()=>{setRevision(n=>n+1);updates.current?.removeAttribute('open')}}>{ui("Check now")}</button>
+      <label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> {ui("Refresh every minute while open")}</label></div></details>
   </header>
   {tab==='Status' ? <>
     <div className="st-hero"><span aria-hidden="true" className={'st-symbol '+(!report?'waiting':ok?'ok':'fail')}>{!report?'…':ok?'✓':'!'}</span>
-      <h1>{!report?'Checking services':ok?'All monitored services are online':'Some service checks failed'}</h1>
-      <p>{report?'Last checked '+new Date(report.time).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}):'Connecting to Esquisse…'}</p></div>
+      <h1>{!report?ui("Checking services"):ok?ui("All monitored services are online"):ui("Some service checks failed")}</h1>
+      <p>{report?'Last checked '+new Date(report.time).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}):ui("Connecting to Esquisse…")}</p></div>
     <div className="st-card">{(['API','Platform'] as const).map(group=>{
       const items=group==='API'?services.slice(0,2):services.slice(2)
       return <section key={group}><button className="st-group" aria-expanded={groups[group]} onClick={()=>setGroups(g=>({...g,[group]:!g[group]}))}>
-        <strong>{group} <span>— Esquisse</span></strong><span>90 days <b>{groups[group]?'⌄':'›'}</b></span></button>
-        {groups[group]?items.map(s=><div className="st-service" key={s.id}><div className="st-line"><strong><i data-ok={report?.results[s.id]}/>{s.name}</strong>
-          <span>{!report?'Checking':report.results[s.id]?'Operational':'Unreachable'}</span></div>
-          <Timeline days={days} results={d=>history[d]?.[s.id]}/><div className="st-axis"><span>{days[0] && prettyDay(days[0])}</span><span>Today</span></div>
+        <strong>{group} <span>{ui("— Esquisse")}</span></strong><span>{ui("90 days")} <b>{groups[group]?'⌄':'›'}</b></span></button>
+        {groups[group]?items.map(s=><div className="st-service" key={s.id}><div className="st-line"><strong><i data-ok={report?.results[s.id]}/>{ui(s.name)}</strong>
+          <span>{!report?ui("Checking"):report.results[s.id]?ui("Operational"):ui("Unreachable")}</span></div>
+          <Timeline days={days} results={d=>history[d]?.[s.id]}/><div className="st-axis"><span>{days[0] && prettyDay(days[0])}</span><span>{ui("Today")}</span></div>
         </div>):<Timeline days={days} results={d=>history[d] && items.every(s=>history[d][s.id])}/>}</section>
-    })}</div><p className="st-note">Checks run from this browser. Gray days have no recorded checks. The gateway check verifies API access, without running a model.</p>
+    })}</div><p className="st-note">{ui("Checks run from this browser. Gray days have no recorded checks. The gateway check verifies API access, without running a model.")}</p>
   </>:<><div className="st-hero"><h1>{tab}</h1></div><section className="st-card st-log">
-    {tab==='Maintenance'?<h2>No maintenance notices published.</h2>: failures.length? <><h2>Failed checks recorded in this browser</h2>{failures.map(([date,values])=>
+    {tab==='Maintenance'?<h2>{ui("No maintenance notices published.")}</h2>: failures.length? <><h2>{ui("Failed checks recorded in this browser")}</h2>{failures.map(([date,values])=>
       <p key={date}><strong>{prettyDay(date)}</strong> · {services.filter(s=>!values[s.id]).map(s=>s.name).join(', ')}</p>)}</>:
-      <h2>No failed checks recorded in this browser.</h2>}</section></>}
+      <h2>{ui("No failed checks recorded in this browser.")}</h2>}</section></>}
   </div></main>
 }

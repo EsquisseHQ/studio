@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState } from 'react'
 import { authClient } from '../../lib/auth-client'
@@ -28,6 +29,7 @@ export function Memory({useInChat}:{useInChat:(text:string)=>void}) {
 }
 
 function MemoryMap({prefix,initial,useInChat}:{prefix:string;initial?:string;useInChat:(text:string)=>void}) {
+  const ui=useCopy()
   const [notes,setNotes]=useState<Note[]>([])
   const [category,setCategory]=useState('Notes')
   const [draft,setDraft]=useState('')
@@ -83,19 +85,19 @@ function MemoryMap({prefix,initial,useInChat}:{prefix:string;initial?:string;use
     } catch {setNotice('The file could not be read.')}
   }
   return <div className="rm-page">
-    <button className="rm-import" onClick={()=>file.current?.click()}><VideoIcon name="download"/>Import</button>
-    <input type="file" ref={file} hidden accept=".txt,.md" aria-label="Import memory file"
+    <button className="rm-import" onClick={()=>file.current?.click()}><VideoIcon name="download"/>{ui("Import")}</button>
+    <input type="file" ref={file} hidden accept=".txt,.md" aria-label={ui("Import memory file")}
       onChange={event=>{void importFile(event.target.files?.[0]);event.target.value=''}}/>
     <div className="rm-stage">
-      <header><h1>Régie memory</h1><p>Remember details from your chats</p></header>
-      <div className="rm-map" role="group" aria-label="Memory map">
+      <header><h1>Régie memory</h1><p>{ui("Remember details from your chats")}</p></header>
+      <div className="rm-map" role="group" aria-label={ui("Memory map")}>
         <svg className="rm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {branches.map(({name,point:[x,y],leaves})=><g key={name}>
             <line x1="50" y1="52" x2={x} y2={y}/>
             {leaves.map(([lx,ly])=><line key={lx+','+ly} x1={x} y1={y} x2={lx} y2={ly}/>)}
           </g>)}
         </svg>
-        <div className="rm-avatar" style={position([50,52])} aria-label="Your memory">{initial || <RegieMark/>}</div>
+        <div className="rm-avatar" style={position([50,52])} aria-label={ui("Your memory")}>{initial || <RegieMark/>}</div>
         {branches.map(branch=>{
           const items=notes.filter(note=>note.branch===branch.name)
           return <div className="rm-branch" key={branch.name}>
@@ -107,7 +109,7 @@ function MemoryMap({prefix,initial,useInChat}:{prefix:string;initial?:string;use
               return <button key={index} className={'rm-leaf'+(note?' rm-filled':'')} style={position(point)}
                 aria-label={note?note.text:'Add memory to '+branch.name} title={note?.text}
                 onClick={()=>note?setList(branch.name):compose(branch.name)}>
-                {note?<span>{note.text}</span>:<><b>+</b><small>Add memory</small></>}
+                {note?<span>{note.text}</span>:<><b>+</b><small>{ui("Add memory")}</small></>}
               </button>
             })}
           </div>
@@ -117,7 +119,7 @@ function MemoryMap({prefix,initial,useInChat}:{prefix:string;initial?:string;use
     <div className="rm-dock">
       {notice && <small role="status">{notice}</small>}
       <form onSubmit={event=>{event.preventDefault();remember()}}>
-        <textarea ref={input} aria-label="Memory note" rows={1} placeholder="Remember that:" value={draft}
+        <textarea ref={input} aria-label={ui("Memory note")} rows={1} placeholder={ui("Remember that:")} value={draft}
           onChange={event=>setDraft(event.target.value)} onKeyDown={event=>{
             if(event.key==='Escape') event.currentTarget.blur()
             if(event.key==='Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -126,16 +128,16 @@ function MemoryMap({prefix,initial,useInChat}:{prefix:string;initial?:string;use
             }
           }}/>
         <div className="rm-actions">
-          <button type="button" aria-label="Attach text file" onClick={()=>file.current?.click()}><VideoIcon name="plus"/></button>
-          {draft.trim() && <button className="rm-save" type="submit">Save</button>}
+          <button type="button" aria-label={ui("Attach text file")} onClick={()=>file.current?.click()}><VideoIcon name="plus"/></button>
+          {draft.trim() && <button className="rm-save" type="submit">{ui("Save")}</button>}
         </div>
       </form>
     </div>
     {list && <ChatDialog title={list} close={()=>setList('')}>
       <div className="rm-list">
         {notes.some(n=>n.branch===list)?notes.filter(n=>n.branch===list).map(n=><article key={n.id}><p>{n.text}</p>
-          <button onClick={()=>useInChat(n.text)}>Use in chat</button></article>):<p>No memories here yet.</p>}
-        <button onClick={()=>compose(list)}><VideoIcon name="plus"/>Add memory</button>
+          <button onClick={()=>useInChat(n.text)}>{ui("Use in chat")}</button></article>):<p>{ui("No memories here yet.")}</p>}
+        <button onClick={()=>compose(list)}><VideoIcon name="plus"/>{ui("Add memory")}</button>
       </div>
     </ChatDialog>}
   </div>

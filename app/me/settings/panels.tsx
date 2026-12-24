@@ -1,3 +1,4 @@
+import { useCopy } from '../../i18n'
 import type { ComponentProps, ReactNode } from 'react'
 import { AccountIcon } from '../../account-icon'
 import { Icon } from '../../more/api/api-icon'
@@ -19,13 +20,14 @@ export function Panel({icon,title,count,action,children}: {
 }
 
 export function Refresh({fr,busy,onClick}:{fr:boolean;busy:boolean;onClick:()=>void}) {
+  const ui=useCopy()
   return <button className="ms-refresh" disabled={busy} onClick={onClick}>
-    <Icon name="repeat"/>{fr?'Actualiser':'Refresh'}
+    <Icon name="repeat"/>{ui('Refresh','Actualiser')}
   </button>
 }
 
 export function RefillPanel({fr,open}:{fr:boolean;open:()=>void}) {
-  const t=(en:string,french:string)=>fr?french:en
+  const t=useCopy()
   return (
     <Panel title={t('Credits auto-refill','Recharge automatique')} icon="currency">
       <div className="ms-surface ms-bulk ms-refill">

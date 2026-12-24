@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useId,useRef,useState} from 'react'
 import type {Kind} from './board'
 import {Icon} from '../image/edit/icons'
@@ -69,7 +70,7 @@ export function AddNode({add,close}:{add:(k:Action)=>void,close:()=>void}){
           {kind==='prompt'&&<kbd aria-hidden="true">↵</kbd>}
         </button>)}
       </div>)}
-      {!matches.length&&<p>No nodes found</p>}
+      {!matches.length&&<p><Label text="No nodes found"/></p>}
     </div>
   </section>
 }

@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {useId,useRef,useState,type ReactNode} from 'react'
 import {dubLanguages,seedLanguages,type DubModel} from '../../lib/audio-studio'
 import {VideoIcon} from '../video/video-media'
@@ -40,12 +41,12 @@ export function AudioSelect({label,value,rows,change,inline=false}:{label:string
     <div className="sp-fly hf-menu" ref={panel} popover="auto" id={id} role="dialog" aria-label={label} onToggle={e=>setOpen(e.newState==='open')}>
       <label className="sp-search"><SearchIcon/><input value={query} type="search" aria-label={'Search '+(model?'models':'languages')} placeholder="Search..." onChange={e=>search(e.target.value)}
         onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();if(visible.length)pick(visible[0].name)}}}/></label>
-      <div className="hf-options">{model&&<small><AudioIcon name="generate"/> Featured models</small>}
+      <div className="hf-options">{model&&<small><AudioIcon name="generate"/> <Label text="Featured models"/></small>}
         {visible.map(({name,icon,detail,badge})=><button type="button" key={name} aria-label={name} aria-pressed={value===name} onClick={()=>pick(name)}>
           {icon}<span>{name}{badge&&<em>NEW</em>}{detail&&<small>{detail}</small>}</span>
           {value===name&&<b aria-hidden="true">✓</b>}
         </button>)}
-        {!visible.length&&<p>No results</p>}
+        {!visible.length&&<p><Label text="No results"/></p>}
       </div>
     </div>
   </div>

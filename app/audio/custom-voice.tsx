@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {AudioIcon} from './marks'
 import {useEffect,useRef,useState} from 'react'
 import {VideoIcon} from '../video/video-media'
@@ -74,25 +75,25 @@ export function CustomVoice({close,save}:{close:()=>void;save:(file:File)=>void}
     finally{wait(false)}
   }
   return <dialog ref={dialog} className="hf-clone" aria-label="Create new voice" onCancel={close}>
-    <header>Create new voice<button aria-label="Close" type="button" onClick={close}><VideoIcon name="close"/></button></header>
-    <div><label>Voice name<input placeholder="Name your voice" maxLength={70} value={name} onChange={e=>setName(e.target.value)}/></label>
+    <header><Label text="Create new voice"/><button aria-label="Close" type="button" onClick={close}><VideoIcon name="close"/></button></header>
+    <div><label><Label text="Voice name"/><input placeholder="Name your voice" maxLength={70} value={name} onChange={e=>setName(e.target.value)}/></label>
     <input hidden ref={input} type="file" accept=".wav,.mp3" aria-label="Upload reference voice" onChange={e=>{attach(e.target.files?.[0]);e.target.value=''}}/>
     <section className="hf-record">
       <button type="button" disabled={waiting||time!==undefined} onClick={()=>input.current?.click()} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(!waiting&&time===undefined)attach(e.dataTransfer.files[0])}}>
-        <AudioIcon name="upload"/><strong>Upload a file or drag and drop here</strong><small>Audio: MP3, WAV up to 11MB</small>
+        <AudioIcon name="upload"/><strong><Label text="Upload a file or drag and drop here"/></strong><small><Label text="Audio: MP3, WAV up to 11MB"/></small>
       </button>
       <div><button type="button" disabled={waiting} onClick={record}><AudioIcon name={time===undefined?'record':'stop'}/>{time===undefined?'Start Recording':'Stop Recording · '+time+'s'}</button>
-        <strong>Create your own voice</strong><small>Record up to 2 minutes of clear speech.</small>
+        <strong><Label text="Create your own voice"/></strong><small><Label text="Record up to 2 minutes of clear speech."/></small>
       </div>
     </section>
     {file&&url&&<audio controls src={url}/>}
     {error&&<p role="alert">{error}</p>}
-    <section><strong>Sample text</strong>
-      <p>The train came early today. By the time I reached the platform, the doors had closed and the last carriage was disappearing around the bend.</p>
-      <p>For a moment I just stood there. Then I noticed a little café across the street, with fresh bread in the window and music drifting out of the doorway.</p>
-      <p>When was the last time I had a whole hour to myself? I smiled, crossed the road and ordered breakfast.</p>
+    <section><strong><Label text="Sample text"/></strong>
+      <p><Label text="The train came early today. By the time I reached the platform, the doors had closed and the last carriage was disappearing around the bend."/></p>
+      <p><Label text="For a moment I just stood there. Then I noticed a little café across the street, with fresh bread in the window and music drifting out of the doorway."/></p>
+      <p><Label text="When was the last time I had a whole hour to myself? I smiled, crossed the road and ordered breakfast."/></p>
     </section></div>
-    <div className="hf-buttons"><button type="button" onClick={close}>Cancel</button>
-    <button type="button" disabled={!name.trim()||!file||waiting||time!==undefined} onClick={()=>file&&save(new File([file],name.trim()+(/wav/.test(file.type)?'.wav':'.mp3'),{type:file.type}))}>Save voice</button></div>
+    <div className="hf-buttons"><button type="button" onClick={close}><Label text="Cancel"/></button>
+    <button type="button" disabled={!name.trim()||!file||waiting||time!==undefined} onClick={()=>file&&save(new File([file],name.trim()+(/wav/.test(file.type)?'.wav':'.mp3'),{type:file.type}))}><Label text="Save voice"/></button></div>
   </dialog>
 }

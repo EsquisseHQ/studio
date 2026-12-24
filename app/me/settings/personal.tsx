@@ -1,13 +1,16 @@
+import { useCopy } from '../../i18n'
 import { useEffect, useState } from 'react'
 import { authClient } from '../../../lib/auth-client'
 import { AccountIcon } from '../../account-icon'
-import { languageCodes, languages, saveLanguage, translator, useLanguage, type Language } from '../../language'
+import { Flag } from '../../language-picker'
+import { ChoiceMenu } from './choice-menu'
+import { languageCodes, languages, saveLanguage, translator, useLanguage } from '../../language'
 
 type User={id:string;name:string;email:string;image?:string|null}
 export function Personal({user,fr,children}:{user:User;fr:boolean;children:React.ReactNode}) {
   const language=useLanguage()
   const label=translator(language)('Application language')
-  const t=(en:string,french:string)=>fr?french:en
+  const t=useCopy()
   const prefix='esquisse.account.'+user.id+'.'
   const [editing,setEditing]=useState<null|'name'|'email'|'password'>(null)
   const [value,setValue]=useState('')
@@ -56,10 +59,13 @@ export function Personal({user,fr,children}:{user:User;fr:boolean;children:React
     <div className="ms-card"><div className="ms-row"><AccountIcon name="community"/><div><h2>{workEmail?t('Work email','E-mail professionnel'):t('Add your work email','Ajoute ton e-mail professionnel')}</h2><p>{workEmail||t('Save a business contact in this browser.','Enregistre un contact professionnel dans ce navigateur.')}</p></div><button className="ms-accent" onClick={()=>edit('email',workEmail)}>{workEmail?t('Edit','Modifier'):t('+ Add business email','+ Ajouter une adresse')}</button></div>{form('email')}</div>
     {children}
     <div className="ms-card ms-row"><div><h2>{t('Auto-publish new generations','Publier les nouvelles générations')}</h2><p>{t('Add new image generations to your profile’s Shots in this browser.','Ajoute les nouvelles images aux Shots de ton profil dans ce navigateur.')}</p></div><input className="ms-switch" type="checkbox" role="switch" aria-label={t('Auto-publish new generations','Publier les nouvelles générations')} checked={publish} onChange={e=>{try{localStorage.setItem(prefix+'auto-publish',String(e.target.checked));setPublish(e.target.checked)}catch{setMessage(t('Could not save preference.','Enregistrement impossible.'))}}}/></div>
-    <div className="ms-card ms-row" lang={language}><div><h2>{label}</h2><p>{languages[language]}</p></div>
-      <select aria-label={label} value={language} onChange={e=>{
-        if(!saveLanguage(e.target.value as Language))setMessage(translator(language)('Could not save your settings.'))
-      }}>{languageCodes.map(code=><option key={code} value={code} lang={code}>{languages[code]}</option>)}</select>
+    <div className="ms-card ms-row ms-language" lang={language}>
+      <div><h2>{label}</h2><p>{translator(language)('Saved in this browser')}</p></div>
+      <ChoiceMenu label={label} value={language}
+        options={languageCodes.map(code=>({value:code,label:languages[code],lang:code,icon:<Flag code={code}/>}))}
+        change={code=>{
+          if(!saveLanguage(code))setMessage(translator(language)('Could not save your settings.'))
+        }}/>
     </div>
     <div className="ms-card"><div className="ms-row"><div><h2>{t('Password','Mot de passe')}</h2><p>{credential===false?t('Managed by your sign-in provider.','Géré par ton fournisseur de connexion.'):t('Manage your email sign-in password.','Gère le mot de passe de ton compte.')}</p></div>{credential!==false && <button disabled={credential===null} onClick={()=>edit('password')}>{t('Change','Modifier')}</button>}</div>{form('password')}</div>
     <AccountDeletion fr={fr}/>
@@ -70,13 +76,13 @@ export function Personal({user,fr,children}:{user:User;fr:boolean;children:React
 const deletionItems = [
   ['image', 'Access to all your generations', 'L’accès à toutes tes créations'],
   ['folder', 'All Library & Community content', 'Tes contenus dans la bibliothèque et la communauté'],
-  ['tag', 'Current discounts and subscription', 'Tes réductions et ton abonnement en cours'],
+  ['tag', 'Current balance and billing', 'Ton solde et ta facturation'],
   ['appearance', 'All saved settings and presets', 'Tous tes réglages et préréglages enregistrés'],
   ['currency', 'Remaining credits on your balance', 'Les crédits restants sur ton compte'],
 ] as const
 
 function AccountDeletion({fr}: {fr: boolean}) {
-  const t = (en: string, french: string) => fr ? french : en
+  const t = useCopy()
   const [checked, setChecked] = useState<string[]>([])
   const [previewed, setPreviewed] = useState(false)
   const ready = checked.length === deletionItems.length

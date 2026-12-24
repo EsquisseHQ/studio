@@ -1,7 +1,8 @@
 'use client'
+import { useCopy } from '../../i18n'
 
+import { Money } from '../../display-currency'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { money } from '../../../lib/types'
 import { Icon } from './api-icon'
 import { CatalogPrice } from './catalog-card'
 import { TopUp } from './credit-preview'
@@ -26,6 +27,7 @@ function target(item:Page) {
 }
 
 export function ApiShell({active,balance,children}:{active:string; balance:number|null; children:ReactNode}) {
+  const ui=useCopy()
   const shell = useRef<HTMLDivElement>(null)
   const [collapsed,setCollapsed] = useState(false)
   const [search,setSearch] = useState(false)
@@ -61,15 +63,15 @@ export function ApiShell({active,balance,children}:{active:string; balance:numbe
     return <a key={item.id} href={item.href} className={item.id === 'keys' ? 'api-account-start' : undefined} title={collapsed ? item.label : undefined}
       aria-label={collapsed ? item.label : undefined} aria-current={active === item.id ? 'page' : undefined}
       target={target(item)} rel="noopener">
-      <Icon name={item.icon}/><span>{item.label}</span>
-      {item.id === 'billing' && balance !== null && <small className="billing-nav-balance">{money(balance,'USD')}</small>}
+      <Icon name={item.icon}/><span>{ui(item.label)}</span>
+      {item.id === 'billing' && balance !== null && <small className="billing-nav-balance"><Money cents={balance}/></small>}
     </a>
   }
   return <div ref={shell} className="api-shell" data-collapsed={collapsed}>
     <aside className="api-rail">
       <div className="api-brand">
         <strong>Esquisse API</strong>
-        <button aria-label="Search API" title="Search API" aria-haspopup="dialog" onClick={()=>setSearch(true)}><Icon name="search"/></button>
+        <button aria-label={ui("Search API")} title={ui("Search API")} aria-haspopup="dialog" onClick={()=>setSearch(true)}><Icon name="search"/></button>
         <button aria-expanded={!collapsed} aria-label={toggleLabel} title={toggleLabel} aria-controls="api-links" onClick={toggle}><Icon name="sidebar"/></button>
       </div>
       <nav id="api-links" aria-label="API navigation">
@@ -84,13 +86,14 @@ export function ApiShell({active,balance,children}:{active:string; balance:numbe
 }
 
 function ApiSearch({dismiss}:{dismiss:()=>void}) {
+  const ui=useCopy()
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const results = useRef<HTMLDivElement>(null)
   const [query,setQuery] = useState('')
   const [category,setCategory] = useState('All')
   const needle = query.trim().toLowerCase()
-  const pages = category === 'All' && needle ? menu.filter(item=>item.label.toLowerCase().includes(needle)) : []
+  const pages = category === 'All' && needle ? menu.filter(item=>[item.label,ui(item.label)].some(label=>label.toLowerCase().includes(needle))) : []
   const matches = entries.filter(item => (category === 'All' || category === item.category) &&
     [item.name,item.provider,item.category,item.description,item.id].join(' ').toLowerCase().includes(needle))
   useEffect(() => {
@@ -98,7 +101,7 @@ function ApiSearch({dismiss}:{dismiss:()=>void}) {
     input.current?.focus()
   },[])
   useEffect(()=>{ results.current?.scrollTo(0,0) },[query,category])
-  return <dialog className="api-search-dialog" ref={dialog} aria-label="Search Esquisse API" onClose={dismiss}
+  return <dialog className="api-search-dialog" ref={dialog} aria-label={ui("Search Esquisse API")} onClose={dismiss}
     onClick={e=>{ if(e.target === e.currentTarget) dialog.current?.close() }}
     onKeyDown={e=>{
       const links = Array.from(results.current?.querySelectorAll('a') ?? [])
@@ -117,20 +120,20 @@ function ApiSearch({dismiss}:{dismiss:()=>void}) {
     }}>
     <div className="api-finder">
       <header><Icon name="search"/>
-        <input ref={input} type="search" aria-label="Search in Esquisse API" placeholder="Search in Esquisse API" value={query} onChange={e=>setQuery(e.target.value)}/>
-        <button aria-label="Close search" onClick={()=>dialog.current?.close()}><Icon name="close"/></button>
+        <input ref={input} type="search" aria-label={ui("Search in Esquisse API")} placeholder={ui("Search in Esquisse API")} value={query} onChange={e=>setQuery(e.target.value)}/>
+        <button aria-label={ui("Close search")} onClick={()=>dialog.current?.close()}><Icon name="close"/></button>
       </header>
-      <div className="api-chips" role="group" aria-label="Filter results">
+      <div className="api-chips" role="group" aria-label={ui("Filter results")}>
         {['All',...categories].map(name=><button key={name} aria-pressed={category===name} onClick={()=>setCategory(name)}>{name}</button>)}
       </div>
       <div className="api-matches" ref={results} onClick={e=>{if ((e.target as Element).closest('a')) dialog.current?.close()}}>
-        {pages.map(page=><a href={page.href} key={page.id} target={target(page)} rel="noopener"><Icon name={page.icon}/>{page.label}</a>)}
+        {pages.map(page=><a href={page.href} key={page.id} target={target(page)} rel="noopener"><Icon name={page.icon}/>{ui(page.label)}</a>)}
         {matches.map(item=><a href={item.href} key={item.id}>
           <img alt="" src={item.category === 'Models' ? item.art : providerMarks[item.provider] || item.art}/>
           <span><strong>{item.name}</strong> <em>{item.category}</em><small>{item.provider} · {item.description}</small></span>
           <CatalogPrice item={item}/>
         </a>)}
-        {!matches.length && !pages.length && <p role="status">No results. Try another name or category.</p>}
+        {!matches.length && !pages.length && <p role="status">{ui("No results. Try another name or category.")}</p>}
       </div>
     </div>
   </dialog>

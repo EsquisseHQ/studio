@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import { useEffect, useState } from 'react'
 import { VideoIcon } from '../video/video-media'
@@ -31,6 +32,7 @@ const categoryIcons={'E-commerce':'box',Marketing:'trend',Social:'chatBubble',Fi
 const sortIcons={Relevance:'grid',Trending:'trend',Popular:'auto',Newest:'clock'} as const
 
 function MiniSkill({skill,uses,open}:{skill:Skill;uses:number;open:()=>void}) {
+  const ui=useCopy()
   const personal=skill.categories.includes('Personal')
   const employee=skill.guide || skill.employee
   return <button className="sk-mini" data-persona={employee?skill.id:undefined} onClick={open}>
@@ -43,9 +45,9 @@ function MiniSkill({skill,uses,open}:{skill:Skill;uses:number;open:()=>void}) {
       </svg> : <VideoIcon name={personal?'prompt':'auto'}/>}</span>
     <strong>{skill.name}</strong>
     <span className="sk-summary">{skill.instruction}</span>
-    <span className="sk-foot"><span>{employee?'AI Employee':'Skill'}</span>
-      <span title="Uses on this device"><VideoIcon name="trend"/>{uses} {uses===1?'use':'uses'}</span>
-      <span>{personal?'You':skill.categories[0]}</span>
+    <span className="sk-foot"><span>{employee?ui("AI Employee"):ui("Skill")}</span>
+      <span title={ui("Uses on this device")}><VideoIcon name="trend"/>{uses} {uses===1?'use':'uses'}</span>
+      <span>{personal?ui("You"):skill.categories[0]}</span>
     </span>
   </button>
 }
@@ -53,6 +55,7 @@ function MiniSkill({skill,uses,open}:{skill:Skill;uses:number;open:()=>void}) {
 export function SkillGallery({personal,mine,changeTab,create,useSkill,usage}:{
   personal:Skill[]; mine:boolean; changeTab:(mine:boolean)=>void; create:(kind:Creation)=>void; useSkill:(skill:Skill,options?:SkillLaunch)=>void; usage:Record<string,number[]>
 }) {
+  const ui=useCopy()
   const [showAll,setShowAll]=useState(false)
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('')
@@ -100,10 +103,10 @@ export function SkillGallery({personal,mine,changeTab,create,useSkill,usage}:{
   }
   const groups=[{title:'Created by you',items:personal},{title:'Employees',items:employees},{title:'Preinstalled',items:preinstalled}]
   return <div className="skill-gallery">
-    <h1 className="sr-only">Skills</h1>
+    <h1 className="sr-only">{ui("Skills")}</h1>
     <GalleryControls kind="skills" mine={mine} changeTab={changeTab} categories={categories}
       category={category} setCategory={setCategory} sortIcons={sortIcons} sort={sort} setSort={setSort} query={query} setQuery={setQuery}>
-      <ToolMenu title="Create new" label="Create new" icon="plus" variant="create">{close=>
+      <ToolMenu title={ui("Create new")} label="Create new" icon="plus" variant="create">{close=>
         actions.map(([kind,icon,label,description])=><button type="button" key={kind} aria-label={label} onClick={()=>{close();create(kind)}}>
           <i><VideoIcon name={icon}/></i><span><strong>{label}</strong><small>{description}</small></span>
         </button>)
@@ -116,11 +119,11 @@ export function SkillGallery({personal,mine,changeTab,create,useSkill,usage}:{
           if(!visible.length) return null
           return <section key={title}><h2>{title}</h2><div className="sk-grid">{visible.map(mini)}</div></section>
         })}
-        {!groups.some(group=>group.items.some(matches)) && <p role="status">No matching skills.</p>}
+        {!groups.some(group=>group.items.some(matches)) && <p role="status">{ui("No matching skills.")}</p>}
       </> : <>
         {cards.length>0 && <section>
-          <div className="sk-heading"><h2><VideoIcon name="auto"/>Skills by Esquisse</h2>
-            {browsing && <button aria-expanded={showAll} onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'See all'}<VideoIcon name="arrow"/></button>}
+          <div className="sk-heading"><h2><VideoIcon name="auto"/>{ui("Skills by Esquisse")}</h2>
+            {browsing && <button aria-expanded={showAll} onClick={()=>setShowAll(!showAll)}>{showAll?ui("Show less"):ui("See all")}<VideoIcon name="arrow"/></button>}
           </div>
           <div className="sk-showcase">{cards.map(skill=><button className="sk-card" key={skill.id} onClick={()=>setDetail(skill)}>
             <img src={skill.image} alt="" loading="lazy"/><strong>{skill.name}</strong><span className="sk-summary">{skill.instruction}</span>
@@ -129,17 +132,17 @@ export function SkillGallery({personal,mine,changeTab,create,useSkill,usage}:{
           </button>)}</div>
         </section>}
         {community.length>0 && <section>
-          <div className="sk-heading"><h2><VideoIcon name="web"/>Made by community <small title="Sample collection by Esquisse">Preview</small></h2></div>
+          <div className="sk-heading"><h2><VideoIcon name="web"/>{ui("Made by community")} <small title={ui("Sample collection by Esquisse")}>{ui("Preview")}</small></h2></div>
           <div className="sk-grid">{community.map(mini)}</div>
         </section>}
-        {!cards.length && !community.length && <p role="status">No matching skills.</p>}
+        {!cards.length && !community.length && <p role="status">{ui("No matching skills.")}</p>}
       </>}
     </div>
     {detail && (detail.guide ? <EmployeeDetails key={detail.id} skill={detail} uses={usage[detail.id]?.length ?? 0} close={closeDetail} start={startDetail}/> :
       detail.examples ? <PreinstalledDetails key={detail.id} skill={detail} close={closeDetail} start={startDetail}/> :
       detail.image && skillDemos[detail.id] ? <SkillShowcase key={detail.id} skill={detail} demo={skillDemos[detail.id]} close={closeDetail} launch={(skill,options)=>{closeDetail();useSkill(skill,options)}}/> : <ChatDialog title={detail.name} close={closeDetail}>
       {detail.image && <img className="sk-detail-art" src={detail.image} alt=""/>}
-      <p className="sk-instructions">{detail.instruction}</p><button className="pg-solid" onClick={()=>{setDetail(null);useSkill(detail)}}>Use in chat</button>
+      <p className="sk-instructions">{detail.instruction}</p><button className="pg-solid" onClick={()=>{setDetail(null);useSkill(detail)}}>{ui("Use in chat")}</button>
     </ChatDialog>)}
   </div>
 }

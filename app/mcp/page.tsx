@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import Link from 'next/link'
 import { Navigation } from '../navigation'
 import { clientLink, mcpClients, mcpGuides, mcpPlugins } from '../../lib/mcp-directory'
@@ -44,7 +45,7 @@ export default async function McpPage({searchParams}: {searchParams: Promise<{cl
   const guide = mcpGuides.find(item => item.id === params.guide)
   const legacy = plugin ?? guide
   return <><Navigation/><main className="mcp-page">
-    <h1 className="sr-only">Connect to Esquisse</h1>
+    <h1 className="sr-only"><Label text="Connect to Esquisse"/></h1>
     <nav aria-label="Integration guides" className="mcp-tabs">
       {mcpClients.map(item => <Link key={item.id} href={clientLink(item)} prefetch={false} scroll={false}
         aria-current={!legacy && client.id===item.id ? 'page' : undefined}>
@@ -53,10 +54,10 @@ export default async function McpPage({searchParams}: {searchParams: Promise<{cl
     </nav>
     {legacy ? <section className="mcp-legacy">
       <h2>{legacy.name}</h2><p>{plugin && 'Planned · '}{legacy.detail}</p>
-      <Link href="/mcp">View connection guides</Link>
+      <Link href="/mcp"><Label text="View connection guides"/></Link>
     </section> : <Guide client={client} publicOrigin={publicOrigin}/>}
     <section className="mcp-examples" aria-labelledby="create-title">
-      <h2 id="create-title">Create content with <span>Esquisse</span></h2>
+      <h2 id="create-title"><Label text="Create content with"/> <span>Esquisse</span></h2>
       <div>{examples.map(example => <a key={example.type} data-medium={example.type} href={draftLink(example.type,example.prompt)}>
         <ExampleArt example={example}/>
         <span className="mcp-caption"><strong>{example.title}</strong><small>{example.label}</small></span>

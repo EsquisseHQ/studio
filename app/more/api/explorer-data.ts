@@ -1,3 +1,4 @@
+import { managedPrice } from '../../../lib/usage-pricing'
 import { mediaNames, models } from '../../../lib/catalog'
 import { imageFeatures, imageToolUrl } from '../../../lib/image-tools'
 import { catalogModels, playgroundUrl } from '../../../lib/language-models'
@@ -5,7 +6,7 @@ import { videoModels } from '../../video/video-models'
 
 export const categories = ['Image', 'Video', 'Workflow', 'Audio', 'Models'] as const
 export type Category = typeof categories[number]
-export type Entry = {id:string; name:string; category:Category; provider:string; description:string; art:string; href:string; rate:string}
+export type Entry = {id:string; name:string; category:Category; provider:string; description:string; art:string; href:string; rate:string; supplierCents?:number; unit?:string}
 
 const artwork = ['portrait', 'wave', 'chrome', 'concrete', 'iris', 'coupe']
 const studyArt = (name:string) => '/studies/' + name + '.webp'
@@ -32,6 +33,7 @@ export const entries: Entry[] = [
   ...models.map((model,i) => ({
     ...model, category:mediaNames[model.medium], description:featuredDescriptions[model.id] ?? model.description,
     art:model.provider === 'fal' ? studyArt(artwork[i % artwork.length]) : model.art,
+    supplierCents:'providerUsdCents' in model && model.providerUsdCents!=null?managedPrice(model.providerUsdCents):undefined,
     rate:model.price.includes('$') ? 'Supplier · ' + model.price + ' / ' + model.unit : model.price,
   })),
   ...videoModels.map(model => ({

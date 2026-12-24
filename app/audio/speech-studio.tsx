@@ -1,4 +1,5 @@
 'use client'
+import { useCopy } from '../i18n'
 import { useStudioProvider } from '../studio-provider'
 
 import { useEffect, useId, useRef, useState } from 'react'
@@ -42,14 +43,16 @@ function Choice({label,value,choices,change}: {label:string;value:string;choices
 
 type StudioProps={mode:AudioMode;model?:string}
 export function SpeechStudio({mode,model}:StudioProps) {
+  const ui=useCopy()
   const {data,isPending,error} = authClient.useSession()
-  if (isPending) return <main aria-label="Speech studio" aria-busy="true"/>
-  if (error && error.status !== 503) return <main role="alert">Could not load your session.</main>
+  if (isPending) return <main aria-label={ui("Speech studio")} aria-busy="true"/>
+  if (error && error.status !== 503) return <main role="alert">{ui("Could not load your session.")}</main>
   const owner = data?.user.id ?? null
   return <SpeechWorkspace key={owner ?? 'guest'} owner={owner} mode={mode} model={model}/>
 }
 
 function SpeechWorkspace({owner,mode,model}:StudioProps&{owner:string | null}) {
+  const ui=useCopy()
   const router=useRouter()
   const [restore,setRestore]=useState<AudioJob>()
   const [settings,setSettings]=useState<SpeechSettings>(speechDefaults)
@@ -58,7 +61,7 @@ function SpeechWorkspace({owner,mode,model}:StudioProps&{owner:string | null}) {
   const [notes,setNotes]=useState('')
   const [files,setFiles]=useState<File[]>([])
   const [batch,setBatch]=useState(1)
-  const provider=useStudioProvider('audio',batch)
+  const provider=useStudioProvider('audio',batch,{model:speechModels[settings.model].name})
   const [takes,setTakes]=useState<Take[]>(samples)
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
@@ -73,7 +76,7 @@ function SpeechWorkspace({owner,mode,model}:StudioProps&{owner:string | null}) {
     if(script)setScript(script.slice(0,2000))
     try {
       const saved=speechSettings.safeParse(JSON.parse(localStorage.getItem(settingsKey)??'null'))
-      if (saved.success) {setSettings(saved.data);setRemember(true)}
+      if (saved.success) {provider.models.pick();setSettings(saved.data);setRemember(true)}
     } catch { /* Settings are optional. */ }
     savedTakes(owner).then(rows => {
       if (!active) return
@@ -115,6 +118,7 @@ function SpeechWorkspace({owner,mode,model}:StudioProps&{owner:string | null}) {
     setMessage('')
   }
   function changeModel(model:SpeechModel) {
+    provider.models.pick()
     const next=speechModels[model].family
     setSettings(previous=>({...previous,model,
       voiceIds:next==='Seed'?previous.voiceIds:next==='ElevenLabs'?previous.voiceIds.slice(0,1):[],
@@ -151,16 +155,16 @@ function SpeechWorkspace({owner,mode,model}:StudioProps&{owner:string | null}) {
       return
     }
     if(mode!=='speech'||model)router.push('/audio?mode=speech')
-    setSettings(take.settings.model?take.settings:speechDefaults);setScript(take.date ? take.script : '');setNotes(take.notes);setFiles(take.references);textBox.current?.focus()
+    provider.models.pick();setSettings(take.settings.model?take.settings:speechDefaults);setScript(take.date ? take.script : '');setNotes(take.notes);setFiles(take.references);textBox.current?.focus()
   }
   const [width,resize]=useState(394)
   const clamp=(w:number)=>resize(Math.min(520,Math.max(320,w)))
   return <main className="sp-studio" data-mode={mode} style={{'--audio-width':width+'px'} as React.CSSProperties}>
-    <form className="sp-form" aria-label={mode==='speech'?'Create speech':modeNames[mode]} onSubmit={event => {event.preventDefault();if(mode==='speech')void generate()}}>
+    <form className="sp-form" aria-label={mode==='speech'?ui("Create speech"):modeNames[mode]} onSubmit={event => {event.preventDefault();if(mode==='speech')void generate()}}>
       <header>{Object.entries(modeNames).map(([id,label])=>
         id===mode?<h1 key={id}>{label}</h1>:<Link key={id} href={'/audio?mode='+id}>{label}</Link>
       )}</header>
-      <span className="hf-resize" tabIndex={0} role="separator" aria-label="Resize audio panel" aria-orientation="vertical" aria-valuenow={width} aria-valuemin={320} aria-valuemax={520}
+      <span className="hf-resize" tabIndex={0} role="separator" aria-label={ui("Resize audio panel")} aria-orientation="vertical" aria-valuenow={width} aria-valuemin={320} aria-valuemax={520}
         onDoubleClick={()=>resize(394)} onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)}
         onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))clamp(e.clientX-e.currentTarget.parentElement!.getBoundingClientRect().left)}}
         onKeyDown={e=>{if(['ArrowLeft','ArrowRight','Enter'].includes(e.key)){e.preventDefault();clamp(e.key==='Enter'?394:width+(e.key==='ArrowRight'?12:-12))}}}/>
@@ -168,27 +172,27 @@ function SpeechWorkspace({owner,mode,model}:StudioProps&{owner:string | null}) {
       {mode==='speech'&&<>
       <div className="sp-fields">
         <SpeechMedia model={settings.model} files={files} voiceIds={settings.voiceIds} takes={takes} add={addFiles} remove={i=>setFiles(files.filter((_,index)=>index!==i))} select={selectVoice}/>
-        <label className="sp-text sp-script"><span>Script</span><textarea ref={textBox} value={script} maxLength={2000} onChange={e => setScript(e.target.value)} placeholder="Write exactly what the voice will read out loud." rows={4}/></label>
-        <ModelPicker model={settings.model} change={id=>{
+        <label className="sp-text sp-script"><span>{ui("Script")}</span><textarea ref={textBox} value={script} maxLength={2000} onChange={e => setScript(e.target.value)} placeholder={ui("Write exactly what the voice will read out loud.")} rows={4}/></label>
+        <ModelPicker routing={provider.models} model={settings.model} change={id=>{
           changeModel(id)
           if(model&&model!==id)router.replace('/audio?mode=speech',{scroll:false})
         }}/>
-        <div className="sp-batch"><strong>Batch size</strong><button type="button" aria-label="Fewer takes" disabled={batch===1} onClick={() => setBatch(batch-1)}>−</button><b>{batch}<small>/4</small></b><button type="button" aria-label="More takes" disabled={batch===4} onClick={() => setBatch(batch+1)}>+</button></div>
-        {family!=='MiniMax' && <label className="sp-text sp-notes"><span>Voice details <small>Optional</small></span><textarea rows={2} placeholder="Describe the accent, tone and delivery…" maxLength={800} value={notes} onChange={e => setNotes(e.target.value)}/></label>}
-        <details className="sp-advanced"><summary><VideoIcon name="filter"/>Advanced settings<VideoIcon name="arrow"/></summary><div>
-          <small>Audio settings</small><label className="sp-slider">Expression intensity <b>{settings.expression}</b><input type="range" min="0" max="10" value={settings.expression} onChange={e => update('expression',+e.target.value)}/></label>
-          <label className="sp-slider sp-mood">Mood <b>{['Angry','Tense','Neutral','Upbeat','Happy'][settings.mood+2]}</b><input type="range" min="-2" max="2" value={settings.mood} onChange={e => update('mood',+e.target.value)}/><span><i>Angry</i><i>Neutral</i><i>Happy</i></span></label>
+        <div className="sp-batch"><strong>{ui("Batch size")}</strong><button type="button" aria-label={ui("Fewer takes")} disabled={batch===1} onClick={() => setBatch(batch-1)}>−</button><b>{batch}<small>/4</small></b><button type="button" aria-label={ui("More takes")} disabled={batch===4} onClick={() => setBatch(batch+1)}>+</button></div>
+        {family!=='MiniMax' && <label className="sp-text sp-notes"><span>{ui("Voice details")} <small>{ui("Optional")}</small></span><textarea rows={2} placeholder={ui("Describe the accent, tone and delivery…")} maxLength={800} value={notes} onChange={e => setNotes(e.target.value)}/></label>}
+        <details className="sp-advanced"><summary><VideoIcon name="filter"/>{ui("Advanced settings")}<VideoIcon name="arrow"/></summary><div>
+          <small>{ui("Audio settings")}</small><label className="sp-slider">{ui("Expression intensity")} <b>{settings.expression}</b><input type="range" min="0" max="10" value={settings.expression} onChange={e => update('expression',+e.target.value)}/></label>
+          <label className="sp-slider sp-mood">{ui("Mood")} <b>{['Angry','Tense','Neutral','Upbeat','Happy'][settings.mood+2]}</b><input type="range" min="-2" max="2" value={settings.mood} onChange={e => update('mood',+e.target.value)}/><span><i>{ui("Angry")}</i><i>{ui("Neutral")}</i><i>{ui("Happy")}</i></span></label>
           {!fixedOutput && <div className="sp-trio"><Choice label="Speed" value={settings.speed+'×'} choices={['0.7×','0.85×','1×','1.15×','1.4×']} change={v => update('speed',parseFloat(v))}/>
             <Choice label="Pitch" value={String(settings.pitch)} choices={['-6','-3','0','3','6']} change={v => update('pitch',+v)}/>
             <Choice label="Volume" value={settings.volume+'%'} choices={['25%','50%','75%','100%']} change={v => update('volume',parseInt(v))}/></div>}
           <div className="sp-output"><Choice label="Output format" value={settings.format.toUpperCase()} choices={seed?['WAV','MP3']:['MP3']} change={v => update('format',v==='WAV'?'wav':'mp3')}/>
             <Choice label="Sample rate" value={settings.sampleRate/1000+' kHz'} choices={fixedOutput?[settings.sampleRate/1000+' kHz']:family==='MiniMax'?['24 kHz','44.1 kHz']:['24 kHz','44.1 kHz','48 kHz']} change={v => update('sampleRate',Math.round(parseFloat(v)*1000) as SpeechSettings['sampleRate'])}/></div>
-          <label className="sp-remember">Save settings<input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)}/></label>
+          <label className="sp-remember">{ui("Save settings")}<input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)}/></label>
         </div></details>
       </div>
       <footer>{(message||storageError) && <p role="status">{message||storageError}</p>}
         {provider.picker({busy})}
-        {provider.preview ? provider.simulate('speech-simulation') : <button disabled={!ready || !script.trim() || busy}><VideoIcon name="audio"/>{busy?'Generating…':'Generate'}</button>}</footer>
+        {provider.preview ? provider.simulate('speech-simulation',{blocked:!ready||!script.trim()||busy}) : <button disabled={!ready || !script.trim() || busy}><VideoIcon name="audio"/>{busy?ui("Generating…"):ui("Generate")}</button>}</footer>
       </>}
     </form>
     <SpeechHistory key={mode+latest} mode={mode} takes={takes} change={save} reuse={reuse}/>

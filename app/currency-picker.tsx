@@ -19,14 +19,14 @@ export function Coin({code}:{code:Code}) {
   return <span aria-hidden="true" className="currency-coin" data-code={code}>{currencies[code].symbol}</span>
 }
 
-export function CurrencyPicker({value,language,change}:{value:string;language:Language;change:(code:Code)=>boolean}) {
+export function CurrencyPicker({value,language,change,displayDate,compact}:{compact?:boolean;displayDate?:string;value:string;language:Language;change:(code:Code)=>boolean}) {
   const [open,setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const group = useId()
   const selected = codes.find(code=>code===value) ?? 'EUR'
   const t = translator(language)
-  const label = t('Currency')
+  const label = t(displayDate?'Display currency':'Currency')
   useEffect(()=>{
     if (!open) return
     function dismiss(event:PointerEvent) {
@@ -41,10 +41,17 @@ export function CurrencyPicker({value,language,change}:{value:string;language:La
   }} onKeyDownCapture={e=>{
     if (open && e.key==='Escape') { e.preventDefault();e.stopPropagation();close() }
   }}>
+    <div className="currency-heading">
     <button className="currency-trigger" ref={trigger} type="button" aria-controls={group} aria-expanded={open}
-      onClick={()=>setOpen(!open)}><AccountIcon name="currency"/>{label}
+      aria-label={compact?label+" "+selected:undefined} onClick={()=>setOpen(!open)}>{!compact&&<><AccountIcon name="currency"/>{label}</>}
       <span className="currency-current"><Coin code={selected}/>{selected}<AccountIcon name="chevron"/></span>
     </button>
+    {displayDate&&<details className="currency-info">
+      <summary aria-label={language==='fr'?'À propos des devises':'About display currency'}><AccountIcon name="info"/></summary>
+      <p>{language==='fr'?'Ton solde reste en USD. Les autres devises sont des estimations.':'Your balance is held in USD. Other currencies are estimates.'}
+      <small>{language==='fr'?'Taux du ':'Rate as of '}{displayDate}</small></p>
+    </details>}
+    </div>
     {open && <div className="currency-choices" id={group} role="group" aria-label={label}>
       {codes.map(code=><button type="button" key={code} aria-pressed={selected===code}
         onClick={()=>{if(change(code)) close()}}>

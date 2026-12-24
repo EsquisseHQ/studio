@@ -38,7 +38,7 @@ html[data-accent]:not([data-accent=violet]) .upgrade-action svg { color:var(--la
 .account-icon { flex:none; color:var(--muted) }
 .account-discord { filter:grayscale(1) brightness(1.7) }
 .account-panel > :is(a,button),.account-language { display:flex; align-items:center; gap:10px; min-height:32px; padding:6px 10px; border-radius:8px; font-size:13px; font-weight:550; color:inherit; text-align:left }
-.account-panel .account-head { padding:7px 10px; min-height:52px; border-radius:11px; background:var(--control) }
+.account-panel .account-head { padding:8px 12px; min-height:52px; border-radius:11px; background:transparent }
 .account-head:disabled { opacity:1; cursor:default }
 .account-head .account-avatar { width:35px; height:35px; border-color:var(--brand-violet); box-shadow:0 0 0 2px var(--panel) }
 .account-name { min-width:0 }
@@ -49,7 +49,7 @@ html[data-accent]:not([data-accent=violet]) .upgrade-action svg { color:var(--la
 .account-balance,.currency-trigger { display:flex; gap:8px; align-items:center; font-size:13px; font-weight:550 }
 .account-money .account-icon { color:var(--lavender) }
 .account-money output { margin-left:auto; font-size:15px; line-height:1.2; font-weight:650; font-variant-numeric:tabular-nums }
-.account-dots { height:6px; margin:8px 0 11px; background:radial-gradient(circle closest-side,color-mix(in srgb,var(--lavender) 28%,var(--control)) 85%,transparent) left center / 8px 6px repeat-x }
+
 .currency-picker { border-top:1px solid var(--edge); padding-top:5px }
 .currency-trigger { width:100%; min-height:33px; padding:0; text-align:left }
 .currency-current { display:inline-flex; align-items:center; gap:6px; margin-left:auto; padding:3px 7px 3px 4px; background:var(--panel); border:1px solid var(--edge); border-radius:20px; font-size:12px }
@@ -98,8 +98,51 @@ html[data-accent]:not([data-accent=violet]) .upgrade-action svg { color:var(--la
   .lang-list button { min-height:42px }
 }
 .account-panel > :is(a,button):hover { background:var(--control); text-decoration:none }
-.account-panel .account-head:hover:enabled { background:color-mix(in srgb,var(--control) 87%,var(--muted)) }
+.account-panel .account-head[href]:hover { background:color-mix(in srgb,var(--control) 87%,var(--muted)) }
+.account-panel > a[href="/affiliate"] .account-icon,
 .account-panel > :is(a,button):is(:hover,:focus-visible) .account-icon { color:var(--lavender) }
 .account-panel .account-end { margin-top:5px; border-top:1px solid var(--edge); border-radius:0 }
 .interface-wip { font-size:10px; font-weight:700; letter-spacing:.06em; line-height:18px; padding:0 6px; border-radius:5px; background:var(--accent); color:var(--lavender) }
 .account-panel .interface-wip { margin-left:auto }
+
+.account-action,.account-head .account-avatar {position:relative}
+.account-head .account-avatar:has(.balance-ring) {border-color:transparent;box-shadow:none}
+.account-wrap .account-action svg.balance-ring,.account-head .account-avatar svg.balance-ring {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;
+  pointer-events:none;fill:none;stroke:color-mix(in srgb,var(--edge) 86%,var(--muted));stroke-width:2.5;
+}
+.balance-ring circle:last-child {stroke:var(--brand-violet)}
+.mast:has(.account-action[aria-expanded=true])::before {opacity:.68}
+.account-action[aria-expanded=true]::after {content:'';position:absolute;inset:100% -4px auto -4px;height:10px}
+.account-money .account-dots {
+  height:6px;margin:8px 0 10px;background:var(--edge);
+  mask:radial-gradient(circle closest-side,#000 86%,transparent) left center / calc(100% / 30) 100% repeat-x;
+}
+.account-dots i {display:block;height:100%;background:linear-gradient(90deg,var(--brand-violet),var(--lavender));transform-origin:left}
+.balance-info {position:relative;display:flex;margin:-4px 0 -4px -8px}
+.balance-info button {display:grid;place-items:center;width:26px;height:26px;padding:0;border-radius:50%}
+.balance-info button .account-icon {width:14px;height:14px;color:var(--muted);opacity:.72}
+.balance-info button:is(:hover,:focus-visible) .account-icon {color:var(--lavender);opacity:1}
+.account-reference {
+  position:absolute;z-index:1;bottom:calc(100% + 4px);left:-62px;width:max-content;max-width:210px;
+  padding:8px 11px;background:var(--bg);border:1px solid var(--edge);border-radius:10px;
+  color:var(--muted);font-size:12px;font-weight:450;font-variant-numeric:tabular-nums;box-shadow:0 6px 20px #0006;
+}
+.account-reference::after {content:'';position:absolute;inset:100% 0 -6px}
+.account-reference span {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.account-reference strong {font-weight:600;color:var(--text);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  .balance-ring circle:last-child {transition:stroke-dashoffset .45s ease}
+  .account-dots i {transition:transform .45s ease}
+}
+
+.currency-heading {display:flex;align-items:center;gap:4px;position:relative}
+.currency-heading .currency-trigger {min-width:0;flex:1}
+.currency-info summary {display:grid;place-items:center;width:22px;height:30px;list-style:none;border-radius:6px}
+.currency-info summary::-webkit-details-marker {display:none}
+.currency-info summary .account-icon {color:var(--muted);width:14px}
+.currency-info p {position:absolute;bottom:100%;right:0;width:100%;z-index:2;margin:0;padding:11px 13px;border:1px solid var(--edge);background:var(--panel);box-shadow:0 6px 20px #0007;border-radius:10px;font-size:12px;line-height:1.45}
+.currency-info small {display:block;margin-top:4px;color:var(--muted);font-size:11px}
+.currency-info:not([open]):is(:hover,:focus-within) > p {display:block}
+.currency-info:not([open]):is(:hover,:focus-within)::details-content {content-visibility:visible}
+.fx-value {font:inherit;color:inherit;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

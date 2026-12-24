@@ -1,3 +1,4 @@
+import { Label } from '../i18n'
 import {AudioIcon} from './marks'
 import type {AudioMode,Take} from './speech-takes'
 import {useEffect,useRef,useState} from 'react'
@@ -56,7 +57,7 @@ export function SoundProject({take,reuse}:{take:Take;reuse:(take:Take)=>void}){
         <button aria-pressed={!muted.includes(name)} onClick={()=>mute(muted.includes(name)?muted.filter(n=>n!==name):[...muted,name])}>{name}</button>
         <Waves i={i}/><a aria-label={'Download '+name} download={name+(blob.type==='audio/mp4'?'.m4a':'.mp3')} href={urls[i+1]}><VideoIcon name="download"/></a>
       </div>)}
-      <button onClick={()=>reuse(take)}>Reuse project</button>
+      <button onClick={()=>reuse(take)}><Label text="Reuse project"/></button>
     </div>
   </article>
 }

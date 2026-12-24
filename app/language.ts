@@ -70,7 +70,7 @@ const labels = {
   More:['Plus','Más','その他','더 보기','Mehr','更多','Mais'],
   Less:['Moins','Menos','閉じる','접기','Weniger','收起','Menos'],
   Search:['Rechercher','Buscar','検索','검색','Suchen','搜索','Pesquisar'],
-  Upgrade:['Améliorer','Mejorar','アップグレード','업그레이드','Upgrade','升级','Assinar'],
+  'Top up':['Recharger','Recargar','チャージ','충전','Aufladen','充值','Recarregar'],
   'My renders':['Mes créations','Mis creaciones','マイ作品','내 작업','Meine Werke','我的作品','Minhas criações'],
   Account:['Compte','Cuenta','アカウント','계정','Konto','账户','Conta'],
   'Account menu':['Menu du compte','Menú de cuenta','アカウントメニュー','계정 메뉴','Kontomenü','账户菜单','Menu da conta'],
@@ -78,6 +78,7 @@ const labels = {
   'Sign in':['Se connecter','Iniciar sesión','ログイン','로그인','Anmelden','登录','Entrar'],
   'Sign out':['Se déconnecter','Cerrar sesión','ログアウト','로그아웃','Abmelden','退出登录','Sair'],
   Balance:['Solde','Saldo','残高','잔액','Guthaben','余额','Saldo'],
+  'Display currency':['Devise d’affichage','Moneda de visualización','表示通貨','표시 통화','Anzeigewährung','显示货币','Moeda de exibição'],
   Currency:['Devise','Moneda','通貨','통화','Währung','货币','Moeda'],
   'US dollar':['Dollar US','Dólar estadounidense','米ドル','미국 달러','US-Dollar','美元','Dólar americano'],
   'Top up balance':['Recharger le solde','Recargar saldo','残高を追加','잔액 충전','Guthaben aufladen','充值','Adicionar saldo'],
@@ -85,6 +86,10 @@ const labels = {
   'API keys':['Clés API','Claves API','API キー','API 키','API-Schlüssel','API 密钥','Chaves de API'],
   'Manage Account':['Gérer le compte','Gestionar cuenta','アカウント管理','계정 관리','Konto verwalten','管理账户','Gerenciar conta'],
   'Help Center':['Centre d’aide','Centro de ayuda','ヘルプセンター','고객 센터','Hilfezentrum','帮助中心','Central de ajuda'],
+  Documentation:['Documentation','Documentación','ドキュメント','문서','Dokumentation','文档','Documentação'],
+  Status:['Statut','Estado','稼働状況','상태','Status','状态','Status'],
+  Enterprise:['Entreprise','Empresas','法人向け','기업용','Unternehmen','企业','Empresas'],
+  'Earn with Esquisse':['Gagner avec Esquisse','Gana con Esquisse','Esquisse で収益を得る','Esquisse로 수익 창출','Mit Esquisse verdienen','通过 Esquisse 获得收益','Ganhe com a Esquisse'],
   'Affiliate program':['Programme d’affiliation','Programa de afiliados','アフィリエイトプログラム','제휴 프로그램','Partnerprogramm','推广计划','Programa de afiliados'],
   'Join Community':['Rejoindre la communauté','Unirse a la comunidad','コミュニティに参加','커뮤니티 참여','Community beitreten','加入社区','Entrar na comunidade'],
   Language:['Langue','Idioma','言語','언어','Sprache','语言','Idioma'],
@@ -161,4 +166,8 @@ const labels = {
 export function translator(language:Language) {
   const index = column[language]
   return (key:keyof typeof labels)=>labels[key][index] ?? key
+}
+
+export function translateLabel(language:Language,key:string){
+  return language==='en'?key:Object.hasOwn(labels,key)?labels[key as keyof typeof labels].at(column[language]):undefined
 }

@@ -1,6 +1,8 @@
 'use client'
+import { useCopy } from '../i18n'
 
 import {useEffect,useRef,useState} from 'react'
+import {samples} from '../../lib/shot-catalog'
 import {authClient} from '../../lib/auth-client'
 import {useAppearance} from '../appearance-settings'
 import {collectAssets,libraryPreferences} from '../assets/library-data'
@@ -16,25 +18,28 @@ const example:Source={id:'sample',name:'Portrait',src:'/studies/portrait.webp',v
 const videoExamples:Source[]=['coupe','concrete','wave'].map(id=>({id:'study-'+id,name:id+'.mp4',src:'/media/'+id+'.mp4',video:true}))
 
 function Compare({before,after,sample=false}:{before:string,after:string,sample?:boolean}){
+  const ui=useCopy()
   const [split,move]=useState(50)
   return <div className="up-compare" style={{'--split':split+'%'} as React.CSSProperties}>
-    <img alt="Upscaled" src={after}/>
-    <img alt="Original" className={sample?'up-soft':''} src={before}/>
+    <img alt={ui("Upscaled")} src={after}/>
+    <img alt={ui("Original")} className={sample?'up-soft':''} src={before}/>
     <div><span><Icon name="back"/><Icon name="next"/></span></div>
-    <input type="range" min="0" max="100" aria-label="Compare original and upscaled" value={split} onChange={e=>move(+e.target.value)}/>
+    <input type="range" min="0" max="100" aria-label={ui("Compare original and upscaled")} value={split} onChange={e=>move(+e.target.value)}/>
   </div>
 }
 
 export function Upscale(){
+  const ui=useCopy()
   useAppearance()
   const session=authClient.useSession()
   const owner=session.data?.user.id??null
   if(session.isPending)return <main className="up-loading" aria-busy="true"/>
-  if(session.error&&session.error.status!==503)return <main role="alert">Could not load your session.</main>
+  if(session.error&&session.error.status!==503)return <main role="alert">{ui("Could not load your session.")}</main>
   return <Studio owner={owner} key={owner??'guest'}/>
 }
 
 function Studio({owner}:{owner:string|null}){
+  const ui=useCopy()
   const [items,setItems]=useState<Source[]>([])
   const [id,select]=useState('')
   const [picker,show]=useState(false)
@@ -76,7 +81,9 @@ function Studio({owner}:{owner:string|null}){
         if(!live)return
         const {states}=libraryPreferences(owner)
         const rows=list.filter(a=>wanted.has(a.id)&&a.type!=='audio'&&!states[a.id]?.trash).map(a=>({id:a.id,name:a.name,src:a.src,video:a.type==='video'}))
-        const available=[...rows,example,...videoExamples]
+        const available=[...rows,example,...videoExamples,...samples.map(s=>({
+          id:'shot-'+s.id,name:s.name,video:!!s.video,src:(s.video||s.image)!
+        }))]
         const recent=[...wanted].map(i=>available.find(a=>a.id===i)).filter((a):a is Source=>!!a)
         const retained=new Set(recent.map(a=>a.src))
         for(const src of restored)if(!retained.has(src)){URL.revokeObjectURL(src);tracked.delete(src)}
@@ -125,26 +132,26 @@ function Studio({owner}:{owner:string|null}){
     onDragOver={e=>{e.preventDefault();if(!picker&&!busy)drag(true)}}
     onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))drag(false)}}
     onDrop={e=>{e.preventDefault();drag(false);if(!picker)void drop(Array.from(e.dataTransfer.files))}}>
-    {error&&<div role="alert">{error}<button aria-label="Dismiss" onClick={()=>warn('')}><Icon name="close"/></button></div>}
+    {error&&<div role="alert">{error}<button aria-label={ui("Dismiss")} onClick={()=>warn('')}><Icon name="close"/></button></div>}
     {loading?<div className="up-loading" aria-busy="true"/>:!current?
       <section className="up-start">
         <Compare before={example.src} after={example.src} sample/>
-        <h1>UPSCALE</h1>
-        <p>Upload an image or video to enhance<br/> its resolution and detail.</p>
-        <button disabled={busy} onClick={()=>show(true)}><Icon name="cloud"/>Upload Media</button>
-        <button disabled={busy} onClick={()=>open([example])}>Try a sample</button>
+        <h1>{ui("UPSCALE")}</h1>
+        <p>{ui("Upload an image or video to enhance")}<br/> {ui("its resolution and detail.")}</p>
+        <button disabled={busy} onClick={()=>show(true)}><Icon name="cloud"/>{ui("Upload Media")}</button>
+        <button disabled={busy} onClick={()=>open([example])}>{ui("Try a sample")}</button>
       </section>:
       <Workspace key={id} owner={owner} source={current} busy={busy} lock={lock} error={warn} url={url}
         initial={settings.current.get(id)} remember={s=>settings.current.set(id,s)}
         saved={outputs.current.get(id)} result={r=>{if(r)outputs.current.set(id,r);else outputs.current.delete(id)}}>
         <div className="up-rail" inert={busy}>
-          <button title="Upload Media" aria-label="Add media" onClick={()=>show(true)}><Icon name="plus"/></button>
+          <button title={ui("Upload Media")} aria-label={ui("Add media")} onClick={()=>show(true)}><Icon name="plus"/></button>
           {items.map(item=><button key={item.id} title={item.name} aria-label={'Open '+item.name} aria-pressed={id===item.id}
             onClick={()=>{warn('');select(item.id);if(id!==item.id)history.pushState(null,'','/upscale?media='+encodeURIComponent(item.id))}}>
             {item.video?<video src={item.src} muted preload="metadata"/>:<img src={item.src} alt=""/>}
           </button>)}
         </div>
-        <button className="up-back" disabled={busy} aria-label="Back to upload" onClick={()=>open([])}><Icon name="back"/></button>
+        <button className="up-back" disabled={busy} aria-label={ui("Back to upload")} onClick={()=>open([])}><Icon name="back"/></button>
       </Workspace>}
     {picker&&<AssetPicker owner={owner} video selected={[]} pick={pick} close={()=>show(false)}/>}
   </main>
@@ -153,6 +160,7 @@ function Studio({owner}:{owner:string|null}){
 type WorkspaceProps={source:Source,owner:string|null,busy:boolean,lock:(v:boolean)=>void,error:(message:string)=>void,
   initial?:Settings,remember:(s:Settings)=>void,saved?:Result,result:(r?:Result)=>void,url:(blob:Blob)=>string,children:React.ReactNode}
 function Workspace({source,owner,busy,lock,error,initial,remember,saved,result,url,children}:WorkspaceProps){
+  const ui=useCopy()
   const {video,src,name}=source
   const [size,measure]=useState<Size>()
   const [config,configure]=useState<Settings|undefined>(initial)
@@ -198,19 +206,19 @@ function Workspace({source,owner,busy,lock,error,initial,remember,saved,result,u
         <div className="up-frame" style={{'--ratio':size?size.width/size.height:1} as React.CSSProperties}>
           {video?<><video hidden={!!done} ref={player} src={src} playsInline controls onError={failed}
             onLoadedMetadata={e=>ready(e.currentTarget.videoWidth,e.currentTarget.videoHeight)}/>
-            {done&&<video controls playsInline src={done.src} aria-label="Upscaled video" onError={failed}/>}</>:
+            {done&&<video controls playsInline src={done.src} aria-label={ui("Upscaled video")} onError={failed}/>}</>:
             <img hidden={!!done} ref={image} alt={name} src={src} onError={failed} onLoad={e=>ready(e.currentTarget.naturalWidth,e.currentTarget.naturalHeight)}/>}
           {done&&!video&&<Compare before={src} after={done.src}/>}
-          {!done&&!busy&&!video&&size&&<button className="up-overlay" disabled={!valid} aria-label="Upscale preview" onClick={run}><Icon name="enhance"/>Upscale</button>}
-          {busy&&<div className="up-progress" role="status">Processing · {percent}%</div>}
+          {!done&&!busy&&!video&&size&&<button className="up-overlay" disabled={!valid} aria-label={ui("Upscale preview")} onClick={run}><Icon name="enhance"/>{ui("Upscale")}</button>}
+          {busy&&<div className="up-progress" role="status">{ui("Processing ·")} {percent}%</div>}
         </div>
       </div>
     </section>
     {size&&config&&<Panel video={video} size={size} s={config} set={change} busy={busy}>
-      {busy?<button className="up-submit" onClick={()=>controller.current?.abort()}>Cancel · {percent}%</button>:
-        done?<><a className="up-submit" download={done.name} href={done.src}><Icon name="download"/>Download</a>
-          <div className="up-links"><button onClick={()=>change(config)}>Edit settings</button><a href="/assets?section=enhanced">My renders</a></div></>:
-        <button disabled={!valid} className="up-submit" onClick={run}>{valid?<>Upscale <span><Icon name="enhance"/>Free</span></>:'Choose a smaller resolution'}</button>}
+      {busy?<button className="up-submit" onClick={()=>controller.current?.abort()}>{ui("Cancel ·")} {percent}%</button>:
+        done?<><a className="up-submit" download={done.name} href={done.src}><Icon name="download"/>{ui("Download")}</a>
+          <div className="up-links"><button onClick={()=>change(config)}>{ui("Edit settings")}</button><a href="/assets?section=enhanced">{ui("My renders")}</a></div></>:
+        <button disabled={!valid} className="up-submit" onClick={run}>{valid?<>{ui("Upscale")} <span><Icon name="enhance"/>{ui("Free")}</span></>:ui("Choose a smaller resolution")}</button>}
     </Panel>}
   </div>
 }
