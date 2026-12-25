@@ -11,7 +11,7 @@ import { useLanguage, saveLanguage, translator } from './language'
 import { BalanceAmount, BalanceRing, BalanceReference, useWallet } from './account-balance'
 import { BalanceTopUp } from './balance-top-up'
 import { InterfaceDemo } from './interface-demo'
-import { useAppearance } from './appearance-settings'
+import type { useAppearance } from './appearance-settings'
 
 import { useDisplay, saveDisplayCurrency } from './display-currency'
 
@@ -24,11 +24,11 @@ function AccountUsername({user}:{user:{id:string;name:string}}) {
   return <small>@{profileUsername(user.name,username)}</small>
 }
 
-export function AccountMenu() {
+export function AccountMenu({appearance:settings}:{appearance:ReturnType<typeof useAppearance>}) {
   const {data:session, isPending, error:sessionError} = authClient.useSession()
   const [authOpen, setAuthOpen] = useState(false)
   const [funding, setFunding] = useState(false)
-  const {look,save,failed}=useAppearance()
+  const {look,save,failed}=settings
   const {code:unit,quote}=useDisplay()
   const [mode,setMode]=useState<'hover'|'pinned'|null>(null)
   const open=mode!==null
@@ -86,7 +86,11 @@ export function AccountMenu() {
     onBlur={e => {
     if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeMenu()
   }}>
-    {!session && !isPending && !sessionError && <button type="button" className="auth-entry" onClick={() => {closeMenu(); setAuthOpen(true)}}>{t('Sign in')}</button>}
+    {!session && !isPending && !sessionError && <button type="button" className="auth-entry" aria-label={t('Sign in')} title={t('Sign in')} onClick={() => {closeMenu(); setAuthOpen(true)}}>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M3 12h12m-5-5 5 5-5 5"/>
+      </svg><span>{t('Sign in')}</span>
+    </button>}
     {authOpen && <AuthDialog close={() => setAuthOpen(false)} />}
     <button type="button" ref={trigger} className="account-action" aria-label={t('Account')}
       aria-expanded={open} aria-controls="account-panel"

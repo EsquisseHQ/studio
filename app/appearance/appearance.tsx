@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AccountIcon } from '../account-icon'
-import { LookControls, lookOptions, presets } from '../interface-demo'
-import { colors, defaultLook, sameLook, useAppearance, type Look } from '../appearance-settings'
+import { LookControls, lookOptions, presets, withTheme } from '../interface-demo'
+import { palette } from '../appearance-palette'
+import { defaultLook, sameLook, useAppearance, type Look } from '../appearance-settings'
 import { translator, useLanguage, type Language } from '../language'
+import { NavigationControls } from './navigation-controls'
 import { SavedStyles } from './saved-styles'
 
 const groups = [
-  {name:'Colors',keys:['accent','surface']},
+  {name:'Colors',keys:['accent','surface','ink']},
   {name:'Layout',keys:['navigation','layout','density']},
   {name:'Details',keys:['typeface','corners']},
 ] as const
@@ -16,7 +18,7 @@ const groups = [
 function Structure({language,look,jump}:{language:Language,look:Look,jump:(key:keyof Look)=>void}) {
   const t=translator(language)
   const options=lookOptions(language)
-  const preset=Object.entries(presets).find(([,value])=>sameLook(look,value))
+  const preset=Object.entries(presets).find(([,value])=>sameLook(look,withTheme(look,value)))
   return <div className="looks-tree">
     <div className="tree-root"><AccountIcon name="appearance"/>{preset?.[0]??t('Custom')}</div>
     <div className="tree-branches">
@@ -25,10 +27,11 @@ function Structure({language,look,jump}:{language:Language,look:Look,jump:(key:k
         {group.keys.map(key=>{
           const {values,label}=options[key]
           const value=look[key]
-          const display=(values as Record<string,string>)[value]??(key==='accent'?value.toUpperCase():value+' px')
+          const color=key==='accent'||key==='surface'||key==='ink'?palette(look)[key]:null
+          const display=(values as Record<string,string>)[value]??(color?color.toUpperCase():value+' px')
           return <button type="button" key={key} onClick={()=>jump(key)}>
             <span>{label}</span>
-            <b>{key==='accent'&&<i style={{background:colors[value]??value}}/>}{display}</b>
+            <b>{color&&<i style={{background:color}}/>}{display}</b>
           </button>
         })}
       </section>)}
@@ -66,7 +69,7 @@ function Preview({language,look}:{language:Language,look:Look}) {
       const group=document.querySelector<HTMLElement>('.look-page .look-'+key)
       group?.scrollIntoView({block:'center'})
       const target=group?.querySelector<HTMLButtonElement>('button[aria-pressed=true]')
-        ??group?.nextElementSibling?.querySelector('input')??group?.querySelector('button')
+        ??group?.querySelector('input')??group?.nextElementSibling?.querySelector('input')??group?.querySelector('button')
       target?.focus({preventScroll:true})
     })
   }
@@ -83,6 +86,9 @@ function Preview({language,look}:{language:Language,look:Look}) {
           <option value="/affiliate">{t('Affiliate program')}</option>
           <option value="/creator-hub/help-center">{t('Help Center')}</option>
           <option value="/image">{t('Image')}</option>
+          <option value="/video">{t('Video')}</option>
+          <option value="/audio">{t('Audio')}</option>
+          <option value="/community">{t('Community')}</option>
         </select>
         <AccountIcon name="chevron"/>
       </div>}
@@ -137,8 +143,10 @@ export function Appearance() {
     <div className="looks-layout">
       <section className="look-body" aria-label={t('Customize interface')}>
         {failed&&<p role="alert">{t('Could not save your settings.')}</p>}
-        <SavedStyles language={language} look={look} save={save}/>
-        <LookControls language={language} look={look} save={save} advanced/>
+        <LookControls language={language} look={look} save={save} advanced>
+          <NavigationControls language={language} look={look} save={save}/>
+          <SavedStyles language={language} look={look} save={save}/>
+        </LookControls>
       </section>
       <Preview language={language} look={look}/>
     </div>

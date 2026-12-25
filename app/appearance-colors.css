@@ -1,0 +1,154 @@
+/* User colors are separate from brand actions and media overlays. */
+:root[data-tone] { --text:var(--look-ink) }
+:root[data-surface]:not([data-surface=graphite],[data-surface=slate],[data-surface=black]) {
+  --bg:var(--look-bg);
+  --panel:color-mix(in srgb,var(--bg) 95%,white);
+  --control:color-mix(in srgb,var(--bg) 89%,white);
+  --edge:color-mix(in srgb,var(--bg) 74%,white);
+  --muted:color-mix(in srgb,var(--look-auto) 78%,var(--bg));
+}
+:root[data-tone=light][data-surface] {
+  color-scheme:light;
+  --panel:color-mix(in srgb,var(--bg) 65%,white);
+  --control:color-mix(in srgb,var(--bg) 91%,#35273a);
+  --edge:color-mix(in srgb,var(--bg) 73%,#17121f);
+  --muted:color-mix(in srgb,var(--look-auto) 78%,var(--bg));
+  --accent:color-mix(in srgb,var(--brand-violet) 22%,var(--panel));
+  --lavender:color-mix(in srgb,var(--brand-violet) 36%,#140d1b);
+  --brand-hover:color-mix(in srgb,var(--brand-violet) 52%,#0e0716);
+}
+:root[data-tone=light] :is(.look-more,.looks-saved form button:enabled,.hero-open:hover,.order-drag) { color:white }
+:root[data-tone=light] :is(.cover-label,.cover-label strong) { color:white }
+:root[data-tone=light] :is(.sample-quote,.quote-total) { border-color:var(--edge) }
+:root[data-tone=light] :is(.quote-foot a,.mast .upgrade-action,.mast .folder-action,.mast .account-action) { color:var(--lavender) }
+:root[data-tone=light] .mast .nav-item>button[aria-expanded=true] { background:var(--accent) }
+:root[data-tone=light] :is(.view-switch button,.filters button[aria-pressed=true],.quote-total dt,h1 em) { color:var(--text) }
+:root[data-tone=light] .site-look [role=alert] { color:#982338 }
+:root[data-tone=light] .looks-stage { background-image:radial-gradient(circle,#24151924 1px,transparent 1px) }
+:root[data-tone=light] .glass-form { mix-blend-mode:multiply; opacity:.72 }
+:root[data-accent]:not([data-accent=violet]) .glass-form::before {
+  content:''; position:absolute; inset:0; z-index:1; mix-blend-mode:color; background:var(--brand-violet);
+  mask:url('/esquisse-glass.webp') center / 100% 100% no-repeat;
+}
+:root:is([data-surface]:not([data-surface=graphite]),[data-ink]:not([data-ink=auto])) {
+  & .hero-copy h1 { color:var(--text) }
+  & .hero-copy h1 span { color:color-mix(in srgb,var(--text) 83%,var(--bg)) }
+  & .hero-copy p { color:var(--muted) }
+  & .mast .nav-item:not(.selected)>:is(a,button) { color:var(--text) }
+}
+/* Some workspaces have their own surface variables and controls. */
+:root:is([data-ink]:not([data-ink=auto]),[data-tone=light]) {
+  & main.hc { color:var(--text); --sub:var(--muted); --line:var(--edge) }
+  & .hc-metal {
+    background-image:linear-gradient(var(--text),color-mix(in srgb,var(--text) 78%,var(--bg)));
+  }
+  & :is(.hc-article>p,.hc-article section p,.hc-foot a:first-child,.hc-bar nav a[aria-current]) { color:var(--text) }
+}
+:root[data-tone=light] {
+  & :is(.cm-primary,.vc .vc-primary:disabled,.hc .hc-submit,.sd-side footer a.sd-recreate,.sp-review button:last-child) { color:white }
+  & .hc :is(.hc-grid a,.hc-bar dialog,.hc-copy details div,.hc-article aside nav,.hc-results) { background:var(--panel); color:var(--text); border-color:var(--edge) }
+  & .hc :is(.hc-slide,.hc-box,.hc-grid a,.hc-bar) { border-color:var(--edge) }
+  & .hc :is(.hc-slide span,.hc-modes,.hc-icon:not(.hc-submit),.hc-results a:hover,.hc-results a[aria-selected=true]) {
+    background:var(--control); border-color:var(--edge); color:var(--text);
+  }
+  & .hc :is(.hc-modes button:not([aria-pressed=true]),.hc-grid .account-icon,.hc-results small,.hc-results p), & .hc .hc-search input::placeholder { color:var(--muted) }
+  & .hc :is(.hc-bar nav a:hover,.hc-results p b,.hc-foot a:hover,.hc-article aside a:hover,.hc-crumb a:hover,.hc-cta:hover) { color:var(--lavender) }
+  & main:is(.vc,.ve),& main .vc-sidebar {
+    --studio-panel:var(--panel); --studio-stroke:var(--edge); --vc-line:var(--edge);
+    --vc-panel:var(--panel); --vc-card:var(--control); --vc-pearl:var(--brand-violet);
+  }
+  & main.vc .vc-workspace { background:var(--panel) }
+  & .vc .vc-toolbar>button:not([aria-pressed=true]) { color:var(--muted) }
+  & .vc .vc-segment { background:var(--control) }
+  & .vc .vc-segment button[aria-pressed=true] { color:var(--text); background:var(--panel) }
+  & .vc-banner strong { color:white }
+  & .sp-studio { --slate:var(--panel); --tile:var(--control); --hair:var(--edge) }
+  & .sp-form { background:var(--panel) }
+  & .sp-studio .sp-form footer .route-action.sidebar-route-trigger { background:var(--brand-violet) }
+  & .af-slider strong { color:var(--text) }
+}
+/* An explicit ink applies to the whole line and secondary copy. Keep the
+   accent for links, active controls and text over media. */
+:root[data-ink=custom] {
+  & :is(main:not(.look-page),#site-nav,.home-footer) { --muted:var(--look-ink) }
+  & .home .hero-copy h1 span,
+  & .home .hero-copy p,
+  & .home .quote-total dt,
+  & .home-footer a:not(:hover) { color:var(--look-ink) }
+  & .hc .hc-metal { background-image:none; color:var(--look-ink) }
+}
+/* A warning should never silently substitute a different navigation color.
+   Keep the account menu and appearance editor usable even at zero contrast. */
+:root[data-contrast=low] :is(.site-look,.header-actions,.account-panel) {
+  --text:var(--look-auto); color:var(--text);
+}
+
+/* Theme cards preview the actual typeface, ink and background. */
+.site-look .look-presets .look-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+.site-look .look-presets .look-options button {
+  display:block; min-width:0; border-radius:11px; overflow:hidden; padding:0;
+  background:var(--control); border:1px solid var(--edge); text-align:left;
+}
+.site-look .look-presets button:hover { border-color:var(--muted) }
+.site-look .look-presets button[aria-pressed=true] {
+  border-color:var(--brand-hover); background:var(--accent); color:var(--lavender);
+}
+.theme-sample {
+  display:flex; position:relative; isolation:isolate; height:41px; align-items:center;
+  padding-inline:9px; overflow:hidden; font-family:var(--chosen-face),system-ui,sans-serif;
+}
+.theme-sample::before {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse 75% 125% at 90% 100%,color-mix(in srgb,var(--sample-accent) 46%,transparent),transparent);
+}
+.theme-sample svg { position:absolute; inset:0 0 0 auto; height:100%; width:72%; z-index:-1; stroke:var(--sample-accent); stroke-width:1.15 }
+.theme-sample b { font-size:22px; line-height:1; font-weight:550; letter-spacing:-.055em }
+.theme-name { display:flex; justify-content:space-between; align-items:center; padding:5px 7px; font-size:12px; font-weight:600 }
+.theme-name .account-icon { width:13px; height:13px; flex:none }
+dialog .theme-sample { height:26px }
+dialog .theme-sample b { font-size:16px }
+dialog .theme-name { padding-block:3px }
+
+/* Keep all color channels in the same format, including keyboard entry. */
+.site-look .look-palette .look-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
+.site-look .look-accent .look-options { grid-template-columns:repeat(5,minmax(0,1fr)) }
+.site-look .look-palette .look-options button {
+  display:flex; flex-direction:column; font-size:11.5px; font-weight:550; padding:6px 0 4px; gap:5px;
+  min-height:0; border:0; background:none; color:var(--muted);
+}
+.look-palette .color-sample {
+  display:grid; place-items:center; background:var(--sample); width:36px; height:24px;
+  color:white; border-radius:6px; box-shadow:inset 0 0 0 1px #9995;
+}
+[data-choice=paper] .color-sample { color:#211e2c }
+.look-palette .color-sample svg { width:16px; height:16px; stroke-width:2.5 }
+.look-accent .color-sample { width:26px; height:26px; border-radius:50%; color:#120c17 }
+.look-ink .color-sample { font:600 16px/1 var(--font-instrument),system-ui,sans-serif; background:#24222b; color:var(--sample); letter-spacing:-.04em }
+.look-ink [data-choice=ink] .color-sample { background:#eeeaf0 }
+.look-ink [data-choice=auto] .color-sample { background:var(--bg) }
+.look-palette button:hover .color-sample { outline:1px solid var(--muted); outline-offset:2px }
+.look-palette button[aria-pressed=true] .color-sample { outline:2px solid var(--brand-hover); outline-offset:2px }
+.look-palette button[aria-pressed=true] span:last-child { color:var(--text) }
+.look-custom {
+  display:flex; gap:6px; align-items:center; font-size:12px; color:var(--muted); margin-top:6px;
+  border:1px solid var(--edge); border-radius:9px; padding:5px 6px 5px 9px;
+}
+.look-custom:focus-within,.look-custom[data-custom=true] { border-color:var(--brand-hover) }
+.look-custom label { min-width:0; overflow-wrap:anywhere; cursor:pointer; flex:1 }
+.look-custom input[type=text] {
+  min-width:0; width:68px; padding:4px 1px; border:none; background:none; color:var(--text);
+  font:12px ui-monospace,monospace; text-align:center; border-radius:4px;
+}
+.look-custom input[aria-invalid=true] { outline:1px solid #e14a62 }
+.look-custom input[type=color] { padding:0; background:none; border:none; width:33px; height:23px; cursor:pointer }
+.look-custom input::-webkit-color-swatch-wrapper { padding:0 }
+.look-custom input::-webkit-color-swatch { border:1px solid #8886; border-radius:5px }
+.look-custom .look-sampler { display:grid; place-items:center; height:25px; width:25px }
+.look-sampler svg { width:15px; height:15px }
+.look-sampler:hover { background:var(--control); color:var(--text) }
+.color-warning { margin-top:6px; font-size:12px; display:flex; gap:8px; align-items:center; justify-content:space-between }
+.color-warning button { color:var(--lavender); text-decoration:underline }
+dialog.site-look .look-palette:not(.look-accent) .look-options { grid-template-columns:repeat(8,minmax(0,1fr)) }
+dialog.site-look .look-palette:not(.look-accent) .color-sample { width:90% }
+dialog.site-look .look-palette:not(.look-accent) .look-options button span:last-child { display:none }
+.look-font-select+.look-ink { margin-top:10px }

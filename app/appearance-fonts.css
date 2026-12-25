@@ -1,0 +1,44 @@
+/* Local Fontsource Latin subsets. Keep other scripts on the platform fallback. */
+@font-face {
+  font-family:'Geist'; font-weight:400 700; font-style:normal; font-display:swap;
+  src:url('./fonts/geist/geist-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Manrope'; font-weight:400 700; font-style:normal; font-display:swap;
+  src:url('./fonts/manrope/manrope-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Space Grotesk'; font-weight:400 700; font-style:normal; font-display:swap;
+  src:url('./fonts/space-grotesk/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family:'DM Sans'; font-weight:400 700; font-style:normal; font-display:swap;
+  src:url('./fonts/dm-sans/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family:'IBM Plex Mono'; font-weight:400; font-style:normal; font-display:swap;
+  src:url('./fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family:'IBM Plex Mono'; font-weight:600; font-style:normal; font-display:swap;
+  src:url('./fonts/ibm-plex-mono/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Playfair Display'; font-weight:400 700; font-style:normal; font-display:swap;
+  src:url('./fonts/playfair-display/playfair-display-latin-wght-normal.woff2') format('woff2');
+}
+:root[data-typeface=geist],.site-look [data-choice=geist] { --chosen-face:'Geist' }
+:root[data-typeface=manrope],.site-look [data-choice=manrope] { --chosen-face:'Manrope' }
+:root[data-typeface=space],.site-look [data-choice=space] { --chosen-face:'Space Grotesk' }
+:root[data-typeface=dm],.site-look [data-choice=dm] { --chosen-face:'DM Sans' }
+:root[data-typeface=plex],.site-look [data-choice=plex] { --chosen-face:'IBM Plex Mono' }
+:root[data-typeface=playfair],.site-look [data-choice=playfair] { --chosen-face:'Playfair Display' }
+:root[data-typeface=system],.site-look [data-choice=system] { --chosen-face:system-ui }
+:root[data-typeface=serif],.site-look [data-choice=serif] { --chosen-face:Georgia,'Times New Roman',serif }
+:root[data-typeface]:not([data-typeface=instrument]) body > :not(.site-look) {
+  --font-instrument:var(--chosen-face); font-family:var(--font-instrument),system-ui,sans-serif;
+}
+.site-look [data-choice=instrument] { --chosen-face:var(--font-instrument) }
+.look-typeface button b,.look-font-select :is(select,option) { font-family:var(--chosen-face),system-ui,sans-serif }
+.look-font-select { display:flex; align-items:center; justify-content:space-between; margin-block:10px; font-size:13px; font-weight:600 }
+.look-font-select select { background:var(--control); color:var(--text); border:1px solid var(--edge); border-radius:8px; padding:6px; max-width:60% }

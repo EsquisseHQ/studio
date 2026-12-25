@@ -10,7 +10,8 @@ main.look-page {
 }
 .look-page button .account-icon { color:inherit }
 .look-page>header { padding:13px 20px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap }
-.look-page>header img { display:block; border-radius:9px; margin-right:3px }
+.look-page>header>a { display:flex; margin-right:3px }
+.look-page>header img { display:block; border-radius:8px }
 .look-page h1 { font-size:19px; letter-spacing:-.04em; font-weight:650 }
 .look-page .look-footer { margin-left:auto; padding:0; gap:8px }
 .look-page .look-footer button { padding:8px 11px; border:1px solid var(--edge); color:var(--text); font-size:13px; font-weight:550 }
@@ -21,11 +22,12 @@ main.look-page {
 .look-page .look-body { background:var(--panel); padding:19px 18px 56px; border-right:1px solid var(--line); scrollbar-gutter:stable }
 .look-page .look-body fieldset { margin:18px 0 0; scroll-margin-block:16px }
 .look-page .look-body legend,.looks-saved h2 { font-size:14px; font-weight:600; margin-bottom:9px; letter-spacing:-.015em }
-.look-page .look-body :is(.look-navigation,.look-typeface) legend { padding-top:18px; border-top:1px solid var(--line); width:100% }
+.look-page .look-body .look-typeface legend { padding-top:18px; border-top:1px solid var(--line); width:100% }
 .look-page .look-options { gap:6px }
 .look-page .look-options button { min-height:36px; padding:7px 2px; border-radius:9px; font-weight:550 }
 .look-page .look-options button[aria-pressed=true] { background:var(--selected) }
-.look-page .look-mini { gap:5px; padding:7px }
+.look-page .look-body .look-navigation { margin-top:0 }
+.look-page .look-body .width-hint { margin:8px 0 0; line-height:1.4 }
 .look-page .look-body fieldset:focus-within legend { color:var(--lavender) }
 .look-page .look-body fieldset:focus-within legend::before { content:''; display:inline-block; height:10px; width:3px; border-radius:2px; margin-right:6px; background:currentColor }
 .look-page .look-sketch { width:56px; height:36px; border-color:var(--edge); padding:4px; background:var(--bg) }
@@ -33,19 +35,7 @@ main.look-page {
 .look-page .look-navigation button { padding:10px 0 7px; color:var(--muted) }
 .look-page .look-layout .look-sketch { width:33px; height:22px; grid-template-rows:3px 1fr; gap:2px; padding:3px }
 .look-page [data-choice=focused] .look-sketch { padding-inline:8px }
-.look-page .look-accent button { background:transparent; min-height:50px; border:0; padding:4px 0; gap:8px; color:var(--muted) }
-.look-page .look-accent button[aria-pressed=true] { background:none }
-.look-page .look-dot { width:28px; height:28px }
-.look-page .look-accent :is(button[aria-pressed=true],button:hover) .look-dot { outline:1.5px solid var(--dot); outline-offset:2px }
-.look-custom,.look-slider { margin-top:10px; font-size:12px; color:var(--muted) }
-.look-custom { border:1px solid var(--line); border-radius:8px; padding:5px 6px 5px 10px; cursor:pointer }
-.look-page .look-dot svg { color:#120c17 }
-.look-custom label { cursor:pointer; flex:1 }
-.look-custom input[type=text] { padding:3px; border:0; background:transparent; color:var(--text); font:12px monospace; width:64px; text-align:center; border-radius:4px }
-.look-custom input[aria-invalid=true] { outline:1px solid #ff989d }
-.look-custom input[type=color] { padding:0; background:none; border:none; width:34px; height:23px; cursor:pointer }
-.look-custom input::-webkit-color-swatch-wrapper { padding:0 }
-.look-custom input::-webkit-color-swatch { border:1px solid #ffffff24; border-radius:5px }
+.look-slider { margin-top:10px; font-size:12px; color:var(--muted) }
 .look-slider { display:grid; grid-template-columns:1fr auto; gap:3px }
 .look-slider span { color:var(--lavender); font-variant-numeric:tabular-nums }
 .look-slider input {
@@ -56,7 +46,7 @@ main.look-page {
 .look-slider input::-moz-range-thumb { border:0; width:14px; height:14px; border-radius:50%; background:var(--lavender) }
 
 /* Personal library */
-.looks-saved { border-bottom:1px solid var(--line); padding-bottom:18px }
+.looks-saved { margin-top:18px; border-bottom:1px solid var(--line); padding-bottom:18px }
 .looks-local { display:none }
 .looks-saved h2 { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:5px }
 .looks-saved [role=status] { color:var(--lavender); font-size:12px; font-weight:500 }
@@ -73,7 +63,7 @@ main.look-page {
 .looks-saved li button { justify-content:center; color:var(--muted); min-height:32px; width:32px; flex:none }
 .looks-saved li button:first-child { justify-content:flex-start; flex:1; color:var(--text); padding:6px 8px; font-size:13px; text-align:left; overflow-wrap:anywhere }
 .looks-saved li button[aria-pressed=true] { color:var(--lavender) }
-.looks-saved i,.tree-branches i { display:inline-block; flex:none; width:12px; height:12px; border:1px solid #fff4; border-radius:50% }
+.tree-branches i { display:inline-block; flex:none; width:12px; height:12px; border:1px solid #fff4; border-radius:50% }
 .look-page [role=alert] { display:block; padding:6px 0; font-size:12px; color:#ff989d }
 .looks-saved dialog { padding:20px; width:min(360px,100% - 24px); background:var(--panel); color:var(--text); border:1px solid var(--edge); border-radius:15px; box-shadow:0 20px 70px #0008 }
 .looks-saved dialog::backdrop { background:#060507ae }
@@ -152,7 +142,7 @@ main.look-page {
   .looks-size { display:none }
   .look-page .look-body { flex:1; padding:14px 12px 56px; border:0; scrollbar-gutter:auto }
   .look-page .look-options button { min-height:40px }
-  .look-page .look-mini { padding:5px }
+
   .looks-saved input { font-size:16px }
   .looks-saved li button { width:38px; min-height:38px }
   .tree-root { padding:6px 14px; font-size:14px }
@@ -173,3 +163,46 @@ main.look-page {
   .looks-preview { height:235px }
   .look-page .look-body { overflow:visible }
 }
+
+/* The extra navigation controls live only in the full editor. */
+.nav-custom { margin-top:9px; font-size:13px }
+.nav-custom :is(.nav-icons,summary,.order-preview,li button,.order-tools) { display:flex; align-items:center; gap:8px }
+.nav-custom .nav-icons,.nav-custom summary { width:100%; min-height:36px; font-weight:550; color:var(--text); cursor:pointer }
+.nav-custom .nav-icons { padding:0 2px }
+.nav-icons i { margin-left:auto; background:var(--control); border:1px solid var(--edge); border-radius:14px; padding:3px; width:34px }
+.nav-icons i::after { content:''; display:block; height:12px; width:12px; background:var(--muted); border-radius:50% }
+.nav-icons[aria-checked=true] i { background:var(--brand-violet) }
+.nav-icons[aria-checked=true] i::after { background:var(--brand-ink); margin-left:auto }
+.nav-custom details { border:1px solid var(--edge); border-radius:10px; padding:0 9px; background:var(--bg) }
+.nav-custom summary { list-style:none }
+.nav-custom summary::-webkit-details-marker { display:none }
+.nav-custom summary::after { content:''; width:6px; height:6px; margin:0 3px 3px 4px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
+.nav-custom details[open] summary::after { transform:rotate(225deg); margin-top:5px }
+.nav-custom .order-preview { margin-left:auto; gap:5px; color:var(--muted) }
+.nav-custom .account-icon { width:15px; height:15px; flex:none }
+.nav-custom details p { margin:2px 0 9px; font-size:12px }
+.nav-custom ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px }
+.nav-custom li button {
+  width:100%; min-height:36px; padding:6px 7px; background:var(--control); border:1px solid transparent;
+  cursor:grab; touch-action:none; user-select:none; text-align:left; overflow-wrap:anywhere; font-size:12px;
+}
+.nav-custom li i { flex:none; width:6px; height:12px; color:var(--muted); background:radial-gradient(circle,currentColor 1px,transparent 1.1px) 1px 0/4px 4px }
+.nav-custom li button:is(:hover,[aria-pressed=true]) { color:var(--lavender); background:var(--accent) }
+.nav-custom li button[data-drag=source] { cursor:grabbing; opacity:.65 }
+.nav-custom li button[data-drag=target] { border-color:var(--brand-hover); background:var(--accent) }
+.order-drag {
+  position:fixed; z-index:10; transform:translate(-50%,calc(-100% - 9px)) rotate(-3deg); pointer-events:none;
+  padding:7px 12px; display:flex; align-items:center; gap:7px; color:var(--brand-ink); background:var(--brand-hover);
+  box-shadow:0 6px 16px #0006; border-radius:10px; white-space:nowrap; font-size:12px; font-weight:650;
+}
+.order-tools { margin-block:7px; font-size:12px; color:var(--muted) }
+.order-tools span { margin-right:auto; overflow-wrap:anywhere }
+.order-tools button { min-width:28px; min-height:29px; padding:0 4px; color:var(--lavender) }
+.order-tools button:not(:last-child) { background:var(--control); font-size:16px }
+.order-tools button:disabled { opacity:.45 }
+.look-page .look-typeface .look-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.look-page .look-typeface button { gap:3px; font-size:11.5px; padding:8px 2px; color:var(--muted) }
+.look-page .look-typeface b { font-size:22px; color:var(--text) }
+.look-page .look-typeface button[aria-pressed=true] b { color:var(--lavender) }
+.look-page .look-sketch[data-position=dock] i:first-child { margin-inline:12%; border-radius:4px }
+.look-page .look-sketch[data-position=right] i:first-child { margin-block:2px; border-radius:4px }

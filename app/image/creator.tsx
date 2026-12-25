@@ -52,10 +52,14 @@ type StudioProps = {fluxAvailable: boolean; nanoRoute: NanoRoute}
 export default function Studio(props: StudioProps) {
   const ui=useCopy()
   const {data, isPending, error} = authClient.useSession()
-  if (isPending) return <><Navigation /><main aria-busy="true" aria-label={ui("Image Studio")} /></>
-  if (error && error.status !== 503) return <><Navigation /><main><p role="alert">{ui("Could not load your session. Refresh to try again.")}</p></main></>
   const userId = data?.user.id ?? null
-  return <Workspace key={userId ?? 'guest'} userId={userId} {...props} />
+  // Keep the bar mounted while the session resolves, including any open menus.
+  return <>
+    <Navigation />
+    {isPending ? <main aria-busy="true" aria-label={ui("Image Studio")} /> :
+      error && error.status !== 503 ? <main><p role="alert">{ui("Could not load your session. Refresh to try again.")}</p></main> :
+      <Workspace key={userId ?? 'guest'} userId={userId} {...props} />}
+  </>
 }
 
 function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:string | null}) {
@@ -347,7 +351,6 @@ function Workspace({userId, fluxAvailable, nanoRoute}: StudioProps & {userId:str
   const showQueue = running && (!filters.source || filters.source === 'mine') &&
     (!filters.models?.length || filters.models.includes(publicId)) && matchesPeriod(filters.period,new Date().toISOString(),new Date()) && !filters.favorites && !filters.downloaded
   return <>
-    <Navigation />
     <main className="image-workspace" aria-label={ui("Image Studio")}>
       <div className="creation-body">
       <div className="creation-toolbar" ref={toolbar} onBlur={e => {

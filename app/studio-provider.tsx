@@ -1,4 +1,5 @@
 'use client'
+import { EsquisseMark } from './esquisse-mark'
 import { Label, useCopy } from './i18n'
 
 import { useDisplay } from './display-currency'
@@ -21,8 +22,9 @@ function position(panel:HTMLElement, trigger:HTMLElement) {
   panel.style.top = Math.max(8,Math.min(y,innerHeight-h-8))+'px'
 }
 
-const marks:Record<string,string>={Esquisse:'/esquisse-logo.png',WaveSpeed:'/competitors/wavespeed.ai.png',fal:'/competitors/fal.ai.png',OpenRouter:'/competitors/openrouter.ai.png'}
+const marks:Record<string,string>={WaveSpeed:'/competitors/wavespeed.ai.png',fal:'/competitors/fal.ai.png',OpenRouter:'/competitors/openrouter.ai.png'}
 function Mark({name}:{name:string}) {
+  if(name==='Esquisse')return <EsquisseMark className="provider-mark"/>
   return <img className="provider-mark" src={marks[name]} alt="" width="22" height="22"/>
 }
 
