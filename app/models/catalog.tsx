@@ -5,14 +5,15 @@ import { useState } from 'react'
 import { mediaNames, models, type CatalogEntry, type Medium } from '../../lib/catalog'
 
 function Card({item}: {item: CatalogEntry}) {
+  const ui=useCopy()
   return <article className="model-card"><a className="model-art" href={item.href} aria-label={'Open '+item.name}><img alt="" src={item.art}/></a>
     <div className="model-copy"><small>{mediaNames[item.medium]} / {item.provider}</small><h2><a href={item.href}>{item.name}</a></h2>
-      <p>{item.description}</p><div className="model-foot"><span>{item.mode}</span><strong>{item.price}</strong></div></div></article>
+      <p>{ui(item.description)}</p><div className="model-foot"><span>{ui(item.mode)}</span><strong>{ui(item.price)}</strong></div></div></article>
 }
 function Comparison() {
   const ui=useCopy()
-  const [left, setLeft] = useState('demo')
-  const [right, setRight] = useState('flux')
+  const [left, setLeft] = useState<string>(models[0].id)
+  const [right, setRight] = useState<string>(models[1].id)
   const items = [left,right].map(id => models.find(item => item.id === id)!)
   const fields = ['Usage','Provider','Access','Output','Provider cost'] as const
   const values = (item: CatalogEntry) => [mediaNames[item.medium], item.provider, item.mode, item.output, item.price+' / '+item.unit]

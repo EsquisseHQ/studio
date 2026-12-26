@@ -9,7 +9,7 @@
       ],
       [
         "Teste gratuitement toutes les étapes",
-        "Dans Créer une image, choisis Esquisse Demo. Le simulateur génère un exemple au format PNG pour te permettre de vérifier le cadrage, le téléchargement et le reçu. Profites-en pour tester ta méthode de travail. Un modèle réel interprétera le même prompt différemment."
+        "Dans Créer une image, choisis Esquisse Bloom. Le simulateur génère un exemple au format PNG pour te permettre de vérifier le cadrage, le téléchargement et le reçu. Profites-en pour tester ta méthode de travail. Un modèle réel interprétera le même prompt différemment."
       ],
       [
         "Lis le libellé de l’action avant de la lancer",
@@ -51,7 +51,7 @@
     "sections": [
       [
         "Configure l’image",
-        "Ouvre la démo gratuite ci-dessous. Dans Créer une image, vérifie qu’Esquisse Demo est sélectionné. Ouvre Format et choisis 4:5 pour une image au format portrait. Pour une miniature carrée, choisis plutôt 1:1."
+        "Ouvre la démo gratuite ci-dessous. Dans Créer une image, vérifie qu’Esquisse Bloom est sélectionné. Ouvre Format et choisis 4:5 pour une image au format portrait. Pour une miniature carrée, choisis plutôt 1:1."
       ],
       [
         "Rédige une courte description",
@@ -67,7 +67,7 @@
         "Ouvre le résultat et enregistre le reçu au format JSON. Choisis Réutiliser les réglages, modifie uniquement le format de l’image et relance la génération. Conserve les deux reçus pour voir ce qui a changé entre les deux essais."
       ]
     ],
-    "action": "Essayer Esquisse Demo"
+    "action": "Essayer Esquisse Bloom"
   },
   "video-draft": {
     "title": "Comment créer un brouillon vidéo ?",
@@ -675,7 +675,7 @@
       ],
       [
         "Faire un test gratuit",
-        "Enregistre la valeur dans la variable d’environnement ESQUISSE_API_KEY de ton serveur. Envoie-la dans l’en-tête Authorization avec le schéma Bearer. Essaie le modèle esquisse-demo et vérifie que tu obtiens un reçu indiquant que la requête est terminée et que chargedCents vaut zéro."
+        "Enregistre la valeur dans la variable d’environnement ESQUISSE_API_KEY de ton serveur. Envoie-la dans l’en-tête Authorization avec le schéma Bearer. Essaie le modèle esquisse-bloom et vérifie que tu obtiens un reçu indiquant que la requête est terminée et que chargedCents vaut zéro."
       ],
       [
         "Si tu n’as pas copié la clé secrète",
@@ -789,7 +789,7 @@
     "sections": [
       [
         "Commencer par une requête minimale",
-        "Commence par faire aboutir une requête avec esquisse-demo. Pour la tâche suivante, utilise une nouvelle valeur d’Idempotency-Key et ajoute un tableau references. Chaque entrée doit comporter un champ name et un champ data contenant les octets de l’image encodés en base64."
+        "Commence par faire aboutir une requête avec esquisse-bloom. Pour la tâche suivante, utilise une nouvelle valeur d’Idempotency-Key et ajoute un tableau references. Chaque entrée doit comporter un champ name et un champ data contenant les octets de l’image encodés en base64."
       ],
       [
         "Vérifier les limites des données d’entrée",
@@ -831,7 +831,7 @@
       ],
       [
         "401 ou 402 · Vérifier l’accès et le crédit",
-        "Pour une erreur 401, vérifie l’en-tête Bearer et la date d’expiration de la clé. Pour une erreur 402 sur une tâche payante, compare ton crédit Esquisse disponible au devis. Teste la connexion avec esquisse-demo en utilisant un autre identifiant."
+        "Pour une erreur 401, vérifie l’en-tête Bearer et la date d’expiration de la clé. Pour une erreur 402 sur une tâche payante, compare ton crédit Esquisse disponible au devis. Teste la connexion avec esquisse-bloom en utilisant un autre identifiant."
       ],
       [
         "409 · Vérifier l’identifiant de la tâche",
@@ -858,7 +858,7 @@
       ],
       [
         "Essayer les réglages par défaut",
-        "Retourne dans l’outil et ne garde qu’Esquisse avec le réglage « Auto ». Si tu veux simplement tester le Studio d’images, choisis « Esquisse Demo ». Si l’option « Le plus rapide » manque de données sur les délais, compare les prix sans en déduire que l’offre la moins chère est la plus rapide."
+        "Retourne dans l’outil et ne garde qu’Esquisse avec le réglage « Auto ». Si tu veux simplement tester le Studio d’images, choisis « Esquisse Bloom ». Si l’option « Le plus rapide » manque de données sur les délais, compare les prix sans en déduire que l’offre la moins chère est la plus rapide."
       ]
     ],
     "action": "Vérifier les fournisseurs connectés"

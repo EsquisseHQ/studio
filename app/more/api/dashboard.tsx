@@ -24,7 +24,7 @@ export function Dashboard({children}:{children:ReactNode}) {
         </div>
         <div className="api-sample">
           <code><b>POST</b> /v1/images/generations</code>
-          <code>{'{'}<br/>&nbsp; "model": <span>"esquisse-demo"</span>,<br/>&nbsp; "prompt": <span>"Amber glass in morning light"</span><br/>{'}'}</code>
+          <code>{'{'}<br/>&nbsp; "model": <span>"esquisse-bloom"</span>,<br/>&nbsp; "prompt": <span>"Amber glass in morning light"</span><br/>{'}'}</code>
         </div>
       </section>}
     {children}

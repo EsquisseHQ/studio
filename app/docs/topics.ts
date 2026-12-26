@@ -13,7 +13,7 @@ const request = [
   '  -H "Authorization: Bearer $ESQUISSE_API_KEY" \\',
   '  -H "Content-Type: application/json" \\',
   '  -H "Idempotency-Key: image-001" \\',
-  '  -d \'{"model":"esquisse-demo","prompt":"Amber glass in morning light"}\'',
+  '  -d \'{"model":"esquisse-bloom","prompt":"Amber glass in morning light"}\'',
 ].join('\n')
 const create = {title:'Generate an image', detail:'Request fields, models and response',href:'/docs?topic=generate'}
 const download = {title:'Download an image',detail:'Retrieve the output with your account key',href:'/docs?topic=download'}
@@ -47,7 +47,7 @@ export const topics:Topic[] = [
   {id:'reference',area:'API reference',group:'Requests',title:'API reference',intro:'The Esquisse image API exposes two operations on your Studio origin.',
     sections:[{heading:'Endpoints',links:[create,download]},{heading:'Request headers',table:{columns:['Header','When to send it'],rows:[['Authorization','Bearer key for both operations.'],['Content-Type','application/json for generation requests.'],['Idempotency-Key','A unique generation identifier for every new POST.']]}}]},
   {id:'generate',area:'API reference',group:'Endpoints',method:'POST',title:'Generate an image',intro:'POST /v1/images/generations',
-    sections:[{heading:'Request body',table:{columns:['Field','Accepted input'],rows:[['model','esquisse-demo (free simulator) or nano-banana-pro (funded local pilot).'],['prompt','Required text, 1–2,000 characters after trimming.'],['aspect_ratio / resolution','Defaults to 1:1 and 1K.'],['output_format','Defaults to png.'],['references','Optional image inputs, each with a name and base64 data.']]}},
+    sections:[{heading:'Request body',table:{columns:['Field','Accepted input'],rows:[['model','esquisse-bloom, esquisse-grain, esquisse-ink (free simulators).'],['prompt','Required text, 1–2,000 characters after trimming.'],['aspect_ratio / resolution','Defaults to 1:1 and 1K.'],['output_format','Defaults to png.'],['references','Optional image inputs, each with a name and base64 data.']]}},
       {heading:'Example request',code:request,language:'cURL'},
       {heading:'Successful response',text:'The JSON contains id, model, supplier, image_url and receipt. The receipt includes the quote and the amount charged.',links:[download]}]},
   {id:'download',area:'API reference',group:'Endpoints',method:'GET',title:'Download an image',intro:'GET /v1/images/generations/{id}',

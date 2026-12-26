@@ -38,3 +38,5 @@
 @media(max-width:980px){.tu-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.tu-custom {gap:24px}}
 @media(max-width:720px){.tu-hero::before{opacity:.42}.tu-custom,.tu-info{grid-template-columns:minmax(0,1fr);gap:14px}.tu-info{gap:0}.tu-info a{border-top:0}.tu-grid{gap:10px}.tu-grid article{padding:14px;gap:14px}.tu-estimates>div {font-size:12px}}
 @media(max-width:510px){.tu-grid {grid-template-columns:minmax(0,1fr)}.tu-grid article{grid-template-columns:1fr 1fr;align-items:center}.tu-grid .tu-estimates{grid-column:1/-1;grid-row:2}.tu-hero {padding:24px 20px}.tu-grid h3 {font-size:29px}.tu-buy{padding:11px}}
+.funds-login{max-width:1160px;margin:16px auto 0;padding:0 var(--gutter);color:var(--lavender)}
+.funds-entry{display:flex;justify-content:space-between;border-top:1px solid var(--edge);gap:10px;padding:14px 0}

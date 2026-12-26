@@ -1,3 +1,6 @@
+import { museModel, museSupplier, museCost } from './studio-image-models'
+import { imageCapabilities } from './image-settings'
+import { formats, formatSize } from './image-formats'
 import { comparisonRows, tokenComparisonRows } from './price-comparison'
 import { loadImageMarket } from './image-market-server'
 import benchmarks from './aa-benchmarks.json'
@@ -12,12 +15,14 @@ export async function studioOffers(store:DatabaseSync,owner:string,kind:RouteOpt
   // This is a comparison unit, never an authorization to charge the account.
   if(kind==='image') {
     const checked=Date.now()
-    for(const row of comparisonRows('studio',0).filter(row=>row.category===kind)) {
-      const source=row.suppliers[0]
-      if(source?.cents==null || source.cents<=0 || source.estimated || row.fee==null || !row.variant)continue
-      options.push({provider:'Esquisse',supplier:source.name,kind,checked,expires:checked+86400000,balance:null,
-        model:row.name,id:row.id,unit:row.unit,price:(source.cents+row.fee)/100,
-        quality:parseFloat(row.variant)*(row.variant.endsWith('K')?1024:1)})
+    // The three simulator prices are illustrative. Only Muse has a live rate.
+    for(const size of imageCapabilities[museModel.id].resolution) {
+      for(const ratio of formats) {
+        if(!formatSize(museModel.id,ratio))continue
+        options.push({provider:'Esquisse',supplier:museSupplier,kind,checked,expires:checked+86400000,balance:null,
+          model:museModel.name,id:museModel.id,unit:'1 image · '+size+' · '+ratio,price:museCost(size)/100,
+          quality:ratio==='Auto'?null:parseFloat(size)*1024})
+      }
     }
   }
   for(const account of accounts) {

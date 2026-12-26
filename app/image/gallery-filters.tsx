@@ -1,6 +1,6 @@
-import { Label } from '../i18n'
+import { Label, useCopy } from '../i18n'
 import { useRef, useState } from 'react'
-import { studioImageModels, studioModelId, type StudioModelId } from '../../lib/studio-image-models'
+import { creationModels, isCreationModel, type CreationModelId } from '../../lib/studio-image-models'
 import type { GalleryItem } from '../gallery'
 import { ReferenceIcon } from './reference-icon'
 import { ModelMark } from './model-mark'
@@ -9,17 +9,17 @@ import { GalleryDateFilter, matchesPeriod, periodLabel, type Period } from './ga
 const sources = { mine:'My renders', api:'API', examples:'Examples' } as const
 export type GalleryFilters = {
   source?: keyof typeof sources
-  models?: StudioModelId[]
+  models?: (CreationModelId|'archived')[]
   period?: Period
   favorites?: boolean
   downloaded?: boolean
 }
 
-export function filterChips(filters: GalleryFilters) {
+export function filterChips(filters: GalleryFilters, archivedLabel:string) {
   const models = filters.models ?? []
   return [
     {key:'source', label:filters.source && sources[filters.source]},
-    {key:'models', label:models.length > 1 ? models.length + ' models' : studioImageModels.find(m => m.id === models[0])?.name},
+    {key:'models', label:models.length > 1 ? models.length + ' models' : models[0]==='archived' ? archivedLabel : creationModels.find(m => m.id === models[0])?.name},
     {key:'period', label:filters.period && periodLabel(filters.period)},
     {key:'favorites', label:filters.favorites && 'Favorites'},
     {key:'downloaded', label:filters.downloaded && 'Downloaded'}
@@ -31,7 +31,7 @@ export function filterGallery(items: GalleryItem[], filters: GalleryFilters, fav
   return items.filter(({id,receipt}) => {
     if (filters.source === 'mine' && receipt?.quote.api) return false
     if (filters.source === 'api' && !receipt?.quote.api) return false
-    if (filters.models?.length && (!receipt || !filters.models.includes(studioModelId(receipt.quote.modelId ?? (receipt.simulated ? 'demo' : 'flux'))))) return false
+    if (filters.models?.length && (!receipt || !filters.models.includes(isCreationModel(receipt.quote.modelId) ? receipt.quote.modelId : 'archived'))) return false
     if (!matchesPeriod(filters.period,receipt?.createdAt,today)) return false
     return (!filters.favorites || favorites.has(id)) && (!filters.downloaded || downloads.has(id))
   })
@@ -49,12 +49,14 @@ function Icon({name}: {name:keyof typeof paths | 'mine' | 'favorites'}) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
 }
 
-export function GalleryFilterMenu({filters, change}: {filters:GalleryFilters; change:(filters:GalleryFilters, keepOpen?:boolean) => void}) {
+export function GalleryFilterMenu({filters, change, hasArchived}: {hasArchived:boolean;filters:GalleryFilters; change:(filters:GalleryFilters, keepOpen?:boolean) => void}) {
   const [pane,setPane] = useState<'models'|'dates'>()
   const [query,setQuery] = useState('')
   const trigger = useRef<HTMLButtonElement | null>(null)
   const selected = filters.models ?? []
-  const matches = studioImageModels.filter(m => m.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const ui=useCopy()
+  const choices = hasArchived ? [...creationModels,{id:'archived' as const,name:ui('Archived models')}] : creationModels
+  const matches = choices.filter(m => m.name.toLowerCase().includes(query.trim().toLowerCase()))
   function back() {
     setPane(undefined)
     requestAnimationFrame(() => trigger.current?.focus())
@@ -88,7 +90,7 @@ export function GalleryFilterMenu({filters, change}: {filters:GalleryFilters; ch
             value={query} onChange={e => setQuery(e.target.value)} /><span className="model-search-icon" aria-hidden="true" /></label>
           <button aria-pressed={!selected.length} onClick={() => change({...filters,models:undefined},true)}><Label text="All models"/></button>
           <div className="filter-model-list">
-            {matches.map(model => <label key={model.id}><ModelMark id={model.id} />{model.name}
+            {matches.map(model => <label key={model.id}>{model.id==='archived' ? <Icon name="model"/> : <ModelMark id={model.id} />}{model.name}
               <input type="checkbox" checked={selected.includes(model.id)} onChange={e => change({...filters,
                 models:e.target.checked ? [...selected,model.id] : selected.filter(id => id !== model.id)},true)} /></label>)}
             {!matches.length && <p role="status"><Label text="No models found."/></p>}

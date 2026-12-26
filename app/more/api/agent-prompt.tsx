@@ -7,7 +7,7 @@ const prompt = [
   'Help me generate my first image with the Esquisse Studio API.',
   'Use the server-side conventions of my app. If I am starting from scratch, create a minimal runnable example.',
   'Read ESQUISSE_URL and ESQUISSE_API_KEY from the server environment. Send a JSON POST to /v1/images/generations with Authorization: Bearer <key> and an Idempotency-Key unique to this generation.',
-  'Start with {"model":"esquisse-demo","prompt":"Amber glass in morning light"} to test with the free simulator. Reuse the same key and payload on retry, including when a request returns HTTP 202.',
+  'Start with {"model":"esquisse-bloom","prompt":"Amber glass in morning light"} to test with the free simulator. Reuse the same key and payload on retry, including when a request returns HTTP 202.',
   'On success, resolve image_url against ESQUISSE_URL, download it with the same Bearer key and retain the receipt. Show me the result and how to run the example again.',
 ].join('\n\n')
 

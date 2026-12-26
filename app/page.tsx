@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { Navigation } from './navigation'
 import { managedFee } from '../lib/usage-pricing'
-import { fluxProviderCents } from '../lib/catalog'
+import { defaultImageModel, creationModelId } from '../lib/studio-image-models'
 import { HomeContent } from './home-content'
 import './home.css'
 
@@ -12,7 +12,7 @@ export const metadata = {
 
 export default async function Home({searchParams}: {searchParams: Promise<{model?: string}>}) {
   const {model} = await searchParams
-  if (model === 'demo' || model === 'flux') redirect('/image?model=' + model)
+  if (model) redirect('/image?model=' + creationModelId(model))
 
-  return <><Navigation /><HomeContent provider={fluxProviderCents} fee={managedFee(fluxProviderCents)}/></>
+  return <><Navigation /><HomeContent provider={defaultImageModel.cents} fee={managedFee(defaultImageModel.cents)}/></>
 }

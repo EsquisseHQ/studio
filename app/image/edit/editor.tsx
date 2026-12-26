@@ -4,7 +4,6 @@ import { useCopy } from '../../i18n'
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import Link from 'next/link'
 import {imageTools,type ImageTool} from '../../../lib/image-tools'
-import type {NanoRoute} from '../../../lib/nano-routes'
 import {useAppearance} from '../../appearance-settings'
 import {storeMedia} from '../../assets/media-store'
 import {asBlob,composite,layer,openImage,surface,thumbnail,type Project,type Layer} from './projects'
@@ -29,8 +28,8 @@ function settings(tool:Effect):Adjustment{
     hard:false,back:false,grade:{},grain:1,blend:'Screen',
     position:key?{x:0,y:0}:center,color:'#ffffff',text:'',extra:[]}
 }
-type Props={project:Project,initialTool?:ImageTool,owner:string|null,nanoRoute:NanoRoute,save:(p:Project)=>void,warning:string,remove:()=>void,close:()=>void}
-export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,remove}:Props) {
+type Props={project:Project,initialTool?:ImageTool,owner:string|null,save:(p:Project)=>void,warning:string,remove:()=>void,close:()=>void}
+export function Editor({project,initialTool,owner,save,warning,close,remove}:Props) {
   const ui=useCopy()
   useAppearance()
   const [doc,setDoc]=useState(project)
@@ -427,7 +426,7 @@ export function Editor({project,initialTool,owner,nanoRoute,save,warning,close,r
         <DrawingTools mode={mode} choose={pickMode} brush={brush} size={setBrush} color={color} ink={setColor} shape={shape} setShape={setShape}
           undo={undo} past={!!past.length} future={!!future.length} masked={!!mask} source={!!source} clearSource={()=>setSource(undefined)}
           hold={hold} disabled={busy||!!doc.pending} hidden={detailed} hasRegion={!!doc.region} clear={()=>update({region:undefined})} extract={()=>void extract()}/>
-        <EditPrompt model={doc.model} prompt={doc.prompt} pending={doc.pending} nanoRoute={nanoRoute} update={update} owner={owner}
+        <EditPrompt model={doc.model} prompt={doc.prompt} pending={doc.pending} update={update} owner={owner}
           canvas={original?null:image??null} lock={lock} busy={busy} add={()=>setPicker('reference')} references={doc.references??[]} region={doc.region}
           result={async(blob,name,prompt)=>{
             await openImage(blob)

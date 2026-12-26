@@ -1,13 +1,11 @@
 import { managedFee } from './usage-pricing'
 import { models } from './catalog'
-import { falEndpoint, falPrice, isFalModel } from './fal-models'
-import { imageCapabilities, resolutions } from './image-settings'
 import { catalogModels } from './language-models'
-import { isNanoRoute, nanoPrice, nanoRoutes, type NanoRoute } from './nano-routes'
 import { modelIds, speechModels, type SpeechModel } from './speech-catalog'
 import { videoModels, type VideoModel } from '../app/video/video-models'
 import videoResolutions from './video-price-configs.json'
-import type { StudioModelId } from './studio-image-models'
+import { imageCapabilities } from './image-settings'
+import { museModel, museCost, viaToAPIs, sampleCost, type CreationModelId } from './studio-image-models'
 import { localMarket, panelOffers, type ImageMarket } from './image-market'
 
 export type Channel = 'studio' | 'api'
@@ -16,7 +14,7 @@ export type AnnualPlan = {name:string; monthlyUsd:number; imageCents:number}
 export type Offer = {name:string; url:string; cents:number|null; terms:string; display?:string; estimated?:boolean; checked?:string; planCents?:number; plan?:string; planUrl?:string; planOptions?:AnnualPlan[]}
 export type Supplier = {name:string; cents:number|null; estimated?:boolean; href?:string; source?:string}
 export type PriceRow = {
-  mark:{image:StudioModelId}|{series:VideoModel['series']}|{speech:SpeechModel}|{src:string};
+  mark:{image:CreationModelId}|{series:VideoModel['series']}|{speech:SpeechModel}|{src:string};
   id:string; name:string; category:Category; unit:string; suppliers:Supplier[]; fee:number|null;
   // All remaining expenses allocated to this unit, including taxes on earnings.
   otherCostsCents?:number|null;
@@ -82,30 +80,26 @@ export function tokenComparisonRows() {
 }
 export type TokenModel = ReturnType<typeof tokenComparisonRows>[number]
 
-export const pricingModels = models.filter(model => model.id !== 'demo' && model.id !== 'flux' && model.id !== 'motion')
+export const pricingModels = models.filter(model => model.id !== 'motion')
 
 export function comparisonRows(channel:Channel, apiFee:number, market:ImageMarket=localMarket):PriceRow[] {
-  const rows:PriceRow[] = resolutions.map(size => {
-    const routes:NanoRoute[] = channel === 'api' ? ['nano-rendergrid'] : ['nano-rendergrid','nano-getvibe','nano-google']
-    return {id:'nano-pro-'+size,name:'Nano Banana Pro',mark:{image:'nano-banana-pro'},category:'image',variant:size,unit:'1 image · '+size+' · 1:1',
-      fee:managedFee(nanoPrice(routes[0],size),channel==='api'?apiFee:undefined), href:'/image?model=nano-rendergrid',
-      suppliers:routes.map(id => ({name:nanoRoutes[id].supplier,cents:nanoPrice(id,size),estimated:nanoRoutes[id].estimated,source:nanoRoutes[id].source,href:'/image?model='+id})),
-      offers:panelOffers(market,'nano-banana-pro',size,channel),note:channel === 'studio' ? 'The headline quote uses Rendergrid. Google Cloud also meters input and thinking tokens.' : 'Developer API quote for nano-banana-pro through Rendergrid.'}
-  })
+  const rows:PriceRow[] = []
   for (const model of pricingModels) {
-    if (isNanoRoute(model.id)) continue
-    const fal = isFalModel(model.id) ? model.id : undefined
-    const sizes = fal ? imageCapabilities[fal].resolution : ['']
-    for (const size of sizes) {
-      const cents = fal ? falPrice(fal,size,'1:1') : 'providerUsdCents' in model ? model.providerUsdCents : null
-      const free = model.price === 'Free'
-      const offers = panelOffers(market,model.id,size,channel)
-      rows.push({id:model.id+'-'+size,category:model.medium,name:model.name,href:model.href,fee:channel === 'studio' && cents!=null ? managedFee(cents) : free ? 0 : null,variant:size || undefined,
-        mark:fal ? {image:fal} : {src:'/esquisse-logo.png'},
-        suppliers:free && channel === 'api' ? [] : [{name:model.provider,cents:free ? 0 : cents ?? null,
-          source:fal ? 'https://fal.ai/models/'+falEndpoint(fal,false) : undefined,href:model.href}],offers,
-        unit:size ? '1 image · '+size+' · 1:1'+(model.id.startsWith('gpt-image-') ? ' · Medium' : '') : '1 '+model.unit,
-        note:free ? model.mode+' · free to use.' : 'Text prompt, one output, default quality and no reference images. Usage-based endpoints are quoted individually.'})
+    if (model.medium!=='image') {
+      rows.push({id:model.id,category:model.medium,name:model.name,href:model.href,fee:0,
+        mark:{src:'/esquisse-logo.png'},suppliers:[{name:model.provider,cents:0,href:model.href}],
+        offers:[],unit:'1 '+model.unit,note:model.mode+' · free to use.'})
+      continue
+    }
+    const muse=model.id===museModel.id
+    if (muse && channel==='api') continue
+    for (const size of imageCapabilities[model.id].resolution) {
+      const cost = channel==='api' ? 0 : model.id===museModel.id ? museCost(size) : sampleCost(model.id,size)
+      rows.push({id:size==='1K'?model.id:model.id+'-'+size,category:'image',name:model.name,
+        variant:size,unit:'1 image · '+size+' · 1:1',mark:{image:model.id},href:model.href,
+        fee:muse?0:managedFee(cost), suppliers:[{name:model.provider,cents:cost,href:model.href,
+          source:muse ? viaToAPIs ? 'https://toapis.com/model-guide/muse-image-2' : 'https://dev.meta.ai/docs/pricing-rate-limits' : undefined}],
+        offers:muse ? panelOffers(market,model.id,size,channel).filter(offer=>offer.checked) : [],note:muse?'Meta':'Simulated price · no charge.'})
     }
   }
   for (const model of videoModels) {

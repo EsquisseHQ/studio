@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
-import {studioImageModels} from '../lib/studio-image-models'
+import {creationModels} from '../lib/studio-image-models'
 
-for(const width of [1280,360])test('Image model shortcuts expand, collapse and open a model at '+width,async({page})=>{
+for(const width of [1280,360])test('Image model shortcuts show the current catalog and open the selected one at '+width,async({page})=>{
   await page.setViewportSize({width,height:760})
   if(width===360)await page.addInitScript(()=>localStorage.setItem('esquisse.profile.language','fr'))
   await page.goto('/image/face-swap')
@@ -10,20 +10,10 @@ for(const width of [1280,360])test('Image model shortcuts expand, collapse and o
   else await image.hover()
   const models=page.getByRole('region',{name:width===360?'Menu Image':'Image menu'}).getByRole('region',{name:width===360?'Modèles':'Models'})
   const links=models.getByRole('link')
-  const more=models.getByRole('button',{name:width===360?'Plus':'More',exact:true})
-  const less=models.getByRole('button',{name:width===360?'Moins':'Less',exact:true})
-  await expect(links).toHaveCount(5)
-  await expect(more).toHaveAttribute('aria-expanded','false')
-  await more.click()
-  await expect(less).toHaveAttribute('aria-expanded','true')
-  await expect(links).toHaveCount(studioImageModels.length)
-  expect((await links.allTextContents()).sort()).toEqual(studioImageModels.map(m=>m.name).sort())
-  await less.click()
-  await expect(links).toHaveCount(5)
-  await more.press('Enter')
-  await expect(links.nth(5)).toBeFocused()
-  await models.getByRole('link',{name:'Nano Banana 2 Lite',exact:true}).click()
-  await expect(page.getByRole('button',{name:width===360?'Modèle: Nano Banana 2 Lite':'Model: Nano Banana 2 Lite'})).toBeVisible()
+  await expect(links).toHaveText(creationModels.map(m=>m.name))
+  await links.last().click()
+  await expect(page).toHaveURL(/\/image\?model=esquisse-ink$/)
+  await expect(page.locator('.creation-dock .model-trigger[aria-haspopup="dialog"][aria-label*="Esquisse"]')).toContainText('Esquisse Ink')
 })
 
 test('only the two swap modes appear above the form',async({page})=>{

@@ -46,7 +46,7 @@ export function AccountMenu({appearance:settings}:{appearance:ReturnType<typeof 
   const displayName = session?.user.name || t('Guest')
   const avatar = session ? Array.from(displayName)[0].toUpperCase() :
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-  const {wallet,ratio,demo}=useWallet(session?.user.id,open)
+  const {wallet,ratio,demo}=useWallet(session?.user.id,open,true)
   const ring=(session||demo)?<BalanceRing ratio={ratio}/>:null
 
   useEffect(() => {
@@ -104,16 +104,17 @@ export function AccountMenu({appearance:settings}:{appearance:ReturnType<typeof 
           {session && <AccountUsername key={session.user.id} user={session.user}/>}</span>{session && <AccountIcon name="chevron"/>}</a>
         <div className="account-money">
           <div className="account-balance">
-            <AccountIcon name="wallet"/><strong>{t('Balance')}</strong>
+            <AccountIcon name="wallet"/><strong>{wallet?.studio&&wallet.studio!=='live'?(fr?'Solde de test':'Test balance'):t('Balance')}</strong>
             {!!wallet?.reference&&<BalanceReference wallet={wallet} currency={unit} language={language}/>}
             <output aria-label={t('Balance')}><BalanceAmount wallet={wallet}/></output>
           </div>
           <div className="account-dots" aria-hidden="true"><i style={{transform:'scaleX('+ratio+')'}}/></div>
           <CurrencyPicker value={unit} language={language} displayDate={quote.date} change={saveCurrency}/>
-          <button type="button" className="account-fund" aria-haspopup="dialog" onClick={()=>{closeMenu();setFunding(true)}}>
+          <button type="button" className="account-fund" aria-haspopup={wallet?.studio?undefined:'dialog'} onClick={()=>{closeMenu();if(wallet?.studio)location.assign('/top-up');else setFunding(true)}}>
             <AccountIcon name="wallet"/>{t('Top up balance')}<span aria-hidden="true">+</span>
           </button>
         </div>
+        {wallet?.hasStudio&&<a href="/top-up"><AccountIcon name="wallet"/>{fr?'Solde Studio':'Studio balance'}</a>}
         {session && <><a href="/profile"><AccountIcon name="profile"/>{t('View profile')}</a>
         <a href="/more/api?view=keys"><AccountIcon name="keys"/>{t('API keys')}</a>
         <a href="/me/settings"><AccountIcon name="settings"/>{t('Manage Account')}</a></>}

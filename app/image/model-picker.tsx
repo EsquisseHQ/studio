@@ -2,23 +2,25 @@
 import { useCopy } from '../i18n'
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { studioImageModels as imageModels } from '../../lib/studio-image-models'
+import { creationModels as imageModels, museModel, isStudioImage, type StudioModelId } from '../../lib/studio-image-models'
 import { ModelMark } from './model-mark'
 import { ModelChoices, type ModelRouting } from '../studio-provider'
 import { RoutingIcon } from '../agent/auto-routing'
 
 type ImageModel = typeof imageModels[number]
-type Props = {
-  value: ImageModel['id']
-  onChange: (value: ImageModel['id']) => void
+type Props = ({
+  creation:true; value:ImageModel['id']; onChange:(value:ImageModel['id'])=>void
+} | {
+  creation?:false; value:StudioModelId; onChange:(value:StudioModelId)=>void
+}) & {
   disabled: boolean
   routing?:ModelRouting
-  include?: (id: ImageModel['id']) => boolean
+  include?: (id: StudioModelId) => boolean
 }
 
-const popularIds = new Set<ImageModel['id']>(['seedream-5.5','gpt-image-2.6-sunburst','nano-banana-pro'])
 
-export function ModelPicker({ value, onChange, disabled, include, routing }: Props) {
+export function ModelPicker(props: Props) {
+  const {value,disabled,include,routing}=props
   const ui=useCopy()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -27,12 +29,11 @@ export function ModelPicker({ value, onChange, disabled, include, routing }: Pro
   const search = useRef<HTMLInputElement>(null)
   const selected = imageModels.find(entry => entry.id === value)!
   const matches = imageModels.filter(entry =>
-    (!include || include(entry.id)) && entry.name.toLowerCase().includes(query.trim().toLowerCase()))
+    (props.creation || (isStudioImage(entry.id) && (!include || include(entry.id)))) && entry.name.toLowerCase().includes(query.trim().toLowerCase()))
   const groups = [
-    {title:'Popular models', models:matches.filter(model => popularIds.has(model.id))},
-    {title:'All models', models:matches.filter(model => !popularIds.has(model.id))}
-  ].filter(group => group.models.length)
-
+    {title:ui('Popular models'),models:matches.filter(entry=>entry.id===museModel.id)},
+    {title:ui('All models'),models:matches.filter(entry=>entry.id!==museModel.id)}
+  ].filter(group=>group.models.length)
   useEffect(() => {
     if (!open) return
     search.current?.focus()
@@ -49,7 +50,8 @@ export function ModelPicker({ value, onChange, disabled, include, routing }: Pro
   }
 
   function select(id: ImageModel['id']) {
-    onChange(id)
+    if (props.creation) props.onChange(id)
+    else if (isStudioImage(id)) props.onChange(id)
     close()
   }
 
@@ -92,7 +94,7 @@ export function ModelPicker({ value, onChange, disabled, include, routing }: Pro
           aria-pressed={!routing?.mode && entry.id === value} onClick={() => select(entry.id)}>
           <ModelMark id={entry.id} />
           <span className="model-option-copy"><strong>{entry.name}</strong>
-            <small>{entry.description}</small>
+            <small>{ui(entry.description)}</small>
           </span>
           {!routing?.mode && entry.id === value && <span aria-hidden="true" className="model-check">✓</span>}
           </button>)}

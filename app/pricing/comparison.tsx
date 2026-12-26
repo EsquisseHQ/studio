@@ -66,7 +66,7 @@ function OfferDialog({id,row,checked,price,margins,included,onDismiss}:{id:strin
   const supplier = row.suppliers[0]
   return <dialog ref={ref} id={id} className="pc-dialog" aria-labelledby={id+'-title'} onCancel={e=>{e.preventDefault();onDismiss()}} onClick={e=>{if(e.target===ref.current) onDismiss()}}>
     <div className="pc-dialog-body">
-      <header><div><h3 id={id+'-title'}>{row.name}</h3><small>{row.unit}</small></div><button autoFocus type="button" aria-label={ui("Close price details")} onClick={onDismiss}>×</button></header>
+      <header><div><h3 id={id+'-title'}>{row.name}</h3><small>{row.unit}{row.category==='image' && ('image' in row.mark && row.mark.image!=='muse-image-2.0') && ' · '+ui("Free demo")}</small></div><button autoFocus type="button" aria-label={ui("Close price details")} onClick={onDismiss}>×</button></header>
       <h4>{ui("Platforms")}{prices.length > 0 && ' ('+prices.length+')'}</h4>
       {prices.length > 0 && <small>{included} {ui("of")} {prices.length} {ui("included in the average")}</small>}
       {prices.length ? prices.map(offer=><OfferLine key={offer.name} offer={offer} checked={checked} unit={row.category==='video'?'clip':'image'}/>) : <p>{ui("No platform prices available.")}</p>}
@@ -102,7 +102,7 @@ function PriceLine({row, checked, open, onDetails, variants, nested}:{row:PriceR
   return <tr className={nested ? 'pc-row pc-variant' : 'pc-row'}>
       <th scope="row"><button type="button" className="pc-model" {...disclosure} aria-label={nested ? row.name+' · '+row.unit : undefined}>
         {!nested && <span className="pc-model-mark" aria-hidden="true"><PricingMark mark={row.mark}/></span>}
-        <span>{nested ? (row.category === 'image' || row.category === 'video' ? row.unit : row.variant) : row.name}{!nested && <small>{row.unit}</small>}</span>
+        <span>{nested ? (row.category === 'image' || row.category === 'video' ? row.unit : row.variant) : row.name}{!nested && <small>{row.unit}{row.category==='image' && ('image' in row.mark && row.mark.image!=='muse-image-2.0') && ' · '+ui("Free demo")}</small>}</span>
       </button></th>
       <td className="pc-price" data-published={price!==null}><button type="button" className="pc-price-link" {...toggle} aria-haspopup="dialog" title={ui("View price details")} aria-label={'View price details for '+row.name+' · '+row.unit+' · '+(price===null?'Unpublished':fx.text(price/100,rawPrice(price,supplier?.estimated)))}>
         {displayPrice(price,supplier?.estimated)}

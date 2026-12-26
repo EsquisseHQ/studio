@@ -1,3 +1,4 @@
+import { studioImageModels, defaultImageModel } from '../../../../lib/studio-image-models'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { POST as studioPost } from '../../../api/studio/[action]/route'
@@ -9,7 +10,7 @@ import { fileFormats, formats, maxReferences } from '../../../../lib/types'
 
 export const runtime = 'nodejs'
 const schema = z.object({
-  model:z.enum(['esquisse-demo','nano-banana-pro']), prompt:z.string().trim().min(1).max(2000),
+  model:z.enum(['esquisse-demo', ...studioImageModels.map(m=>m.id)] as const), prompt:z.string().trim().min(1).max(2000),
   aspect_ratio:z.enum(formats).default('1:1'), resolution:z.enum(resolutions).default('1K'),
   output_format:z.enum(fileFormats).default('png'),
   references:z.array(z.object({name:z.string().trim().min(1).max(100),
@@ -29,7 +30,7 @@ function requestId(owner: string, nonce: string, input: z.infer<typeof schema>) 
       const usage = connection.prepare('SELECT COUNT(*) AS n FROM api_requests WHERE owner=? AND created_at>=?').get(owner,today)
       if (Number(usage?.n) >= 100) throw new StudioError(429,'Daily pilot quota reached (100 requests per UTC day).')
       const refs = input.references.map(ref => ({id:randomUUID(), name:ref.name, kind:'Image' as const, digest:digest(Buffer.from(ref.data,'base64'))}))
-      const model = input.model === 'esquisse-demo' ? 'demo' : 'nano-rendergrid'
+      const model = input.model === 'esquisse-demo' ? defaultImageModel.id : input.model
       const quote = quoteFor(input.aspect_ratio,model,input.output_format,refs,{...defaults,resolution:input.resolution},owner,true)
       connection.prepare('INSERT INTO api_requests VALUES (?,?,?,?,?,?)').run(owner,nonce,fingerprint,quote.id,quote.totalCents,Date.now())
       id = quote.id

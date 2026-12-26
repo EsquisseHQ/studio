@@ -173,3 +173,16 @@
   .creation-dock .image-review-trigger .route-generate {flex-direction:row;gap:8px;min-height:32px}
   .creation-dock .dock-tools { gap:4px }
 }
+
+@media (min-width:921px) {
+  .creation-dock[data-muse="true"] { width:min(880px,calc(100% - 36px)) }
+}
+.muse-setup { width:min(400px,calc(100% - 32px)); padding:22px; border:1px solid var(--edge); border-radius:20px; background:var(--panel); color:inherit; overflow-wrap:anywhere }
+.muse-setup::backdrop { background:#0009; backdrop-filter:blur(4px) }
+.muse-setup header { display:flex; align-items:center; justify-content:space-between }
+.muse-setup h2 { margin:0; font-size:18px }
+.muse-setup header button { width:32px; height:32px; border-radius:50%; font-size:20px; background:var(--control); color:inherit; border:0 }
+.muse-setup .muse-signin { padding:9px 16px; margin-right:16px; border:0; border-radius:12px; background:var(--control); color:inherit; font-weight:600 }
+.muse-setup p { margin:14px 0; font-size:14px; line-height:1.55 }
+.muse-setup code { display:block; font-size:12px; color:var(--muted); user-select:all; margin:14px 0 }
+.muse-setup a { color:var(--lavender); font-size:14px }

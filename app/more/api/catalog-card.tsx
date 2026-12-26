@@ -18,7 +18,7 @@ const clips:Record<string,string> = {
   'Seedance 2.5':'/effects/wild-ride', 'Wan 3.0 Prime':'/effects/studio-slide',
   'MAGI-2':'/effects/eyes-in', 'Kling 4.0':'/motion/glide', motion:'/media/coupe',
 }
-const featured = ['Seedance 2.5','Wan 3.0 Prime','MAGI-2','Kling 4.0','nano-rendergrid','demo','motion','sound']
+const featured = ['Seedance 2.5','Wan 3.0 Prime','MAGI-2','Kling 4.0','esquisse-bloom','esquisse-grain','esquisse-ink','motion','sound']
   .flatMap(id=>entries.filter(entry=>entry.id===id))
 
 export function CatalogPrice({item}:{item:Entry}) {
@@ -46,8 +46,7 @@ export function ModelCard({item}:{item:Entry}) {
   </a>
   const clip = clips[item.id]
   const poster = clip && item.id !== 'motion' ? clip+'.webp' : item.art
-  const provider = item.id === 'nano-rendergrid' ? 'Google' : item.provider
-  const name = item.id === 'nano-rendergrid' ? 'Nano Banana Pro' : item.name
+  const {provider,name}=item
   function play() {
     if (player.current && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       void player.current.play().catch(()=>{})
@@ -65,7 +64,7 @@ export function ModelCard({item}:{item:Entry}) {
           providerMarks[provider] && <img alt="" src={providerMarks[provider]}/>}
         <span>{provider.toLowerCase()} <i>/</i> {name}</span>
       </h3>
-      <p title={item.description}>{item.description}</p>
+      <p title={ui(item.description)}>{ui(item.description)}</p>
       <CatalogPrice item={item}/>
     </div>
   </a>

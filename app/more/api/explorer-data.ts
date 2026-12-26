@@ -21,8 +21,6 @@ export const providerMarks: Record<string,string> = {
 }
 
 const featuredDescriptions:Record<string,string> = {
-  'nano-rendergrid':'Generate or edit an image with Nano Banana Pro via Rendergrid.',
-  demo:'Test lighting and framing on a perfume photograph.',
   'Seedance 2.5':'Plan a 4–30 second shot with visual references up to 4K.',
   'Wan 3.0 Prime':'Direct camera moves for a 2–30 second shot up to 1080p.',
   'MAGI-2':'Frame a 4–30 second clip in 720p or 1080p across six aspect ratios.',
@@ -32,8 +30,8 @@ const featuredDescriptions:Record<string,string> = {
 export const entries: Entry[] = [
   ...models.map((model,i) => ({
     ...model, category:mediaNames[model.medium], description:featuredDescriptions[model.id] ?? model.description,
-    art:model.provider === 'fal' ? studyArt(artwork[i % artwork.length]) : model.art,
-    supplierCents:'providerUsdCents' in model && model.providerUsdCents!=null?managedPrice(model.providerUsdCents):undefined,
+    art:model.art,
+    supplierCents:undefined,
     rate:model.price.includes('$') ? 'Supplier · ' + model.price + ' / ' + model.unit : model.price,
   })),
   ...videoModels.map(model => ({

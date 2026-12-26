@@ -7,8 +7,7 @@ import { managedPrice } from '../lib/usage-pricing'
 import { useEffect, useRef, useState } from 'react'
 import { AccountIcon } from './account-icon'
 import { Coin, currencies, type Code } from './currency-picker'
-import { falModels, falPrice } from '../lib/fal-models'
-import { nanoPrice } from '../lib/nano-routes'
+import { studioImageModels } from '../lib/studio-image-models'
 import './balance-top-up.css'
 
 export { minimum, maximum, topUpAmounts } from '../lib/usage-pricing'
@@ -20,10 +19,9 @@ export function denomination(code:Code) {
 export function imageCount(dollars:number,cents:number) {
   return Math.floor(Math.round(dollars * 10000) / Math.round(cents * 100))
 }
-export const imageRates = [
-  {model:'Nano Banana Pro', icon:'/model-creators/google.svg', cents:managedPrice(nanoPrice('nano-rendergrid','1K'))},
-  {model:falModels['seedream-5.5'].name, icon:'/model-creators/bytedance.svg', cents:managedPrice(falPrice('seedream-5.5','1K','1:1')!)}
-]
+export const imageRates = studioImageModels.map(({id,name,cents})=>({
+  id,model:name,icon:'/esquisse-logo.png',cents:managedPrice(cents)
+}))
 
 export function useTopUpCurrency(fr:boolean,currency:Code) {
   const quote=useRates(true)

@@ -9,7 +9,7 @@
       ],
       [
         "Teste o fluxo de trabalho de graça",
-        "Selecione «Esquisse Demo» em «Criar imagem». O simulador gera um PNG de exemplo para você testar o formato do quadro, o download e o comprovante. Use-o para conferir seu fluxo de trabalho. Um modelo real vai interpretar o mesmo prompt de outra forma."
+        "Selecione «Esquisse Bloom» em «Criar imagem». O simulador gera um PNG de exemplo para você testar o formato do quadro, o download e o comprovante. Use-o para conferir seu fluxo de trabalho. Um modelo real vai interpretar o mesmo prompt de outra forma."
       ],
       [
         "Confira o que a ação faz antes de executá-la",
@@ -51,7 +51,7 @@
     "sections": [
       [
         "Configure a imagem",
-        "Abra a demonstração gratuita abaixo. Em «Criar imagem», confirme que «Esquisse Demo» está selecionado. Abra «Proporção» e escolha 4:5 para uma imagem vertical. Para uma miniatura quadrada, escolha 1:1."
+        "Abra a demonstração gratuita abaixo. Em «Criar imagem», confirme que «Esquisse Bloom» está selecionado. Abra «Proporção» e escolha 4:5 para uma imagem vertical. Para uma miniatura quadrada, escolha 1:1."
       ],
       [
         "Escreva uma descrição curta",
@@ -67,7 +67,7 @@
         "Abra o resultado e salve o comprovante em JSON. Escolha «Reutilizar configurações», mude apenas a proporção e gere novamente. Guarde os dois comprovantes para ver o que mudou de uma geração para a outra."
       ]
     ],
-    "action": "Experimente o Esquisse Demo"
+    "action": "Experimente o Esquisse Bloom"
   },
   "video-draft": {
     "title": "Como crio um rascunho de vídeo?",
@@ -675,7 +675,7 @@
       ],
       [
         "Faça um teste grátis",
-        "Guarde o valor no ambiente do servidor como ESQUISSE_API_KEY. Envie-o no cabeçalho Authorization com o esquema Bearer. Teste o modelo esquisse-demo e confira se a solicitação foi concluída e se o comprovante mostra chargedCents igual a zero."
+        "Guarde o valor no ambiente do servidor como ESQUISSE_API_KEY. Envie-o no cabeçalho Authorization com o esquema Bearer. Teste o modelo esquisse-bloom e confira se a solicitação foi concluída e se o comprovante mostra chargedCents igual a zero."
       ],
       [
         "Se você não copiou a chave secreta",
@@ -789,7 +789,7 @@
     "sections": [
       [
         "Monte primeiro a solicitação mais simples",
-        "Comece com uma solicitação bem-sucedida ao modelo esquisse-demo. Na próxima geração, use um novo Idempotency-Key e adicione um array references. Cada item precisa de um campo name e de um campo data com os bytes da imagem codificados em base64."
+        "Comece com uma solicitação bem-sucedida ao modelo esquisse-bloom. Na próxima geração, use um novo Idempotency-Key e adicione um array references. Cada item precisa de um campo name e de um campo data com os bytes da imagem codificados em base64."
       ],
       [
         "Confira os limites de entrada",
@@ -831,7 +831,7 @@
       ],
       [
         "401 ou 402 · Confira o acesso e o crédito",
-        "Para um erro 401, confira o cabeçalho Authorization com o esquema Bearer e a data de expiração da chave. Para um erro 402 em uma tarefa paga, compare o crédito disponível no Esquisse com o preço estimado. Teste a conexão com esquisse-demo usando outro identificador."
+        "Para um erro 401, confira o cabeçalho Authorization com o esquema Bearer e a data de expiração da chave. Para um erro 402 em uma tarefa paga, compare o crédito disponível no Esquisse com o preço estimado. Teste a conexão com esquisse-bloom usando outro identificador."
       ],
       [
         "409 · Confira o identificador da tarefa",
@@ -858,7 +858,7 @@
       ],
       [
         "Teste com as configurações padrão",
-        "Volte à ferramenta, deixe apenas o Esquisse selecionado e escolha «Automático». Se quiser apenas testar o Studio de Imagem, escolha «Esquisse Demo». Se a opção «Mais rápido» não tiver dados de tempo, compare os preços, mas não presuma que a oferta mais barata seja a mais rápida."
+        "Volte à ferramenta, deixe apenas o Esquisse selecionado e escolha «Automático». Se quiser apenas testar o Studio de Imagem, escolha «Esquisse Bloom». Se a opção «Mais rápido» não tiver dados de tempo, compare os preços, mas não presuma que a oferta mais barata seja a mais rápida."
       ]
     ],
     "action": "Confira os provedores conectados"

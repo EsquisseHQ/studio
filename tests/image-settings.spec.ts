@@ -30,7 +30,8 @@ test('a mobile creator exports two distinct transparent 2K variations and recove
   expect(rgba.data[(576 * 2048 + 1024) * 4 + 3]).toBe(255)
   const id = new URL(urls[0]).searchParams.get('id')
   const receipt = await (await request.get('/api/studio/receipt?id=' + id)).json()
-  expect(receipt.quote.totalCents).toBe(10)
+  expect(receipt.quote.totalCents).toBeCloseTo(21.6)
+  expect(receipt.chargedCents).toBe(0)
   expect(receipt.quote.settings).toEqual({quality:'High',resolution:'2K',background:'Transparent',count:2})
   const replay = await (await request.post('/api/studio/generate', {data:{quoteId:receipt.quote.id,prompt:receipt.prompt}})).json()
   expect([replay.id, replay.variations[0].id].sort()).toEqual(urls.map(url => new URL(url).searchParams.get('id')).sort())
@@ -44,7 +45,7 @@ test('a mobile creator exports two distinct transparent 2K variations and recove
   await expect(page.getByRole('button', {name:/^Quality:/})).toHaveCount(0)
   async function chooseModel() {
     await page.getByRole('button', {name:/^Model:/}).click()
-    await page.getByRole('dialog').getByRole('button', {name:/FLUX/}).click()
+    await page.getByRole('dialog').getByRole('button', {name:/Muse Image 2/}).click()
   }
 })
 

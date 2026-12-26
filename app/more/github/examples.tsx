@@ -4,16 +4,16 @@ import { useCopy } from '../../i18n'
 import { Money } from '../../display-currency'
 import { managedFee } from '../../../lib/usage-pricing'
 import { useState } from 'react'
-import { nanoPrice, nanoRoutes } from '../../../lib/nano-routes'
+import { defaultImageModel, sampleCost } from '../../../lib/studio-image-models'
 import { CommunityIcon } from '../../community/icons'
 
 export function ExampleQuote() {
   const ui=useCopy()
   const [size,select] = useState('1K')
-  const cost = nanoPrice('nano-rendergrid',size)
+  const cost = sampleCost(defaultImageModel.id,size)
   return <div className="os-quote">
     <div className="os-quote-head">
-      <strong>Nano Banana Pro</strong>
+      <strong>{defaultImageModel.name}</strong>
       <div role="group" aria-label={ui("Example resolution")}>
         {['1K','4K'].map(value=><button key={value} aria-pressed={value===size}
           onClick={()=>select(value)}>{value}</button>)}
@@ -21,7 +21,7 @@ export function ExampleQuote() {
     </div>
     <small>{ui("Example quote · 1 image · 1:1")}</small>
     <dl aria-live="polite" aria-atomic="true">
-      <div><dt>{nanoRoutes['nano-rendergrid'].supplier}</dt><dd><Money cents={cost}/></dd></div>
+      <div><dt>Esquisse Bloom</dt><dd><Money cents={cost}/></dd></div>
       <div><dt>Esquisse fee</dt><dd><Money cents={managedFee(cost)}/></dd></div>
       <div><dt>{ui("Total before tax")}</dt><dd><Money cents={cost+managedFee(cost)}/></dd></div>
     </dl>

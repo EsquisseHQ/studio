@@ -1,14 +1,9 @@
+import { useRef, useState } from 'react'
 import { useCopy } from './i18n'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
 import { imageFeatures, imageToolUrl } from '../lib/image-tools'
-import { studioImageModels, type StudioModelId } from '../lib/studio-image-models'
+import { creationModels } from '../lib/studio-image-models'
 import { ModelMark } from './image/model-mark'
-import { translator, useLanguage } from './language'
-
-const shortcuts:StudioModelId[]=['nano-banana-pro','nano-banana-2.1','gpt-image-2.6-sunburst','gpt-image-2.6-flare','seedream-5.5']
-const allModels=[...shortcuts,...studioImageModels.map(model=>model.id).filter(id=>!shortcuts.includes(id))]
-
 const icons:Record<string,string> = {
   upscale:'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6 M8 16l8-8 M11 8h5v5',
   inpaint:'M5 15l9-9 4 4-9 9H5z M16 4l2-2 4 4-2 2 M3 22h18',
@@ -16,11 +11,13 @@ const icons:Record<string,string> = {
   canvas:'M3 3l5 17 4-7 7-4z M17 2v5m-2.5-2.5h5M19 14v6m-3-3h6'
 }
 
+const shortcutLimit=5
+
 export function ImageMenu() {
-  const ui=useCopy()
   const [expanded,setExpanded]=useState(false)
   const firstExtra=useRef<HTMLAnchorElement>(null)
-  const t=translator(useLanguage())
+  const shortcuts=expanded ? creationModels : creationModels.slice(0,shortcutLimit)
+  const ui=useCopy()
   return <>
     <div className="image-modes">
       <Link prefetch href="/image#prompt"><img src="/studies/chrome.webp" alt="" /><strong>{ui("Create Image")}</strong></Link>
@@ -37,17 +34,16 @@ export function ImageMenu() {
       <section aria-labelledby="image-models-title">
         <h2 id="image-models-title">{ui("Models")}</h2>
         <ul id="image-model-shortcuts" className="image-features image-shortcuts">
-          {(expanded?allModels:shortcuts).map((id,index)=><li key={id}><a
-            ref={index===shortcuts.length?firstExtra:undefined} href={'/image/edit?model='+id}>
-            <ModelMark id={id}/>{studioImageModels.find(entry=>entry.id===id)!.name}
+          {shortcuts.map(({id,name},index)=><li key={id}><a ref={index===shortcutLimit?firstExtra:undefined} href={'/image?model='+id}>
+            <ModelMark id={id}/>{name}
           </a></li>)}
         </ul>
-        {allModels.length>shortcuts.length&&<button type="button" className="image-model-more"
+        {creationModels.length>shortcutLimit && <button type="button" className="image-model-more"
           aria-expanded={expanded} aria-controls="image-model-shortcuts" onClick={event=>{
             setExpanded(!expanded)
-            if(!expanded&&event.detail===0)requestAnimationFrame(()=>firstExtra.current?.focus())
+            if(!expanded && event.detail===0) requestAnimationFrame(()=>firstExtra.current?.focus())
           }}>
-          {t(expanded?'Less':'More')}
+          {ui(expanded?'Less':'More')}
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>

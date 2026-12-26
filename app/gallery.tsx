@@ -4,7 +4,6 @@ import { useCopy } from './i18n'
 import { Money } from './display-currency'
 import { useEffect, useRef } from 'react'
 import { examplePrompt, type Receipt } from '../lib/types'
-import { isNanoRoute } from '../lib/nano-routes'
 
 export type GalleryItem = { id: string; title: string; image: string; prompt: string; receipt?: Receipt }
 const studies = [
@@ -26,7 +25,7 @@ export function renderItem(receipt: Receipt): GalleryItem {
   return { id: receipt.id, title: receipt.prompt, prompt: receipt.prompt, image: asset('image', receipt.id), receipt }
 }
 function modelLabel(receipt: Receipt) {
-  return isNanoRoute(receipt.quote.modelId) ? 'Nano Banana Pro' : receipt.model
+  return receipt.model
 }
 
 export function GalleryCard({ item, open, onDownload }: { item: GalleryItem; open: () => void; onDownload?: (id:string) => void }) {

@@ -1,3 +1,4 @@
+import { studioImageModels } from '../../../lib/studio-image-models'
 import { useLanguage } from '../../language'
 import { useCopy } from '../../i18n'
 import { useDisplay } from '../../display-currency'
@@ -45,7 +46,7 @@ export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>voi
   const summary=billing.data
   const total=summary ? summary.balance+summary.monthlySpend : 0
   const available=summary && total>0 ? Math.max(0,Math.min(100,100*summary.balance/total)) : 0
-  const demos=gallery.data?.filter(item=>item.quote.modelId==='demo'||item.model==='Esquisse Demo').length
+  const demos=gallery.data?.filter(item=>item.simulated).length
   const started=user.createdAt?new Date(user.createdAt).toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric'}):'—'
   const benefits=[
     t('Local image simulator','Simulateur d’images local'),t('Video and audio studies','Études vidéo et audio'),
@@ -93,17 +94,17 @@ export function Subscription({user,fr,topUp}:{user:User;fr:boolean;topUp:()=>voi
     <RefillPanel fr={fr} open={()=>setModal('auto')}/>
     <Panel title={t('Free simulator','Simulateur gratuit')} icon="grid">
       <div className="sub-overview">
-        <div className="ms-surface"><div><strong>{t('1 model','1 modèle')}</strong><small>{t('Free to try','Démo gratuite')}</small></div><span className="ms-tile"><AccountIcon name="grid"/></span></div>
+        <div className="ms-surface"><div><strong>{studioImageModels.length} {t('models','modèles')}</strong><small>{t('Free to try','Démo gratuite')}</small></div><span className="ms-tile"><AccountIcon name="grid"/></span></div>
         <div className="ms-surface"><div><strong>{demos?.toLocaleString(locale)??'—'}</strong><small>{t('Demo generations','Créations démo')}</small></div><span className="ms-tile"><AccountIcon name="sparkle"/></span></div>
         <div className="ms-surface"><div><strong>{money(0)}</strong><small>{t('Cost per demo','Coût par démo')}</small></div><span className="ms-tile"><AccountIcon name="wallet"/></span></div>
       </div>
       <div className="ms-surface sub-table"><table className="ms-grid">
         <thead><tr><th>{t('Model name','Modèle')}</th><th>{t('Starts','Début')}</th><th>{t('Expires','Expiration')}</th><th>{t('Status','Statut')}</th></tr></thead>
-        <tbody><tr>
-          <td><Link href="/image"><img src="/esquisse-logo.png" alt="" width="20" height="20"/><span>Esquisse Demo<small>{t('Free demo','Démo gratuite')}</small></span></Link></td>
+        <tbody>{studioImageModels.map(({id,name})=><tr key={id}>
+          <td><Link href={'/image?model='+id}><img src="/esquisse-logo.png" alt="" width="20" height="20"/><span>{name}<small>{t('Free demo','Démo gratuite')}</small></span></Link></td>
           <td data-label={t('Starts','Début')}>{started}</td><td data-label={t('Expires','Expiration')}>{t('No expiry','Sans échéance')}</td>
           <td><span className="sub-active">{t('Active','Actif')}</span></td>
-        </tr></tbody>
+        </tr>)}</tbody>
       </table></div>
       <div className="ms-surface sub-row sub-access"><div><strong>{t('Usage history','Historique d’utilisation')}</strong>
         <p>{t('See your generations and API spending','Retrouve tes créations et tes dépenses API')}</p></div>

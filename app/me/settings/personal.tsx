@@ -68,7 +68,7 @@ export function Personal({user,fr,children}:{user:User;fr:boolean;children:React
         }}/>
     </div>
     <div className="ms-card"><div className="ms-row"><div><h2>{t('Password','Mot de passe')}</h2><p>{credential===false?t('Managed by your sign-in provider.','Géré par ton fournisseur de connexion.'):t('Manage your email sign-in password.','Gère le mot de passe de ton compte.')}</p></div>{credential!==false && <button disabled={credential===null} onClick={()=>edit('password')}>{t('Change','Modifier')}</button>}</div>{form('password')}</div>
-    <AccountDeletion fr={fr}/>
+    <AccountDeletion fr={fr} owner={user.id}/>
     {message && <p role="alert">{message}</p>}
   </>
 }
@@ -81,14 +81,23 @@ const deletionItems = [
   ['currency', 'Remaining credits on your balance', 'Les crédits restants sur ton compte'],
 ] as const
 
-function AccountDeletion({fr}: {fr: boolean}) {
+function AccountDeletion({fr,owner}: {fr: boolean;owner:string}) {
   const t = useCopy()
   const [checked, setChecked] = useState<string[]>([])
   const [previewed, setPreviewed] = useState(false)
+  const [enabled,setEnabled]=useState(false)
+  const [password,setPassword]=useState('')
+  const [busy,setBusy]=useState(false)
+  const [failed,setFailed]=useState(false)
+  useEffect(()=>{
+    fetch('/api/auth/providers').then(r=>r.json()).then(data=>setEnabled(data.deletion===true)).catch(()=>{})
+  },[])
   const ready = checked.length === deletionItems.length
 
   return <details className="ms-card ms-deletion" onToggle={event => {
     if (!event.currentTarget.open) {
+      setPassword('')
+      setFailed(false)
       setChecked([])
       setPreviewed(false)
     }
@@ -118,12 +127,30 @@ function AccountDeletion({fr}: {fr: boolean}) {
           }}/>
         </label>)}
       </div>
+      {enabled&&ready&&<label>{t('Confirm with your password','Confirme avec ton mot de passe')}
+        <input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/>
+      </label>}
       <div className="ms-deletion-actions">
-        <button type="button" disabled={!ready} aria-describedby="deletion-status" onClick={() => {
+        <button type="button" disabled={!ready||busy||(enabled&&!password)} aria-describedby="deletion-status" onClick={async() => {
+          if(enabled){
+            if(!window.confirm(t('Permanently delete your Studio account and saved images?','Supprimer définitivement ton compte Studio et tes images enregistrées ?')))return
+            setBusy(true);setFailed(false)
+            try{
+              const result=await authClient.deleteUser({password})
+              if(result.error)throw Error()
+              for(const store of [localStorage,sessionStorage]){
+                for(const key of Object.keys(store))if(key.startsWith('esquisse.')&&key.includes(owner))store.removeItem(key)
+              }
+              location.replace('/image')
+            }catch{setFailed(true);setPassword('')}
+            finally{setBusy(false)}
+            return
+          }
           setChecked([])
           setPreviewed(true)
         }}>{t('Delete Account', 'Supprimer le compte')}</button>
-        <small id="deletion-status" role="status">{previewed
+        <small id="deletion-status" role="status">{enabled?(failed?t('Check your password or contact support for a manual review.','Vérifie ton mot de passe ou demande une vérification au support.'):
+          t('Permanent deletion. Paid or shared accounts require review. Local copies and backups may remain.','Suppression définitive. Les comptes payants ou avec publications nécessitent une vérification. Les copies locales et sauvegardes peuvent subsister.')):previewed
           ? t('Preview complete. Your account and data are unchanged.', 'Simulation terminée. Ton compte et tes données restent intacts.')
           : ready && t('Preview only. This will not delete your account.', 'Simulation uniquement. Ton compte ne sera pas supprimé.')}</small>
       </div>

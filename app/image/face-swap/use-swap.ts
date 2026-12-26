@@ -1,8 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {compatibleSettings,defaults} from '../../../lib/image-settings'
-import type {NanoRoute} from '../../../lib/nano-routes'
-import {isFalModel,type FalModelId} from '../../../lib/fal-models'
-import type {StudioModelId} from '../../../lib/studio-image-models'
+import {defaultImageModel,isStudioImage,type StudioModelId} from '../../../lib/studio-image-models'
 import type {Outcome,Quote} from '../../../lib/types'
 import {closest,post} from '../edit/requests'
 import type {LibraryImage} from '../reference-library'
@@ -11,28 +9,24 @@ import {historyPrefix} from '../render-history'
 export type Photo=LibraryImage&{ratio:number}
 export type Pair={target?:Photo,source?:Photo}
 type Price=Quote&{missingKey?:boolean,unavailable?:string}
-type SwapModel=FalModelId|'nano-banana-pro'
+export const supportsSwap=isStudioImage
 
-// These routes receive the target and identity as separate images.
-export function supportsSwap(id:unknown):id is SwapModel{
-  return id==='nano-banana-pro'||isFalModel(id)
-}
 
 const facePrompt='Edit the first image (Target picture). Replace only the main subject’s facial identity with the identity in the second image (Face). Keep the original expression, gaze, head angle, hair, body, outfit, background, framing and lighting of the first image. Blend edges and skin texture naturally. Return a single photograph without text or borders.'
 const characterPrompt='Use the second image (Scene) as the base. Replace its main subject with the character in the first image (Character), including their face, hair, proportions and clothing. Match the pose, perspective, scale, lighting, shadows and composition of the scene. Keep other people and the background unchanged. Return a single image without text or borders.'
 
-export function useSwap(owner:string|null,nanoRoute:NanoRoute,character:boolean,{target,source}:Pair){
+export function useSwap(owner:string|null,character:boolean,{target,source}:Pair){
   const prefix='esquisse.swap.'+(owner??'guest')
   const key=prefix+(character?'.character':'.face')
   const [pending,setPending]=useState<string|null>(()=>{try{return localStorage.getItem(key)}catch{return null}})
-  const [model,setModel]=useState<SwapModel>(()=>{
+  const [model,setModel]=useState<StudioModelId>(()=>{
     try{
       const saved=localStorage.getItem((pending?key:prefix)+'.model')
       if(supportsSwap(saved))return saved
     }catch{/* Storage is optional. */}
-    return 'nano-banana-pro'
+    return defaultImageModel.id
   })
-  const route=model==='nano-banana-pro'?nanoRoute:model
+  const route=model
   const [busy,setBusy]=useState(false)
   const [price,setPrice]=useState<Price>()
   const [error,setError]=useState('')

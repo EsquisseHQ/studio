@@ -1,3 +1,4 @@
+import { creationModels, isStudioImage } from '../../../lib/studio-image-models'
 import { useLanguage } from '../../language'
 import { useCopy } from '../../i18n'
 import { useDisplay } from '../../display-currency'
@@ -14,7 +15,7 @@ const colors = ['#31bf80','#ea54b9','#22bbdf','#a17bff','#edbf3e','#fb8766','#73
 const day = 86400000
 const iso = (ms:number)=>new Date(ms).toISOString().slice(0,10)
 const periodStart=(today:string,days:number)=>iso(Date.parse(today)-(days-1)*day)
-const modelName = (name:string)=>({'nano-rendergrid':'Nano Banana Pro · Rendergrid','Esquisse Démo':'Esquisse Demo',demo:'Esquisse Demo'}[name]??name)
+const modelName = (id:string) => creationModels.find(model=>model.id===id)?.name ?? id
 
 function Filter({title,options,selected,change,searchLabel,empty}:{
   title:string;options:string[];selected:string[];change:(next:string[])=>void;searchLabel?:string;empty:string

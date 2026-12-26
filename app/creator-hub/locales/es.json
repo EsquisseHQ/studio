@@ -9,7 +9,7 @@
       ],
       [
         "Prueba el flujo de trabajo gratis",
-        "Selecciona «Esquisse Demo» en «Crear imagen». El simulador genera un PNG de muestra para que pruebes el encuadre, la descarga y el comprobante. Úsalo para comprobar tu flujo de trabajo. Un modelo real interpretará el mismo prompt de otra manera."
+        "Selecciona «Esquisse Bloom» en «Crear imagen». El simulador genera un PNG de muestra para que pruebes el encuadre, la descarga y el comprobante. Úsalo para comprobar tu flujo de trabajo. Un modelo real interpretará el mismo prompt de otra manera."
       ],
       [
         "Comprueba qué hace el botón antes de pulsarlo",
@@ -51,7 +51,7 @@
     "sections": [
       [
         "Configura la imagen",
-        "Abre la demo gratuita de abajo. En «Crear imagen», comprueba que esté seleccionado «Esquisse Demo». Abre «Relación de aspecto» y elige 4:5 para un formato vertical. Si quieres una miniatura cuadrada, elige 1:1."
+        "Abre la demo gratuita de abajo. En «Crear imagen», comprueba que esté seleccionado «Esquisse Bloom». Abre «Relación de aspecto» y elige 4:5 para un formato vertical. Si quieres una miniatura cuadrada, elige 1:1."
       ],
       [
         "Escribe una descripción breve",
@@ -67,7 +67,7 @@
         "Abre el resultado y guarda el comprobante en JSON. Elige «Reutilizar ajustes», cambia solo la relación de aspecto y vuelve a generar la imagen. Guarda ambos comprobantes para ver qué cambió entre las dos generaciones."
       ]
     ],
-    "action": "Prueba Esquisse Demo"
+    "action": "Prueba Esquisse Bloom"
   },
   "video-draft": {
     "title": "¿Cómo creo un borrador de vídeo?",
@@ -675,7 +675,7 @@
       ],
       [
         "Haz una prueba gratuita",
-        "Guarda el valor en el entorno de tu servidor como ESQUISSE_API_KEY. Envíalo en el encabezado Authorization con el esquema Bearer. Prueba el modelo esquisse-demo y comprueba que la solicitud haya finalizado y que el comprobante indique que chargedCents es igual a cero."
+        "Guarda el valor en el entorno de tu servidor como ESQUISSE_API_KEY. Envíalo en el encabezado Authorization con el esquema Bearer. Prueba el modelo esquisse-bloom y comprueba que la solicitud haya finalizado y que el comprobante indique que chargedCents es igual a cero."
       ],
       [
         "Si no copiaste la clave secreta",
@@ -789,7 +789,7 @@
     "sections": [
       [
         "Empieza con una solicitud mínima",
-        "Primero, haz una solicitud con esquisse-demo y comprueba que funcione. Para la siguiente, usa un valor nuevo de Idempotency-Key y añade un array references. Cada entrada debe incluir un campo name y un campo data con los bytes de la imagen codificados en base64."
+        "Primero, haz una solicitud con esquisse-bloom y comprueba que funcione. Para la siguiente, usa un valor nuevo de Idempotency-Key y añade un array references. Cada entrada debe incluir un campo name y un campo data con los bytes de la imagen codificados en base64."
       ],
       [
         "Comprueba los límites de entrada",
@@ -831,7 +831,7 @@
       ],
       [
         "401 o 402 · Comprueba el acceso y el saldo",
-        "Si recibes un 401, comprueba el encabezado de autorización con Bearer y la fecha de caducidad de la clave. Para un 402 en una tarea de pago, compara el saldo disponible en Esquisse con el importe estimado. Prueba la conexión con esquisse-demo y un identificador distinto."
+        "Si recibes un 401, comprueba el encabezado de autorización con Bearer y la fecha de caducidad de la clave. Para un 402 en una tarea de pago, compara el saldo disponible en Esquisse con el importe estimado. Prueba la conexión con esquisse-bloom y un identificador distinto."
       ],
       [
         "409 · Comprueba el identificador de la tarea",
@@ -858,7 +858,7 @@
       ],
       [
         "Prueba con los ajustes habituales",
-        "Vuelve a la herramienta, deja seleccionado solo Esquisse y elige «Automático». Si solo quieres probar el Studio de imágenes, elige «Esquisse Demo». Si «Más rápido» no tiene datos sobre los tiempos de procesamiento, compara los precios sin asumir que la oferta más barata sea también la más rápida."
+        "Vuelve a la herramienta, deja seleccionado solo Esquisse y elige «Automático». Si solo quieres probar el Studio de imágenes, elige «Esquisse Bloom». Si «Más rápido» no tiene datos sobre los tiempos de procesamiento, compara los precios sin asumir que la oferta más barata sea también la más rápida."
       ]
     ],
     "action": "Revisa los proveedores conectados"

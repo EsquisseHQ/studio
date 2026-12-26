@@ -9,17 +9,24 @@ import { imageCount, imageRates, topUpAmounts, maximum, minimum, PurchaseDialog,
 import { ModelMark } from '../image/model-mark'
 import { useLanguage } from '../language'
 import { CreditPreview } from '../more/api/credit-preview'
+import { StudioFunds } from './studio-funds'
 import '../more/api/analytics.css'
 
-function Estimates({amount,fr}:{amount:number;fr:boolean}){
+function Estimates({amount}:{amount:number}){
   const locale=useLanguage()
-  return <div className="tu-estimates">{imageRates.map(({model,cents},i)=>
-    <div key={model}><ModelMark id={i===0?'nano-banana-pro':'seedream-5.5'}/>
+  return <div className="tu-estimates">{imageRates.map(({model,cents,id})=>
+    <div key={model}><ModelMark id={id}/>
       <span>{model}</span><b>{imageCount(amount,cents).toLocaleString(locale)}</b>
     </div>)}</div>
 }
 
 export function Wallet(){
+  const {data,isPending}=authClient.useSession()
+  if(isPending)return <main className="tu-page" aria-busy="true"/>
+  return <StudioFunds key={data?.user.id??'guest'} signedIn={!!data}><LegacyWallet/></StudioFunds>
+}
+
+function LegacyWallet(){
   const fr=useLanguage()==='fr'
   const t=useCopy()
   const {data}=authClient.useSession()
@@ -40,12 +47,12 @@ export function Wallet(){
     </header>
     <div className="tu-heading"><h2>{t('Choose an amount','Choisis un montant')}</h2>
       <a href="/pricing">{t('Model prices','Tarifs des modèles')} ↗</a></div>
-    <p className="tu-note">{t('USD before tax · Estimated 1K images per model, fees included.','USD hors taxes · Estimation par modèle en images 1K, frais inclus.')}</p>
+    <p className="tu-note">{t("Free demo")} · {t('USD before tax · Estimated 1K images per model, fees included.','USD hors taxes · Estimation par modèle en images 1K, frais inclus.')}</p>
     <div className="tu-grid">{topUpAmounts.map(n=>
       <article key={n}>
         <h3>${n}</h3>
         {fx.converted&&<div className="tu-equivalent">{fx.amount(n)}</div>}
-        <Estimates amount={n} fr={fr}/>
+        <Estimates amount={n}/>
         <button type="button" className="tu-buy" aria-label={label+' $'+n} onClick={()=>setPurchase(n)}>{label}</button>
       </article>)}</div>
     <form className="tu-custom" onSubmit={e=>{e.preventDefault();if(valid)setPurchase(amount)}}>
@@ -53,7 +60,7 @@ export function Wallet(){
         <span><b>$</b><input inputMode="decimal" aria-label={t('Custom amount','Montant personnalisé')} aria-invalid={!valid}
           value={draft} maxLength={14} onChange={e=>setDraft(e.target.value)}/></span>
       </label>
-      {valid?<div>{fx.converted&&<div className="tu-equivalent">{fx.amount(amount)}</div>}<Estimates amount={amount} fr={fr}/></div>:<p role="alert">{t('Enter $5 to $10,000, with up to two decimals.','Entre 5 et 10 000 $, avec deux décimales au maximum.')}</p>}
+      {valid?<div>{fx.converted&&<div className="tu-equivalent">{fx.amount(amount)}</div>}<Estimates amount={amount}/></div>:<p role="alert">{t('Enter $5 to $10,000, with up to two decimals.','Entre 5 et 10 000 $, avec deux décimales au maximum.')}</p>}
       <button className="tu-buy" type="submit" disabled={!valid}>{label}</button>
     </form>
     <div className="tu-info">
@@ -61,7 +68,7 @@ export function Wallet(){
       <a href="/pricing?view=breakdown"><AccountIcon name="info"/>{t('How pricing works','Détail des tarifs')}<span>↗</span></a>
     </div>
     <p className="tu-note">{t('Bring your own key and pay your provider directly. Esquisse charges a 12.5% service fee.','Avec ta propre clé, tu paies directement ton fournisseur. Esquisse facture 12,5 % de frais de service.')}</p>
-    <p className="tu-note">{t('Pilot preview · No payment is taken and your balance stays unchanged.','Simulation · Aucun prélèvement, ton solde reste inchangé.')}</p>
+    <p className="tu-note">{t("Free demo")} · {t('Pilot preview · No payment is taken and your balance stays unchanged.','Simulation · Aucun prélèvement, ton solde reste inchangé.')}</p>
     {purchase!==null&&<PurchaseDialog dollars={purchase} display={display} currency={fx.code} signedIn={!!data} fr={fr} close={()=>setPurchase(null)}/>}
     {auto&&<CreditPreview mode="auto" balance={null} close={()=>setAuto(false)}/>}
   </main>

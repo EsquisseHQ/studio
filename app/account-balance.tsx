@@ -5,10 +5,10 @@ import { useDisplay } from './display-currency'
 import type { Code } from './currency-picker'
 import type { Language } from './language'
 
-type Wallet = { balance:number; reference:number }
+type Wallet = { balance:number; reference:number; studio?:'local'|'test'|'live';hasStudio?:boolean }
 const empty:Wallet={balance:0,reference:0}
 
-export function useWallet(owner:string|undefined,open:boolean) {
+export function useWallet(owner:string|undefined,open:boolean,menu=false) {
   const [snapshot,setSnapshot]=useState<{owner:string;wallet:Wallet|null}>()
   const [demo,setDemo]=useState(false)
   useEffect(()=>{
@@ -23,10 +23,10 @@ export function useWallet(owner:string|undefined,open:boolean) {
       if(document.hidden||pending||!owner)return
       pending=true
       try{
-        const res=await fetch('/api/account/billing?part=balance',{cache:'no-store',signal:controller.signal})
+        const res=await fetch('/api/account/billing?part='+(menu?'menu':'balance'),{cache:'no-store',signal:controller.signal})
         if(!res.ok)throw Error()
         const wallet:Wallet=await res.json()
-        if(!Number.isSafeInteger(wallet.balance)||!Number.isSafeInteger(wallet.reference))throw Error()
+        if(!Number.isFinite(wallet.balance)||!Number.isFinite(wallet.reference))throw Error()
         if(!controller.signal.aborted)setSnapshot({owner,wallet})
       }catch{
         if(!controller.signal.aborted)setSnapshot({owner,wallet:null})
@@ -36,13 +36,15 @@ export function useWallet(owner:string|undefined,open:boolean) {
     const timer=setInterval(refresh,60000)
     document.addEventListener('visibilitychange',refresh)
     window.addEventListener('focus',refresh)
+    window.addEventListener('studio-funds',refresh)
     return ()=>{
       controller.abort()
       clearInterval(timer)
       document.removeEventListener('visibilitychange',refresh)
       window.removeEventListener('focus',refresh)
+      window.removeEventListener('studio-funds',refresh)
     }
-  },[owner,open,demo])
+  },[owner,open,demo,menu])
   const wallet=demo?{balance:7000,reference:10000}:!owner?empty:snapshot?.owner===owner?snapshot.wallet:undefined
   const ratio=wallet&&wallet.reference>0?Math.max(0,Math.min(1,wallet.balance/wallet.reference)):0
   return {wallet,ratio,demo}
@@ -80,7 +82,7 @@ export function BalanceReference({wallet,currency,language}:{wallet:Wallet;curre
     </button>
     {visible&&<span className="account-reference" role="tooltip" id={id}>
       {currency!=='USD'&&<span>{ui('Balance','Solde')} <strong>{usd.format(wallet.balance/100)}</strong></span>}
-      <span>{ui('After top-up','Après recharge')} <strong>{usd.format(wallet.reference/100)}</strong></span>
+      <span>{wallet.studio?ui('Total added','Total rechargé'):ui('After top-up','Après recharge')} <strong>{usd.format(wallet.reference/100)}</strong></span>
     </span>}
   </span>
 }

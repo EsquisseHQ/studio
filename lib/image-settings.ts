@@ -1,5 +1,5 @@
 import type { ImageModelId } from './image-formats'
-import { studioModelId, type StudioModelId } from './studio-image-models'
+import { isNanoRoute, type NanoRoute } from './nano-routes'
 import type { FileFormat } from './types'
 
 export const qualities = ['Auto', 'Low', 'Medium', 'High', 'Very high', 'Max'] as const
@@ -20,7 +20,9 @@ type Capabilities = {
 export const defaults: ImageSettings = { quality: 'Auto', resolution: '1K', background: 'Auto', count: 1 }
 const bananaCaps: Capabilities = {quality:['Auto'], resolution:resolutions, background:['Auto'], maxCount:4}
 const gptCaps: Capabilities = {quality:qualities, resolution:resolutions, background:backgrounds, maxCount:4}
-export const imageCapabilities: Record<StudioModelId, Capabilities> = {
+export const imageCapabilities: Record<Exclude<ImageModelId,NanoRoute> | 'nano-banana-pro', Capabilities> = {
+  'muse-image-2.0':{...bananaCaps,resolution:['1K','2K']},
+  'esquisse-bloom':gptCaps, 'esquisse-grain':gptCaps, 'esquisse-ink':gptCaps,
   'seedream-5.5': {...bananaCaps, resolution:['1K','1.5K','2K'], background:backgrounds},
   'nano-banana-2.1': bananaCaps,
   'nano-banana-2': {...bananaCaps, resolution:['0.5K', ...resolutions]},
@@ -34,7 +36,7 @@ export const imageCapabilities: Record<StudioModelId, Capabilities> = {
 }
 
 export function compatibleSettings(model: ImageModelId, file: FileFormat, input: ImageSettings): ImageSettings {
-  const caps = imageCapabilities[studioModelId(model)]
+  const caps = imageCapabilities[isNanoRoute(model)?'nano-banana-pro':model]
   const transparentJpeg = file === 'jpeg' && input.background === 'Transparent'
   return {
     ...(model.startsWith('gpt-image-2.6-') ? {effort: input.effort && effortLevels.includes(input.effort) ? input.effort : 'High' as const} : {}),

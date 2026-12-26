@@ -77,7 +77,7 @@ export default function OpenSourcePage() {
         <article>
           <div className="os-stage"><ExampleQuote/></div>
           <h3><Label text="Price each take"/></h3>
-          <p><Label text="See the provider’s price and our fee before you generate. Switch between 1K and 4K, then"/> <a href={documents+'lib/nano-routes.ts'}><Label text="check the calculation"/></a> <Label text="in the code."/></p>
+          <p><Label text="See the provider’s price and our fee before you generate. Switch between 1K and 4K, then"/> <a href={documents+'lib/studio-image-models.ts'}><Label text="check the calculation"/></a> <Label text="in the code."/></p>
           <ProjectLink href="/pricing?view=all"><Label text="Compare model prices"/></ProjectLink>
         </article>
         <article>

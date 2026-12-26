@@ -1,13 +1,12 @@
 'use client'
+import { Money } from '../../display-currency'
+import { money } from '../../../lib/types'
 import { useCopy } from '../../i18n'
 
-import { Money } from '../../display-currency'
 import {useEffect,useRef,useState} from 'react'
 import {usePathname,useRouter} from 'next/navigation'
 import {authClient} from '../../../lib/auth-client'
-import type {NanoRoute} from '../../../lib/nano-routes'
 import {studioImageModels} from '../../../lib/studio-image-models'
-import {money} from '../../../lib/types'
 import {useAppearance} from '../../appearance-settings'
 import {useLanguage} from '../../language'
 import {storeMedia} from '../../assets/media-store'
@@ -19,16 +18,16 @@ import {ModelPicker} from '../model-picker'
 import {supportsSwap,useSwap,type Pair} from './use-swap'
 
 type Slot=keyof Pair
-type Props={route:NanoRoute,owner:string|null,character:boolean,pair:Pair,change:(pair:Pair)=>void}
+type Props={owner:string|null,character:boolean,pair:Pair,change:(pair:Pair)=>void}
 
-export function Swap({route}:{route:NanoRoute}){
+export function Swap(){
   const ui=useCopy()
   useAppearance()
   const session=authClient.useSession()
   if(session.isPending)return <main aria-busy="true"/>
   if(session.error&&session.error.status!==503)return <main role="alert">{ui("Could not load your session.")}</main>
   const owner=session.data?.user.id??null
-  return <Workspace key={owner??'guest'} route={route} owner={owner}/>
+  return <Workspace key={owner??'guest'} owner={owner}/>
 }
 
 async function preparePhoto(blob:Blob,name:string){
@@ -39,7 +38,7 @@ async function preparePhoto(blob:Blob,name:string){
   return {...ref,ratio:image.width/image.height}
 }
 
-function Workspace({route,owner}:Pick<Props,'route'|'owner'>){
+function Workspace({owner}:Pick<Props,'owner'>){
   const ui=useCopy()
   const character=usePathname()==='/image/character-swap'
   const [pair,change]=useState<Pair>({})
@@ -60,10 +59,10 @@ function Workspace({route,owner}:Pick<Props,'route'|'owner'>){
   // Keep the scene and identity across tabs. A new combination needs its own price and consent.
   return <>{projectError&&!pair.target&&<p role="alert">{ui("Could not load this Layers project. Choose another image.")}</p>}
     <Form key={[character,pair.source?.id,pair.target?.id].join('/')}
-      route={route} owner={owner} character={character} pair={pair} change={change}/></>
+      owner={owner} character={character} pair={pair} change={change}/></>
 }
 
-function Form({route,owner,character,pair,change}:Props){
+function Form({owner,character,pair,change}:Props){
   const router=useRouter()
   const fr=useLanguage()==='fr'
   const t=useCopy()
@@ -84,11 +83,12 @@ function Form({route,owner,character,pair,change}:Props){
   const [loading,setLoading]=useState(false)
   const [before,setBefore]=useState(false)
   const dialog=useRef<HTMLDialogElement>(null)
-  const {model,chooseModel,price,pending,busy,notice,error,result,run,retry,reset}=useSwap(owner,route,character,pair)
+  const {model,chooseModel,price,pending,busy,notice,error,result,run,retry,reset}=useSwap(owner,character,pair)
   const modelName=studioImageModels.find(entry=>entry.id===model)!.name
   const locked=busy||loading||!!pending
   const available=!!price&&!price.unavailable&&!price.missingKey&&consent&&!locked&&!result
-  const amount=price&&(price.totalCents===null?t('Billed by usage','Selon utilisation'):
+  const amount=price && (!price.supplier ? t('Free demo','Démo gratuite') :
+    price.totalCents===null ? t('Billed by usage','Selon utilisation') :
     <Money cents={price.totalCents} source={price.currency} original={(price.estimated?t('Est. ','Env. '):'')+money(price.totalCents,price.currency)}/>)
   useEffect(()=>{document.title=title+' · Esquisse'},[title])
   useEffect(()=>{dialog.current?.close()},[price])
@@ -198,7 +198,7 @@ function Form({route,owner,character,pair,change}:Props){
     </section>
     {picker&&<AssetPicker owner={owner} close={()=>setPicker(undefined)} selected={[]} pick={(blob,name)=>pick(picker,blob,name)}/>}
     <dialog ref={dialog} className="sw-confirm" aria-label={title}>
-      <h2>{title}</h2><p>{t('Send both images to','Envoyer les deux images à')} {price?.supplier} · {modelName}</p>
+      <h2>{title}</h2><p>{price?.supplier ? t('Send both images to','Envoyer les deux images à')+' '+price.supplier : t('Free simulation','Simulation gratuite')} · {modelName}</p>
       <div><button onClick={()=>dialog.current?.close()}>{t('Cancel','Annuler')}</button>
       <button className="sw-action" disabled={!available} onClick={()=>{dialog.current?.close();if(available&&price)void run(price)}}>{t('Confirm','Confirmer')} {amount}</button></div>
     </dialog>

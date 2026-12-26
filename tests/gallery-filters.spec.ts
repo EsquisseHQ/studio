@@ -32,11 +32,11 @@ test('gallery filters combine, clear and use saved activity', async ({page}) => 
   await page.getByRole('button',{name:'Today',exact:true}).click()
   await page.getByRole('button',{name:'All models',exact:true}).click()
   const search = page.getByRole('searchbox',{name:'Search models'})
-  await search.fill('banana')
-  await page.getByRole('checkbox',{name:'Nano Banana Pro'}).check()
+  await search.fill('grain')
+  await page.getByRole('checkbox',{name:'Esquisse Grain'}).check()
   await expect(gallery.getByRole('article')).toHaveCount(0)
-  await search.fill('demo')
-  await page.getByRole('checkbox',{name:'Esquisse Demo'}).check()
+  await search.fill('bloom')
+  await page.getByRole('checkbox',{name:'Esquisse Bloom'}).check()
   await expect(gallery.getByRole('article')).toHaveCount(1)
   await page.getByRole('group',{name:'Filter gallery'}).getByRole('button',{name:'API',exact:true}).click()
   await expect(gallery.getByRole('article')).toHaveCount(0)
@@ -61,4 +61,21 @@ test('calendar selects an inclusive range across months and returns to filters o
   await page.getByRole('button',{name:'Date range'}).click()
   await calendar.getByRole('button',{name:'All time'}).click()
   await expect(page.getByRole('button',{name:/Remove filter:/})).toHaveCount(0)
+})
+
+test('gallery filters can find past renders without listing retired models for creation',async({page})=>{
+  await page.addInitScript(()=>{
+    const id=crypto.randomUUID()
+    localStorage.setItem('esquisse.gallery.v1.'+id,JSON.stringify({id,model:'Retired sample',prompt:'Archive example',
+      quote:{id,modelId:'retired-sample',fileFormat:'png',format:'1:1',currency:'USD',totalCents:0},createdAt:new Date().toISOString(),
+      simulated:true,chargedCents:0,width:512,height:512}))
+  })
+  await page.goto('/image')
+  await page.getByRole('button',{name:'Filter',exact:true}).click()
+  await page.getByRole('button',{name:'All models',exact:true}).click()
+  await page.getByRole('checkbox',{name:'Archived models'}).check()
+  await expect(page.getByRole('button',{name:'Open Archive example'})).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button',{name:/^Model: /}).click()
+  await expect(page.locator('.model-panel')).not.toContainText('Retired sample')
 })

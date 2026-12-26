@@ -34,7 +34,7 @@ export function HomeContent({provider,fee}:{provider:number,fee:number}) {
             <span className="cover-label"><small>{t(s.action)}</small><strong>{t(s.name)}</strong></span>
           </a>
           {s.href === '/image' && <section id="devis" className="sample-quote" aria-labelledby="quote-title">
-            <div className="quote-head"><h3 id="quote-title">{t('Sample quote')}</h3><small>FLUX 1.1 [pro] · {t('1 image')}</small></div>
+            <div className="quote-head"><h3 id="quote-title">{t('Sample quote')}</h3><small>Esquisse Bloom · {t('1 image')}</small></div>
             <dl>
               <div><dt>{t('Estimated provider cost')}</dt><dd>{price(provider)}</dd></div>
               <div><dt>{t('Simulated studio fee')}</dt><dd>{price(fee)}</dd></div>

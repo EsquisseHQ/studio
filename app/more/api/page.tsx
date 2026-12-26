@@ -54,14 +54,14 @@ export default async function ApiPage({searchParams}: {searchParams: Promise<{vi
 
 function ApiGuide() {
   return <>
-    <p><Label text="Create or edit an image with an Esquisse key. Use the free simulator to test your integration. Nano Banana Pro runs through Rendergrid in the local pilot with funded API credit."/></p>
+    <p><Label text="Free demo"/> · Esquisse Bloom, Esquisse Grain, Esquisse Ink</p>
     <h2><Label text="Generate an image"/></h2>
     <pre className="api-example">{`curl "$ESQUISSE_URL/v1/images/generations" \\
   -H "Authorization: Bearer $ESQUISSE_API_KEY" \\
   -H "Idempotency-Key: image-001" \\
   -H "Content-Type: application/json" \\
-  -d '{"model":"esquisse-demo","prompt":"Amber glass in morning light"}'`}</pre>
-    <p><Label text="Set ESQUISSE_URL to your studio origin. For a live image, use"/> <code>nano-banana-pro</code>. To edit, include <code>references</code> <Label text="with up to four objects containing a name and base64 image data (PNG, JPEG or WebP, up to 1024 px per side)."/></p>
+  -d '{"model":"esquisse-bloom","prompt":"Amber glass in morning light"}'`}</pre>
+    <p><code>esquisse-bloom</code> · <code>esquisse-grain</code> · <code>esquisse-ink</code>. To edit, include <code>references</code> <Label text="with up to four objects containing a name and base64 image data (PNG, JPEG or WebP, up to 1024 px per side)."/></p>
     <p><Label text="The response includes an image URL and a receipt. Download the image using the same account’s Bearer key. Retry the original request with the same Idempotency-Key to recover its result. Each account can start 100 API requests per UTC day."/> <a href="/more/api?view=pricing"><Label text="See supplier costs and Esquisse fees."/></a></p>
     <div className="table-box"><table>
       <caption><Label text="Image studio endpoints"/></caption>

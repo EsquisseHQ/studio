@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('signed-in images belong to their creator across browser sessions', async ({ page, browser, baseURL }) => {
   const email = 'creator-' + Date.now() + '@example.test'
+  expect((await page.request.get('/admin')).status()).toBe(404)
   const password = 'studio-test-password'
   await page.goto('/image?model=demo')
   await page.getByRole('button', {name:'Sign in', exact:true}).click()
@@ -13,6 +14,9 @@ test('signed-in images belong to their creator across browser sessions', async (
   await dialog.getByRole('button', {name:'Create account', exact:true}).click()
   const account = page.getByRole('button', {name:'Account', exact:true})
   await expect(account).toHaveText('A')
+  const forbidden=await page.request.get('/admin')
+  expect(forbidden.status()).toBe(404)
+  expect(await forbidden.text()).not.toContain('Débits clients')
   await page.getByLabel('Description', {exact:true}).fill('Amber glass for my account')
   await page.getByRole('button', {name:'More images'}).click()
   await page.getByRole('button', {name:/Generate 2/}).click()

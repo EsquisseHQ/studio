@@ -48,6 +48,7 @@ export function FormatPicker({ model, value, resolution, onChange, disabled }: {
   const options = formats.filter(f => formatSize(model, f))
   return <SettingPicker label="Aspect ratio" options={options} value={value} onChange={onChange} disabled={disabled}
     icon={f => <RatioIcon format={f} />} detail={f => {
+      if (model==='muse-image-2.0' && f==='Auto') return 'Automatic framing'
       if (isNanoRoute(model)) return f === 'Auto' ? 'Automatic framing' : resolution
       if (isFalModel(model)) {
         if (falModels[model].family === 'banana') return f === 'Auto' ? 'Automatic framing' : resolution

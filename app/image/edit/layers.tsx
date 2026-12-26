@@ -5,8 +5,7 @@ import {useEffect,useRef,useState} from 'react'
 import dynamic from 'next/dynamic'
 import {authClient} from '../../../lib/auth-client'
 import type {ImageTool} from '../../../lib/image-tools'
-import type {NanoRoute} from '../../../lib/nano-routes'
-import {studioImageModels,type StudioModelId} from '../../../lib/studio-image-models'
+import {defaultImageModel,studioImageModels,type StudioModelId} from '../../../lib/studio-image-models'
 import {Navigation} from '../../navigation'
 import {ModelPicker} from '../model-picker'
 import {createProject,projects,type Project} from './projects'
@@ -20,7 +19,7 @@ const examples=[
   ['Relight','concrete'],['Inpaint','coupe'],['Layer decomposition','portrait'],['Edit text','wave'],['Effects','iris'],
 ]
 
-type Props={initialTool?:ImageTool,nanoRoute:NanoRoute}
+type Props={initialTool?:ImageTool}
 export function Layers(props:Props){
   const ui=useCopy()
   const session=authClient.useSession()
@@ -30,11 +29,11 @@ export function Layers(props:Props){
   return <Library {...props} key={owner??'guest'} owner={owner}/>
 }
 
-function Library({initialTool,nanoRoute,owner}:Props&{owner:string|null}) {
+function Library({initialTool,owner}:Props&{owner:string|null}) {
   const ui=useCopy()
   const [items,setItems]=useState<Project[]>([])
   const [current,setCurrent]=useState<Project>()
-  const [model,setModel]=useState<StudioModelId>('demo')
+  const [model,setModel]=useState<StudioModelId>(defaultImageModel.id)
   const [index,setIndex]=useState(2)
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
@@ -68,7 +67,7 @@ function Library({initialTool,nanoRoute,owner}:Props&{owner:string|null}) {
         else if(query.has('project')){setCurrent(undefined);setError('Project unavailable in this browser.')}
         else if(initialTool&&query.has('tool')){
           const blob=await fetch('/studies/portrait.webp').then(r=>r.blob())
-          const p=await createProject(blob,'Backlit portrait','demo')
+          const p=await createProject(blob,'Backlit portrait',requested?.id??defaultImageModel.id)
           if(active)setCurrent(p)
         }else setCurrent(undefined)
       }catch{if(active)setError('Local projects unavailable. Download your edits to keep them.')}
@@ -113,7 +112,7 @@ function Library({initialTool,nanoRoute,owner}:Props&{owner:string|null}) {
       if(current){history.replaceState(null,'','/image/edit');setCurrent(undefined)}
     }catch{setError('Could not delete the project.')}
   }
-  if(current)return <Editor key={current.id} project={current} owner={owner} nanoRoute={nanoRoute} remove={()=>void remove(current)}
+  if(current)return <Editor key={current.id} project={current} owner={owner} remove={()=>void remove(current)}
     initialTool={typeof window!=='undefined'&&new URLSearchParams(location.search).has('tool')?initialTool:undefined} save={save} warning={error} close={()=>{
       history.replaceState(null,'','/image/edit')
       setCurrent(undefined)

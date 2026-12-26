@@ -12,6 +12,10 @@ export function apiError(error: unknown) {
 
 export async function readJson(request: Request, maxBytes: number) {
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') throw new StudioError(415,'JSON required.')
+  return JSON.parse(await readText(request,maxBytes))
+}
+
+export async function readText(request: Request, maxBytes: number) {
   if (!request.body) throw new StudioError(400,'Missing JSON body.')
   if (Number(request.headers.get('content-length')) > maxBytes) throw new StudioError(413,'Request too large.')
   const reader = request.body.getReader()
@@ -26,5 +30,5 @@ export async function readJson(request: Request, maxBytes: number) {
       chunks.push(value)
     }
   } finally { reader.releaseLock() }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  return Buffer.concat(chunks).toString('utf8')
 }

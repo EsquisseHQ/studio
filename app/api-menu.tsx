@@ -27,7 +27,7 @@ export function ApiMenu() {
         <span className="api-art api-art-request" aria-hidden="true">
           <span className="api-art-dots"/><b>200 OK</b>
           <code><em>POST</em> /v1/images/generations</code>
-          <code>model: <strong>"esquisse-demo"</strong></code>
+          <code>model: <strong>"esquisse-bloom"</strong></code>
           <code>prompt: <strong>"Amber glass"</strong></code>
         </span>
         {ui("Quick start")}

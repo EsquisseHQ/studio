@@ -9,6 +9,7 @@ export const maxReferences = 4
 export type ReferenceInfo = { id: string; name: string; kind: ElementKind | 'Image'; digest: string }
 export const examplePrompt = 'An amber perfume bottle on travertine. Late afternoon light shines through the glass.'
 export type Quote = {
+  wallet?: import('./studio-wallet').WalletMode
   api?: boolean
   modelId?: import('./image-formats').ImageModelId
   supplier?: string

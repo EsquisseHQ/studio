@@ -1,8 +1,12 @@
 import { defineConfig } from '@playwright/test'
-import { mkdtempSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
+import { parseEnv } from 'node:util'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
+// Mirror only the public build setting in test workers, never the local credentials.
+if (existsSync('.env.local'))
+  process.env.NEXT_PUBLIC_MUSE_SUPPLIER ??= parseEnv(readFileSync('.env.local','utf8')).NEXT_PUBLIC_MUSE_SUPPLIER ?? 'meta'
 const port = Number(process.env.ESQUISSE_TEST_PORT || 3489)
 const baseURL = 'http://127.0.0.1:' + port
 // Workers inherit this path, so they can check how many submissions reached the stub.
@@ -24,6 +28,18 @@ export default defineConfig({
       ESQUISSE_API_MARKUP_CENTS: '2',
       ESQUISSE_TEST_CALLS: process.env.ESQUISSE_TEST_CALLS,
       BFL_API_KEY: 'test-only',
+      META_MODEL_API_KEY: 'test-only',
+      TOAPIS_API_KEY: 'test-only',
+      ESQUISSE_MUSE_PILOT_USER_ID: 'muse-test-pilot',
+      ESQUISSE_ADMIN_USER_ID: 'local-test-admin',
+      ESQUISSE_WALLET_MODE: process.env.ESQUISSE_TEST_WALLET==='local'?'local':process.env.ESQUISSE_TEST_WALLET==='stancer'?'test':'',
+      ESQUISSE_CHECKOUT_PROVIDER: process.env.ESQUISSE_TEST_WALLET==='stancer'?'stancer':'stripe',
+      STANCER_SECRET_KEY: process.env.ESQUISSE_TEST_WALLET==='stancer'?'stest_fixture':'',
+      STANCER_WEBHOOK_SECRET: process.env.ESQUISSE_TEST_WALLET==='stancer'?'ab'.repeat(32):'',
+      STRIPE_SECRET_KEY: '',
+      STRIPE_WEBHOOK_SECRET: '',
+      RESEND_API_KEY: '',
+      ESQUISSE_MAIL_FROM: '',
       GOOGLE_CLIENT_ID: 'test-only.apps.googleusercontent.com',
       GOOGLE_CLIENT_SECRET: 'test-only',
       NODE_OPTIONS: [process.env.NODE_OPTIONS, '--require=./tests/mock-bfl.cjs'].filter(Boolean).join(' ')

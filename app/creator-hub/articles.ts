@@ -9,7 +9,7 @@ export const guides: Guide[] = [
     keywords:"introduction overview débuter présentation studio",
     sections:[
       ["Start with the file you need","Open Image for a still, Video for a shot or Audio for a voice, soundtrack or sound effect. If you already have footage, start in Edit Video. You can try a look on a short section before committing to the whole clip."],
-      ["Try the workflow for free","Choose Esquisse Demo in Create Image. The simulator makes a sample PNG so you can test the shape of the frame, the download and the receipt. Use it to check your process. A live model will interpret the same prompt differently."],
+      ["Try the workflow for free","Choose Esquisse Bloom in Create Image. The simulator makes a sample PNG so you can test the shape of the frame, the download and the receipt. Use it to check your process. A live model will interpret the same prompt differently."],
       ["Read the action before you run it","Preview draft saves a setup for review. A provider comparison previews a routing decision. A live image request can use account funds. Check the model, number of outputs and quoted total each time you switch modes."],
       ["Keep what you made","Download the result and its receipt together. My renders helps you organize saved files into projects. Keep an independent copy of anything you need on a second device."],
     ],
@@ -34,12 +34,12 @@ export const guides: Guide[] = [
     summary:"Make a portrait-format sample, download the PNG and reuse the setup.",
     keywords:"generate picture prompt première génération créer photo gratuit démo",
     sections:[
-      ["Set up the image","Open the free demo below. In Create Image, confirm that Esquisse Demo is selected. Open Aspect ratio and choose 4:5 for a portrait. For a square thumbnail, choose 1:1 instead."],
+      ["Set up the image","Open the free demo below. In Create Image, confirm that Esquisse Bloom is selected. Open Aspect ratio and choose 4:5 for a portrait. For a square thumbnail, choose 1:1 instead."],
       ["Write a short description","In Description, give the subject a setting and a light source. This example leaves room above the subject for a headline.","An amber glass bottle on a white table. Morning light from a window on the left. The bottle sits in the lower half of a vertical frame."],
       ["Generate and check the file","Check that Generate shows Free demo. Select it once and wait for Download PNG. Open the saved file to check the frame. The simulator tests the workflow, so the sample may look different from the scene you described."],
       ["Make a second version","Open the result and save the JSON receipt. Choose Reuse settings, change just the aspect ratio and generate again. Keep both receipts to see what changed between the two runs."],
     ],
-    action:["Try Esquisse Demo","/image?model=demo"],
+    action:["Try Esquisse Bloom","/image?model=esquisse-bloom"],
   },
   {
     topic:"tools", slug:"video-draft",
@@ -73,7 +73,7 @@ export const guides: Guide[] = [
     keywords:"api post curl agent automatisation requête générer image script",
     sections:[
       ["Prepare the environment","Set ESQUISSE_URL to your Studio origin without a trailing slash. Supply ESQUISSE_API_KEY through the server environment. Give this job a unique identifier and store it with the request. The example uses a fixed identifier so repeating it recovers the same job."],
-      ["Send a demo request","Run this example in a shell with curl. The demo model accepts a short prompt and defaults to a square PNG. For a new prompt, also choose a new job identifier.","curl -sS \"$ESQUISSE_URL/v1/images/generations\" \\\n  -H \"Authorization: Bearer $ESQUISSE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: bottle-demo-001\" \\\n  -d '{\"model\":\"esquisse-demo\",\"prompt\":\"Amber glass in morning light\"}'"],
+      ["Send a demo request","Run this example in a shell with curl. The demo model accepts a short prompt and defaults to a square PNG. For a new prompt, also choose a new job identifier.","curl -sS \"$ESQUISSE_URL/v1/images/generations\" \\\n  -H \"Authorization: Bearer $ESQUISSE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: bottle-demo-001\" \\\n  -d '{\"model\":\"esquisse-bloom\",\"prompt\":\"Amber glass in morning light\"}'"],
       ["Check the result","On success, save id, image_url and receipt. Confirm that receipt.chargedCents is zero for this demo. If the response is 202, wait and repeat the same request with the original identifier. Download the image with an active key from the same account."],
     ],
     action:["Read the generation reference","/docs?topic=generate"],
@@ -124,7 +124,7 @@ export const guides: Guide[] = [
       ["Check which provider is selected","When you compare several providers, the price opens the route details. A routing preview shows which option would be chosen. To return to the usual controls, choose Auto and leave only Esquisse selected."],
       ["Verify a live run","Before submitting a live job, check the batch size and the total for that configuration. After it completes, compare the receipt with Usage. If the job still says pending, keep the original request details and check its status before trying again."],
     ],
-    action:["Try the free simulator","/image?model=demo"],
+    action:["Try the free simulator","/image?model=esquisse-bloom"],
   },
   {
     topic:"tools", slug:"audio-modes",
@@ -414,7 +414,7 @@ export const guides: Guide[] = [
     sections:[
       ["Name the integration","Sign in and open API keys from the account menu. Choose Create API key. Enter a recognizable Key name such as “Campaign preview server”. A separate key for each app makes it easier to replace one without interrupting the others."],
       ["Set the lifetime","Enable Set expiration date if the integration is temporary. Check the displayed date, then choose Create key. Copy the full value before closing the dialog. The key list only shows identifying information afterward."],
-      ["Run a free test","Keep the value in your server environment as ESQUISSE_API_KEY. Send it in the Authorization header with the Bearer scheme. Try the esquisse-demo model and check for a completed receipt with chargedCents equal to zero."],
+      ["Run a free test","Keep the value in your server environment as ESQUISSE_API_KEY. Send it in the Authorization header with the Bearer scheme. Try the esquisse-bloom model and check for a completed receipt with chargedCents equal to zero."],
       ["If you missed the secret","Revoke the unused key and create a replacement. Keep the full secret out of prompts, screenshots, public repositories and browser code."],
     ],
     action:["Manage API keys","/more/api?view=keys"],
@@ -486,7 +486,7 @@ export const guides: Guide[] = [
     summary:"Prepare named image inputs and keep their order intact on retries.",
     keywords:"references array base64 data payload format images référence taille limite",
     sections:[
-      ["Build the smallest request first","Start with a successful esquisse-demo request. For the next job, use a fresh Idempotency-Key and add a references array. Each entry needs a name and a data field containing the image bytes encoded as base64."],
+      ["Build the smallest request first","Start with a successful esquisse-bloom request. For the next job, use a fresh Idempotency-Key and add a references array. Each entry needs a name and a data field containing the image bytes encoded as base64."],
       ["Check the input limits","Use at most four references. Keep each name between 1 and 100 characters and each data string within 2,000,000 characters. Send the base64 data alone. Remove any data URL prefix and embedded line breaks."],
       ["Keep the input stable","Save the request body and the reference order alongside the job identifier. Reordering two images changes the request. If you have to resize or replace a file, treat the corrected payload as a separate job after checking the previous outcome."],
     ],
@@ -511,7 +511,7 @@ export const guides: Guide[] = [
     keywords:"400 401 402 409 429 invalid unauthorized quota conflict erreur api refusé",
     sections:[
       ["400 · Check the request","Read the error message. Include a model, a prompt of 1 to 2,000 characters and an Idempotency-Key. Use 1 to 128 letters, digits, dots, underscores, colons or hyphens for the identifier. Remove unsupported fields."],
-      ["401 or 402 · Check access and credit","For 401, verify the Bearer header and the key’s expiry. For 402 on a paid job, compare available Esquisse credit with the quote. Test the connection with esquisse-demo under a separate identifier."],
+      ["401 or 402 · Check access and credit","For 401, verify the Bearer header and the key’s expiry. For 402 on a paid job, compare available Esquisse credit with the quote. Test the connection with esquisse-bloom under a separate identifier."],
       ["409 · Check the job identity","A previous job used this identifier with different parameters. Use the original body to recover it. Use a new identifier only when you intend to start a different generation."],
       ["429 · Read the limit","If the message says Daily pilot quota reached, the account has reached 100 new requests during the UTC day. Wait for the next UTC day before starting more. Rotating keys under the same account leaves that count unchanged."],
     ],
@@ -525,7 +525,7 @@ export const guides: Guide[] = [
     sections:[
       ["Check what is pinned","Look at the selected model, operation, input type and output size. A provider can support a model without supporting the exact configuration you selected. Try Auto to see whether another compatible model has a quote."],
       ["Refresh the connection","Open Providers and refresh the reported credit for each selected source. A stale balance, insufficient credit or an expired price can remove an offer. Check the total for the whole batch. A free demo comparison uses sample data."],
-      ["Try the standard controls","Return to the tool and leave only Esquisse selected with Auto. If you only need to check Image Studio, choose Esquisse Demo. If Fastest lacks timing data, compare prices instead of treating the cheapest offer as a speed result."],
+      ["Try the standard controls","Return to the tool and leave only Esquisse selected with Auto. If you only need to check Image Studio, choose Esquisse Bloom. If Fastest lacks timing data, compare prices instead of treating the cheapest offer as a speed result."],
     ],
     action:["Check connected providers","/more/api?view=providers"],
   },
@@ -612,6 +612,6 @@ export const guides: Guide[] = [
       ["Save a named element","In References, open Elements → New element. Give the subject a name you will recognize, such as “Scarlet vase”. Choose a category such as Prop and select Save element. You can now find it under Props."],
       ["Explain what to keep","Describe the reference’s role in the prompt. Specify the feature you need and the parts that can change. If a model does not accept your reference, check the selected model and the available slots before continuing.","Keep the red vase’s narrow neck and round base. Place it on a black shelf against a pale wall, with a single shadow to the right."],
     ],
-    action:["Open the reference library in Image","/image?model=demo"],
+    action:["Open the reference library in Image","/image?model=esquisse-bloom"],
   },
 ]

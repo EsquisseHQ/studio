@@ -4,6 +4,23 @@ import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync } from 'node:fs'
 import { randomBytes } from 'node:crypto'
 import path from 'node:path'
+import {APIError} from 'better-auth/api'
+
+export function mailEnabled(){
+  return Boolean(process.env.RESEND_API_KEY && process.env.ESQUISSE_MAIL_FROM)
+}
+
+function sendAccountMail(subject:string) {
+  return async ({user,url}:{user:{email:string};url:string})=>{
+    const response=await fetch('https://api.resend.com/emails',{
+      method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
+      headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({from:process.env.ESQUISSE_MAIL_FROM,to:[user.email],subject,
+        text:subject+'\n\n'+url+'\n\nSi tu n’as pas demandé ce lien, ignore ce message.'})
+    })
+    if(!response.ok)throw new Error('Account email unavailable')
+  }
+}
 
 export function googleEnabled() {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)
@@ -35,7 +52,15 @@ async function initialize(origin: string) {
     secret = String(database.prepare('SELECT value FROM local_config WHERE id=1').get()!.value)
   }
   const config = {
-    baseURL:origin, secret, database, emailAndPassword:{enabled:true, minPasswordLength:10},
+    baseURL:origin, secret, database, emailAndPassword:{enabled:true, minPasswordLength:10,
+      requireEmailVerification:mailEnabled(),revokeSessionsOnPasswordReset:true,
+      ...(mailEnabled()?{sendResetPassword:sendAccountMail('Esquisse · Réinitialiser ton mot de passe')}: {})},
+    ...(mailEnabled()?{emailVerification:{sendOnSignUp:true,sendOnSignIn:true,autoSignInAfterVerification:true,
+      sendVerificationEmail:sendAccountMail('Esquisse · Confirmer ton adresse e-mail')}}:{}),
+    user:{deleteUser:{enabled:true,beforeDelete:async(user:{id:string})=>{
+      const {eraseStudioAccount}=await import('./erase-account')
+      if(!eraseStudioAccount(user.id))throw new APIError('BAD_REQUEST',{message:'Account requires manual review before deletion.'})
+    }}},
     advanced:{useSecureCookies:origin.startsWith('https://')},
     account:{accountLinking:{enabled:false}},
     socialProviders:googleEnabled() ? {google:{clientId:process.env.GOOGLE_CLIENT_ID!, clientSecret:process.env.GOOGLE_CLIENT_SECRET!}} : {}

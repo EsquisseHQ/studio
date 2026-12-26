@@ -9,7 +9,7 @@
       ],
       [
         "Teste den Ablauf kostenlos",
-        "Wähle unter „Bild erstellen“ die Option „Esquisse Demo“. Der Simulator erstellt eine Beispiel-PNG, mit der du das Bildformat, den Download und den Beleg prüfen kannst. So kannst du deinen Arbeitsablauf testen. Ein echtes Modell wird denselben Prompt anders interpretieren."
+        "Wähle unter „Bild erstellen“ die Option „Esquisse Bloom“. Der Simulator erstellt eine Beispiel-PNG, mit der du das Bildformat, den Download und den Beleg prüfen kannst. So kannst du deinen Arbeitsablauf testen. Ein echtes Modell wird denselben Prompt anders interpretieren."
       ],
       [
         "Prüfe vor dem Start, was die Aktion auslöst",
@@ -51,7 +51,7 @@
     "sections": [
       [
         "Bild einrichten",
-        "Öffne unten die kostenlose Demo. Prüfe unter „Bild erstellen“, ob „Esquisse Demo“ ausgewählt ist. Öffne „Seitenverhältnis“ und wähle 4:5 für ein Hochformat. Für ein quadratisches Vorschaubild wählst du stattdessen 1:1."
+        "Öffne unten die kostenlose Demo. Prüfe unter „Bild erstellen“, ob „Esquisse Bloom“ ausgewählt ist. Öffne „Seitenverhältnis“ und wähle 4:5 für ein Hochformat. Für ein quadratisches Vorschaubild wählst du stattdessen 1:1."
       ],
       [
         "Kurze Beschreibung schreiben",
@@ -67,7 +67,7 @@
         "Öffne das Ergebnis und speichere den JSON-Beleg. Wähle „Einstellungen wiederverwenden“, ändere nur das Seitenverhältnis und generiere das Bild erneut. Bewahre beide Belege auf, um die Unterschiede zwischen den Durchläufen nachzuvollziehen."
       ]
     ],
-    "action": "Esquisse Demo ausprobieren"
+    "action": "Esquisse Bloom ausprobieren"
   },
   "video-draft": {
     "title": "Wie erstelle ich einen Videoentwurf?",
@@ -675,7 +675,7 @@
       ],
       [
         "Führe einen kostenlosen Test durch",
-        "Speichere den Schlüssel auf deinem Server in der Umgebungsvariable ESQUISSE_API_KEY. Sende ihn im Header Authorization mit dem Schema Bearer. Teste das Modell esquisse-demo und prüfe, ob der Beleg den Auftrag als abgeschlossen ausweist und chargedCents den Wert null hat."
+        "Speichere den Schlüssel auf deinem Server in der Umgebungsvariable ESQUISSE_API_KEY. Sende ihn im Header Authorization mit dem Schema Bearer. Teste das Modell esquisse-bloom und prüfe, ob der Beleg den Auftrag als abgeschlossen ausweist und chargedCents den Wert null hat."
       ],
       [
         "Wenn du den geheimen Schlüssel nicht kopiert hast",
@@ -789,7 +789,7 @@
     "sections": [
       [
         "Starte mit einer möglichst einfachen Anfrage",
-        "Sende zunächst eine erfolgreiche Anfrage an esquisse-demo. Verwende für den nächsten Auftrag einen neuen Idempotency-Key und füge ein Array namens references hinzu. Jeder Eintrag braucht ein Feld name und ein Feld data mit den Base64-kodierten Bilddaten."
+        "Sende zunächst eine erfolgreiche Anfrage an esquisse-bloom. Verwende für den nächsten Auftrag einen neuen Idempotency-Key und füge ein Array namens references hinzu. Jeder Eintrag braucht ein Feld name und ein Feld data mit den Base64-kodierten Bilddaten."
       ],
       [
         "Prüfe die Eingabegrenzen",
@@ -831,7 +831,7 @@
       ],
       [
         "401 oder 402 · Prüfe Zugriff und Guthaben",
-        "Prüfe bei 401 den Bearer-Header und das Ablaufdatum des Schlüssels. Vergleiche bei 402 für einen kostenpflichtigen Auftrag dein verfügbares Esquisse-Guthaben mit dem angebotenen Preis. Teste die Verbindung mit esquisse-demo und einer separaten Kennung."
+        "Prüfe bei 401 den Bearer-Header und das Ablaufdatum des Schlüssels. Vergleiche bei 402 für einen kostenpflichtigen Auftrag dein verfügbares Esquisse-Guthaben mit dem angebotenen Preis. Teste die Verbindung mit esquisse-bloom und einer separaten Kennung."
       ],
       [
         "409 · Prüfe die Auftragskennung",
@@ -858,7 +858,7 @@
       ],
       [
         "Probiere die Standardeinstellungen aus",
-        "Kehre zum Tool zurück und lass bei „Automatisch“ nur Esquisse ausgewählt. Wenn du lediglich das Bildstudio testen möchtest, wähle „Esquisse Demo“. Fehlen bei „Am schnellsten“ die Zeitangaben, vergleiche stattdessen die Preise. Das günstigste Angebot ist nicht unbedingt das schnellste."
+        "Kehre zum Tool zurück und lass bei „Automatisch“ nur Esquisse ausgewählt. Wenn du lediglich das Bildstudio testen möchtest, wähle „Esquisse Bloom“. Fehlen bei „Am schnellsten“ die Zeitangaben, vergleiche stattdessen die Preise. Das günstigste Angebot ist nicht unbedingt das schnellste."
       ]
     ],
     "action": "Verbundene Anbieter prüfen"

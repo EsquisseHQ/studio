@@ -3,6 +3,7 @@ import { requireAccount } from '../../../../lib/account-request'
 import { apiBalance, balanceProgress } from '../../../../lib/api-store'
 import { apiError, json, readJson } from '../../../../lib/api-http'
 import { db } from '../../../../lib/server'
+import {walletFor,walletSnapshot} from '../../../../lib/studio-wallet'
 
 export const runtime='nodejs'
 const field=z.string().trim().max(200)
@@ -15,7 +16,15 @@ export async function GET(request:Request) {
     const owner=await requireAccount(request)
     const sql=db()
     const query=new URL(request.url).searchParams
-    if (query.get('part')==='balance') return json(balanceProgress(sql,owner))
+    if (query.get('part')==='balance')return json(balanceProgress(sql,owner))
+    if (query.get('part')==='menu') {
+      const mode=walletFor(owner)
+      if(!mode)return json(balanceProgress(sql,owner))
+      const {available,funded}=walletSnapshot(sql,owner,mode)
+      const api=balanceProgress(sql,owner)
+      if(api.reference && !funded)return json({...api,hasStudio:true})
+      return json({balance:available/10000,reference:funded/10000,studio:mode})
+    }
     if (query.get('part')==='total-spent') {
       const total=sql.prepare(`SELECT COALESCE(SUM(json_extract(j.receipt,'$.chargedCents')),0) AS cents
         FROM api_requests r JOIN jobs j ON j.id=r.quote_id WHERE r.owner=?`).get(owner)

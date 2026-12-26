@@ -1,6 +1,6 @@
 import { catalogModels } from '../lib/language-models'
 import { speechModels } from '../lib/speech-catalog'
-import { studioImageModels } from '../lib/studio-image-models'
+import { creationModels } from '../lib/studio-image-models'
 import { AudioIcon, SoundMark } from './audio/marks'
 import { ModelMark } from './image/model-mark'
 import { ProviderMark } from './models/provider-mark'
@@ -10,7 +10,7 @@ import { videoModels } from './video/video-models'
 function ModelGlyph({name,modelId}:{name:string;modelId?:string}) {
   const icon=catalogModels.find(m=>m.id===modelId)?.icon
   if(icon && !name.includes(' + '))return <ProviderMark icon={icon}/>
-  const image=studioImageModels.find(m=>m.name===name)
+  const image=creationModels.find(m=>m.name===name)
   if(image)return <ModelMark id={image.id}/>
   const video=videoModels.find(m=>m.name===name)
   if(video)return <SeriesMark series={video.series}/>

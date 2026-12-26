@@ -5,3 +5,9 @@ node_modules/
 .env*
 !.env.example
 test-results/
+output/
+.playwright-cli/
+__pycache__/
+*.log
+*.sqlite*
+provider.key

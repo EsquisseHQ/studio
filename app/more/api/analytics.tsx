@@ -1,4 +1,5 @@
 'use client'
+import { studioImageModels, isStudioImage } from '../../../lib/studio-image-models'
 import { useCopy } from '../../i18n'
 import { useDisplay } from '../../display-currency'
 import { useEffect, useState } from 'react'
@@ -13,7 +14,7 @@ import './analytics.css'
 
 type UsageRow = {hour:string; model:string; requests:number; cents:number; billed:number}
 type Report = {rows:UsageRow[]; balance:number}
-const modelName = (id:string) => ({demo:'Esquisse Demo','nano-rendergrid':'Nano Banana Pro'}[id] ?? id)
+const modelName = (id:string) => studioImageModels.find(model=>model.id===id)?.name ?? id
 const utcDay = (ms:number) => new Date(ms).toISOString().slice(0,10)
 const shortDate = (date:string) => dateLabel(date,{month:'short',day:'numeric'})
 
@@ -95,7 +96,7 @@ function Chart({rows,period,metric,mini=false,empty}:{rows:UsageRow[];period:Per
         const tip=b.label+' UTC · '+fx.centsText(b.cents)+(fx.converted?' · '+fx.title(b.cents/100):'')+' · '+b.requests+' requests'
         return <div key={i} className="ua-bar" title={tip} aria-label={tip}>
           {max ? <div className="ua-stack" style={{height:(100*value/max)+'%'}}>{Object.entries(b.models).map(([id,count])=>
-            count[metric]>0 && <i key={id} className={id==='demo'?'ua-demo':'ua-live'} style={{flex:count[metric]}}/>)}</div> :
+            count[metric]>0 && <i key={id} className={(isStudioImage(id)||id==='demo')?'ua-demo':'ua-live'} style={{flex:count[metric]}}/>)}</div> :
             <i aria-hidden="true" className="ua-ghost" style={{height:[43,70,32,20,42,55,43,86,75][i%9]+'%'}}/>}
         </div>
       })}
@@ -141,7 +142,7 @@ function ReportSection({kind,initial,today,owner,main}:{kind:'overview'|'usage';
         <Chart rows={rows} period={period} metric="requests" empty={data && !requests?'No requests in this period.':undefined}/></article>
         <article className="ua-ranking"><h3>{ui("Top models by spend")}</h3><table aria-label={ui("Top models by spend")}><tbody>
         {Array.from(models).sort((a,b)=>b[1].cents-a[1].cents || b[1].requests-a[1].requests).map(([id,m])=>
-          <tr key={id}><th scope="row"><i aria-hidden="true" className={id==='demo'?'ua-demo':'ua-live'}/>{modelName(id)}</th><td aria-label={ui("Requests")}>{m.requests}</td><td aria-label={ui("Spend")}>{fx.cents(m.cents)}</td></tr>)}</tbody></table>
+          <tr key={id}><th scope="row"><i aria-hidden="true" className={(isStudioImage(id)||id==='demo')?'ua-demo':'ua-live'}/>{modelName(id)}</th><td aria-label={ui("Requests")}>{m.requests}</td><td aria-label={ui("Spend")}>{fx.cents(m.cents)}</td></tr>)}</tbody></table>
         {!models.size && <p>{data?ui("No model activity in this period."):ui("No usage to display.")}</p>}</article></div>}
   </section>
 }

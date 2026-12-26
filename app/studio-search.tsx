@@ -89,7 +89,7 @@ function ModelBrowser({entries, group, select}: {entries:ModelEntry[]; group:Mod
       {visible.map(g => <section key={g.name}><h2>{ui(g.name)} <Label text="models"/></h2>
         {g.models.map(m => <a key={m.href} href={m.href}>
           <span className="search-model-icon"><ModelIcon group={m.group}/></span>
-          <span><strong>{m.name}</strong><small>{m.description}</small></span>
+          <span><strong>{m.name}</strong><small>{ui(m.description)}</small></span>
         </a>)}
       </section>)}
       {!visible.length && <p role="status"><Label text="No matching models in this category."/></p>}

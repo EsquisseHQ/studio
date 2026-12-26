@@ -12,6 +12,7 @@ async function choose(page:Page,code:string){
 test('one USD balance, shared display unit, stable ring and exact reference',async({page,context})=>{
   const user={id:'fx-owner',name:'Lou',email:'lou@example.test',createdAt:'2026-08-01T10:00:00Z'}
   await context.route(feed,r=>r.fulfill({json:rates}))
+  await context.route('**/api/account/wallet',r=>r.fulfill({json:{mode:null}}))
   await context.route('**/api/auth/get-session*',r=>r.fulfill({json:{user,session:{id:'local',userId:user.id,expiresAt:'2099-01-01T00:00:00Z'}}}))
   await context.route('**/api/account/billing*',r=>r.fulfill({json:r.request().url().includes('total-spent')?{cents:3000}:{balance:7000,reference:10000}}))
   await page.addInitScript(()=>localStorage.setItem('esquisse.portfolio.fx-owner',JSON.stringify({details:{showSpend:true,bio:'',location:'',website:''}})))
@@ -62,7 +63,7 @@ test('tiny prices, affiliate earnings and video estimates use display units on m
   await page.goto('/pricing')
   await choose(page,'BTC')
   await page.keyboard.press('Escape')
-  const price=page.locator('.pc-price-link data').first()
+  const price=page.locator('.pc-row').filter({hasText:'Esquisse Bloom'}).locator('.pc-price-link data').first()
   await expect(price).toContainText('0.00000108 BTC')
   await expect(price).toHaveAttribute('title',/\$0.054 USD/)
   await page.goto('/affiliate/dashboard')
@@ -93,4 +94,17 @@ test('incomplete exchange data keeps a dated fallback, with no change to the cha
   await expect(page.getByRole('button',{name:'Currency XMR'})).toBeVisible()
   await expect(page.getByRole('slider')).toHaveAttribute('aria-valuetext','0.14419 XMR')
   await expect(page.locator('.fund-rate')).toContainText('50 $US')
+})
+
+test('Muse shows the chosen currency and preserves its USD reference',async({page})=>{
+  const {viaToAPIs}=await import('../lib/studio-image-models')
+  await page.route(feed,r=>r.fulfill({json:rates}))
+  await page.addInitScript(()=>localStorage.setItem('esquisse.profile.currency','XMR'))
+  await page.goto('/image?model=muse-image-2.0')
+  const price=page.locator('.creation-dock .generate data')
+  await expect(price).toContainText(viaToAPIs?'0.000012 XMR':'0.000025 XMR')
+  await expect(price).toHaveAttribute('title',viaToAPIs?/\$0\.0048 USD/:/\$0\.01 USD/)
+  await page.getByRole('button',{name:'More images'}).click()
+  await expect(price).toContainText(viaToAPIs?'0.000024 XMR':'0.00005 XMR')
+  await expect(price).toHaveAttribute('title',viaToAPIs?/\$0\.0096 USD/:/\$0\.02 USD/)
 })
