@@ -6,7 +6,7 @@ import { ExampleQuote, Terminal } from './examples'
 import { Mascot } from './mascot'
 import './project.css'
 
-const repo = 'https://github.com/EsquisseHQ/studio'
+const repo = 'https://github.com/EsquisseHQ/esquisse'
 const documents = repo + '/blob/main/'
 export const metadata = {
   title:'Open source · Esquisse',
@@ -50,7 +50,7 @@ export default function OpenSourcePage() {
       <div className="os-copy">
         <a className="os-repo" href={repo}>
           <img src="/connector-icons/github-icon.svg" width="18" height="18" alt=""/>
-          <Label text="EsquisseHQ"/> <span>/</span> <Label text="studio"/>
+          <Label text="EsquisseHQ"/> <span>/</span> esquisse
         </a>
         <h1>Esquisse is <br/><span><Label text="open source."/></span></h1>
         <p><Label text="We’re building a studio for image, video and audio with the people who use it. Run it locally, adapt it or help build the next release."/></p>

@@ -2,7 +2,7 @@
 
 This document records the initial proposal. The [approved V0.1 stack](docs/v0.1/stack.md) and [infrastructure plan](docs/v0.1/infrastructure.md) document the current choices for the alpha.
 
-TypeScript, Next.js and PostgreSQL form the core. The local interface and the official website are two clients of the same generation API. The founder operates that API and sets its fee schedule. The published source remains under the [MIT license](LICENSE). The first release targets [one real image and a traceable price](https://github.com/EsquisseHQ/studio/issues/1).
+TypeScript, Next.js and PostgreSQL form the core. The local interface and the official website are two clients of the same generation API. The founder operates that API and sets its fee schedule. The published source remains under the [MIT license](LICENSE). The first release targets [one real image and a traceable price](https://github.com/EsquisseHQ/esquisse/issues/1).
 
 ## Components and timing
 

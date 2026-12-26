@@ -11,7 +11,7 @@ export async function loadImageMarket():Promise<ImageMarket> {
     }
   }
   try {
-    const response = await fetch('https://raw.githubusercontent.com/EsquisseHQ/studio/image-prices/lib/image-market-snapshot.json',
+    const response = await fetch('https://raw.githubusercontent.com/EsquisseHQ/esquisse/image-prices/lib/image-market-snapshot.json',
       {next:{revalidate:300},signal:AbortSignal.timeout(3500)})
     if (response.ok) return schema.parse(await response.json())
   } catch {

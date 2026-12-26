@@ -30,7 +30,7 @@ export function ExampleQuote() {
 
 export function Terminal({repo}:{repo:string}) {
   const ui=useCopy()
-  const commands = ['git clone '+repo+'.git','cd studio','pnpm install --frozen-lockfile','pnpm dev']
+  const commands = ['git clone '+repo+'.git','cd esquisse','pnpm install --frozen-lockfile','pnpm dev']
   const [status,setStatus] = useState('Copy')
   async function copy(){
     try {

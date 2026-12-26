@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { managedFee } from '../lib/usage-pricing'
-import { nanoPrice } from '../lib/nano-routes'
+import { defaultImageModel, sampleCost } from '../lib/studio-image-models'
 import { money } from '../lib/types'
 
-const repo='https://github.com/EsquisseHQ/studio'
-const commands=['git clone '+repo+'.git','cd studio','pnpm install --frozen-lockfile','pnpm dev']
+const repo='https://github.com/EsquisseHQ/esquisse'
+const commands=['git clone '+repo+'.git','cd esquisse','pnpm install --frozen-lockfile','pnpm dev']
 
 test('Open source page links to public documents and demonstrates a quote locally',async({page})=>{
   const posts:string[]=[]
@@ -17,7 +17,7 @@ test('Open source page links to public documents and demonstrates a quote locall
   for(const [name,path] of [
     ['Explore the code',''],['Read the manifesto','/blob/main/MANIFESTO.md'],
     ['View roadmap','/blob/main/ROADMAP.md'],['Read the MIT license','/blob/main/LICENSE'],
-    ['check the calculation','/blob/main/lib/nano-routes.ts'],['Our business principles','/blob/main/BUSINESS_PRINCIPLES.md'],
+    ['check the calculation','/blob/main/lib/studio-image-models.ts'],['Our business principles','/blob/main/BUSINESS_PRINCIPLES.md'],
     ['Setup guide','/blob/main/CONTRIBUTING.md#developer-setup'],
     ['Contribution guide','/blob/main/CONTRIBUTING.md'],['Issues','/issues'],['Discussions','/discussions']
   ]) await expect(main.getByRole('link',{name})).toHaveAttribute('href',repo+path)
@@ -26,7 +26,7 @@ test('Open source page links to public documents and demonstrates a quote locall
     const option=resolution.getByRole('button',{name:size})
     await option.click()
     await expect(option).toHaveAttribute('aria-pressed','true')
-    const cost=nanoPrice('nano-rendergrid',size)
+    const cost=sampleCost(defaultImageModel.id,size)
     await expect(main.locator('dd')).toHaveText([money(cost,'USD'),money(managedFee(cost),'USD'),money(cost+managedFee(cost),'USD')])
   }
   await main.getByRole('button',{name:'Copy setup commands'}).click()

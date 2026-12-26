@@ -8,7 +8,7 @@
 
 We’re building Esquisse with the creators and developers who use it. You can try the demo, share what’s missing from your workflow, and help decide which tools we build next.
 
-Esquisse is an open-source web studio for generative media, starting with images. Before you generate, you should be able to see what the model provider charges, what Esquisse keeps, and how much you’ll pay.
+Esquisse is an open-source creative studio for generative media. The [web studio](https://esquisse.top) is available today. The [desktop](apps/desktop) and [mobile](apps/mobile) apps are in planning. Before you generate, you should be able to see what the model provider charges, what Esquisse keeps, and how much you’ll pay.
 
 Read our commitments on pricing, billing, cancellation and fair compensation in the [business principles](BUSINESS_PRINCIPLES.md).
 
@@ -215,7 +215,7 @@ The simulator can render one to four variations with adjustable detail, resoluti
 
 In a local installation, choose **Sign in → Create an account** before generating. **My renders** retrieves your images and receipts when you sign back in from another browser. Email and password work out of the box. Google sign-in requires a configured OAuth client. [Account setup](CONTRIBUTING.md#accounts-and-saved-images)
 
-This repository hosts the web app and website. Follow the [web roadmap](https://github.com/EsquisseHQ/studio/issues/14) for work in this repository or visit the [Esquisse project board](https://github.com/orgs/EsquisseHQ/projects/1) for the product overview.
+The web application lives at the repository root. The [desktop roadmap](apps/desktop) and [mobile roadmap](apps/mobile) share this repository and its issue tracker. Follow the [web roadmap](https://github.com/EsquisseHQ/esquisse/issues/14) for work in this repository or visit the [Esquisse project board](https://github.com/orgs/EsquisseHQ/projects/1) for the product overview.
 
 ## V0.1 design decisions
 
@@ -229,11 +229,11 @@ The current prototype runs on SQLite. The approved design for the shared alpha c
 
 **What’s missing from your creative workflow?** Tell us about the last time you ran into that problem. A concrete example gives other people something to build on.
 
-- [Share an idea](https://github.com/EsquisseHQ/studio/discussions) — Suggest a tool, describe a frustration, or weigh in on someone else’s proposal.
-- [Find a task](https://github.com/EsquisseHQ/studio/issues) — Pick up an issue, test a change, or help reproduce a bug.
+- [Share an idea](https://github.com/EsquisseHQ/esquisse/discussions) — Suggest a tool, describe a frustration, or weigh in on someone else’s proposal.
+- [Find a task](https://github.com/EsquisseHQ/esquisse/issues) — Pick up an issue, test a change, or help reproduce a bug.
 - [Join the Esquisse Discord](https://discord.gg/qd6CPEhAQ) — Share your work in **#creations**, suggest improvements in **#ideas-and-feedback**, or find other contributors in **#contribute**.
 
-Developers can start with the [setup instructions](CONTRIBUTING.md#developer-setup). Coding agents can follow [AGENTS.md](AGENTS.md). For more on how the community shapes Esquisse, visit the [wiki](https://github.com/EsquisseHQ/studio/wiki).
+Developers can start with the [setup instructions](CONTRIBUTING.md#developer-setup). Coding agents can follow [AGENTS.md](AGENTS.md). For more on how the community shapes Esquisse, visit the [wiki](https://github.com/EsquisseHQ/esquisse/wiki).
 
 ## License
 
