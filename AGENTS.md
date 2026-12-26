@@ -1,6 +1,6 @@
 # Working on Esquisse
 
-Start with [open tasks](https://github.com/EsquisseHQ/esquisse/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22). Pick one with a reproducible outcome. Coordinate through the issue and submit a pull request as described in [CONTRIBUTING.md](CONTRIBUTING.md).
+Start with [open tasks](https://github.com/EsquisseAI/esquisse/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22). Pick one with a reproducible outcome. Coordinate through the issue and submit a pull request as described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Run and verify
 
