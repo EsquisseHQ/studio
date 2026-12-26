@@ -3,7 +3,7 @@ description: Report a broken workflow, an accessibility barrier or an unexpected
 body:
   - type: markdown
     attributes:
-      value: "This report will be public. Remove personal data and keys. For a security flaw, [report privately](https://github.com/EsquisseHQ/esquisse/security/advisories/new)."
+      value: "This report will be public. Remove personal data and keys. For a security flaw, [report privately](https://github.com/EsquisseAI/esquisse/security/advisories/new)."
   - type: textarea
     id: steps
     attributes:

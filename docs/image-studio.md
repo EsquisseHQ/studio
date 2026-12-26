@@ -1,6 +1,6 @@
 # Image Studio feature inventory
 
-The reference for this review is [491afa2](https://github.com/EsquisseHQ/esquisse/commit/491afa2). The active catalog changed after that commit. Model selection, provider selection and price comparison are separate controls.
+The reference for this review is [491afa2](https://github.com/EsquisseAI/esquisse/commit/491afa2). The active catalog changed after that commit. Model selection, provider selection and price comparison are separate controls.
 
 ## How routing works
 

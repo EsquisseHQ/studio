@@ -340,7 +340,7 @@ test('Pricing, Community and More show active destinations on desktop and mobile
         await expect(page).toHaveURL(/\/more\/github$/)
         const main = page.getByRole('main')
         await expect(main.getByRole('heading',{level:1})).toHaveText('Esquisse is open source.')
-        await expect(main.getByRole('link',{name:'Explore the code'})).toHaveAttribute('href','https://github.com/EsquisseHQ/esquisse')
+        await expect(main.getByRole('link',{name:'Explore the code'})).toHaveAttribute('href','https://github.com/EsquisseAI/esquisse')
         await expect(main.getByRole('link',{name:/Read the MIT license/})).toHaveAttribute('href',/\/blob\/main\/LICENSE$/)
         await expect(main.getByRole('link',{name:'Compare model prices'})).toHaveAttribute('href','/pricing?view=all')
         expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)

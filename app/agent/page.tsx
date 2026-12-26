@@ -18,6 +18,6 @@ export default async function AgentPage({searchParams}: {searchParams: Promise<{
     </div>
     <p className="mcp-status"><Label text="Planned"/></p>
     <p className="pricing-intro mcp-detail">{entry.detail}</p>
-    <a className="quiet-link" href="https://github.com/EsquisseHQ/esquisse/discussions"><Label text="Discuss this with the community"/></a>
+    <a className="quiet-link" href="https://github.com/EsquisseAI/esquisse/discussions"><Label text="Discuss this with the community"/></a>
   </main></>
 }

@@ -13,4 +13,4 @@
 | Financial Sustainability | We aim to run a profitable, independent studio. We make offers we can afford to support for their stated term. |
 | Fair Compensation | When we commission work, we agree on a fair fee, the scope of the work and when payment is due before someone starts. We identify volunteer contributions as such. |
 | Respect for Commitments | We honor accepted quotes, purchases already paid for and agreements already in place. When an offer changes, we explain who is affected and when the new terms begin. |
-| Public Accountability | We version these principles in Git. When we revise a commitment, we record what changed, why and from what date. Anyone can point to a specific version and raise a public question in [GitHub Discussions](https://github.com/EsquisseHQ/esquisse/discussions). |
+| Public Accountability | We version these principles in Git. When we revise a commitment, we record what changed, why and from what date. Anyone can point to a specific version and raise a public question in [GitHub Discussions](https://github.com/EsquisseAI/esquisse/discussions). |

@@ -1,6 +1,6 @@
 # Reporting a security issue
 
-If a download exposes someone else’s files, a request could charge the wrong account, or you find a similar security issue, [report it privately to Esquisse](https://github.com/EsquisseHQ/esquisse/security/advisories/new). Ordinary bugs, including a confusing price label, belong in [Issues](https://github.com/EsquisseHQ/esquisse/issues).
+If a download exposes someone else’s files, a request could charge the wrong account, or you find a similar security issue, [report it privately to Esquisse](https://github.com/EsquisseAI/esquisse/security/advisories/new). Ordinary bugs, including a confusing price label, belong in [Issues](https://github.com/EsquisseAI/esquisse/issues).
 
 Include the affected page or component, the version or commit if known, what you observed and the potential impact. Use your own test data. Redact API keys, payment details and other people’s media.
 

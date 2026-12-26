@@ -4,7 +4,7 @@ Build an open-source creative web studio where you can bring your own provider A
 
 ## What you can try today
 
-The [Image Studio demo](https://esquisse.top/image) simulates a generation using a sample photograph. You can review a quote, change the lighting or crop, and download the image and its receipt. The demo is free to explore without a provider key. The first live image trial is tracked in [issue #1](https://github.com/EsquisseHQ/esquisse/issues/1).
+The [Image Studio demo](https://esquisse.top/image) simulates a generation using a sample photograph. You can review a quote, change the lighting or crop, and download the image and its receipt. The demo is free to explore without a provider key. The first live image trial is tracked in [issue #1](https://github.com/EsquisseAI/esquisse/issues/1).
 
 ## What we’re building
 
@@ -20,6 +20,6 @@ The [Image Studio demo](https://esquisse.top/image) simulates a generation using
 
 A tester brings compatible provider keys and tries one image, one audio clip and one short video. For each attempt, they can see the estimate before submitting, run the generation and download the resulting file. We’ll also check the account flow and demonstrate the first MCP action. After those trials, we’ll decide when to open live generation to the public.
 
-The order of the work stays flexible as we learn from the prototype. To follow or pick up a task, see the [open issues](https://github.com/EsquisseHQ/esquisse/issues). To suggest a use case for a model or provider, [share it in Discussions](https://github.com/EsquisseHQ/esquisse/discussions).
+The order of the work stays flexible as we learn from the prototype. To follow or pick up a task, see the [open issues](https://github.com/EsquisseAI/esquisse/issues). To suggest a use case for a model or provider, [share it in Discussions](https://github.com/EsquisseAI/esquisse/discussions).
 
-[Developer setup and provider trial](CONTRIBUTING.md#developer-setup) · [Engineering stack](STACK.md) · [Earlier image prototype notes](https://github.com/EsquisseHQ/esquisse/blob/cc7119e7cb32b6893311e2eb869e4ed8cca36bc2/ROADMAP.md#first-playable-demo)
+[Developer setup and provider trial](CONTRIBUTING.md#developer-setup) · [Engineering stack](STACK.md) · [Earlier image prototype notes](https://github.com/EsquisseAI/esquisse/blob/cc7119e7cb32b6893311e2eb869e4ed8cca36bc2/ROADMAP.md#first-playable-demo)

@@ -3,7 +3,7 @@ import { managedFee } from '../lib/usage-pricing'
 import { defaultImageModel, sampleCost } from '../lib/studio-image-models'
 import { money } from '../lib/types'
 
-const repo='https://github.com/EsquisseHQ/esquisse'
+const repo='https://github.com/EsquisseAI/esquisse'
 const commands=['git clone '+repo+'.git','cd esquisse','pnpm install --frozen-lockfile','pnpm dev']
 
 test('Open source page links to public documents and demonstrates a quote locally',async({page})=>{
